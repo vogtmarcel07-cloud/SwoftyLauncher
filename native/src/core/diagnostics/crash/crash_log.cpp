@@ -17,6 +17,9 @@ namespace crash {
 constinit CrashLog logger{};
 constinit Recorder recorder{};
 
+// The core's line naming the session it loads (apply/facts.hpp line()).
+constexpr const char *FACTS = "[apply] facts: ";
+
 std::wstring data_folder()
 {
     wchar_t buf[MAX_PATH * 2];
@@ -84,6 +87,8 @@ void tap(const char *f, ...)
         runtime::load_stall_game_line(b);
     } else if (!strncmp(b, "[telemetry] session ", 20))
         recorder.events.put(GetTickCount64(), GetCurrentThreadId(), "session", b + 20);
+    else if (!strncmp(b, FACTS, strlen(FACTS)) && strstr(b, ", track ") && !strstr(b, ", track none"))
+        recorder.facts.put(GetTickCount64(), GetCurrentThreadId(), "facts", b + strlen(FACTS));
     logger.loader_log("%s", b);
 }
 

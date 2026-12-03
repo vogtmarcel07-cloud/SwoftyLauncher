@@ -25,6 +25,9 @@ struct CrashLog {
 struct Recorder {
     blackbox::Ring<256> events;
     blackbox::Ring<64> warnings;
+    // The core's facts lines that name a track ("mode grand_prix, session race, track <addon>/<code>"), in a ring of
+    // their own so that the Track diagnosis section still finds the last one after many other events.
+    blackbox::Ring<4> facts;
     std::atomic<bool> game_log_unavailable{false};
 };
 

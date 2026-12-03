@@ -79,6 +79,7 @@ UNITS = [
     Unit('characters_logic', 'Character override rules unit test'),
     Unit('dred', 'GPU device removal report unit test'),
     Unit('report_text', 'Crash report section text unit test'),
+    Unit('track_diagnosis', 'Crash report track diagnosis unit test'),
     Unit('hook_set', 'Core mixin set state unit test'),
     Unit('binding_policy', 'Binding drop policy unit test'),
     Unit('ers_newlap', 'ERS new-lap site unit test'),

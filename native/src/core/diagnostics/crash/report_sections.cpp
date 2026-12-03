@@ -16,6 +16,7 @@
 #include "core/diagnostics/crash/report_text_logic.hpp"
 #include "core/diagnostics/crash/report_writer.hpp"
 #include "core/diagnostics/crash/symbolizer.hpp"
+#include "core/diagnostics/crash/track_diagnosis_logic.hpp"
 #include "core/diagnostics/perf.hpp"
 #include "core/render/d3d12_hooks.hpp"
 
@@ -143,6 +144,37 @@ void summary_line(const Request &r)
        prior ? "earlier exception's " : "", frames.c_str(), report_writer.dump_note);
 }
 
+/* A crash a broken added track is known to cause, told by the function names of the exe frames, with the track of the
+   core's last facts line that named one. Writes nothing when no known cause matches. */
+void step_track(Request &r)
+{
+    bool prior = r.has_prior && !r.has_exception;
+    std::vector<std::string> frames;
+    char w[512];
+    walk(prior ? r.prior.ctx : r.ctx, prior ? r.prior.lo : r.lo, prior ? r.prior.hi : r.hi, REPORT_FRAMES,
+         [&](int, const CONTEXT &c) {
+             const Mod *m = modules.at(c.Rip);
+             if (!m || m->base != process.exe_base)
+                 return true;
+             where_into(w, sizeof w, c.Rip, false);
+             frames.push_back(track_diagnosis::function_of(w));
+             return true;
+         });
+    const track_diagnosis::Cause *cause = track_diagnosis::match(frames);
+    if (!cause)
+        return;
+    track_diagnosis::Track track;
+    blackbox::Copy c;
+    if (recorder.facts.last("facts", c)) {
+        track = track_diagnosis::track_of(c.text);
+        track.secs = double(r.ms - c.ms) / 1000;
+        track.version = track_diagnosis::addon_version(sections.settings_text, track.addon);
+    }
+    report_writer.out.put("%s", track_diagnosis::section(*cause, track, fmt).c_str());
+    cl("[crash] track diagnosis: %s (%s)%s%s", cause->id, cause->function, track.known ? ", track " : "",
+       track.known ? (track.addon.empty() ? track.code : track.addon + "/" + track.code).c_str() : "");
+}
+
 void step_header(Request &r)
 {
     char now[32];
@@ -224,6 +256,7 @@ void step_close(Request &)
 
 const Step STEPS[NSTEPS] = {
     {"the header", step_header},
+    {"the Track diagnosis section", step_track},
     {"the Exception section", [](Request &r) { section_exception(r); }},
     {"the Registers section", [](Request &r) { section_registers(r); }},
     {"the Stack section",
@@ -265,6 +298,7 @@ void read_addons(const std::wstring &path)
         fclose(f);
     }
     sections.addon_text = report_text::addon_text(text, fmt);
+    sections.settings_text = std::move(text);
 }
 
 static_assert(sizeof STEPS / sizeof *STEPS == NSTEPS);
