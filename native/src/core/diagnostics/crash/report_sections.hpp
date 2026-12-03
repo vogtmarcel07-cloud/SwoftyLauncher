@@ -17,17 +17,19 @@ struct Step {
     void (*run)(Request &);
 };
 
-constexpr LONG NSTEPS = 18, CLOSE_STEP = NSTEPS - 2, MAX_WRITER_FAULTS = 8;
+constexpr LONG NSTEPS = 19, CLOSE_STEP = NSTEPS - 2, MAX_WRITER_FAULTS = 8;
 
 /* The report is written one step at a time, so a fault in one step costs that step only: the writer
    notes it and goes on with the next (writer_resume). */
 extern const Step STEPS[NSTEPS];
 
-// What the report sections keep between steps: the Ne heaps found around the fault and the addon list read at attach.
+// What the report sections keep between steps: the Ne heaps found around the fault, the addon list read at attach and
+// the settings.json text it came from (the Track diagnosis section reads the track addon's version from it).
 struct ReportSections {
     neheap::Heap heaps[8];
     int nheaps;
     std::string addon_text;
+    std::string settings_text;
 };
 
 extern ReportSections sections;
