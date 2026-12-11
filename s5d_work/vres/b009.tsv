@@ -1,0 +1,52 @@
+0x1427c4d60	partial	Secondary-base deleting dtor thunk (adjusts this by -0xe qwords, sets two vtables, releases refptr at +0x20, conditional heap delete); Entrants class qualifier not provable from body, only data ref.
+0x1427c4e50	partial	Returns constant 0x1460754e0 (type record); role fits GetTypeRecord but F1CGUpdatesComponent qualifier not provable from body.
+0x1427c4e60	partial	Deleting dtor: sets vtable, releases one refcounted ptr at +0x80, conditional heap free; F1CGUpdatesComponent class not provable from body.
+0x1427c4f60	agree	Deleting dtor: vtable 14579f290, loops 16-byte elements releasing refcounted ptr at +8 of each, frees vector buffer, conditional delete; RefPtr vector of 16 matches.
+0x1427c5090	agree	Deleting dtor: sets vtables 14579f2a0 then 14579f2b0, releases two refcounted members (+0x48 and +0x20), conditional delete; multiple RefPtr members fits.
+0x1427c51a0	agree	Deleting dtor: vtable 14579f2b0, releases single refcounted member at +0x20, conditional delete; matches RefPtrMember.
+0x1427c9180	agree	Deleting dtor: vtable set, releases vector of 16-byte refptr elems at +0x280, calls Ent_TeamSetup_RebuildCb_DtorBody, conditional delete; TeamSetup RebuildCb supported by callee name.
+0x1427c9bb0	partial	Returns constant 0x146075040 (type record); role fits but F1PPerformanceRatingSystem qualifier not provable from body.
+0x1427c9d80	partial	Returns constant 0x146075060 (type record); role fits but F1PSessionDataSystem qualifier not provable from body.
+0x1427c9d90	partial	Deleting dtor: vtable, clears vector of 32-byte elems, frees buffer, destroys owned obj at +8, conditional delete; F1PSessionDataSystem class not provable from body.
+0x1427ca400	partial	Returns constant 0x1460742b0 (type record); role fits but CustomEventSystem qualifier not provable from body.
+0x1427ca820	partial	Returns constant 0x1460755a0 (type record); role fits but FeaturedEventSystem qualifier not provable from body.
+0x1427cadf0	agree	Deleting dtor: sets vtable 1457a10a0 first, resets sub-vtables, frees inline-or-heap buffer, base vtable, conditional heap delete; name states VT1457a10a0 which is visible.
+0x142809e40	agree	Deleting dtor: calls Ne_Obj_Dtor_14280d180 then conditional thread-heap delete if flag set.
+0x142810230	agree	Empty-body deleting dtor tail: if flag, init thread heap singleton and call owns-check vslot 0xe0 then free vslot 0x38; generic thread heap delete.
+0x142816d80	agree	Same thread-heap delete tail with char flag; checks owner (vslot 0xe0) then frees (vslot 0x38).
+0x142817ae0	agree	Same thread-heap delete tail with int flag; owner check then free.
+0x142817ba0	agree	Same thread-heap delete tail with int flag; owner check then free.
+0x142826c40	agree	Same thread-heap delete tail with char flag; owner check then free via vslot 0x38.
+0x1428273f0	agree	Same thread-heap delete tail with char flag; owner check then free via vslot 0x38.
+0x1428276d0	agree	Same thread-heap delete tail with char flag; owner check then free via vslot 0x38.
+0x142827790	agree	Same thread-heap delete tail with int flag; owner check then free.
+0x142827840	agree	Same thread-heap delete tail with int flag; owner check then free.
+0x142827e40	agree	Copy-constructs hash map (0x20 buckets, load factor 80 pct) and for each occupied slot allocates node and copy-constructs inner hash map of same shape; map of maps supported.
+0x142828210	agree	Node pool grow: doubles block count up to 0x2000, allocates count*0x58 (88-byte nodes) +8, links free list through nodes; Node88 supported.
+0x142828490	agree	Same thread-heap delete tail with int flag; owner check then free.
+0x14282e720	agree	Same thread-heap delete tail with char flag; owner check then free via vslot 0x38.
+0x14283bb50	agree	Same thread-heap delete tail with char flag; owner check then free via vslot 0x38.
+0x14283c0a0	agree	Same thread-heap delete tail with int flag; owner check then free.
+0x14283d320	agree	Node pool grow: doubling blocks up to 0x2000, allocation count*0x18 (24-byte nodes), builds free list; Node24 supported.
+0x14283e0b0	agree	Node pool grow: doubling blocks up to 0x2000, allocation count*0x18 (24-byte nodes), builds free list; Node24 supported.
+0x142840240	agree	Heap delete tail: if flag, owner check vslot 0xe0 then free vslot 0x38 (free if owned); suffix letter only.
+0x142840380	agree	Heap delete tail: if flag, owner check vslot 0xe0 then free vslot 0x38 (free if owned).
+0x1428404c0	agree	Heap delete tail: if flag, owner check vslot 0xe0 then free vslot 0x38 (free if owned).
+0x142840600	agree	Heap delete tail: if flag, owner check vslot 0xe0 then free vslot 0x38 (free if owned).
+0x142840740	agree	Heap delete tail: if flag, owner check vslot 0xe0 then free vslot 0x38 (free if owned).
+0x142840880	agree	Heap delete tail: if flag, owner check vslot 0xe0 then free vslot 0x38 (free if owned).
+0x1428409c0	agree	Heap delete tail: if flag, owner check vslot 0xe0 then free vslot 0x38 (free if owned).
+0x142840b00	agree	Heap delete tail: if flag, owner check vslot 0xe0 then free vslot 0x38 (free if owned).
+0x142840c40	agree	Heap delete tail: if flag, owner check vslot 0xe0 then free vslot 0x38 (free if owned).
+0x142840d80	agree	Heap delete tail: if flag, owner check vslot 0xe0 then free vslot 0x38 (free if owned).
+0x142840ec0	agree	Heap delete tail: if flag, owner check vslot 0xe0 then free vslot 0x38 (free if owned).
+0x142841000	agree	Heap delete tail: if flag, owner check vslot 0xe0 then free vslot 0x38 (free if owned).
+0x142841140	agree	Heap delete tail: if flag, owner check vslot 0xe0 then free vslot 0x38 (free if owned).
+0x142845020	agree	Under critical section, scans two 24-byte-element vectors (+0x38/+0x40 and +0x18/+0x20), calls vslot 0x60 state, erases state==3 entries, releases element objects; purge by state in locked pair of vectors.
+0x1428456c0	agree	Locked scan of one of two 24-byte-element vectors, skips state 2, for others allocates Adept envelope (Game_Eadp_AdeptEnvelope_Construct), sets payload, appends shared ptr to output vector param_5; builds envelope list.
+0x142845fc0	agree	Deleting dtor: sets vtable 1457a10a0, resets sub-vtables, frees inline-or-heap buffer, base vtable, conditional heap delete; VT1457a10a0 visible.
+0x142846f40	agree	Async op poll: if state byte at +0x14 is 4 or 2, lazy-inits static record, calls vslot 0x40 to poll, stores resulting state, unregisters OS operation handle; returns state 5/6 else 3; poll resolve supported.
+0x142848430	agree	Calls listener at +0x78 vslot 8 with state byte, int at +0x10 and arg pointer: lazily-initialised static (guarded init with atexit dtor) when +0x88 is null else +0x88+0x90; notify listener with lazy static default.
+0x142848860	agree	Same async poll/resolve pattern as 142846f40 but builds record via Live_F1osFavouriteChange_BuildOperationRecord; F1osFavouriteChange supported by callee name.
+0x142848f40	agree	Static destructor: resets vtables of global at 0x146074558 and releases refcounted shared ptr member; atexit-style static dtor.
+0x142848fd0	agree	Static destructor: resets vtables of global at 0x146074588, releases shared ptr, tears down inline-or-heap buffers; matches static dtor of the 142848860 record.

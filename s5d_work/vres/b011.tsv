@@ -1,0 +1,35 @@
+0x142855aa0	partial	Generic bus subscribe template: alloc 16B handler (vtable,param_2), lock, dedupe/insert into per-name map keyed by C-string UNK_14579a760; string content not visible so the F1WEventsStarted event part is unproven by the body.
+0x1428574f0	agree	Calls vtable+0x40 to fetch result state, stores state byte at +0x14, clears +0x15, zeroes handle at +0x58 and calls Ne_OSOperationHandle_UnregisterSelf plus owner vtable+0x38 release; matches complete-callback-unregister-handle.
+0x142857a50	agree	Static dtor: resets vtable, destroys sub-object at 0x146074d60, then three inline-buffer function holders each freed through vtable+0x38 unless storage equals the inline address.
+0x14285c5a0	partial	Same generic bus subscribe template as the EventsStarted twin (16B handler with vtable Ne_Unk_142762710, map keyed by string UNK_14570c2be); string not visible so ExpressionsChanged qualifier unproven.
+0x14285d6d0	agree	Reads state byte at +0x14; if 4 or 2 and no handle, lazily inits a static default result then calls FUN_14285d840; returns state 5/6 via out param else writes 3; poll-result-state behaviour.
+0x14285daf0	agree	Allocates 0x18 bytes from allocator, sets vtable and copies two captured words from source+8/+0x10: heap clone of a small std::function functor.
+0x14285dcb0	agree	Static dtor: resets vtable at 0x146074db8, then if flag set frees three inline-buffer holders (vtable UNK_145612ec0) via vtable+0x38 when not at inline address.
+0x14285e070	agree	Allocates 0x48 bytes, sets vtable, copies inner functor via source+0x40 object's vtable[0](dst+8), stores result at +0x40: heap clone of a larger std::function.
+0x14285e290	agree	Allocates 0x18 bytes, vtable UNK_1457a3ff0, copies two words from source: heap clone of small functor.
+0x14285e920	agree	Pool growth: walks chunk list doubling size from 4 up to 0x2000, allocates n*0x18+8, links chunk, threads freelist of 24-byte nodes, links into head; abort on alloc failure.
+0x142863230	agree	Identical pool-grow logic with 0x18-byte node stride, chunk size doubling 4..0x2000, freelist threading.
+0x142863af0	agree	Vector push_back(move) of 16B elements (ptr + refcount block): grows 1.5x, move-constructs, then releases old shared_ptr-like control blocks (atomic dec at +8 use, +0xc weak, vtable[0]/[1] dispose/destroy).
+0x142865240	agree	Takes node from freelist (grows via FindSlot if empty), fills key byte, allocator, hash const, inner small container, calls insert helper FUN_142864020 and switches on result (0 abort path, 1 duplicate frees node, 2/3 stores into bucket); emplace-node pattern.
+0x142865f10	agree	Takes (u8,u32), copies to stack, calls impl object at +0x40 via vtable+0x10 or throws bad_function_call: std::function<void(u8,u32)> invoke.
+0x142866000	agree	Allocates 0x48 bytes, sets vtable, clones inner functor via +0x40 object's vtable[0] into +0x40: std::function heap clone.
+0x1428660e0	agree	Takes u8 pointer, calls impl at +0x40 vtable+0x10 with result byte out, returns byte, else throws bad_function_call: std::function<u8(u8)> invoke.
+0x142866220	agree	Allocates 0x18 bytes, vtable UNK_1457a4740, copies two captured words: small functor heap clone.
+0x14286da90	agree	Copies u8 and u32 args to stack, calls impl vtable+0x10, throws bad_function_call if empty: invoke with args (u8,u32).
+0x14286db40	agree	Allocates 0x48 bytes, vtable UNK_1457a4a30, clones inner functor through vtable[0] to +0x40: heap clone.
+0x14286dc20	agree	Takes u8 pointer, calls impl vtable+0x10 with out byte, returns that byte, else bad_function_call: invoke returning u8.
+0x14286dc70	agree	If impl at +0x40 set, calls its vtable+0x20 (destroy, flag = not inline at +8) and nulls it; if param_2 set, asks allocator vtable+0xe0 and frees the holder via vtable+0x38: reset holder and free.
+0x14286dd60	agree	Allocates 0x18 bytes, vtable UNK_1457a4a60, copies two words from source: small functor heap clone.
+0x14286e0e0	agree	Allocates 0x48 bytes, vtable UNK_1457a4ab0, clones inner functor via vtable[0] into +0x40: heap clone.
+0x14286e300	agree	Allocates 0x18 bytes, vtable UNK_1457a4ae0, copies two captured words: small functor heap clone.
+0x14286eac0	agree	Pool growth with node stride 0x68 (104 B): doubling chunk sizes 4..0x2000, allocate n*0x68+8, thread freelist, link chunk; abort on failure.
+0x142870210	agree	Poll state at +0x14; if 4/2 and no handle, lazy-inits static result, calls vtable+0x40 for state, FUN_142870620 if not 6, stores state, unregisters OS operation handle and releases it, then returns 5/6 or writes 3.
+0x1428707e0	agree	Allocates 0x18 bytes, vtable UNK_1457a4bd0, copies two words from source: small functor heap clone.
+0x1428709a0	agree	Static dtor: resets vtable, calls Game_F1os_ResultRec_Dtor_Release3Shared on sub-object at 0x146074f40, then frees three inline-buffer holders if flag set.
+0x142870a80	agree	Allocates 0x18 bytes, vtable UNK_1457a4c00, copies two words from source: small functor heap clone.
+0x142879890	agree	Json value handler: gets C string from value (inline flag or pointer), copies up to 0x1ff chars to 0x200 buffer, stores into target object +0x4c50 as inline string (len 0x200, vtable set when flag +0x4e50 unset), returns 1.
+0x142879ae0	agree	Json value handler: takes string from value, calls Ne_DateTime_ParseFromString into 8-byte result, stores at target+0x55f8 and sets valid flag at +0x5600, returns 1.
+0x142879c70	agree	Same as A but stores parsed datetime at target+0x5608 with valid flag at +0x5610; distinct field; returns 1.
+0x14287aeb0	agree	Json value handler: gets string, Ne_Crt_Atoi, stores int with valid bit (0x100000000) at target+0x5668, returns 1: optional int field.
+0x14287b010	agree	Same datetime parse pattern, stores at target+0x5670 with valid flag at +0x5678, returns 1.
+0x1428c7280	agree	Logs strings 'Requested Despawn', 'Already Despawning', 'returns true/false', 'set state to Despawning'; if state(+0xb4)==3 already, else sets state 3 when handle valid, or logs invalid-before-spawn/no-handle and sets flag +0xba: component start despawn.

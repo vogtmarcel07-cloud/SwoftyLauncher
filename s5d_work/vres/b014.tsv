@@ -1,0 +1,10 @@
+0x142a02140	agree	Calls Ne_Std_ThrowExceptionNoReturn with a constant then int3; pure noreturn throw stub.
+0x142a060a0	agree	Walks hash-map slots, releases per-slot refcounted buffers and vector, then frees the singly linked node list at +0x10; clears all slots and the free list.
+0x142a0a480	agree	Linear scan of 0x30-byte entries (vector at +0x298/+0x2a0) matching a byte+short key against +0x2b0; copies the entry's u32 array into the output and sets a found flag.
+0x142a21f40	agree	Iterates entity groups, collects entity handles from member entries into vectors; sets flag +0x1b1 when exactly one handle in both lists, +0x1b2 when more than one distinct category (via Sess_ResolveEntityHandle).
+0x142a33bf0	agree	Initialises inline-buffer string (cap 1, SSO ptr), Ne_String_Reserve then bounded copy of source C string; a copy constructor.
+0x142a35d10	agree	Clears the hash map, iterates a global name-sorted tree, calls each factory fn (+0x78) with allocator, inserts result keyed by name (FNV-1a), then calls vtable slots 1 and 3 on every created object.
+0x142a36810	agree	Iterates all occupied hash-map entries and calls vtable slots 2 (+0x10) and 4 (+0x20) on the object at entry+0x60; map type name part is plausible from the sibling factory map layout.
+0x142a42e20	partial	Recursive XML-reader parse: reads name/type attributes, allocates a 0x360 node with 3 inline strings and a map, pushes it to a vector, loops child elements; the Gd module qualifier is not provable from the body.
+0x142a46250	partial	Render-pass execute: counts bound resources, builds constant buffers (matrix products), sets viewport, submits mesh draw; draw role is right but nothing in the body proves HeatMapGenerator.
+0x142a46e60	partial	Render-graph AddPass: gets pass name via vtable, FNV hashes/interns it, bump-allocs 0x70 pass node, registers it, creates resource descs for two inputs; HeatMapGenerator class not provable from the body.

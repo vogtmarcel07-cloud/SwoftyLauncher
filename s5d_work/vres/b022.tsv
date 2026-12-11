@@ -1,0 +1,19 @@
+0x142c3be00	partial	Looks up 6+ system pointers by key in a hash map into this+0xf0..0x80 and subscribes a callback via vtable; resolve+bind-sink role fine, but FlashbackLog class not provable from body.
+0x142c3c430	agree	Sets active flag, subscribes two bus messages with callbacks (FUN_142c3d1e0/3dc80, this), then clears element vector at +0x48 and resets +0x60.
+0x142c3ca20	agree	If active flag set, clears it and unsubscribes the same two bus callbacks from the message bus (mirror of Activate).
+0x142c3ce30	agree	Walks vector at +0xd8 releasing/zeroing entries, clears vector at +0x48 via vcall and resets +0x60; buffer clear/reset.
+0x142c41410	agree	Calls WaitForMultipleObjects(2, handles, FALSE, 500).
+0x142c41500	agree	If no error flag, reads param_3 bytes via a read helper, sets error flag on short read, advances position counter; returns success.
+0x142c4c150	agree	Counts wcsstr matches for pattern, checks result length < capacity, then replaces every occurrence in place with replacement wide string; else errno 0x22.
+0x142c59430	partial	Copies weak-ptr vector, locks each, builds result objects (type 0xb or 0) pushed into new list; role fits, but Reward qualifier not shown in body.
+0x142c5a6e0	partial	Mode1: finds item by id and vcalls (0x40 check then 0x48); mode2: posts balance message (base+amount). Unlock vs balance split plausible but unlock semantics not proven.
+0x142c5a800	agree	Finds item by id, fills name/descriptor strings incl literals mail_custom_car/mail_custom_driver/mail_points per type switch; fills mail descriptor.
+0x142c5b6c0	agree	Copies currency descriptor from this+200 target and calls Game_Inventory_ModifyCurrency with amount.
+0x142c5b7b0	agree	Sets descriptor key literal mail_points and printf's amount into buffer +0x68.
+0x142c5b850	partial	Ctor: sets kind byte 4, vtable, shared ptr copy and four inline string fields plus int; ctor role clear, F1W/Event qualifier not provable from body.
+0x142c5bbf0	agree	Copies string at +0xe0 into inline 128 buf and inserts it into a hash set at owner+0x88 if absent, marking value 1.
+0x142c5bd40	partial	Writes literal 'invalid' as descriptor key then copies string at +0x130 into second slot; mail descriptor fill plausible but no mail literal visible.
+0x142c5be70	agree	Finds user entry matching id in list, adds points to entry and total, else appends; emits EarnFanPoints stat event.
+0x142c5bf00	agree	Sets descriptor key literal mail_fp and printf's value into buffer +0x68.
+0x142c5c220	agree	Builds message with balance = existing(+31000)+amount, kind byte 8, posts to message bus.
+0x142c5c2b0	agree	Sets descriptor key literal mail_points and printf's amount into buffer +0x68.

@@ -1,0 +1,30 @@
+0x142849340	partial	Locked subscribe: allocs 16B listener (dtor fn + param_2), adds to per-key listener vector under CS keyed by a static C string; role right, but message name HomeScreenInfo not provable (string unseen).
+0x142849610	partial	Same subscribe template with different key string UNK_1456f82b4; role proven (bus subscribe by C-string key), PaddockPassStatus qualifier not provable from body.
+0x1428498e0	agree	Calls RobinHood PrepareInsert (CStr key ptr); on insert allocs node, copies 0x80-byte inline-string key into it, returns node+0x98; get-or-insert with copied key.
+0x14284ab60	agree	AsyncOp resolve: state byte +0x14 2/4, calls vtbl+0x40 for result, allocs 0xa0 record and stores into param_1[0x11], copies default static into it, unregisters handle.
+0x14284b2b0	agree	Static dtor at atexit: resets vtable of static at 146074660 and frees three inline-buffer members; matches static used by 14284ab60.
+0x14284c0e0	agree	Calls listener (+0x78) vtbl+8 with state byte, int +0x10 and result ptr (param+0x88+0x90 or lazily-initialised default static); notify with lazy static arg.
+0x14284c510	agree	Same resolve template; builds record via Live_F1wRankedFinalise_BuildOperationRecord on static default at 146074738.
+0x14284cbe0	agree	Static dtor: resets two vtables and releases a shared_ptr (atomic dec use/weak counts) of static at 146074708; matches c0e0 static.
+0x14284cc70	agree	Static dtor for 146074738 static: shared ptr release plus three inline buffers freed; matches c510 static.
+0x14284d140	agree	Allocs 0x48 object, sets vtable, clones nested callback at +0x40 via its vtbl[0] into puVar2+1 and stores it at +0x40; heap clone of nested-callback functor.
+0x14284d220	agree	Copies bool arg, calls functor at +0x40 vtbl+0x10 with out byte and returns it; throws bad_function_call if null; std::function invoke returning bool.
+0x14284d360	agree	Allocs 0x18 object with vtable and copies two qwords from source functor; heap clone (decompile shows void return).
+0x14284ea60	agree	Async resolve template: static default record at 146074838, calls FUN_14284ee50 to build record from it, unregisters op handle.
+0x14284f190	agree	Static dtor: resets vtable of static 146074838, calls helper on member, frees three inline buffers; matches ea60 static.
+0x142850360	agree	Async resolve template with static at 146074950 and FUN_142850760 building the record.
+0x142850ab0	agree	Static dtor for 146074950 static: helper call on member plus three inline buffer frees.
+0x142850b90	agree	Allocs 0x30 object with vtable, copies qword and three bytes plus three qwords; std::function heap clone.
+0x142851580	agree	Allocs 200 bytes, clones three nested callbacks (+0x40,+0x80,+0xc0) through their vtbl[0]; heap clone.
+0x142851b10	agree	Allocs 0x48 object, clones nested callback at +0x40; heap clone.
+0x142852cb0	agree	Async resolve template with static 146074a98 and FUN_1428533a0 building the record.
+0x142853590	agree	Allocs 0x18 object, copies two qwords; heap clone.
+0x142853750	agree	Static dtor for 146074a98: calls ResultRec release helper, frees three inline buffers.
+0x142853830	agree	Allocs 0x38 object, copies fields and a shared_ptr (atomic refcount increment at +8); heap clone.
+0x142853d40	agree	Allocs 0x40 object, copies fields plus shared_ptr with atomic increment; heap clone.
+0x142854ac0	agree	Calls listener vtbl+8 with state byte, int and result ptr, defaulting to lazily-initialised static at 146074b98; notify with default static.
+0x142854ee0	agree	Async resolve: gets status via vtbl+0x40, allocs 0xb0 result record (copies shared_ptr from static), stores in param_1[0x11], unregisters handle.
+0x1428554f0	agree	Allocs 0x18 object, copies two qwords; heap clone.
+0x1428556a0	agree	Static dtor releasing a shared_ptr (use/weak count decrements) in static at 146074ba8, resets vtables.
+0x142855730	agree	Static dtor: releases shared_ptr at 146074c60 and frees three inline-buffer members (vtbl+0x38 free if not local buffer).
+0x142855880	agree	Allocs 0x38 object, copies qwords and bytes; heap clone.

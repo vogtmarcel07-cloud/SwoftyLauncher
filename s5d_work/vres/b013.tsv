@@ -1,0 +1,23 @@
+0x1429e7e10	partial	Scalar-deleting-dtor shape: if flag!=0, get allocator singleton, virtual 0xe0 check then virtual 0x38 free(this); returns this. Role fits DeleteThisIfFlag; IPracticeEventDataProvider class and Slot12 only from vtable REFS, not body.
+0x1429e7ed0	partial	Same body as other slots: flag!=0 -> allocator singleton, virtual 0xe0 check then virtual 0x38 free(this). Role fits; class IPracticeEventDataProvider and Slot14 not provable from body.
+0x1429e7f90	partial	Same flag-guarded free(this) via allocator singleton. Role fits; class IPracticeEventDataProvider and Slot16 unprovable from body.
+0x1429e8b10	agree	Complete body: median-of-9 pivot selection (ninther) then three-way equal-range partition on 0x90-byte (144) elements, comparing float at +0x0c; returns pair of iterators in param_1. Matches name.
+0x1429eaac0	partial	Same flag-guarded free(this) via allocator singleton. Role fits; class IPracticeEventDataProvider and Slot18 unprovable from body.
+0x1429eab80	partial	Body only returns constant 0x146076340 (a type-record-like address), no refs. Role GetTypeRecord plausible; PracticeTyreWearDataProvider qualifier not provable.
+0x1429eab90	partial	Same flag-guarded free(this) via allocator singleton. Role fits; class PracticeTyreWearDataProvider and Slot8 unprovable from body.
+0x1429eac50	partial	Same flag-guarded free(this) via allocator singleton. Role fits; class PracticeTyreWearDataProvider and Slot10 unprovable from body.
+0x1429ead10	partial	Same flag-guarded free(this) via allocator singleton. Role fits; class PracticeTyreWearDataProvider and Slot12 unprovable from body.
+0x1429eadd0	partial	Same flag-guarded free(this) via allocator singleton. Role fits; class PracticeTyreWearDataProvider and Slot14 unprovable from body.
+0x1429eae90	partial	Locked queue append: allocs 0x10-byte node (vtable 1457b7198 + one qword copied from src+8), links at tail, SetEvent; errno 0x58/0xc on failure. Copy8 and Vt fit; MsgBus module qualifier not provable.
+0x1429ee910	partial	Pool grow: allocs block of n*16+8 bytes (n doubles 4..0x2000), threads 16-byte nodes into free list, links block. Node16 pool role fits; HashMap qualifier not visible in body.
+0x1429f0570	agree	Takes node from pool (param_1+8), writes u16 key, move-constructs payload, calls FindOrReserveSlot_U16Key, switch on result (reject/recycle vs store in slot table); returns iterator+bool. Hash map emplace with u16 key and pooled nodes.
+0x1429f7dd0	agree	FNV-1a hash of 2-byte key, bucket lookup; if found copies value fields into node (assign), else allocs 0xd0 (208) byte node, copies, rehashes when load factor exceeded; returns iterator,bool. Matches InsertOrAssign U16Key Node208.
+0x1429f9120	agree	Only calls Ne_Crt_InvalidParameterAbort then int3 (noreturn). Thunk role fits; address suffix in name differs from entry addr but is just a tag.
+0x1429fbfd0	agree	Constructor of std::unordered_map-like: max_load 1.0f (0x3f800000), allocs 0x18 sentinel list node (self-linked), 0x80-byte bucket array of 16 pointers all set to sentinel, mask 7 / size 8, allocator stored.
+0x1429fc4e0	agree	Only calls Ne_Crt_InvalidParameterAbort then int3 (noreturn). Thunk role fits; suffix is just a tag.
+0x1429fcb50	agree	Only calls Ne_Crt_InvalidParameterAbort then int3 (noreturn). Thunk role fits; suffix is just a tag.
+0x1429fd1c0	agree	Only calls Ne_Crt_InvalidParameterAbort then int3 (noreturn). Thunk role fits; suffix is just a tag.
+0x1429fd830	agree	Only calls Ne_Crt_InvalidParameterAbort then int3 (noreturn). Thunk role fits; suffix is just a tag.
+0x142a00320	agree	Locked queue post: allocs 0x18-byte node (vtable 1457b7470, 2 qwords copied from src+8/+0x10), appends at tail under critical section, Event_Set; ENOMEM/0x58 errno paths. Elem24 post matches.
+0x142a00eb0	partial	Locked queue append: allocs 0x20-byte node (vtable 1457b69d0, 3 qwords copied from src+8..+0x18), tail link, SetEvent with errno handling. Enqueue/32 fit; MsgBus module and suffix D not provable.
+0x142a01220	agree	Locked queue append: allocs 0x18-byte node (vtable 1457b6a70, 2 qwords from src+8/+0x10), tail link under critical section, SetEvent and GetLastError/errno handling. Post node and signal fits.

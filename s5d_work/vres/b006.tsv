@@ -1,0 +1,37 @@
+0x14271b8f0	agree	Clones callable: allocs 200 bytes, sets vtable, copies three nested fn objects at +0x40/+0x80/+0xc0 via virtual clone with inline-buffer arg.
+0x14271bc20	agree	Same clone pattern, 0x48 bytes, one nested fn at +0x40 cloned via virtual call.
+0x14271c150	agree	Clone: allocs 0x48, sets vtable, copies raw field and three (ptr,ctrl) pairs with atomic refcount increments at +0x18/+0x28/+0x38, plus +0x40 value.
+0x14271d240	partial	State byte at +0x14 ==4/2 with null held ptr triggers Game_F1wAction_ClearCardIsNewFlags_OnResult on a static local; then normalizes state. ServerOp/ResolveState qualifier not provable from body.
+0x14271d9c0	agree	Static dtor for the function-local static built in 14271d240: resets vtable and releases three small-buffer-held callables (inline-vs-heap check).
+0x14271dc60	agree	Deleting dtor: releases three held nested fns at +0xc0/+0x80/+0x40 (inline vs heap), then heap delete if flag set.
+0x14271ded0	agree	Deleting dtor: releases one held fn at +0x40 (inline check at +8), then heap delete if flag set.
+0x14271e340	agree	Frees param_1 through global heap allocator (vtable +0xe0 check, +0x38 free) when flag set; no dtor body.
+0x14271e400	agree	Sets vtable, releases held object at +0x40 (inline check at +8), clears, heap-deletes when flag set, returns this.
+0x14271e580	agree	Heap clone: alloc 0x48, set vtable, clone nested object at +0x40 into inline buffer via virtual call.
+0x14271e6b0	agree	Releases held object at +0x40 (inline check), then heap delete if flag set.
+0x14271e7a0	agree	Heap clone: alloc 0x18, set vtable, copy two qwords from +8 and +0x10.
+0x14271e8a0	agree	Heap delete wrapper via global allocator when flag set; no member teardown.
+0x14271e9f0	agree	Heap delete wrapper via global allocator when flag nonzero, returns param_1.
+0x14271eb50	agree	Heap delete wrapper via global allocator when flag nonzero, returns param_1.
+0x14271ec20	partial	Node pool grow: block size doubles up to 0x2000 nodes of 24 bytes, allocs, chains free list, links block into list. HashMap qualifier not provable from body.
+0x14271f580	agree	Heap delete wrapper via global allocator when flag nonzero, returns param_1.
+0x14271f6c0	agree	Heap delete wrapper via global allocator when flag nonzero, returns param_1.
+0x14271f800	agree	Heap delete wrapper via global allocator when flag nonzero, returns param_1.
+0x14271fb90	agree	Recursive RB-tree subtree erase: recurses right, iterates left, erases inner tree at node+0x28 via RbTree_EraseSubtree, frees node.
+0x14271fc60	agree	Clears hash map: walks control bytes, for occupied slots decrements refcount of value at entry+0x10 (release+weak release), frees bucket array and node list.
+0x14271fd90	agree	Dtor body: sets vtables, frees hash/list containers, destroys 0x50-byte element vector, frees vectors, releases four shared_ptr members. Header name says Ctor but body is teardown.
+0x142725d80	partial	Appends dwords from a source vector (begin/end at obj+8/+0x10) to dest vector with grow; role right, but 'Shared' (shared_ptr holder) not provable.
+0x142726d40	agree	Copies result of Ui_F1WorldObjectives_ResolveEntryById(0) into output vector of 16-byte weak ptrs via PushBack, then releases temp vector.
+0x1427279d0	agree	Vector push_back by move of 16-byte (ptr,ctrl) element with 1.5x growth, moves old elements, releases weak count of old, frees old buffer.
+0x14272f020	agree	Zeroes +0x10 of each entry in vec at +200..+0xd0, releases ptrs, resets end; if flag +0x70 set clears it and registers bus callback thunk on message bus.
+0x142731240	agree	Subscribes callback 142731740 on message bus (alloc 0x10), then resolves local entrant by identity match among session entrants and stores entrant+0x50 at +0x70.
+0x142731740	agree	Bus callback: checks owner type, session-state conditions, looks up value in table and compares index to threshold at param_1[0xc]; if <= calls virtual +0x30 (fire).
+0x142731920	agree	Subscribes callback 142731740 on bus (or errno trace on failure), then clears +0x68=0 and +0x70=0x3fff0000.
+0x142731ad0	agree	Identical to 142731920: subscribe callback 142731740 on bus, clear +0x68 and +0x70=0x3fff0000.
+0x1427326d0	agree	Subscribes callback 142732dd0, resolves entrant, stores +0x80, checks Game_WeekendSessions_IsCurrentSessionLastRace, calls ResolveExpectedFinishPositionClamped and stores result at +0x60.
+0x142732ec0	agree	Subscribes callback 142732dd0 on bus, then clears +0x70 (16 bytes), +0x80=0x3fff0000, +0x60=0.
+0x142733080	agree	Same as 142732ec0: subscribe callback 142732dd0, clear +0x70/+0x80/+0x60.
+0x142733240	agree	Subscribes callback 142733930, resolves entrant, session-type range check (type-0xf<3), ResolveExpectedFinishPositionClamped stored at +0x60. Sess suffix fits.
+0x142733930	agree	Bus callback: loops entries calling Game_SessionResults_GetStatBreakdownForKey, sorts, finds matching key and compares index; fires virtual +0x30.
+0x142733b20	agree	Subscribes callback 142733930 on bus, then clears +0x68 (16 bytes), +0x78=0x3fff0000, +0x60=0.
+0x142733ce0	agree	Same as 142733b20: subscribe callback 142733930, clear +0x68/+0x78/+0x60.

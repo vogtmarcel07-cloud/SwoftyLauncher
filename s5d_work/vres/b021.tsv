@@ -1,0 +1,11 @@
+0x142b915a0	agree	Builds PaddockPassAdvertDismissedRecord, fills strings and session context, pushes event into locked ElasticReporter queue; emit role clear
+0x142b91a40	agree	Same emit pattern with ProtoPaddockPassServerInfoReceivedRecord ctor, FillSessionContext and queue push under critical section
+0x142b9e690	agree	Calls Game_PodiumPass_ApplyStateUpdate then sets timer objects (QPC + min(two values)*1000) on cache entries, resetting existing timers or creating new ones
+0x142bb0d90	agree	Allocates 16-byte closures (fn+this) from bus allocator and calls Subscribe_BusMessage for 3 handlers; class qualifier only via vtable REFS, role matches
+0x142bb1600	agree	Same 3 bus subscriptions using stack-built closures (pcStack_28 fn + this); Stack variant matches; class qualifier only from vtable REFS
+0x142bb5720	agree	Destructor: unsubscribes bus handler, releases listener handle, sub-VM arrays and bindings (Vm_Release_Node), resets vtable to ViewModelHelper
+0x142bc2970	agree	Handler taking update record; formats status strings via Ui_ObjectiveStatus_FormatStatusString into refcounted string members, then refreshes; ObjectiveStatusPanel class plausible
+0x142bc9170	partial	Generic vector emplace_back realloc path with 0x98 element size, growth 1.5x; PhotoModeSetting element type not provable from body
+0x142bd6970	partial	RobinHoodMap U64 FindIndex with constant key 0x146ce5138, returns value or 0 if end; lookup role right, SystemMap name part not provable
+0x142bfbc70	agree	Iterates two entry vectors (stride 0x1a0) for flag at +0x19d, processes and erases flagged, then calls SaveMgr_RequestProfileSave_Thunk if any flagged
+0x142c3bc00	partial	Body is a destructor releasing vectors and sub-objects (vtable reset); FlashbackLog class not provable from body, decompile header names it RacingSubSystem_Ctor

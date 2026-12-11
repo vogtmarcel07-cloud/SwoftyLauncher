@@ -1,0 +1,59 @@
+0x1426f1840	agree	Async-op poll state: state 2/4, guarded static record init, calls vslot 0x40 to fetch result, then FUN_1426f2040 on non-6; unregisters OS op handle.
+0x1426f1da0	agree	Allocs 0x48 holder with vtable, clones inner std::function from param_4+0x38 into it, allocs 0x20 control block and constructs shared (make_shared of function holder).
+0x1426f21f0	agree	Allocs 0x18 via thread heap, sets vtable, copies two captured qwords (clone of std::function functor with 2 captures).
+0x1426f22e0	agree	Conditionally frees object via thread heap (vslot 0xe0 check, then vslot 0x38 free) when flag set; plain deleting-free thunk.
+0x1426f23f0	agree	Static destructor: resets vtables and releases/frees inline buffers of a static record initialised by the matching poll function's guarded init (atexit).
+0x1426f2500	agree	Allocs 0x28 on thread heap, copies 8+4 bytes of captures, copies shared ptr at +0x18/+0x20 with atomic refcount increment (copy with shared ref).
+0x1426f2c30	partial	Atomic use-count dec on shared ptr at +0x20 with dispose/weak-dec/delete, then also conditionally frees the object itself (deleting dtor); name covers only the release part.
+0x1426f5310	agree	Async-op poll: state 2/4 with null handle, guarded static record init, calls FUN_1426f5480 to build result into it; clamps state. BuildResult only via unnamed callee.
+0x1426f5730	agree	Allocs 0x18 via thread heap, sets vtable, copies two captured qwords (clone of std::function functor with 2 captures).
+0x1426f5820	agree	Conditionally frees object via thread heap (vslot 0xe0 check, then vslot 0x38 free) when flag set; plain deleting-free thunk.
+0x1426f58f0	agree	Static destructor: resets vtables and releases/frees inline buffers of a static record initialised by the matching poll function's guarded init (atexit).
+0x1426f5af0	agree	Releases shared ptr at +0x20 (use-count dec, dispose, weak-dec, delete) then conditionally frees the object via thread heap.
+0x1426f5c60	agree	Conditionally frees object via thread heap (vslot 0xe0 check, then vslot 0x38 free) when flag set; plain deleting-free thunk. Int flag variant, returns param_1.
+0x1426f6140	agree	Packs u8 and u32 args to stack, calls inner callable at +0x40 vslot 0x10; throws bad_function_call when empty (std::function invoke).
+0x1426f6780	agree	Calls listener at +0x78 vslot 8 with state byte (+0x14), u32 (+0x10) and ctx (+0x88+0x90 or lazily initialised static default).
+0x1426f6bb0	agree	Async-op poll: vslot 0x40 fetch then calls Live_F1wStartEvent_BuildOperationRecord on non-6 state; static record, handle unregister.
+0x1426f7300	agree	Gets type via vslot, walks type chain for match against 0x146129ca8/root; invokes inner callable (+0x40 vslot 0x10) only if no match and arg non-null; else bad_function_call if empty.
+0x1426f74d0	agree	Allocs 0x18 via thread heap, sets vtable, copies two captured qwords (clone of std::function functor with 2 captures).
+0x1426f75c0	agree	Conditionally frees object via thread heap (vslot 0xe0 check, then vslot 0x38 free) when flag set; plain deleting-free thunk.
+0x1426f7680	agree	Static destructor: resets vtables and releases shared ptr (atomic dec, dispose, weak dec) in static record at 1460723xx.
+0x1426f7710	agree	Static destructor of static record also used by 1426f6bb0: shared-ptr release plus inline buffer frees.
+0x1426f7860	agree	Allocs 0x18 via thread heap, sets vtable, copies two captured qwords (clone of std::function functor with 2 captures).
+0x1426f79f0	agree	Conditionally frees object via thread heap (vslot 0xe0 check, then vslot 0x38 free) when flag set; plain deleting-free thunk.
+0x1426f7ba0	agree	Conditionally frees object via thread heap (vslot 0xe0 check, then vslot 0x38 free) when flag set; plain deleting-free thunk. Int flag variant.
+0x1426f8970	agree	Conditionally frees object via thread heap (vslot 0xe0 check, then vslot 0x38 free) when flag set; plain deleting-free thunk.
+0x1426f8f10	agree	Conditionally frees object via thread heap (vslot 0xe0 check, then vslot 0x38 free) when flag set; plain deleting-free thunk.
+0x1426f90c0	agree	Conditionally frees object via thread heap (vslot 0xe0 check, then vslot 0x38 free) when flag set; plain deleting-free thunk. Int flag variant.
+0x1426f93a0	agree	Copy-constructs hash map: copies buckets, allocs node array, per node copies u32 key and 0x100-byte inline string buffer (capacity 0x100) plus u32 field; grows pool via Grow.
+0x1426f9710	agree	Hash-map node pool grow: allocates chunk of nodes 0x140 bytes each, links freelist, chains chunk to list head.
+0x1426f9970	agree	Conditionally frees object via thread heap (vslot 0xe0 check, then vslot 0x38 free) when flag set; plain deleting-free thunk. Int flag variant.
+0x1426fab10	agree	Async-op poll: vslot 0x40 fetch, on non-6 allocs 0x110 record, copies static default into it, stores in param_1[0x11] replacing old; handle unregister.
+0x1426fb510	agree	Allocs 0x18 via thread heap, sets vtable, copies two captured qwords (clone of std::function functor with 2 captures).
+0x1426fb6d0	agree	Static destructor: resets vtables and releases/frees inline buffers of a static record initialised by the matching poll function's guarded init (atexit).
+0x1426fb7b0	agree	Allocs 0x18 via thread heap, sets vtable, copies two captured qwords (clone of std::function functor with 2 captures).
+0x1426fbfc0	agree	Packs u8 and u32 args, calls inner callable at +0x40 vslot 0x10; throws bad_function_call when empty.
+0x1426fc470	agree	Gets string via vslot 0x48, copies up to 63 chars to stack, appends ' (' + global string + ') ' bounded to 64, builds fixed 64-char string object.
+0x1426fc910	agree	Calls callback at +0x78 vslot 8 with state byte, u32 and ctx; uses lazily-initialised static default arg when +0x88 is null.
+0x1426fcd20	agree	Async-op poll: vslot 0x40 fetch then Live_F1wGetEventUserData_BuildOperationRecord on non-6; static record, handle unregister.
+0x1426fcf80	agree	Allocs 0x48 holder, clones inner std::function from param_4+0x38 into it, allocs 0x20 control block and constructs (make_shared function holder).
+0x1426fd430	agree	Allocs 0x18 via thread heap, sets vtable, copies two captured qwords (clone of std::function functor with 2 captures).
+0x1426fd5e0	agree	Static destructor: vtable reset, inline buffer free and shared-ptr release (atomic dec, dispose, weak dec) for static at 1460715c0.
+0x1426fd670	agree	Static destructor of record at 146071620 used by 1426fcd20: vtable reset, shared-ptr release, inline buffer frees.
+0x1426fdc90	agree	Packs u8 and u32 args, calls inner callable at +0x40 vslot 0x10; throws bad_function_call when empty.
+0x1426fe000	agree	Gets string via vslot 0x48, copies up to 63 chars, appends ' (' + global string + ') ' bounded to 64, builds fixed 64-char string object.
+0x1426fe950	agree	Async-op poll: state 2/4 null handle, guarded static record init, calls FUN_1426feac0 to build record, clamps state. Default only via unnamed callee.
+0x1426fed70	agree	Allocs 0x18 via thread heap, sets vtable, copies two captured qwords (clone of std::function functor with 2 captures).
+0x1426fee60	disagree	Body is a conditional thread-heap free thunk (heap vslot 0xe0/0x38); the TLS access is only the static-init guard. Nothing deletes a TLS slot.
+0x1426fef30	agree	Static destructor: resets vtables and releases/frees inline buffers of a static record initialised by the matching poll function's guarded init (atexit).
+0x1426ff0a0	disagree	Body is a conditional thread-heap free thunk (heap vslot 0xe0/0x38); the TLS access is only the static-init guard. Nothing deletes a TLS slot.
+0x1426ff160	agree	Sets vtable, destroys inner callable at +0x40 (vslot 0x20, inline test), then conditionally frees object (deleting std::function dtor).
+0x1426ff230	agree	Packs byte and dword args, calls inner callable at +0x40 vslot 0x10; throws bad_function_call when empty.
+0x1426ff2f0	agree	Allocs 0x48, sets vtable, clones inner callable at +0x40 into +8 via vslot 0 (std::function clone with one inner).
+0x1426ff3d0	agree	Passes byte in, calls inner callable vslot 0x10 with out byte, returns it; throws bad_function_call when empty.
+0x1426ff420	partial	Destroys inner callable at +0x40 and nulls it, then conditionally frees the object (deleting dtor); name 'Reset' omits the delete part.
+0x1426ff510	agree	Allocs 0x18 via thread heap, sets vtable, copies two captured qwords (clone of std::function functor with 2 captures).
+0x1426ff610	disagree	Body is a conditional thread-heap free thunk (heap vslot 0xe0/0x38); the TLS access is only the static-init guard. Nothing deletes a TLS slot.
+0x1426ff850	disagree	Body is a conditional thread-heap free thunk (heap vslot 0xe0/0x38); the TLS access is only the static-init guard. Nothing deletes a TLS slot. Int flag variant.
+0x1426ff910	agree	Red-black tree unique insert keyed by byte (+0x1c), node 0x28 with u32 value zeroed; size-limit throw, calls InsertNodeRebalance; returns iterator+bool.
+0x1426ffa10	partial	Generic red-black insert rebalance (rotations, colour flips at +0x18); role right, U8_U32 qualifier not provable from body, only via caller.

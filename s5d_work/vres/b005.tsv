@@ -1,0 +1,68 @@
+0x1426ffc60	agree	RB-tree insert-unique: byte key at node+0x1c, u32 value at +0x20, 0x28 node alloc, rebalance call, returns pair(node,inserted)
+0x1426fff70	agree	If flag set: gets TLS-guarded global allocator, vcall +0xe0 check then vcall +0x38 free of ptr; conditional delete via global allocator
+0x142700100	agree	If flag set: gets TLS-guarded global allocator, vcall +0xe0 check then vcall +0x38 free of ptr; conditional delete via global allocator
+0x1427003b0	agree	If flag set: gets TLS-guarded global allocator, vcall +0xe0 check then vcall +0x38 free of ptr; conditional delete via global allocator
+0x1427004d0	agree	If flag set: gets TLS-guarded global allocator, vcall +0xe0 check then vcall +0x38 free of ptr; conditional delete via global allocator
+0x1427005f0	agree	If flag set: gets TLS-guarded global allocator, vcall +0xe0 check then vcall +0x38 free of ptr; conditional delete via global allocator
+0x142700830	agree	If flag set: gets TLS-guarded global allocator, vcall +0xe0 check then vcall +0x38 free of ptr; conditional delete via global allocator
+0x142702630	agree	If flag set: gets TLS-guarded global allocator, vcall +0xe0 check then vcall +0x38 free of ptr; conditional delete via global allocator
+0x142702770	agree	If flag set: gets TLS-guarded global allocator, vcall +0xe0 check then vcall +0x38 free of ptr; conditional delete via global allocator
+0x1427028b0	agree	If flag set: gets TLS-guarded global allocator, vcall +0xe0 check then vcall +0x38 free of ptr; conditional delete via global allocator
+0x1427047f0	agree	If flag set: gets TLS-guarded global allocator, vcall +0xe0 check then vcall +0x38 free of ptr; conditional delete via global allocator
+0x142704ab0	agree	Allocs 0x50 clone, copies one word at +8 and clones inner fn at +0x48; one capture plus one inner function
+0x142704e40	agree	Allocs 0x50 clone, copies one word at +8 and clones inner fn at +0x48; one capture plus one inner function
+0x142705220	agree	Packs byte+dword to stack, calls inner fn vtable +0x10, else throws bad_function_call; returns 0
+0x142705f70	agree	Async poll-state; calls Game_AbandonGoalServerOp_BuildRequest to build request
+0x142706540	agree	Allocs 0x18 clone copying two words (capture2)
+0x142706700	agree	atexit static destructor tearing down static object (vtable reset, shared/inline fn release)
+0x142706ad0	agree	Allocs 0xc8 clone, clones three nested functions at +0x40/+0x80/+0xc0
+0x142706f70	agree	Packs byte+dword to stack, calls inner fn vtable +0x10, else throws bad_function_call; returns 0
+0x142707130	agree	Allocs 0x48 clone, clones one nested function at +0x40
+0x142707210	agree	Copies byte and dword by value from refs, invokes inner fn vtable +0x10, else throws bad_function_call
+0x142707ba0	agree	Forwards byte(+0x14), dword(+0x10) and either static default or +0x88+0x90 to listener at +0x78 vcall +8
+0x142707fd0	agree	Async resolve-state; allocates result record (0xb0/0xa0) from allocator, init with static default, swaps into slot +0x88
+0x1427088f0	agree	Allocs 0x18 clone copying two words (capture2)
+0x142708aa0	agree	atexit static destructor tearing down static object (vtable reset, shared/inline fn release)
+0x142708b30	agree	atexit static destructor tearing down static object (vtable reset, shared/inline fn release)
+0x142709160	agree	Allocs 0xc8 clone, clones three nested functions at +0x40/+0x80/+0xc0
+0x142709730	agree	Allocs 0x48 clone, clones one nested function at +0x40
+0x14270a5c0	agree	Async resolve-state; calls Game_ClaimGoalRewardsServerOp_BuildRequest
+0x14270ae70	agree	Allocs 0x18 clone copying two words (capture2)
+0x14270b030	agree	atexit static destructor tearing down static object (vtable reset, shared/inline fn release)
+0x14270b110	agree	Allocs clone, copies capture words and a shared_ptr (refcount +8 incremented atomically)
+0x14270b540	agree	Allocs clone, copies capture words and a shared_ptr (refcount +8 incremented atomically)
+0x14270c4c0	partial	Role right (resolve-state calling Game_F1wAction_SetFavouriteState_OnResult) but callee is F1wAction, not ServerOp; ServerOp qualifier unproven
+0x14270ca80	agree	Allocs 0x18 clone copying two words (two-word capture)
+0x14270cc40	agree	atexit static destructor tearing down static object (vtable reset, shared/inline fn release)
+0x14270cd00	agree	Allocs 0xc8 clone, clones three nested functions at +0x40/+0x80/+0xc0
+0x14270d020	agree	Allocs 0x48 clone, clones one nested function at +0x40
+0x14270d8c0	agree	Allocs 0x48 clone, clones one nested function at +0x40
+0x14270dae0	agree	Allocs 0x18 clone copying two words (capture2)
+0x14270de80	agree	Grows node pool: doubling block up to 0x2000, 0x18-byte nodes linked into free list, block chained
+0x142710800	partial	Resolve-state wrapper but only callee is unnamed FUN_142710b10; CallHandler part unprovable from body
+0x142710dc0	agree	Allocs 0x18 clone copying two words (two-word capture)
+0x142710f80	agree	atexit static destructor tearing down static object (vtable reset, shared/inline fn release)
+0x142711040	agree	Allocs 0xc8 clone, clones three nested functions at +0x40/+0x80/+0xc0
+0x142711360	agree	Allocs 0x48 clone, clones one nested function at +0x40
+0x142711440	agree	Copies byte and dword by value from refs, invokes inner fn vtable +0x10, else throws bad_function_call
+0x1427119c0	agree	Allocs 0xc8 clone, clones three nested functions at +0x40/+0x80/+0xc0
+0x142711ce0	agree	Allocs 0x48 clone, clones one nested function at +0x40
+0x142711dc0	agree	Copies byte and dword by value from refs, invokes inner fn vtable +0x10, else throws bad_function_call
+0x1427124e0	agree	Packs byte+dword to stack, calls inner fn vtable +0x10, else throws bad_function_call; returns 0
+0x142713940	agree	Allocs 0x18 clone copying two words (two-word capture)
+0x142713be0	agree	Allocs 0x18 clone copying two words (two-word capture)
+0x142715e10	agree	Allocs 0x48 clone, clones one nested function at +0x40
+0x142715ef0	agree	Calls inner fn with out byte and in byte, returns out byte; throws bad_function_call if empty
+0x142716030	agree	Allocs 0x18 clone copying two words (capture2)
+0x142716320	agree	Grows node pool: doubling block up to 0x2000, 0x18-byte nodes linked into free list, block chained
+0x142717990	agree	Async resolve-state; calls Game_SwitchLoadoutServerOp_BuildRequest
+0x142717f00	agree	Allocs 0x18 clone copying two words (capture2)
+0x1427180c0	agree	atexit static destructor tearing down static object (vtable reset, shared/inline fn release)
+0x1427190a0	partial	Role right (resolve-state calling Game_F1wAction_SwitchLoadout_OnResult) but callee is F1wAction, not ServerOp; ServerOp qualifier unproven
+0x142719660	agree	Allocs 0x18 clone copying two words (two-word capture)
+0x142719820	agree	atexit static destructor tearing down static object (vtable reset, shared/inline fn release)
+0x1427198e0	agree	Allocs 0xc8 clone, clones three nested functions at +0x40/+0x80/+0xc0
+0x142719c00	agree	Allocs 0x48 clone, clones one nested function at +0x40
+0x14271af50	agree	Async resolve-state; allocates result record (0xb0/0xa0) from allocator, init with static default, swaps into slot +0x88
+0x14271b670	agree	Allocs 0x18 clone copying two words (two-word capture)
+0x14271b830	agree	atexit static destructor tearing down static object (vtable reset, shared/inline fn release)

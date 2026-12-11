@@ -1,0 +1,16 @@
+0x142b347a0	agree	Sets vtable, walks robin-hood style slot/ctrl arrays releasing 0x28-byte entries via vcalls, frees buckets, and on param_2 frees this via allocator: deleting dtor of a hashmap object (Holder part not provable).
+0x142b34ed0	agree	Same body as twin: hashmap slot walk with entry release, bucket free, conditional delete of this via allocator; deleting dtor of hashmap-owning object.
+0x142b35600	agree	Same body as twin: hashmap slot walk with entry release, bucket free, conditional delete of this via allocator; deleting dtor of hashmap-owning object.
+0x142b35d30	agree	Same body as twin: hashmap slot walk with entry release, bucket free, conditional delete of this via allocator; deleting dtor of hashmap-owning object.
+0x142b36d80	agree	Allocates up to 0x2000*0x68-byte block sized by chain length, threads a free list of 104-byte (0x68) nodes, links block into pool head: node pool grow for 104-byte nodes.
+0x142b36ed0	agree	Rehash to new bucket count: FNV-1a 64 hash over C string found at (*elem)+0x10, reinserts pointer elements with robin-hood displacement; key is a C string behind a pointer.
+0x142b37f80	partial	Only calls sink vfunc 0x18 with two constant strings plus int at obj+0x40->+0x20 and qword at ->+8: formatted write of two fields; trace/log purpose and Obj40 qualifier not provable from body.
+0x142b3a460	agree	Same free-list pool grow as others but 16-byte nodes (uVar5*0x10), links chunk into pool: node pool grow for 16-byte nodes.
+0x142b50660	agree	Copies header qwords, vector of 0x38-byte elements each with two intrusively refcounted pointers (+4 short count, atomic inc) plus POD fields, then copies a std-like string: copy ctor of vec56 with ref pairs plus string.
+0x142b533f0	partial	Allocs 16-byte handler {dtor, param_2}, under critical section removes dup entries in a pending list or appends it to a vector in a string-keyed hashmap (const key); role is subscribe-handler-by-key, BusMessage/GameContext not provable.
+0x142b54640	agree	Free-list pool grow with 0x38 (56-byte) nodes, chunk sizing 4..0x2000 by chain length, links chunk to pool: node pool grow for 56-byte nodes.
+0x142b54f70	agree	Free-list pool grow with 0x18 (24-byte) nodes, chunk sizing by chain length, links chunk to pool: node pool grow for 24-byte nodes.
+0x142b55870	agree	Free-list pool grow with 0x18 (24-byte) nodes, identical to twin: node pool grow for 24-byte nodes.
+0x142b57620	agree	Red-black insert-at with fixup: size++, parent link from hint, left/right/root min-max updates, color byte at +0x18, nil flag +0x19, rotations and recolor loop, root forced black: MSVC std::map insert-at rebalance.
+0x142b59120	agree	Stable sort of pointer array: insertion sort for <=32 else split, chunked merge (callee Int32At8) and adaptive merge; compares int at pointee+8 with < so larger first: descending by int at offset 8.
+0x142b5ebc0	agree	Buffered stable sort of pointers: 32-element insertion-sorted chunks then bottom-up merges through buffer param_4; comparator is byte at pointee+0x30 == 2 (state 2 ordered after others), so stable partition by state==2.

@@ -1,0 +1,51 @@
+0x142ad5100	agree	Per-frame update: optional call if flag, then iterates two child vectors calling vslots 0x68 and 0x70 (latter with dt param); ticks children.
+0x142b075c0	agree	Allocates two 0x10 handler objects and calls Ne_Subscribe_BusMessage twice with different message types and handler vtables; errno-trace on alloc failure.
+0x142b08300	agree	Bus handler: reads context tag mask via GetContextTagMask, tests 4 mask words against entries, inserts entry+u32 into hash map (FindOrInsertSlot) at +0x270.
+0x142b0b800	agree	Initializes a CRITICAL_SECTION and registers an onexit/atexit callback; static lock init.
+0x142b0bbd0	partial	Returns a constant data address (type record); class part of the name cannot be proven from the 8-byte body.
+0x142b0bbe0	agree	Deleting dtor: resets vtable, releases vectors, calls Game_GameSetupModeSystem_ResetCutsceneNodes per element, frees this if param_2; GameSetupMode supported by callee.
+0x142b0bff0	partial	Returns a constant data address (type record); class part of the name cannot be proven from the 8-byte body.
+0x142b0c000	partial	Deleting dtor shape (unsubscribe two bus handlers, reset vtable, free if param_2); GameSpeedSystem class not provable from body, only the callee handlers FUN_142a34fe0/142a35120 unnamed.
+0x142b0c450	partial	Returns a constant data address (type record); class part of the name cannot be proven from the 8-byte body.
+0x142b0c460	partial	Deleting dtor: clears hash map nodes/buckets, resets vtable, frees on param_2; role clear but GameTriggersSystem qualifier not provable from body.
+0x142b0ccd0	partial	Returns a constant data address (type record); class part of the name cannot be proven from the 8-byte body.
+0x142b0cf80	partial	Returns a constant data address (type record); class part of the name cannot be proven from the 8-byte body.
+0x142b0cf90	partial	Deleting dtor: releases handle param_1[1] via global object vslot 0x20, frees on param_2; HeatMapProxy class not provable from body.
+0x142b0df20	partial	Returns a constant data address (type record); class part of the name cannot be proven from the 8-byte body.
+0x142b0df30	partial	Deleting dtor: two hash maps with refcount releases of 0x68 member, frees on param_2; InventorySystem class not provable from body.
+0x142b0e260	partial	Returns a constant data address (type record); class part of the name cannot be proven from the 8-byte body.
+0x142b0e270	partial	Deleting dtor: releases refcounted pointers in a vector of 0x10 entries, frees on param_2; ItemStoreSystem class not provable from body.
+0x142b0e3d0	partial	Returns a constant data address (type record); class part of the name cannot be proven from the 8-byte body.
+0x142b0e3e0	partial	Body only frees param_1 via allocator when param_2 != 0, no member destruction (trivial free supported); MetaModeComponent class not provable.
+0x142b0e700	partial	Returns a constant data address (type record); class part of the name cannot be proven from the 8-byte body.
+0x142b0e710	agree	Deleting dtor: loops 0x40-stride elements calling Ne_MFDMetadata_ReleaseEntries, frees vector, frees this on param_2.
+0x142b0e820	partial	Calls Ne_CritSecObject_Dtor_UnregisterFromOwner then frees on param_2 (CritSec base deleting dtor supported); MFDMetadata qualifier not provable from body.
+0x142b0e8d0	partial	Adjusts this by -0x10, calls CritSecObject_Dtor_UnregisterFromOwner, frees; thunk with off 0x10 supported, MFDMetadata qualifier not provable.
+0x142b10770	partial	Returns a constant data address (type record); class part of the name cannot be proven from the 8-byte body.
+0x142b10780	partial	Deleting dtor: releases two refcounted members, resets two inline arrays, chains base vtable 1457bf930 and releases vector, frees on param_2; ModDefinition class not provable.
+0x142b10950	partial	Returns a constant data address (type record); class part of the name cannot be proven from the 8-byte body.
+0x142b10960	partial	Deleting dtor: sets vtable 1457bf930, releases refcounted entries of 0x10-stride vector, frees vector and this; ModDefinitionBase class not provable from body.
+0x142b10a80	partial	Returns a constant data address (type record); class part of the name cannot be proven from the 8-byte body.
+0x142b10a90	partial	Deleting dtor: releases refcounted member at +0x50, then runs base (1457bf930) teardown identical to ModDefinitionBase, frees on param_2; OneShot qualifier not provable.
+0x142b10de0	partial	Returns a constant data address (type record); class part of the name cannot be proven from the 8-byte body.
+0x142b113f0	partial	Returns a constant data address (type record); class part of the name cannot be proven from the 8-byte body.
+0x142b11670	partial	Returns a constant data address (type record); class part of the name cannot be proven from the 8-byte body.
+0x142b11680	partial	Deleting dtor: calls Ne_RacingSubSystem_Ctor_142ac6ba0 (base dtor/reset) then frees on param_2; OptionsSystem class not provable from body.
+0x142b11730	partial	Thunk: this-0x20, calls base teardown, frees on param_2; offset 0x20 supported, OptionsSystem qualifier not provable.
+0x142b11800	partial	Thunk: this-0x228, calls base teardown, frees on param_2; offset 0x228 supported, OptionsSystem qualifier not provable.
+0x142b14be0	agree	Recursive erase of right child (+0x10), iterates left (+0), frees node, checks isnil byte at +0x19; classic RB-tree subtree erase.
+0x142b17320	partial	Body only frees param_1 when param_2 != 0; no evidence of ThrowBadVariantAccess in body (only its vtable ref).
+0x142b173e0	partial	Calls Ne_Crt_FastFailTerminate then int3; fast-fail supported, ThrowBadVariantAccess context not provable from body.
+0x142b208d0	agree	Deleting dtor: walks 0x28-stride slots of a hash map, releases vector in each used slot (flag bytes), frees storage, frees this on param_2.
+0x142b21260	agree	Insert into open-addressing map with u64 key (multiplicative hash, ctrl bytes), 0x28-byte elements (key + moved vector), reports found/inserted, rehash/grow.
+0x142b22360	agree	Deleting dtor: walks 0x28-stride slots of a hash map, releases vector in each used slot (flag bytes), frees storage, frees this on param_2.
+0x142b22a20	agree	Deleting dtor: walks 0x28-stride slots of a hash map, releases vector in each used slot (flag bytes), frees storage, frees this on param_2.
+0x142b230e0	agree	Deleting dtor: walks 0x28-stride slots of a hash map, releases vector in each used slot (flag bytes), frees storage, frees this on param_2.
+0x142b237a0	agree	Deleting dtor: walks 0x28-stride slots of a hash map, releases vector in each used slot (flag bytes), frees storage, frees this on param_2.
+0x142b23e60	agree	Deleting dtor: walks 0x28-stride slots of a hash map, releases vector in each used slot (flag bytes), frees storage, frees this on param_2.
+0x142b24520	agree	Deleting dtor: walks 0x28-stride slots of a hash map, releases vector in each used slot (flag bytes), frees storage, frees this on param_2.
+0x142b24be0	agree	Deleting dtor: walks 0x28-stride slots of a hash map, releases vector in each used slot (flag bytes), frees storage, frees this on param_2.
+0x142b252a0	agree	Deleting dtor: walks 0x28-stride slots of a hash map, releases vector in each used slot (flag bytes), frees storage, frees this on param_2.
+0x142b25960	agree	Deleting dtor: walks 0x28-stride slots of a hash map, releases vector in each used slot (flag bytes), frees storage, frees this on param_2.
+0x142b26020	agree	Deleting dtor: walks 0x28-stride slots of a hash map, releases vector in each used slot (flag bytes), frees storage, frees this on param_2.
+0x142b26700	agree	Deleting dtor: walks 0x28-stride slots of a hash map, releases vector in each used slot (flag bytes), frees storage, frees this on param_2.

@@ -1,0 +1,41 @@
+0x142c9f4b0	agree	Global pair (obj,allocator): if both non-null calls obj vdtor(obj,0) then allocator free slot 0x38; atexit-style static dtor.
+0x142ca05e0	agree	Grow-or-append of 24-byte elements (cap check via *-0x5555.. div 3), reallocs, moves elems (u64,u32,ptr nulled out of source), releases owned ptr at +0x10 via vslot 0x28 on old elems.
+0x142ca0800	agree	Global pair (obj,allocator): if both non-null calls obj vdtor(obj,0) then allocator free slot 0x38; atexit-style static dtor.
+0x142ca1930	agree	Grow-or-append of 24-byte elements (cap check via *-0x5555.. div 3), reallocs, moves elems (u64,u32,ptr nulled out of source), releases owned ptr at +0x10 via vslot 0x28 on old elems.
+0x142ca1b50	agree	Global pair (obj,allocator): if both non-null calls obj vdtor(obj,0) then allocator free slot 0x38; atexit-style static dtor.
+0x142ca2c80	agree	Grow-or-append of 24-byte elements (cap check via *-0x5555.. div 3), reallocs, moves elems (u64,u32,ptr nulled out of source), releases owned ptr at +0x10 via vslot 0x28 on old elems.
+0x142ca2ea0	agree	Global pair (obj,allocator): if both non-null calls obj vdtor(obj,0) then allocator free slot 0x38; atexit-style static dtor.
+0x142ca3fd0	agree	Grow-or-append of 24-byte elements (cap check via *-0x5555.. div 3), reallocs, moves elems (u64,u32,ptr nulled out of source), releases owned ptr at +0x10 via vslot 0x28 on old elems.
+0x142ca41f0	agree	Global pair (obj,allocator): if both non-null calls obj vdtor(obj,0) then allocator free slot 0x38; atexit-style static dtor.
+0x142ca5320	agree	Grow-or-append of 24-byte elements (cap check via *-0x5555.. div 3), reallocs, moves elems (u64,u32,ptr nulled out of source), releases owned ptr at +0x10 via vslot 0x28 on old elems.
+0x142ca5540	agree	Global pair (obj,allocator): if both non-null calls obj vdtor(obj,0) then allocator free slot 0x38; atexit-style static dtor.
+0x142ca6670	agree	Grow-or-append of 24-byte elements (cap check via *-0x5555.. div 3), reallocs, moves elems (u64,u32,ptr nulled out of source), releases owned ptr at +0x10 via vslot 0x28 on old elems.
+0x142ca6890	agree	Global pair (obj,allocator): if both non-null calls obj vdtor(obj,0) then allocator free slot 0x38; atexit-style static dtor.
+0x142ca79c0	agree	Grow-or-append of 24-byte elements (cap check via *-0x5555.. div 3), reallocs, moves elems (u64,u32,ptr nulled out of source), releases owned ptr at +0x10 via vslot 0x28 on old elems.
+0x142ca7be0	agree	Global pair (obj,allocator): if both non-null calls obj vdtor(obj,0) then allocator free slot 0x38; atexit-style static dtor.
+0x142ca8d10	agree	Grow-or-append of 24-byte elements (cap check via *-0x5555.. div 3), reallocs, moves elems (u64,u32,ptr nulled out of source), releases owned ptr at +0x10 via vslot 0x28 on old elems. Suffix C is only a disambiguator.
+0x142ca8f30	agree	Global pair (obj,allocator): if both non-null calls obj vdtor(obj,0) then allocator free slot 0x38; atexit-style static dtor.
+0x142caa060	agree	Grow-or-append of 24-byte elements (cap check via *-0x5555.. div 3), reallocs, moves elems (u64,u32,ptr nulled out of source), releases owned ptr at +0x10 via vslot 0x28 on old elems. Suffix B is only a disambiguator.
+0x142caa1d0	agree	Global pair (obj,allocator): if both non-null calls obj vdtor(obj,0) then allocator free slot 0x38; atexit-style static dtor.
+0x142cab300	agree	Grow-or-append of 24-byte elements (cap check via *-0x5555.. div 3), reallocs, moves elems (u64,u32,ptr nulled out of source), releases owned ptr at +0x10 via vslot 0x28 on old elems. Suffix A is only a disambiguator.
+0x142cac8d0	agree	Lazy-inits global allocator (thread-safe static), if flag set and allocator vslot 0xe0 says owned then frees via slot 0x38 (delete via allocator).
+0x142caca20	agree	Same delete-via-allocator body (flag int, owned check vslot 0xe0, free slot 0x38), returns param_1.
+0x142caceb0	agree	Lazy-inits global allocator, owned check vslot 0xe0, free via slot 0x38 when flag set.
+0x142cad4e0	agree	If queue active: locks CS, allocs 0x20-byte node, copies 32-byte msg, appends to tail list, unlocks, sets event; else errno 0x58 trace. Name hex suffix differs from ADDR (cosmetic).
+0x142cb6240	agree	Calls Ne_Crt_InvalidParameterAbort then int3 (swi 3) - abort thunk. Hex suffix in name differs from ADDR (cosmetic).
+0x142cb63a0	agree	Robin-hood rehash: FNV-1a hash of C string at entry ptr+0x10, 8-byte slot ptrs + 1-byte meta, node pool chunk stride 0x68 (104). String key, pointer value supported.
+0x142cb7fb0	agree	Lazy-inits global allocator, owned check vslot 0xe0, free via slot 0x38 when flag set.
+0x142cb8890	agree	Lazy-inits global allocator, owned check vslot 0xe0, free via slot 0x38 when flag set.
+0x142cb9ac0	agree	Robin-hood rehash (same 80% load/0xff overflow scheme), reinserts each 8-byte slot via U32Pair_RehashInsert which hashes a u32 key; u32 key supported.
+0x142cb9c90	agree	Robin-hood insert during rehash: hashes *(u32*)param_2, probes, shifts, stores 8-byte entry (u32 pair). Callee name Fatal_TrackInfoBin on overflow is odd but harmless.
+0x142cbf350	agree	Move-assign: if src empty clears dest buckets (memset, reset), else frees dest heap buckets and steals fields; src reset to inline buffer at +0x30.
+0x142cc7860	agree	Recursive std::map/RB-tree subtree free: recurses right (param_2[2]), frees node via allocator slot 0x38, iterates left; sentinel flag at +0x19.
+0x142cc7b00	agree	RB-tree unique emplace: key-compare descent, allocs 0x90 node, copies 0x48-byte key from param_3, value tail (0xf..0x11) zeroed; returns iterator,bool.
+0x142cc7fb0	agree	Same as ZeroTail but copies tail (0x18 bytes at param_4+8..) into node fields 0xf..0x11 instead of zeroing.
+0x142cca790	partial	Body only returns constant 0x146ce5180; address matches name but TypeRecord role cannot be proven from body (no REFS).
+0x142cca9c0	agree	Dtor body: sets vtables, releases option-store entries, frees RB-trees and vectors, finally resets base vtable and deletes owned child obj. Matches release-members + reset base vtable.
+0x142ccadf0	agree	Recursive RB-tree subtree free via allocator slot 0x38 (identical structure to others).
+0x142ccae40	agree	Recursive RB-tree subtree free via allocator slot 0x38 (identical structure to others).
+0x142ccae90	agree	Recursive RB-tree subtree free via allocator slot 0x38 (identical structure to others).
+0x142cebb40	agree	Computes session clock time as double (stored or interpolated from QPC), writes to stream at param_2+8 and advances 8, then forwards to child vslot 0x140 and children vector.
+0x142cebce0	agree	Reads double from stream into session +0x60/+0x68, resyncs clock offset, forwards to child vslot 0x148 and children, then inline introsort of vector at +0xd0 keyed by xor of fields 0x48/0x50.

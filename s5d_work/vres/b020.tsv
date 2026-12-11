@@ -1,0 +1,15 @@
+0x142b7ecd0	agree	Loops option messages inserting into state maps, then (if VR flag) subscribes a bus message handler and calls Game_Vr_UpdateResolutionScale.
+0x142b7f170	agree	Handler: if flag byte at +0x168 set, calls Game_Vr_UpdateResolutionScale; returns 0.
+0x142b8d2f0	agree	Sets string on PaddockPassCoinPackagePurchased record, takes ownership, fills session ctx, queues to ElasticReporter, frees record.
+0x142b8d8d0	agree	Sets string field on PaddockPassShopItemPurchased record from param_1+0x28, reports via ElasticReporter queue, frees.
+0x142b8df30	agree	Allocates PaddockPassTierChanged record, sets int from msg, fills ctx, queues to reporter, frees.
+0x142b8e3d0	agree	Assigns string to member of PaddockPassTier record (param_1+0x30), RecordGet, session ctx, queue, free; record-type part supported by callees.
+0x142b8e9d0	agree	Allocates PaddockPassVIPPurchased record, assigns string, session ctx, queues to reporter, frees.
+0x142b8ee70	agree	Allocates ReconcilePackageConsumed record, copies 4 msg fields, session ctx, queues to reporter, frees.
+0x142b8f320	agree	Loops over reward entries (stride 0x88); per entry allocates RewardClaimed record, fills strings/ints, queues to reporter (with queue cap), frees.
+0x142b8f910	agree	Filters (type<6, changed values, amount>=1), allocates PitCoinsEarned record with ints and type string, queues to reporter, frees.
+0x142b8fdf0	agree	Allocates PurchaseScreenOpened record, fills ints and strings from unlockable lookup, session ctx, queues to reporter.
+0x142b90330	agree	Allocates PaddockPassFlowActivated record, assigns two strings from msg, session ctx, queues to reporter, frees.
+0x142b907d0	agree	Allocates PaddockPassXPUpdated record, copies 4 msg fields, session ctx, queues to reporter, frees.
+0x142b90c80	agree	Allocates PaddockPassItemShopOpened record (no fields), session ctx, queues to reporter, frees.
+0x142b91100	agree	Allocates PaddockPassItemShopInvoked record, assigns string from table indexed by msg byte, session ctx, queues to reporter, frees.

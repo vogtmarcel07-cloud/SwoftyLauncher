@@ -1,0 +1,38 @@
+0x1426ac9f0	agree	Byte-metadata open-addressing map rehash: new table (0x19 B/slot, 0x18-byte elems), reinserts each live element with hash mult/shift, frees old table.
+0x1426acff0	agree	Same rehash algorithm: allocates new table of 0x18-byte entries, reinserts live slots by hash, frees old; _C suffix not provable but role matches.
+0x1426afd60	agree	If flag set, gets global allocator singleton, vtable+0xe0 ownership check, then vtable+0x38 free of the pointer.
+0x1426b4a30	agree	If int flag nonzero: global allocator owns-check (+0xe0) then free (+0x38); returns the pointer.
+0x1426b4af0	agree	Same free-if-owned body: flag check, allocator +0xe0 owns, +0x38 free; returns param.
+0x1426b4bb0	agree	Same free-if-owned body: flag check, allocator +0xe0 owns, +0x38 free; returns param.
+0x1426b4c70	agree	Same free-if-owned body: flag check, allocator +0xe0 owns, +0x38 free; returns param.
+0x1426b4d30	agree	Same free-if-owned body: flag check, allocator +0xe0 owns, +0x38 free; returns param.
+0x1426b5960	agree	Introsort loop over array of 8-byte pointers comparing int at +200 (0xc8), larger first (descending), null pointers guarded; insertion sort <0x108 bytes, heapsort fallback on depth, recursion.
+0x1426b8420	agree	Allocates 0x18 bytes from global allocator, sets vtable, copies two qwords from source+8/+0x10: heap clone of small callback.
+0x1426b8510	agree	If flag set: global allocator owns-check (+0xe0) then free (+0x38).
+0x1426b85d0	agree	Find-or-insert on int32 key at start of 0x18-byte slot: hash, probe control bytes, returns slot+status (1 found,2 empty,3 shifted); calls AllocTable when full and ShiftUpForInsert.
+0x1426b8750	agree	If table empty allocates initial 7-slot table (0x166 bytes); otherwise grows/rehashes (shifts metadata or calls Rehash_Resize with doubled size).
+0x1426b8a30	agree	Shifts 0x18-byte slots up by one (int key copy, moves two pointers, destroys displaced ptr via vtable) and bumps probe-distance bytes; int32 key and 24-byte elem match.
+0x1426b8bc0	agree	Allocates new table of given size, iterates old live slots calling RehashInsertMove_Elem24, destroys moved-from ptr member, frees old table.
+0x1426b8dd0	agree	Inserts one moved 0x18 element (int key at +0, moves pointer fields nulling source) into new table by hash probing with shift-up, updating control byte and count.
+0x1426b9150	agree	std::function-style invoke: takes u8 and u32 args, stores on stack, calls impl vtable+0x10 at +0x40; throws bad_function_call if empty.
+0x1426b9250	agree	Allocates 0x48 bytes, sets vtable, clones the inner std::function at +0x40 via vtable[0] into +8; heap clone of std::function impl.
+0x1426b9330	agree	std::function invoke: copies u8 arg, calls impl vtable+0x10 with out byte and arg, returns byte as bool; bad_function_call if empty.
+0x1426b9470	agree	Allocates 0x18 bytes, sets vtable, copies two qwords: heap clone of small functor impl.
+0x1426b9570	agree	If flag set: global allocator owns-check (+0xe0) then free (+0x38).
+0x1426ba520	agree	Poll of async op state (byte at +0x14: 4/2 pending): fetches state via vtable+0x40, stores it, unregisters and frees the OS operation handle at [0xb], returns state byte in out param.
+0x1426baa90	agree	Allocates 0x18 bytes, sets vtable, copies two qwords: heap clone of functor impl.
+0x1426bac50	agree	atexit destructor for static object at 0x146070648 (the static created in the poll function): resets vtables, frees three inline-buffer containers if heap-allocated.
+0x1426bad30	agree	Allocates 0x40 bytes, copies captured fields (ptr, 3 bytes) and two refcounted control-block ptrs with LOCK inc (+0xc and +8): heap clone of functor impl with shared captures.
+0x1426baf00	partial	Releases control block at +0x30 (dec +8, dispose vtable[0], dec +0xc, delete vtable+8) and at +0x20 (only +0xc dec, delete); one is shared, other weak-like so 'TwoSharedPtr' not exact; optional free of self.
+0x1426bb000	agree	Clears open-addressing map: for each live slot releases refcounted ptr at node+0x10, returns node to free list (param_1+8), memsets control bytes. B suffix not provable.
+0x1426bba80	agree	Grows node pool: size doubles up to 0x2000 nodes, allocates n*0x18+8, links chain and builds free list of 24-byte nodes.
+0x1426bbbd0	agree	Grows node pool with node size 0x1d8 (472): doubling count up to 0x2000, allocates block, links free list.
+0x1426bdfa0	agree	Clears hash map: per live slot releases refcounted ptr at node+0x10 (use/weak decs), returns node to free list, memsets control bytes.
+0x1426c1a90	partial	Poll of async state at +0x14 (4/2 -> pending): builds static default, calls FUN_1426c1da0 to resolve, normalizes state to 3 unless 5/6, returns state. 'Direct' qualifier not provable from body.
+0x1426c2050	agree	Allocates 0x18 bytes, sets vtable, copies two captured qwords: heap clone of 2-capture std::function impl.
+0x1426c2210	agree	atexit destructor for static object at 0x146070718: resets vtable, frees three inline-buffer containers if not using inline storage.
+0x1426c2860	agree	Takes string from vtable+0x48 (max 63 chars), appends ' (', a global C string, then ') ' into 64-byte buffer, builds fixed-string object: parenthesized label formatting.
+0x1426c2db0	agree	If listener at +0x78 exists, calls its vtable+8 with state byte (+0x14), u32 (+0x10) and result ptr (+0x88+0x90 or static default): notifies listener.
+0x1426c31d0	agree	Poll async state (4/2 pending): fetches result via vtable+0x40, if not 6 allocates 0xb0 result object and stores in [0x11] (freeing old), copies info, then releases OS handle and normalizes state.
+0x1426c37e0	agree	atexit destructor for static at 0x1460707b8: resets vtables and releases refcounted control block (use count +8, weak +0xc).
+0x1426c3870	agree	atexit destructor for static at 0x1460707e0: resets vtables, releases shared control block, frees inline-buffer containers.

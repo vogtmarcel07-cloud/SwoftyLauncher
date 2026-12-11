@@ -1,0 +1,32 @@
+0x1429159b0	agree	Sets flag at +0x281 from state, subscribes three handlers (3x Ne_Subscribe_BusMessage with distinct msg types), then calls FUN_142916260
+0x142916720	agree	Subscribes the same three handlers to the bus, then zeroes/resets state of objects at +0x270 list (matrix identity floats, counters)
+0x142917190	agree	Bus handler: if message byte +0x11 is nonzero calls FUN_142916260 (refresh), returns 0
+0x14291f5a0	agree	Caches Sess_Get_PlayerVehicleIndex into +0x2a5 (and inserts idx), then subscribes a handler (Ne_StaticDtor_14291ff30) on the bus
+0x14291ff30	agree	Bus handler: if msg byte +0x10 equals Sess_Get_PlayerVehicleIndex then stores it at +0x2a5 (else-branch refreshes)
+0x142920220	agree	Clears an unordered hash map (node list, buckets reset to end) at +0x400-0x440, then subscribes handler 14291ff30 on bus if +0x2a2==0
+0x14292f800	agree	Builds 16-byte message with vtable 14576d770 and zero payload, posts via Ne_Bus_PostQueued_Copy16 on global message bus
+0x142973ea0	agree	Sets practice state global =4, OverrideProtectedPair, AttachPlayerToHudWidgets, subscribes newlap msgs, posts queued task at end
+0x142983180	agree	Same pattern with state global =3: OverrideProtectedPair, AttachPlayerToHudWidgets, newlap subscribe, RebuildMarkerRibbons, queued task
+0x14298d9d0	agree	Zeroes run records, state global=6, resets tyre/engine/car-start-distance, SetCarStartDistance, OverrideProtectedPair; fits reset car for run
+0x142991330	agree	Recomputes per-sector ratio floats (x/ divisor) for 10 sectors and 5 entries, state=6, posts ProgrammeScoreUpdate message, averages sector data
+0x1429a5bb0	agree	Attach HUD, state global=1, computes progress clamped 0..1 from track length, finds lap index, posts ProgrammeScoreUpdate, refreshes acclimatisation
+0x1429abf50	agree	Releases three owned objects at +0xE0/+0x100/+0x120 (masked commit via PendingConfig or direct delete), nulls them; tagged = bit mask via vpandn
+0x1429b08b0	agree	Copy-assign: loops 3 vectors with 32-byte elements (size>>5, realloc via allocator vtable) then copies tail fields +0x30..+0x88
+0x1429ba8a0	partial	Role right: returns pair (clamped 0..1 deviation, id) from 0x30-byte elem table; 'Fuel' class not provable from body (only vtable data ref)
+0x1429ba9e0	partial	Evaluates deviation (clamped 0..1) then Game_ThreeColourRamp_Evaluate to give colour + id; Fuel class qualifier not provable from body
+0x1429bb140	partial	Pure forwarder: calls inner object's vtable +0x78; role ok, TyreWear class not provable from body
+0x1429bb160	partial	Pure forwarder: calls inner object's vtable +0xD0; role ok, TyreWear class not provable from body
+0x1429bb1b0	partial	Returns (clamped 0..1 deviation, id) from 32-byte elem vector (>>5); role/Elem32 match, TyreWear class not provable
+0x1429bb2b0	partial	Computes deviation, ThreeColourRamp_Evaluate -> colour+id from 32-byte elems; role ok, TyreWear class not provable
+0x1429d7f80	partial	Returns constant 0x146075b58; type-record getter role ok, BaseFrontendDriver class not provable from body
+0x1429daa00	partial	Returns constant 0x1460763e0; type-record getter role ok, FuelBurnDataSystem class not provable from body
+0x1429e0060	partial	Returns constant 0x1460764a0; type-record getter role ok, PracticeDataContractSystem class not provable from body
+0x1429e2420	agree	Hash-map node pool grow: doubling block count (4..0x2000), allocates n*0x68 (104-byte nodes), links free list, chains block
+0x1429e6cf0	partial	Returns constant 0x146076320; type-record getter role ok, PracticeERSManagementDataProvider class not provable
+0x1429e6d10	partial	Returns constant 0x1460761c8; type-record getter role ok, IPracticeEventDataProvider class not provable
+0x1429e7440	partial	Returns constant 0x146076300; type-record getter role ok, PracticeFuelManagementDataProvider class not provable
+0x1429e7450	partial	Scalar-deleting-dtor style: if flag param nonzero, frees this via allocator vtable; class (FuelMgmt) and slot 8 not provable from body
+0x1429e7510	partial	Same trivial delete-if-flag body via allocator; class (FuelMgmt) and slot 10 not provable from body
+0x1429e75d0	partial	Same trivial delete-if-flag body via allocator; class (FuelMgmt) and slot 12 not provable from body
+0x1429e7c50	partial	Same trivial delete-if-flag body via allocator; IPracticeEventDataProvider class/slot 8 not provable from body
+0x1429e7d10	partial	Sets vtable 1457b6d00, releases owned ptr (+0x310 list) and clears, deletes this if flag; role ok, IPracticeEventDataProvider class not provable

@@ -1,0 +1,27 @@
+0x142743e20	agree	Switch on state arg: case1 looks up two ids from two maps, builds queued msg with id pair (hi/lo u32) and calls Ne_Post_BusMessage; case3 sets flag, 0/2 clear it.
+0x14274a600	partial	Checks vtable predicates on three lists, then builds deferred closures and queues request/pending entry via QueueGenericErrorOp; deferred-task submit role plausible but MsgDispatcher class part not provable.
+0x14274d220	agree	Linear search of 16-byte pair vector at +0xe8 matching both qwords, shifts down and shrinks; else sets errno 2.
+0x14274e0a0	agree	Vector of 16-byte {ptr, shared ctrl} entries at +8..+0x10; erase element whose first qword equals key, shifts with shared-ptr release; errno 2 if not found.
+0x14274ed20	agree	For each int in source range, appends to dest int vector at +0x20 only if not already present (linear scan), with growth.
+0x142762710	agree	If state byte not 2/3, sets state 6 or 3/2 depending on owner flag 0x400 and adjusts a QueryPerformanceCounter-based timestamp at +0x100/+0x108; marks flag 0x400.
+0x142765fe0	agree	Resolves deps from key map: Live Entrants, GameMode, PenaltyLog, Difficulty, Session system keys plus join-request owner; errno 0x16 on any missing.
+0x14276b2d0	agree	Looks up exactly three keys in map (k_Live_GameModeSystemKey and two other constants) storing into +0x70/+0x88/+0x80; errno 0x16 if missing.
+0x14276b9a0	agree	Resolves GameMode, Entrants system keys, k_Game_PlayerCustomisationInfoSystemDesc, another key and a typemap shared ptr; errno 0x16 on failure.
+0x14276ecb0	agree	Fetches shared ptr from typemap at (+0x68)+0x40 into member +0x78/+0x80 (releasing old); errno 0x16 if null.
+0x14276f370	agree	vector push_back of 16-byte {ptr, ctrl} by move with 1.5x growth, moving old elements and releasing old storage.
+0x14276f4e0	agree	Iterates groups, each with list of 16-byte shared pairs; for non-null pointers copies (addref) and PushBack into output vector.
+0x14276f650	agree	Reads ptr from shared pair, releases the control block ref, returns ptr != 0.
+0x1427756d0	agree	Loops int list at +0x10..+0x18 comparing each to an int id fetched from shared object (obj+0x18 -> +0x238 -> +0x228); returns match flag, with shared-ptr refcount handling.
+0x1427864e0	agree	Ctor: copies name (up to 64 chars) into inline buffer, sets vtables, inits hash map and emplaces keys 0,1,2,3.
+0x142789c70	agree	On state==5 reallocs struct at +0x118, copies story scenario struct from arg, calls FeaturedEvents_ParseSessionDescriptions; stores state at +0x98.
+0x1427a4a70	agree	Resolves keys incl GameMode, Session, VehicleLapTimesSystemKey, GameVehicleProgressSystemKey and others; errno 0x16 on any missing.
+0x1427a5110	agree	Looks up fixed key 0x1460447f8 in RobinHood map, returns value or 0.
+0x1427b7130	agree	Opens file stream, waits for completion, sets size+1 and writes NUL terminator at end of buffer, returns error code.
+0x1427c1580	agree	Runs all callbacks in vector at +0x28 (16-byte entries), then looks up a queue by name string and posts a 24-byte node with wake flag=1.
+0x1427c1d00	agree	Runs every non-null callback entry in 16-byte-entry vector at +0x48..+0x50, returns 0.
+0x1427c4880	agree	Returns constant 0x146075020 (type record), 8-byte body.
+0x1427c4890	agree	Sets vtable, releases three shared ptrs (+0xf0,+0x90,+0x80) and frees via allocator when delete flag set; deleting dtor shape. Class part not visible in body but vtable slot ref.
+0x1427c4ba0	partial	Body only returns constant 0x1460754c0; type-record role right, Controller class qualifier not provable from body.
+0x1427c4bb0	agree	Deleting dtor shape: frees this via allocator if flag set, returns this; vtable slot data ref.
+0x1427c4c60	partial	Body only returns constant 0x1460750a0; type-record role right, Entrants class qualifier not provable from body.
+0x1427c4c70	agree	Sets vtables, releases shared ptr at +0x90, frees via allocator when delete flag set; deleting dtor shape.

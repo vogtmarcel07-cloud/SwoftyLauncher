@@ -1,0 +1,61 @@
+0x142c5dba0	agree	Vslot Apply: gated by virt call, stores param_1[0x19] into matching map entry, posts queued PaddockPassXpBoosterUpdate bus message.
+0x142c5dc10	agree	Fills inline string "mail_xp_booster" (0x5f70785f6c69616d + 0x726574736f6f62) into descriptor and printf-formats with id at +0xc0.
+0x142c5dca0	agree	Posts two bus messages carrying value at +0xc0 via Ne_Post_BusMessage on the global message bus.
+0x142c5dd70	agree	Fills inline string "mail_xp" (0x70785f6c69616d) into descriptor and printf-formats with +0xc0.
+0x142c7e110	partial	Returns constant 0x14607bf70; role GetTypeRecord plausible but class PaddockPassShopSystem not provable from body.
+0x142c7e120	partial	Deleting dtor shape (vector teardown, base vtable, free if param_2); class PaddockPassShopSystem not provable from body.
+0x142c7e390	partial	Returns constant 0x14607c0b8; class PaddockPassXPSystem not provable from body.
+0x142c7e3a0	partial	Deleting dtor with refcounted vector teardown, free if param_2; class PaddockPassXPSystem not provable from body.
+0x142c7ee10	partial	Returns constant 0x14607bf90; class WorldObjectTypesPlacementSystem not provable from body.
+0x142c7fb20	partial	Returns constant 0x14607c058; class GameFlashbackSystem not provable from body.
+0x142c7fc20	partial	Deleting dtor thunk adjusting this by -0x20, base vtable reset, free if param_2; class part not provable from body.
+0x142c82000	partial	Returns constant 0x14607b158; class GameReplayLapRecorderSystem not provable from body.
+0x142c82620	partial	Returns constant 0x14607b180; class ReplayLapTimesDataRecorder not provable from body.
+0x142c82630	agree	this-0x208 adjust, calls Game_SaveDataContainer_Dtor, frees if param_2; generic thunk name matches.
+0x142c827d0	partial	Returns constant 0x14607b1a0; class SavedReplayChampionshipComponent not provable from body.
+0x142c827e0	agree	this-0x208 adjust, calls Game_SaveDataContainer_Dtor, frees if param_2; generic thunk name matches.
+0x142c82da0	partial	Returns constant 0x14607b300; class FlashbackLog not provable from body.
+0x142c82db0	partial	Calls base dtor-like routine then frees if param_2 (scalar deleting dtor shape); class FlashbackLog not provable from body.
+0x142c82e60	partial	Trims vector of 0x38-byte records to count at +0x60 calling virtual dtors; trim role clear, class FlashbackLog not provable.
+0x142c82f70	partial	Deleting dtor thunk this-0x20 calling same base routine; class FlashbackLog not provable from body.
+0x142c83040	partial	Deleting dtor thunk this-0x28 calling same base routine; class FlashbackLog not provable from body.
+0x142c83100	partial	If phase==2 and +8==0 destroys all 0x38-byte records and resets end/count; clear role, class FlashbackLog not provable.
+0x142c83160	partial	Iterates 0x38-byte records building and sending messages when +8<2; send role plausible, class FlashbackLog not provable.
+0x142c843a0	partial	Returns constant 0x14607c1b8; class RewardsSystem not provable from body.
+0x142c843b0	partial	Deleting dtor: base vtable, release owned object, free if param_2; class RewardsSystem not provable from body.
+0x142c84490	partial	Returns constant 0x14607b3c0; class RewardCustomisationItemResult not provable from body.
+0x142c844a0	partial	Only frees this if param_2 (deleting dtor shape); class not provable from body.
+0x142c847b0	partial	Returns constant 0x14607b420; class RewardCurrencyResult not provable from body.
+0x142c847c0	partial	Deleting dtor releasing refcounted ptr at [0x1a], free if param_2; class RewardCurrencyResult not provable.
+0x142c848a0	partial	Returns constant 0x14607b440; class RewardF1WEventResult not provable from body.
+0x142c848b0	partial	Deleting dtor destroying four inline strings and refcounted ptr, free if param_2; class RewardF1WEventResult not provable.
+0x142c84a50	partial	Returns constant 0x14607b460; class RewardF1WFpResult not provable from body.
+0x142c84a60	partial	Deleting dtor releasing refcounted ptr at [0x1a], free if param_2; class RewardF1WFpResult not provable.
+0x142c84c60	partial	Returns constant 0x14607b4a0; class RewardPremiumCurrencyResult not provable from body.
+0x142c84c70	partial	Only frees this if param_2 (deleting dtor shape); class not provable from body.
+0x142c84e40	partial	Returns constant 0x14607b500; class RewardXpBoosterResult not provable from body.
+0x142c84e50	partial	Only frees this if param_2 (deleting dtor shape); class not provable from body.
+0x142c84f00	partial	Returns constant 0x14607b520; class RewardXpResult not provable from body.
+0x142c84f10	partial	Only frees this if param_2 (deleting dtor shape); class not provable from body.
+0x142c84fc0	partial	Returns constant 0x14607b540; class RewardF1WCollectableCardSummary not provable from body.
+0x142c85080	partial	Returns constant 0x14607b560; class RewardTrophySummary not provable from body.
+0x142c85090	partial	Deleting dtor releasing two refcounted ptrs when flag at [10] set, free if param_2; class RewardTrophySummary not provable.
+0x142c859e0	partial	Returns constant 0x14607c360; class SecondWorldManager not provable from body.
+0x142c859f0	partial	Deleting dtor tearing down hash-table of buckets, base vtable, free if param_2; class SecondWorldManager not provable.
+0x142c85c00	partial	Returns constant 0x14607c018; class PauseSystem not provable from body.
+0x142c85c10	partial	Deleting dtor: base vtable, release owned object, free if param_2; class PauseSystem not provable from body.
+0x142c860d0	agree	Returns constant 0x14607c138; generic type-record getter name matches.
+0x142c8a330	agree	is_permutation-style algorithm over 0xb0-byte records compared by four strcmp strings plus int at +0xa8 via FourStrIntEquals.
+0x142c8f870	agree	Static dtor: resets global vtable, destroys owned pointer via virtual dtor and allocator free, zeroes global.
+0x142c96460	partial	Copies names into inline strings, formats id via snprintf, passes descriptor to a register-like callee; role plausible but NameEntry/Register not clearly provable.
+0x142c98e20	agree	Linearly maps value from int range [+0xb8,+0xbc] onto scale +0xc8 plus offset +0xc4, queues float message and writes it into render named entry via printf.
+0x142c99630	agree	Static dtor: destroys owned global object via virtual dtor and allocator free.
+0x142c9a760	agree	Vector push_back for 0x18-byte elems with owned ptr moved at +0x10, 1.5x growth, old elems destroyed via vslot 0x28.
+0x142c9a980	agree	Static dtor: destroys owned global object via virtual dtor and allocator free.
+0x142c9bab0	agree	Vector push_back for 0x18-byte elems with owned ptr moved at +0x10, 1.5x growth, old elems destroyed via vslot 0x28.
+0x142c9bc20	agree	Static dtor: destroys owned global object via virtual dtor and allocator free.
+0x142c9cd50	agree	Vector push_back for 0x18-byte elems with owned ptr moved at +0x10, 1.5x growth, old elems destroyed via vslot 0x28.
+0x142c9cec0	agree	Static dtor: destroys owned global object via virtual dtor and allocator free.
+0x142c9dff0	agree	Vector push_back for 0x18-byte elems with owned ptr moved at +0x10, 1.5x growth, old elems destroyed via vslot 0x28.
+0x142c9e160	agree	Static dtor: destroys owned global object via virtual dtor and allocator free.
+0x142c9f290	agree	Vector push_back for 0x18-byte elems with owned ptr moved at +0x10, 1.5x growth, old elems destroyed via vslot 0x28.

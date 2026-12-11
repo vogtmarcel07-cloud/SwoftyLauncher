@@ -1,0 +1,21 @@
+0x142ef6b90	agree	Rehash: FNV-1a (0xcbf29ce484222325/0x100000001b3) over C-string key at slot ptr, 16-byte elems, 80% load calc, realloc+reinsert Robin-Hood style with byte metadata, frees old.
+0x142ef7760	agree	Same as twin: FNV-1a over C-string key, 16-byte elements, load-factor 80%, robin-hood displacement loop, realloc and reinsert of old slots.
+0x142efb4e0	agree	Rehash with identical bucket/metadata alloc (0x11 per slot, 16-byte elem), reinserts each live slot via helper FUN_142efb6c0, frees old array; generic hash map rehash.
+0x142efbad0	agree	std::unordered_map-style node list with u32 key (param_3), bucket lookup by key&mask, allocates 0x20 node, load factor check and rehash, returns iterator+inserted flag.
+0x142efde70	partial	Allocates 0x20 refcounted holder (vtables, refcount=1, copies param_1+8) and returns allocator+ptr; role right, but 'UnlockMethodPlaceholderItem' class not provable from body (identical to ServerGeneric twin).
+0x142efdef0	agree	Ctor reading Gdb int fields, decodes XOR-keyed string (k_Gdb_StringXorKey) and calls Gdb_PlatformEntitlement_Read; matches UnlockMethodPlatformEntitlement constructor.
+0x142efe6e0	partial	Body byte-identical to PlaceholderItem twin: allocs 0x20 refcounted holder with refcount 1; role right, 'UnlockMethodServerGeneric' class qualifier not provable from body.
+0x142eff390	agree	Looks up constant key 0x146ce66c0 via RobinHoodMap_U64_FindIndex, returns value at +8 or 0 if end; matches GetByGlobalKey.
+0x142f46d30	partial	Looks up 7 system keys (GarageSystem, GameModeSystem, SessionSystem, etc.) in map into fields, one virtual lookup, returns 0 or errno 0x16: ResolveSystemDeps role right, 'VehicleTerminalDamageSystem' class not provable.
+0x142f53c10	partial	Per-driver loop with lap progress compares sets bit mask in +0x14 (prev copied to +0x18); mask build role right, 'BeforeFirstCorner' qualifier not provable from body.
+0x142f53ee0	partial	Resolves VehicleHelperSystem key + another key, type-checks 4 sub-objects, errno 0x16 on failure: ResolveSystemDeps role right, 'Blocking' class not provable from body.
+0x142f543c0	agree	Clears records, pairwise loops over cars with lateral/longitudinal overlap checks, calls Sess_Misconduct_EvaluateInfringement, sets blocker/blocked flags and mask; fits blocking-driver flagging.
+0x142f54de0	partial	Copies prev mask, loops all drivers calling helper FUN_142f54e70 twice per driver into slots at +0x40+idx*8; role per-driver update fine but 'CannotRegainPosition' not provable from this body (helper not visible).
+0x142f56e50	partial	Per-car records: accumulates dt into two float timers when flag byte set, else zeroes; flag from car fields 0x84/0x90/0x94 (>1.0, no input); 'Coasting' class plausible but not provable, role accumulate timers is right.
+0x142f596f0	partial	Resets per-driver 0x14-byte records (-100.0 init = 0xc2c80000), grows vector, subscribes three bus messages once; Init/reset/subscribe role correct, 'DrivingTheWrongWay' class not provable from body.
+0x142f59f50	agree	Per-car: lap progress delta from GetLapProgress with wrap by track length (+-half), sign-flipped, accumulates dt, resets when invalid; fits driving-the-wrong-way lap progress delta tracking.
+0x142f5d800	partial	Per-car float = (max(range) - table value)*scale when car in range and table entry valid (type byte ==1); per-car range value role right, 'InPitExit' qualifier not provable from body.
+0x142f5e880	agree	Builds car bitmask of cars whose track-space table entry is valid, type byte equals configured +0x50 and position lies within [+0x28,+0x2c] range (wrapping); matches in-track-space-property mask.
+0x142f5ebf0	agree	Collects (value at car+0x6c, car ptr) for each car into vector, sorts via FUN_143028e80, writes rank index into per-driver record; matches sort cars and store rank.
+0x142f5f7a0	partial	Per-car two timers: decays one, accumulates other when |car+0xa4| >= threshold and not flagged, sets cooldown at limit; per-car timers role right, 'Spinning' class not provable from body.
+0x142f81430	agree	Iterates param entries, Strnicmp name prefix (0x1f chars) then compares value string no-case, stores bool at +0x183 and sets 0x184=1; reads a bool flag from param list.

@@ -1,0 +1,36 @@
+0x142cebe90	agree	Reads clock time (QPC-based) twice around virtual call +0x28, blends (1-w)*t0 + w*t1 into +0x60/+0x68, re-bases offset +0x78; class only via vtable REF.
+0x142d08830	agree	Calls Ne_EventDispatcher_SendEvent(p1+8, p1+0x10) and returns 0; sends a stored event.
+0x142d08d50	agree	Identical body: SendEvent(p1+8, p1+0x10), return 0; stored event send.
+0x142d9b8a0	partial	Allocates 0x188 bytes under critsec, copies fields/0x104-byte buffer from param_2, appends to queue list, sets event (enqueue copy 392 confirmed); 'VideoResource' not provable from body.
+0x142daf520	agree	Returns &k_Live_SessionSystemKey; type record/key getter for SessionSystem.
+0x142df16b0	agree	Releases vectors/members, unlinks 5 Vm nodes (Vm_Release_Node), resets vtable to base, frees owned object p1[1]; dtor body without delete-this; class via vtable REF only.
+0x142e1a3c0	agree	Looks up k_Live_GameModeSystemKey in map, stores result at +0x20, returns 0 or sets errno 0x16 on miss.
+0x142e1a570	agree	Opens 'sponsors' table (Gdb cursor), rebuilds sponsor row list, reloads reward/goal/slot definitions and MyTeamSponsors per CareerSponsorsComponent.
+0x142e60f50	agree	Hash lookup by byte key (fatal trap if missing), then scans entry list [param_5] for the entry whose float range [+8,+0xc] contains param_4; returns shared ptr + found flag.
+0x142e618e0	agree	Resolves five keys from map into +0xa0..+0xc0 (two named: GameModeSystem, VehicleHelperSystem); errno 0x16 on any miss.
+0x142e62b50	agree	Loops byte index over entries, uses Trk_Get_CurrentTrackStatIdOpt, finds range containing float at +0x74, calls enter/exit virtuals (0x18/0x20) when range index changes; tracks per-index state.
+0x142e810b0	agree	Hash map (key at +0x0, value triple): erases existing key then re-inserts key/val; rehash callee named TyreWearDataResource_HashMap_Rehash; early-out sets flag at +0x48.
+0x142e81820	agree	If non-null: calls object virtual dtor (+8, 0) then allocator free (+0x38) with owner allocator at +8.
+0x142e818a0	agree	Resolves siblings: two via vcall +0x28 (JoinRequestOwnerKey, another), then GameMode and two keys from map; errno 0x16 on miss.
+0x142e81f80	partial	Gets 128-bit key via vcall, locks, calls NameTable_FindByKey128 (result unused in visible code), unlocks, deletes object at +0x88; removal from table not clearly shown.
+0x142ecaa40	agree	Forwards to virtual slot 0x20 of inner object at (p1+0x40)+0x10, returns param_2.
+0x142ecaac0	agree	Allocates 0x20-byte control block via allocator, sets vtables, count=1, stores owner; writes (allocator, block) to out param.
+0x142ecab70	agree	Appends p1+0x48 and p1+0x40 to two global vectors (growing by 1.5x) and sets flag at owner+0x188.
+0x142ecadb0	agree	Same shared-handle alloc pattern: 0x20 block, vtables, refcount 1, returns (allocator, block) in param_2.
+0x142ecae50	agree	Same shared-handle alloc pattern with a different vtable (1457f4200); 0x20 block, refcount 1.
+0x142ece500	partial	Returns constant 0x146080d68; type record getter, but the SponsorManager class cannot be proven from the body.
+0x142ece510	agree	Deleting dtor: frees robin-hood map contents, calls Career_Sponsors_ResetGoalList on entries, resets base vtable, frees via allocator if param_2 != 0.
+0x142ecff90	agree	Returns constant 0x146080a90; name carries no class claim.
+0x142ed16c0	partial	Returns constant 0x1460803e0; type record getter, but TyreWearDataResource class not provable from body.
+0x142ed1840	agree	Calls Ne_CritSecObject_Dtor_UnregisterFromOwner, then frees this if param_2 != 0 (deleting dtor).
+0x142ed18f0	agree	Adjusts this -= 0x10, calls CritSecObject_Dtor_UnregisterFromOwner, frees if param_2 != 0.
+0x142ed19b0	partial	Returns constant 0x146080d48; type record getter, TyreWearDataSystem class not provable from body.
+0x142ed19c0	agree	Deleting dtor: frees small-vector storage, resets base vtable, releases owned object, frees this if param_2 != 0.
+0x142ed30b0	partial	Returns constant 0x146080b70; type record getter, UnlockMethodBase class not provable from body.
+0x142ed30e0	partial	Returns constant 0x146080c48; type record getter, UnlockMethodDLCReference class not provable from body.
+0x142ed30f0	agree	No members released; only frees this via allocator when param_2 != 0 (trivial deleting dtor).
+0x142ed31b0	partial	Returns constant 0x1460807f0; type record getter, UnlockMethodMailReward class not provable from body.
+0x142ed31c0	agree	Trivial deleting dtor: only frees this when param_2 != 0.
+0x142ed3270	partial	Returns constant 0x146080810; type record getter, MultiplePlatformEntitlements class not provable from body.
+0x142ed3280	agree	Resets vtables, frees vector at +0x58..., zeroes fields, frees this if param_2 != 0 (deleting dtor).
+0x142ed3380	agree	Same dtor with this = param_1-0x40 (param_1[-8] vtable reset), returns adjusted pointer, frees if param_2 != 0.

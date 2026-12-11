@@ -1,0 +1,50 @@
+0x1426c39c0	agree	Allocates 0x70 heap object, sets vtable, copies functor fields and clones nested callable via vtable[0]; std::function heap clone.
+0x1426c3f70	agree	Copies byte+u32 args to stack, calls impl vtable+0x10 with pointers, else throws bad_function_call; bool+u32 invoke.
+0x1426c4420	agree	Gets name via vtable+0x48, builds 64-char buffer ' (' + global string + ') ', copies into fixed string object; parenthesized label format.
+0x1426c4d80	agree	State byte at +0x14 (2/4), polls via vtable+0x40, allocates 0x110 result object, stores it, unregisters OS op handle, returns state; poll+store result.
+0x1426c5320	agree	Static atexit dtor: resets vtable, destroys record, tears down three SBO function slots.
+0x1426c5400	agree	Allocates 0x80 heap object, copies functor, clones nested callable, bumps shared refcount; std::function heap clone.
+0x1426c5b00	agree	Same body as InvokeBoolU32_B: byte+u32 args passed by pointer to impl vtable+0x10, else bad_function_call.
+0x1426c5ef0	agree	Same parenthesized 64-char label formatter (' (' + global string + ') ') from vtable+0x48 name.
+0x1426c6440	agree	If listener at +0x78 exists, calls its vtable+8 with state byte +0x14, u32 +0x10 and context (member +0x88+0x90 or static default); notify listener.
+0x1426c6860	agree	Same poll/store pattern as 1426c4d80: state 2/4, poll vtable+0x40, allocate 0xb0 result with shared ptr, store, unregister handle.
+0x1426c6e70	agree	Allocates 0x18 object, sets vtable, copies two words; trivial std::function clone.
+0x1426c7020	agree	Static dtor: sets vtables and releases shared_ptr twice (refcount decrement, dispose, destroy).
+0x1426c70b0	agree	Static dtor: shared_ptr release plus teardown of three SBO function slots.
+0x1426c7200	agree	Allocates 0x78 heap object, copies functor fields and clones nested callable.
+0x1426c7750	agree	Takes node from freelist (grows pool if empty), stores key int and shared ptr copy (refcount++), inserts via helper, handles outcome cases; hash map insert.
+0x1426c7b90	agree	Doubles chunk size up to 0x2000, allocates chunk of 0x18-byte nodes, links freelist; node pool growth for 24-byte nodes.
+0x1426c7cd0	agree	Load-factor 80% capacity check, first-time alloc of 7-slot table, else triggers Rehash_Resize; ensure capacity before insert (slot=8-byte pointer, node 24).
+0x1426c7fb0	agree	Recomputes capacity at 80%, allocates new ctrl+slot array, memset, reinserts every occupied slot, frees old; rehash/resize.
+0x1426d2370	agree	Poll state 2/4, vtable+0x40, delegates storing to FUN_1426d2770 helper, unregisters handle; poll-store with helper call.
+0x1426d2900	agree	Allocates 0x18 object, sets vtable, copies two words; std::function clone.
+0x1426d2ac0	agree	Static dtor: resets vtables, calls dtor helper on member, tears down SBO function slots.
+0x1426d2ba0	agree	Allocates 0x18 object, sets vtable, copies two words; std::function clone.
+0x1426da5a0	agree	Poll state 2/4, vtable+0x40, allocates 0xa0 result record, stores it, unregisters handle; poll+store result.
+0x1426dab40	agree	Allocates 0x18 object, vtable, two words copied; std::function clone.
+0x1426dad00	agree	Static dtor: resets vtable, tears down three SBO function slots.
+0x1426dadc0	agree	Allocates 0x30 object, copies 3 bytes and 3 words; std::function heap clone.
+0x1426dbab0	agree	Same listener notify pattern: vtable+8 on listener at +0x78 with state byte, u32 and context or static default.
+0x1426dbef0	agree	Poll state 2/4, vtable+0x40, delegates storing to FUN_1426dc2e0 helper, unregisters handle.
+0x1426dc250	agree	Gets type via vtable, walks type-parent chain to a target type, then invokes stored functor at +0x40 or throws bad_function_call (match branch polarity looks inverted in decompile but role holds).
+0x1426dc430	agree	Allocates 0x18 object, vtable, copies two words; std::function clone.
+0x1426dc520	partial	If flag set, uses thread-init global heap, checks ownership via vtable+0xe0 and frees via vtable+0x38; delete via global heap is right, 'Crt' qualifier not provable.
+0x1426dc5e0	agree	Static dtor: sets vtables, releases shared_ptr (dec refcount, dispose, destroy) twice.
+0x1426dc670	agree	Static dtor: releases shared_ptr then tears down three SBO function slots.
+0x1426dc7c0	agree	Allocates 0x40 object, copies fields and shared ptr with refcount++; std::function clone.
+0x1426dc970	agree	Releases shared ptr at +0x30 (refcount dec, dispose, destroy), then frees object via global heap if flag set.
+0x1426dca60	agree	Allocates 0x40 object, copies fields and shared ptr with refcount++; std::function clone.
+0x1426dd870	agree	Listener notify: vtable+8 on listener at +0x78 with state byte, u32 and member context or static default context.
+0x1426ddca0	agree	Resolves state: if state 2/4, vtable+0x40 poll, helper FUN_1426de080 stores, unregisters handle, normalizes state; returns state.
+0x1426de1c0	agree	Allocates 0x18 object, vtable, copies two words; std::function clone.
+0x1426de370	agree	Static dtor: sets vtables, releases shared_ptr twice.
+0x1426de400	agree	Static dtor: shared_ptr release then three SBO function slots torn down.
+0x1426de550	agree	Allocates 0x40 object, copies fields and shared ptr with refcount++; std::function clone.
+0x1426e0cb0	agree	Pool growth for 0x18-byte nodes: doubling chunk size, link freelist; same as 1426c7b90.
+0x1426e1810	agree	Allocates 200 bytes, clones three nested callables (+0x40,+0x80,+0xc0) via vtable[0].
+0x1426e1e70	agree	Allocates 0x48 bytes, clones one nested callable at +0x40 via vtable[0].
+0x1426e1f50	agree	Reads byte and dword through pointers, calls impl vtable+0x10 with copies, else bad_function_call; void return.
+0x1426e28e0	agree	Listener notify: vtable+8 on listener at +0x78 with state byte, u32 and context or static default.
+0x1426e2d10	agree	Resolve state 2/4: poll vtable+0x40, allocate 0xb0 result with shared ptr copy, store, unregister handle, normalize state.
+0x1426e3620	agree	Allocates 0x18 object, vtable, copies two words (two-word capture); std::function clone.
+0x1426e37d0	agree	Static dtor: sets vtables, releases shared_ptr twice.

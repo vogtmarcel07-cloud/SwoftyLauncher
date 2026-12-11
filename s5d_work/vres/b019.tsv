@@ -1,0 +1,26 @@
+0x142b5f9f0	agree	In-place merge-adaptive on pointer ranges with buffer, compares byte at +0x30 == 2, recurses and calls Ne_Vector_RotateAdaptive_Ptr (std::__merge_adaptive shape).
+0x142b70060	agree	Takes entry name ptr (0x50-stride vector), FNV-1a 64 hash, interns in string table, then under EnterCriticalSection stores flag+hash+interned ptr in a global and leaves.
+0x142b71e90	partial	Static atexit dtor: resets vtable, releases owned object via virtual dtor + allocator free, zeroes fields. Release role fine; 'Settings' qualifier only inferable from sibling users of the same static.
+0x142b71fa0	agree	Finds group (str 14565b351) then sub (14565b3e1) in static tree, gets bool via vtable+0x10, writes 'true'/'false' text into named entry value (FindOrCreate).
+0x142b72250	agree	Walks tree group 14565b351 -> sub 14565b3e1 -> key param, compares value text to 'true' string, calls setter vtable+0x18 with bool.
+0x142b726e0	agree	Finds group 14565c1a9 (single level), reads bool via vtable+0x10, writes true/false text into named entry.
+0x142b72930	agree	Finds group 14565c1a9 then key, compares value text to true string, sets bool via vtable+0x18.
+0x142b72d50	agree	Same bool-to-text write as Group1a9 writer, group 14565c1a9; twin B.
+0x142b72fa0	agree	Same bool-from-text read as Group1a9 reader, group 14565c1a9; twin B.
+0x142b73310	agree	Finds group 14565c1a9, reads int via vtable+0x10, formats into named entry with Ne_StrBuf_Printf.
+0x142b73470	agree	Finds group 14565c1a9 and key, parses number, range-checks against min/max fields of target, applies via setter vtable+0x18 (out of range uses min-1).
+0x142b739a0	agree	Group 14565c1a9 bool-to-text writer; twin C.
+0x142b73ff0	agree	Group 14565b351 -> sub 14565b4dc, reads bool, writes true/false text into named entry.
+0x142b742a0	agree	Walks 14565b351 -> 14565b4dc -> key, compares text to true string, sets bool via vtable+0x18.
+0x142b74700	agree	Group 14565b351 -> sub 14565b4dc bool-to-text writer; twin B.
+0x142b75070	agree	Locates node via strnicmp 14565b351 then 14565b4dc in static registry, builds {vtbl,node} on stack and dispatches to helper 142b75390.
+0x142b75200	agree	Same registry strnicmp lookup 14565b351/14565b4dc, then dispatch to FUN_142b75640.
+0x142b759b0	agree	Same registry strnicmp lookup, dispatch to 142b75390.
+0x142b75b40	agree	Same registry strnicmp lookup, dispatch to 142b75640.
+0x142b75f30	agree	Same registry strnicmp lookup, dispatch to 142b75390.
+0x142b760c0	agree	Same registry strnicmp lookup, dispatch to 142b75640.
+0x142b76a80	agree	Same registry strnicmp lookup, dispatch to 142b75390.
+0x142b76c10	agree	Same registry strnicmp lookup, dispatch to 142b75640.
+0x142b77230	agree	Same registry strnicmp lookup, dispatch to 142b75390.
+0x142b773c0	agree	Same registry strnicmp lookup, dispatch to 142b75640.
+0x142b77ad0	agree	Sets vtable, atomically decrements and releases shared refs (ptrs at +0x48,+0x38 and vector of 16-byte entries at +0x18..0x20), frees vector storage: dtor body releasing shared refs.

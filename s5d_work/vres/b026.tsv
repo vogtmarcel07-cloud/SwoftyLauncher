@@ -1,0 +1,45 @@
+0x142ed3480	partial	Deleting dtor thunk: this-9 qwords (0x48), resets 3 vtables, frees vector, conditional delete via allocator slot; class Unlock...MultiplePlatformEntitlements not provable from body
+0x142ed3580	agree	Returns &k_Game_UnlockMethodMyTeamSponsorRewardType, a type record global
+0x142ed3590	partial	Trivial deleting dtor (frees this via allocator if flag set); class MyTeamSponsorReward not provable from body
+0x142ed3640	partial	Returns constant 0x146080a70 as type record; class OfflineChallenges not provable from body
+0x142ed3650	partial	Trivial deleting dtor body (conditional free of this); class OfflineChallenges and slot 1 not provable from body, identical twin template
+0x142ed3700	partial	Trivial deleting dtor body (conditional free of this); class OfflineChallenges and slot 8 not provable from body, identical twin template
+0x142ed37c0	partial	Trivial deleting dtor body (conditional free of this); class OfflineChallenges and slot 10 not provable from body, identical twin template
+0x142ed3880	partial	Trivial deleting dtor body (conditional free of this); class OfflineChallenges and slot 12 not provable from body, identical twin template
+0x142ed3940	partial	Trivial deleting dtor body (conditional free of this); class OfflineChallenges and slot 14 not provable from body, identical twin template
+0x142ed3b80	partial	Trivial deleting dtor body (conditional free of this); class OfflineChallenges and slot 18 not provable from body, identical twin template
+0x142ed3c40	partial	Trivial deleting dtor body (conditional free of this); class OfflineChallenges and slot 20 not provable from body, identical twin template
+0x142ed3d00	partial	Trivial deleting dtor body (conditional free of this); class OfflineChallenges and slot 22 not provable from body, identical twin template
+0x142ed3dc0	partial	Trivial deleting dtor body (conditional free of this); class OfflineChallenges and slot 24 not provable from body, identical twin template
+0x142ed46d0	agree	Iterates hash buckets with 0x18 stride, releases vector of 16-byte entries inside each value and frees value; clear and release values
+0x142ed6420	agree	Clears buckets: per bucket two vectors of 16-byte entries with atomic refcount decrement and release; then frees chain list; refcounted bucket vectors clear
+0x142ee0140	disagree	Queue post of 0x18 node with vtable 1457f1200 and 1-byte payload (not 1457f3340); name suffix contradicts body; role (post to locked queue + SetEvent) is right
+0x142ee0ac0	agree	Pointer-sized (8 byte) vector push_back with 1.5x growth, memcpy and free of old buffer
+0x142ee1580	agree	16-byte element vector push_back with move (source second qword zeroed), growth 1.5x, destroys old elements
+0x142ee43c0	agree	16-byte element vector insert with reallocation, move-only (zeroes source), destroys old elements
+0x142ee90c0	partial	Grows node pool: chunk of 0x48 (72) byte nodes, doubling up to 0x2000, links free list; HashMap part not provable from body
+0x142eec8b0	disagree	Queue post of 0x18 node using vtable 1457f3370 with dword payload, not 1457f54b0; name constant contradicts body; role of locked queue post is right
+0x142eecc20	agree	Locked queue post: 0x18 node vtable 1457f3360, dword payload copied from msg+0x10, append to list, SetEvent
+0x142eecf90	agree	Locked queue post: 0x10-byte node vtable 1457f3040, no payload, append, set event
+0x142eef860	agree	Hash map rehash: 0x18-byte elements, u64 key at element start hashed by multiply-xorshift, robin-hood style reinsert
+0x142ef1ab0	agree	Clears dest vector (end=begin) then appends every 8-byte element of source with growth; copy assign of 8-byte vector
+0x142ef1ea0	agree	Clears dest vector (end=begin) then appends every 8-byte element of source with growth; copy assign of 8-byte vector
+0x142ef2290	agree	Clears dest vector (end=begin) then appends every 8-byte element of source with growth; copy assign of 8-byte vector
+0x142ef2680	agree	Clears dest vector then appends each 8-byte element of source with growth; assign range of 64-bit values (U64 vs pointer indistinguishable)
+0x142ef2a70	agree	Clears dest vector then appends each 8-byte element of source with growth; assign range of 64-bit values (U64 vs pointer indistinguishable)
+0x142ef2e60	agree	Clears dest vector then appends each 8-byte element of source with growth; assign range of 64-bit values (U64 vs pointer indistinguishable)
+0x142ef3250	agree	Clears dest vector then appends each 8-byte element of source with growth; assign range of 64-bit values (U64 vs pointer indistinguishable)
+0x142ef3640	agree	Clears dest vector then appends each 8-byte element of source with growth; assign range of 64-bit values (U64 vs pointer indistinguishable)
+0x142ef3a30	agree	Clears dest vector then appends each 8-byte element of source with growth; assign range of 64-bit values (U64 vs pointer indistinguishable)
+0x142ef3e20	agree	Clears dest vector then appends each 8-byte element of source with growth; assign range of 64-bit values (U64 vs pointer indistinguishable)
+0x142ef4210	agree	Clears dest vector then appends each 8-byte element of source with growth; copy assign of 8-byte vector
+0x142ef4600	agree	Clears dest vector then appends each 8-byte element of source with growth; copy assign of 8-byte vector
+0x142ef49f0	agree	Clears dest vector then appends each 8-byte element of source with growth; copy assign of 8-byte vector
+0x142ef4de0	agree	Clears dest vector then appends each 8-byte element of source with growth; copy assign of 8-byte vector
+0x142ef51d0	agree	Clears dest vector then appends each 8-byte element of source with growth; copy assign of 8-byte vector
+0x142ef55c0	agree	Clears dest vector then appends each 8-byte element of source with growth; copy assign of 8-byte vector
+0x142ef59b0	agree	Clears dest vector then appends each 8-byte element of source with growth; copy assign of 8-byte vector
+0x142ef5da0	agree	Clears dest vector then appends each 8-byte element of source with growth; assign range of 64-bit values (U64 vs pointer indistinguishable)
+0x142ef6190	agree	Clears dest vector then appends each 8-byte element of source with growth; assign range of 64-bit values (U64 vs pointer indistinguishable)
+0x142ef6580	agree	Clears dest vector then appends each 8-byte element of source with growth; assign range of 64-bit values (U64 vs pointer indistinguishable)
+0x142ef6970	agree	Clears dest vector then appends each 8-byte element of source with growth; assign range of 64-bit values (U64 vs pointer indistinguishable)

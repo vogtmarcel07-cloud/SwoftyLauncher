@@ -1,0 +1,18 @@
+0x142fa9090	agree	Bounds-checked memcpy: null dest or src size > dest size sets errno 5 and trace ring; otherwise size-switch/SIMD copy handling overlap.
+0x142fc4870	agree	Updates leaderboard VM state/bindings by state code; shows messages leaderboard_empty / leaderboard_no_network / no_mp_participant_required_msg, refreshes ranked list rows.
+0x142fc5550	agree	Once-flag; walks list nodes and installs Game_LeaderboardView_UpdateConnectionMessage callback + this + ref-counted weak handle into each entry.
+0x142fcef70	agree	Gets selected time-trial leaderboard entry, reads 3 packed fields, allocs 0x78 message node and enqueues to message bus under lock, sets event; then resets list bools and shows ghost-warning message.
+0x142fe3210	partial	Looks up two named fields in a string pool, type-checks, stores values at +0x208/+0x210, returns Win error 0x57/0x58; role is field init, 'IdPool'/'Lists' not provable from body.
+0x142fe3ef0	partial	Returns constant 0x146080fc8; type-record getter plausible but class qualifier cannot be proven from body.
+0x142fe3f00	partial	Deleting-dtor shape: if flag, calls allocator free via vtable; class qualifier not provable from body.
+0x142fe3fb0	partial	Returns constant 0x146096550; type-record getter plausible but class qualifier unprovable from body.
+0x142fe3fc0	partial	Deleting-dtor shape (flag-> allocator free); class qualifier unprovable from body.
+0x142fe4070	partial	Thunk: this-0x40 then allocator free if flag; role right, class qualifier unprovable from body.
+0x142fe4120	partial	Thunk: this-0x48 then allocator free if flag; role right, class qualifier unprovable from body.
+0x142fe41d0	partial	Returns constant 0x146080fe8; type-record getter plausible but class qualifier unprovable from body.
+0x142fe41e0	partial	Deleting-dtor shape (flag-> allocator free); class qualifier unprovable from body.
+0x142fe4290	partial	Thunk: this-0x40 then allocator free if flag; role right, class qualifier unprovable from body.
+0x142fe4340	partial	Thunk: this-0x48 then allocator free if flag; role right, class qualifier unprovable from body.
+0x142fe43f0	partial	Returns constant 0x146096530; type-record getter plausible but class qualifier unprovable from body.
+0x142fe4400	partial	Deleting-dtor shape (flag-> allocator free); class qualifier unprovable from body.
+0x142fe44b0	partial	Returns constant 0x146081028; type-record getter plausible but class qualifier unprovable from body.

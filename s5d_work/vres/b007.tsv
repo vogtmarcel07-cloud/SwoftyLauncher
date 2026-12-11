@@ -1,0 +1,24 @@
+0x142733ea0	partial	Subscribes bus msg, resolves local entrant via Sess_Match_EntrantIdentity, copies stat at +0x50 and looks up a 0x230-stride table; 'Objective' class not provable from body.
+0x142734480	partial	Bus callback: finds vehicle entry by key, fires if (v48^v50) <= threshold at +0x70; 'Ranked entry' / Objective qualifier not provable.
+0x142734520	agree	Sets +0x70 = 0x3fff000000000000 sentinel then subscribes callback 142734480 to bus (errno-trace on alloc-less path).
+0x1427346d0	agree	Same as twin: sets +0x70 sentinel 0x3fff000000000000 and subscribes callback 142734480.
+0x142734880	agree	Subscribes handler 142734d80 and resolves local entrant (type-checks owner, matches identity in list), stores +0x68 and entrant id.
+0x142734d80	partial	Handler: gated on status 0xf-0x11, finds entry by key, fires only if no other entry has smaller time-like value; role right, 'CheckVehicleKey' understates the best-value comparison.
+0x142734ee0	agree	Subscribes handler 142734d80, then zeroes +0x60 and sets +0x68 sentinel 0x3fff0000 (entrant cleared).
+0x142735090	agree	Twin of init: subscribes 142734d80, clears +0x60, sets +0x68 sentinel.
+0x142735240	agree	Subscribes 142735750 and resolves entrant; stores two vtable results at +0x70/+0x68 and entrant field at +0x78 (the '2' variant).
+0x142735750	agree	Maps session type via table, gates on last-race/session index match, finds entrant by key, compares threshold and flag then fires.
+0x142735910	agree	Subscribes handler 142735750, zeroes 16 bytes at +0x68 and sets +0x78 sentinel 0x3fff0000.
+0x142735ac0	agree	Twin: subscribes 142735750, zeroes +0x68..+0x78 and sets sentinel.
+0x142736ce0	agree	Stores type-checked owner at +0x60 then inline-subscribes callback 142737030 on bus under critical section (hash map insert of handler vector).
+0x142737030	agree	Gets entrant list, sums per-entrant counts (flag 0x10) looked up by key, fires when sum >= threshold at +0x58.
+0x142737510	agree	Subscribes handler 142737a50, type-checks owner, resolves local entrant and stores it at +0x68 (the '3' variant).
+0x142737a50	agree	Finds entrant record by key in list at +0x368, fires if its value >= threshold at +0x60.
+0x142737e90	partial	Subscribes Sess_StaticDtor_SessionResultsFinalised_Post handler and resolves entrant into +0x68; 'SessResultsFinalisedPost' only from callee name, not provable from this body.
+0x142738860	agree	Subscribes handler 142738d60, resolves local entrant, stores +0x68 pointer and +0x70 id (the '4' variant).
+0x142738d60	agree	On last session, collects GetStatBreakdownForKey per stat entry, sorts, finds entrant rank and fires if rank <= threshold.
+0x14273d680	agree	Saves/releases goals child, then for both pending request vectors sets status 0x306 and calls CompleteRequest, releases shared ptrs and clears vectors.
+0x14273f130	agree	If no inner callable, copies inline state into small buffer (cap 0x40, vtable 145613548); else delegates virtual clone to inner.
+0x142743980	agree	Shared-ptr move assign: takes new ctrl/ptr from source, nulls source, atomically decrements old refcount and destroys/frees at zero (decompile oddly shaped).
+0x1427439d0	agree	Atomic decrement of refcount of shared ctrl block at +8, calls dispose and delete when counts reach zero.
+0x142743e00	partial	Calls FUN_1427434a0 and sets flag byte at +200; HomeScreenInfo/BusMessage subscribe meaning not provable from this 2-line body.

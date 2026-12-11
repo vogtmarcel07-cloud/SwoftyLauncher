@@ -1,0 +1,22 @@
+0x142a4d8b0	agree	Iterates 0x10-byte handle vector calling ListenerHandle_Unregister, frees vector and the block via allocator, clears +0x30.
+0x142a6e610	partial	Continuation loop over 0xa8-byte pending items (max 0x32) inserting into Elem1024Table with handle, then DisableConflictingScheme/RefreshSchemeDeviceFlags and completion callback; 'InputBindings' qualifier not provable, role plausible.
+0x142a6ea90	agree	Reads F1AM magic, BagCodec read, Game_Input_DeserialiseControlScheme, registers scheme in manager lists, splitscreen OnControlSchemeAdded, then continues to next step.
+0x142a723e0	agree	Takes critical section with 100ms timeout, writes JSON via stream vcall, calls FeInput_Write_ConnectedDevicesJson and ConnectionEvents_WriteJson.
+0x142a72510	agree	TryEnterCriticalSection then Sleep(1)/QPC loop until timeout in ms; returns success bool.
+0x142a80380	partial	Copy-constructs vector of 16-byte (ptr,ctrlblock) elements incrementing refcount at +8 (strong count) per element; role right but it is a shared-style ptr (+8 strong, +0xc weak), so 'WeakPtr' not proven.
+0x142a82a60	partial	Conditionally logs state name via table indexed by param_3, applies state through two callees, releases shared ptr param_2[1]; 'StateSet' qualifier unproven (decompile shows MetaModeSystem_SetState).
+0x142a895a0	agree	Releases refcounted header at +0x38, then for each 0x50 entry releases two refcounted ptrs per 0x38 sub-entry and frees vectors.
+0x142a8c5e0	agree	Compares id to two constants, clears slot 0/1 pointer in +0x108 struct (and current if matching), then calls ResourceFactory_QueueDestroyRequest.
+0x142a8c650	agree	Calls object vtable[1] destructor (flag 0) then frees via allocator at owner+0x100 vslot 0x38.
+0x142aa0ca0	partial	Fetches two bool props via reflection, subscribes to message bus, recomputes derived flag at +0x1a and broadcasts to child components via vslot 8; broadcast role clear but 'Visibility' meaning not provable from body.
+0x142aa13b0	partial	Reflection registration of two bool fields at +0x18/+0x19 with name strings and an update callback; 'Reflect' right, 'Visibility'/'Broadcast' qualifiers unproven.
+0x142aa1710	partial	Message handler stores msg value, recomputes derived flag at +0x1a from +0x18/+0x19 and pushes it to all child components; 'Visibility' qualifier unproven.
+0x142aa8a80	partial	Ctor copying two shared (ptr,ctrl) pairs into object fields with refcount incr/decr and vtable set; 'Listener' qualifier not provable (decompile shows ListenerOwner_Ctor).
+0x142aa93d0	agree	Gets shared/weak pair via vslot 0x28, atomically locks it, writes byte 3 at target+0x1c, releases refs.
+0x142aa9460	partial	Locks two weak refs (+0x28, +0x10), calls resolver FUN_1409eca80 and stores result pair at +0x70/+0x78 with refcount handling; store-shared-result role fits, 'WeakBinding' name only weakly supported.
+0x142aad5e0	agree	Locks weak at +0x38, iterates 16-byte entries locking each weak target, vcall 0x38 connect with stored handle at +0x18, sets connected flag +0x1c.
+0x142ab5b40	agree	If record type byte (+0x22) <5 skips by advancing cursor by +0x18 size, else forwards to all children via vslot 0x70.
+0x142ab5bf0	agree	Same skip-if-type<5 else loops children vslot 0x80 and stops at first nonzero result.
+0x142ac6ba0	agree	Clears _g_Game_OptionsStore, Game_Options_ClearRestrictionEntries over entries, frees containers, unregisters cutscene nodes, Game_SaveDataContainer_Dtor, resets vtable: dtor body clearing containers.
+0x142ac7370	partial	Resolves dependencies by key lookups (via vcall 0x28 and RobinHood map), stores pointers, then calls child vslot 0x40 for each; returns 0x16 on missing; role fits but 'OptionsSystem' class part not provable from body.
+0x142ac9170	partial	Detaches child node, calls child vslots 0x88 and 0x50, unsubscribes GameModeMessages, unregisters callbacks, sets flag +0x4b8; shutdown role fits, 'OptionsSystem' qualifier unproven.

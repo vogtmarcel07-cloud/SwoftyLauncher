@@ -1,0 +1,32 @@
+0x14258da60	agree	Robin-hood open-addressing map erase by int key (hash, control bytes, 0x18-byte slots), backward-shift, destroys value, then releases shared_ptr ctrl block in param_2.
+0x14259d7a0	agree	vector push_back(move) of 16-byte {ptr, refcount ctrl} elements; grows 1.5x via allocator, moves elems, releases old shared refs.
+0x14259ebe0	partial	Clears/reserves out vector of 16-byte shared handles, copies refs from a hash set at +0xf0, resolves state byte at +0x1a8 (5/2/3/6, QPC timing). Role fits; 'Task' class not provable from body.
+0x14259f3a0	partial	Copies vector at +0x190..0x198 of 16-byte shared handles into out vec; same state byte logic at +0x1a8. Vec190 supported; 'Task' class not provable. (header shows old name Resource_GatherRefs)
+0x14259f5e0	partial	Copies only elements whose pointee byte at +0x31a is nonzero from vector +0x128..0x130; same state logic. Flag 31a supported; 'Task' class not provable.
+0x14259f830	partial	Copies elements whose pointee byte at +0x329 equals param_4 from vector +0x128..0x130; state logic at +0x1a8. FilterByte329 supported; 'Task' class not provable.
+0x14259faa0	partial	When state==5 looks up key param_4 in robin-hood map (0x28 slots) and copies its vector of 16-byte shared handles to out vec. Role right; 'Task' class not provable.
+0x1425a2680	agree	vector push_back(copy) of 16-byte {ptr, ctrl}: increments ctrl refcount, grows 1.5x, moves old elems and releases.
+0x1425a6eb0	agree	Linear search vector of 16-byte shared elems for first qword == *param_2, shifts down, pops and releases; not-found path only records errno trace (TLS flags=2, stack capture). No return value.
+0x1425abc50	agree	Robin-hood map lookup keyed by byte (param_3); on hit copies 64-byte payload (+0x28..0x68) into out inline-string-like struct, on miss fills -1 default.
+0x1425bfcc0	partial	Returns constant 0x146072758 (type record address). Role fits; class name DynamicEnvironmentMaterialSystem cannot be proven from body, no REFS.
+0x1425bfcd0	partial	Deleting dtor: sets vtables, clears hash map releasing entries, DeleteCriticalSection, frees object if param_2. Role right; class name not provable from body.
+0x1425c0940	partial	Returns constant 0x1460726f8 (type record). Class ERSUseDataSystem not provable from body, no REFS.
+0x1425c0aa0	partial	Returns constant 0x14606f298 (type record). Class ERSUseDataGranularResource not provable from body, no REFS.
+0x1425c0b80	partial	Calls CritSecObject dtor, then frees this if param_2 (deleting dtor). Slot4 and class name not provable from body.
+0x1425c0c30	partial	this-0x10 adjusted, CritSecObject dtor, free if param_2: deleting dtor thunk with ThisMinus10 confirmed; class name not provable.
+0x1425c0d00	partial	Resets vtables, clears several vectors/embedded sub-objects, frees if param_2: full-teardown deleting dtor. Slot21 and class not provable.
+0x1425c0f10	partial	this-0x20 (param_1[-4]) vtable reset, vectors cleared, frees adjusted ptr if param_2. ThisMinus20 confirmed; Slot60 and class not provable.
+0x1425c3360	partial	Returns constant 0x1460722a8 (type record). Class F1WChallengeEventsComponent not provable, no REFS.
+0x1425c3370	partial	Deleting dtor: vtable set, frees vector, releases two shared ptrs and hash map entries, frees if param_2. Role right; class name not provable from body.
+0x1425c39e0	partial	Returns constant 0x1460798a0 (type record). Class InventoryItem not provable, no REFS.
+0x1425c46f0	partial	Returns constant 0x146073198 (type record). Class F1WEntrantsComponent not provable, no REFS.
+0x1425c4700	partial	Calls a callee (KB-named F1WEntrantsComponent_Ctor, used as dtor body) then frees if param_2: deleting dtor. Class only via callee name.
+0x1425c47b0	partial	this-0x70 adjusted, same dtor callee, frees if param_2; ThisMinus70 confirmed; Slot28/class not provable from body.
+0x1425c7190	agree	Allocates 0x28-byte object (vtable set, zeroed fields) via allocator at +8, appends raw pointer to owner vector at *(param_1+0x20)+0x38 with 1.5x growth, returns new object.
+0x1425cccb0	agree	Recursive MSVC-style rbtree subtree free (nil flag at +0x19, right child +0x10/left iterative): frees value's inner tree, frees value object (param_1[6]) and node via allocator.
+0x1425cce30	agree	Recursive free of rbtree nodes (nil flag +0x19) through allocator vtable +0xe0/+0x38 free; no value release.
+0x1425dcc60	agree	vector push_back realloc path for 200-byte (0xc8) elements, each containing two 64-byte inline string buffers (0x40 cap) copied; grows 1.5x.
+0x1425ec260	agree	Clears hash map: for each occupied bucket decrements refcount of value+0x10 shared ctrl (dispose/destroy), frees bucket array and node list, count=0.
+0x142630760	agree	Iterates occupied slots (0x18-byte) of robin-hood map; for each value vector of 0x38-byte elements calls Game_CutsceneNode_Unregister, frees vector storage and value.
+0x1426ab0d0	agree	Calls Ne_Crt_InvalidParameterAbort then int3 (swi 3); a pure abort thunk. Address suffix in name refers to another address but role matches.
+0x1426ab9a0	agree	Allocates node (freelist), copies 16-byte key, copies 64-byte inline string, moves two vectors from param_4, calls InsertOrFind_Key16; on duplicate destroys moved vectors and returns node to freelist.

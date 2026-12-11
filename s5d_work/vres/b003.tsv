@@ -1,0 +1,52 @@
+0x1426e3860	agree	Static atexit dtor: resets vtable ptrs, releases a shared_ptr-like refcounted block (twice, weak/strong), then destroys three SBO function objects via vtable+0x38.
+0x1426e39b0	agree	Allocates 0x18 block from global heap, sets vtable, copies two qwords from source; std::function copy-to-heap.
+0x1426e3b70	agree	Allocates heap block, sets vtable, copies fields and atomically increments refcount of shared block at source, stores it; copy/clone with shared ref.
+0x1426e3f80	agree	Allocates heap block, sets vtable, copies fields and atomically increments refcount of shared block at source, stores it; copy/clone with shared ref.
+0x1426e4d00	partial	Forwards state byte, int and a context (default static ctx if none) to vtable[1] of listener at +0x78; Handler vs Listener qualifier not provable from body.
+0x1426e5120	agree	Switch on state byte at +0x14 (2/4 -> resolve), allocates 0xb0 result store, unregisters OS operation handle, normalizes state to 3/5/6; fits resolve state/store result.
+0x1426e5730	agree	Allocates 0x18 block from global heap, sets vtable, copies two qwords from source; std::function copy-to-heap.
+0x1426e58e0	agree	Static atexit dtor: resets vtable ptrs and releases a shared refcounted block twice (strong then weak).
+0x1426e5970	agree	Static atexit dtor: resets vtables, releases shared block, destroys three SBO function objects via vtable+0x38.
+0x1426e5ac0	agree	Allocates heap block, sets vtable, copies fields and atomically increments refcount of shared block at source, stores it; copy/clone with shared ref.
+0x1426e5c70	agree	Atomic decrement of refcount of block at +0x30 with dispose/destroy, then optional free of self via global heap.
+0x1426e6840	partial	Same shape as 4d00: forwards state/int/default ctx to vtable[1] of object at +0x78; Handler qualifier unproven.
+0x1426e6c60	agree	Same state-resolution body as 5120: state byte at +0x14, 0xb0 result store alloc, OSOperationHandle unregister.
+0x1426e7270	agree	Allocates 0x18 block from global heap, sets vtable, copies two qwords from source; std::function copy-to-heap.
+0x1426e7360	agree	If flag set, asks global heap vtable+0xe0 then frees ptr via vtable+0x38; delete via global heap.
+0x1426e7420	agree	Static atexit dtor: resets vtable ptrs and releases a shared refcounted block twice (strong then weak).
+0x1426e74b0	agree	Static atexit dtor: resets vtables, releases shared block, destroys three SBO function objects via vtable+0x38.
+0x1426e7600	agree	Allocates heap block, sets vtable, copies fields and atomically increments refcount of shared block at source, stores it; copy/clone with shared ref.
+0x1426e77b0	agree	Atomic decrement of refcount of block at +0x30 with dispose/destroy, then optional free of self via global heap.
+0x1426e78b0	agree	Grows hash node pool: doubling count up to 0x2000, allocs n*0x18+8, threads free list with 24-byte (3 qword) stride.
+0x1426e8110	agree	Stores u8 and u32 args on stack, calls inner functor vtable+0x10, throws bad_function_call if empty; void invoke.
+0x1426e8210	agree	Allocates 0x48 block, sets vtable, if source inner functor at +0x40 exists calls its vtable[0] clone into the new block SBO; nested function copy.
+0x1426e82f0	agree	Copies byte arg, calls inner functor vtable+0x10 with result byte out, returns it; throws bad_function_call if empty; bool invoke.
+0x1426e8340	agree	Destroys inner functor at +0x40 (vtable+0x20, flag whether heap), nulls it, optionally frees self via global heap; reset and free.
+0x1426e8430	agree	Allocates 0x18 block from global heap, sets vtable, copies two qwords from source; std::function copy-to-heap.
+0x1426e8530	agree	Optional global-heap delete: checks heap vtable+0xe0 then free via vtable+0x38; returns ptr.
+0x1426e85f0	agree	Clears robin-hood map: for each occupied slot releases refcounted ptr at node+0x10, returns node to free list, memsets control bytes.
+0x1426e8b80	agree	Optional global-heap delete: checks heap vtable+0xe0 then free via vtable+0x38; returns ptr.
+0x1426e8ca0	agree	Optional global-heap delete: checks heap vtable+0xe0 then free via vtable+0x38; returns ptr.
+0x1426e8dc0	agree	Optional global-heap delete: checks heap vtable+0xe0 then free via vtable+0x38; returns ptr.
+0x1426e8ee0	agree	Optional global-heap delete: checks heap vtable+0xe0 then free via vtable+0x38; returns ptr.
+0x1426e9000	agree	Optional global-heap delete: checks heap vtable+0xe0 then free via vtable+0x38; returns ptr.
+0x1426e9120	agree	Optional global-heap delete: checks heap vtable+0xe0 then free via vtable+0x38; returns ptr.
+0x1426e9d40	partial	Calls Crt_InvalidParameterAbort then int3 (correct thunk role) but name suffix 1426ec0c0 does not match this address 1426e9d40.
+0x1426e9d50	agree	Robin-hood map rehash: allocs new table (n+extra)*9+8, reinserts keys (int deref * multiplier hash), shifts for displaced entries, frees/pools old table. Name suffix differs from address.
+0x1426ea3d0	agree	Takes node from pool, constructs 0xE8-byte (29 qword) node copying key and fields, calls InsertKeyPrepareEmptySpot, links node into slot; emplace.
+0x1426eb430	partial	Calls Crt_InvalidParameterAbort then int3 (thunk role correct) but name suffix 1426ed7b0 does not match this address 1426eb430.
+0x1426ebae0	agree	Stores u8 and u32 args on stack, calls inner functor vtable+0x10, throws bad_function_call if empty; void invoke.
+0x1426ebb90	agree	Allocates 0x48 block, sets vtable, if source inner functor at +0x40 exists calls its vtable[0] clone into the new block SBO; nested function copy.
+0x1426ebc70	agree	Copies byte arg, calls inner functor vtable+0x10 with result byte out, returns it; throws bad_function_call if empty; bool invoke.
+0x1426ebdb0	agree	Allocates 0x18 block from global heap, sets vtable, copies two qwords from source; std::function copy-to-heap.
+0x1426ec7c0	agree	Allocates 0x18 block from global heap, sets vtable, copies two qwords from source; std::function copy-to-heap.
+0x1426eca40	agree	Stores u8 and u32 args on stack, calls inner functor vtable+0x10, throws bad_function_call if empty; void invoke.
+0x1426ecaf0	agree	Allocates 0x48 block, sets vtable, if source inner functor at +0x40 exists calls its vtable[0] clone into the new block SBO; nested function copy.
+0x1426ecbd0	agree	Copies byte arg, calls inner functor vtable+0x10 with result byte out, returns it; throws bad_function_call if empty; bool invoke.
+0x1426ed2d0	agree	Shifts 0x18-byte elements up (byte, vector ptr, ptr), destroys displaced vector of 0x38-byte nodes via Game_CutsceneNode_Unregister, adjusts control bytes; cutscene node vec supported by callee.
+0x1426eebe0	partial	Forwards state/int/default ctx to vtable[1] of object at +0x78; Listener qualifier unproven (name differs from sibling Handler variants).
+0x1426efa80	agree	Allocates 0x18 block from global heap, sets vtable, copies two qwords from source; std::function copy-to-heap.
+0x1426efb70	agree	If flag set, global heap vtable+0xe0 check then free via vtable+0x38; delete object.
+0x1426efc30	agree	Generic static atexit dtor: resets vtables, conditionally destroys SBO function objects and releases several shared-ref blocks.
+0x1426efe10	agree	Allocates heap block, sets vtable, copies fields and atomically increments refcount of shared block at source, stores it; copy/clone with shared ref.
+0x1426f0900	agree	Releases refcounted block at +0x20 (strong/weak decrement with dispose/destroy), then optionally frees self via global heap.
