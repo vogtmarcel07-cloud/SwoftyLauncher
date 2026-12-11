@@ -11,3 +11,4 @@ S5F	claimed	-	-	2026-12-11T12:41:58Z	cloud: function rows + demote
 S5I	claimed	-	-	2026-12-11T12:42:00Z	cloud: function rows + demote
 S5J	claimed	-	-	2026-12-11T12:42:03Z	cloud: function rows + demote
 S5K	claimed	-	-	2026-12-11T12:44:21Z	cloud: shards already merged in 9bc5db87; apply_cli for the rest
+S5K	done	9bc5db87d1a59a1c02d32b76d41398d8dc866162	-	2026-12-11T12:55:06Z	no new commit: branch head 9bc5db87 already had every row (apply re-set 7 record rows unchanged); checks on it: kb_lint --structural 0 err/121 warn, binding.py check 0 err, pytest 96 ok 1 skip
