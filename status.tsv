@@ -22,3 +22,4 @@ S5P	claimed	-	-	2026-12-11T13:33:20Z	cloud: rows via apply_cli.py + demote
 P5A	claimed	-	-	2026-12-11T13:34:55Z	cloud: rows via apply_add.py + demote
 S5F	done	10b500ba11c4c257a389e52d9a9bd7c43c77570c	-	2026-12-11T13:37:59Z	996 rows to L2 (497 raise + 459 rename in functions.tsv, 40 record files), 0x143f667d0 got DISPUTE(V) note (already L1, old name); kb_lint --structural 0 err/121 warn; binding.py check 0 err; pytest db_unique+bindgen 96 ok 1 skip
 S5I	done	4cd8c2b221b45f07a1502af68e61190171100a70	-	2026-12-11T13:38:11Z	965 rows to L2 (776 raise + 189 rename); no demote; kb_lint --structural 0 err/121 warn; binding.py check 0 err; pytest db_unique+bindgen 96 ok 1 skip
+S5J	done	3b8c984957a2a5cdc745a3525a42c25c1f31366d	-	2026-12-11T13:38:20Z	969 rows to L2 (701 raise + 260 rename in functions.tsv, 8 record files); no demote; kb_lint --structural 0 err/121 warn; binding.py check 0 err; pytest db_unique+bindgen 96 ok 1 skip
