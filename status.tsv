@@ -4,3 +4,4 @@ S5m	done	01763c678d6caeba15ff7921a087640e43721b5b	-	2026-12-11T07:50:48Z	909 row
 S5D	claimed	-	-	2026-12-11T12:38:01Z	cloud: function rows + demote
 S5E	claimed	-	-	2026-12-11T12:38:07Z	cloud: function rows + demote
 S5H	claimed	-	-	2026-12-11T12:38:10Z	cloud: function rows + demote
+S5D	done	fe26ffce8cee4bdf890a5cdc475847423d312253	-	2026-12-11T12:41:31Z	branch already had 976/989 chunk rows L2; apply re-set 22 rows unchanged; 6 disagree rows: 4 table rows got DISPUTE(V) note (already L1, old names), 2 record rows same; kb_lint --structural 0 err/121 warn; binding.py check 0 err; pytest db_unique+bindgen 96 ok 1 skip
