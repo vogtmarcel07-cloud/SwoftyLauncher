@@ -3,3 +3,4 @@ S5m	claimed	-	-	2026-12-11T07:06:23Z	cloud session started: function rows + demo
 S5m	done	01763c678d6caeba15ff7921a087640e43721b5b	-	2026-12-11T07:50:48Z	909 rows to L2 (758 raise + 147 rename in functions.tsv, 4 record rows), 0x144fa5150 back to L1 with old name + DISPUTE(V); commit msg counts 221/43 are run 2 only, true totals here; kb_lint --structural 0 err/121 warn; binding.py check 0 err; pytest db_unique+bindgen 96 ok 1 skip (exe); native/include unchanged; no verify rows
 S5D	claimed	-	-	2026-12-11T12:38:01Z	cloud: function rows + demote
 S5E	claimed	-	-	2026-12-11T12:38:07Z	cloud: function rows + demote
+S5H	claimed	-	-	2026-12-11T12:38:10Z	cloud: function rows + demote
