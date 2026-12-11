@@ -1,0 +1,34 @@
+0x1452f4fa0	agree	SM2 verify: r,s in [1,n-1], t=r+s mod n nonzero, t*P + s*G, x1+e==r check
+0x1452f5270	agree	Writes DER SEQUENCE{precompiled 10-byte OID} only when NID==0x477 (sm3)
+0x1452f52f0	agree	Computes SM2 ciphertext DER length from field size, md size and plaintext len (ASN1 length helper)
+0x1452f53b0	agree	d2i of SM2 ciphertext ASN1 struct, returns length of the C2 octet string as plaintext size
+0x1452f5440	agree	SM2 encrypt: random k, kG (C1), kP, KDF X9.63, XOR, hash C3, ASN1 encode
+0x1452f6700	agree	CBC do_cipher: 1GB chunk loop, key sched at +0xc0, iv +0x94, enc flag from +0x3c bit1; BE/B qualifier only from callee name
+0x1452f67f0	agree	ECB do_cipher: loop per block size (+0x28) calling Block64_CryptBigEndian_B with enc flag; BE from callee name
+0x1452f6890	agree	OFB do_cipher: chunked, num at +0x70 saved/restored, calls Ofb64Encrypt_B
+0x1452f6980	agree	CFB64 do_cipher: chunked, num +0x70, calls Cfb64_8ByteBlockBE_B; name equals callee
+0x1452f6b40	agree	CBC do_cipher twin, calls CbcDecrypt64_BE_C; role and callee-derived name consistent
+0x1452f6c30	agree	OFB do_cipher calling Ofb64Xor_B with num at +0x70
+0x1452f6f00	agree	CBC do_cipher twin, calls CbcDecrypt64_BE_A
+0x1452f6ff0	agree	ECB do_cipher loop calling Block64_CryptBigEndian_A
+0x1452f7090	partial	OFB do_cipher calling Cipher_Ofb64Encrypt_A; role right, Block64Be qualifier not shown by body or callee name
+0x1452f7180	agree	CFB64 do_cipher calling Cfb64_8ByteBlockBE
+0x1452f72d0	agree	CBC do_cipher calling CbcEncrypt128_Generic, same chunk/ctx layout
+0x1452f73c0	agree	Generic ECB do_cipher loop over block size, enc flag from +0x3c
+0x1452f7460	agree	Generic OFB64 do_cipher chunk loop with num at +0x70
+0x1452f7550	agree	Generic CFB64 do_cipher chunk loop with num at +0x70
+0x1452f76b0	agree	CBC do_cipher calling CbcDecrypt64_LE
+0x1452f77a0	agree	ECB do_cipher loop calling Rc2_CryptBlock_LE (64-bit LE block)
+0x1452f7840	partial	OFB do_cipher calling Cipher_Ofb64Xor_A; role right but Le qualifier not provable from body/callee
+0x1452f7930	agree	CFB64 do_cipher calling Cfb64_8ByteBlockLE
+0x1452f7b40	agree	CBC do_cipher with three key schedules (+0xc0,+0x140,+0x1c0): 3DES EDE3 CBC; callee name DesXcbc looks off but arg shape is ede3_cbc
+0x1452f7c70	agree	Clears +0x140 stream cb and calls DES set_key_unchecked into ks at +0xc0
+0x1452f7d50	agree	DES ECB do_cipher loop per block with enc flag
+0x1452f7df0	agree	DES CBC do_cipher: uses stream cbc callback at +0x140 if set, else chunked ncbc-style call
+0x1452f7f00	agree	DES OFB64 do_cipher chunk loop, num at +0x70, calls Ofb64Xor_C
+0x1452f7ff0	agree	DES CFB64 do_cipher chunk loop, num at +0x70
+0x1452f80d0	agree	CFB1: per-bit loop, extracts bit into 0x80 byte, 1-byte CFB encrypt, writes bit back
+0x1452f8260	agree	CFB8 do_cipher: chunked call of DES CFB encrypt with 8-bit segment
+0x1452f8770	agree	TLS AAD set: requires len 13, extracts record length from bytes 11-12, minus 16 on decrypt, copies MD5 ctx, updates with AAD, returns 16
+0x1452f8840	agree	HMAC-MD5 key setup: hash key if >64, XOR 0x36 / 0x5c pads, init and update two MD5 contexts with the pads
+0x1452f89b0	agree	UTF-8 to UTF-16 (big endian, surrogate pairs) conversion with malloc, like OPENSSL_utf82uni

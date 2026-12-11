@@ -1,0 +1,33 @@
+0x145333fd0	agree	Wide printf integer arg formatter: fetches int arg by size modifier (1/2/4/8 bytes, sign-extend if signed flag), negates and sets minus flag, reserves wide buffer, flag 0x4c=1, emits wide digits, octal leading zero fixup with 2-byte '0'.
+0x1453341dc	agree	Wide printf integer arg formatter: fetches int arg by size modifier (1/2/4/8 bytes, sign-extend if signed flag), negates and sets minus flag, reserves wide buffer, flag 0x4c=1, emits wide digits, octal leading zero fixup with 2-byte '0'.
+0x145334c00	agree	Narrow printf integer arg formatter: fetches int arg by size modifier (1/2/4/8 bytes, sign-extend if signed flag), negates and sets minus flag, precision buffer reserve, flag 0x4c=0, emits char digits, octal leading '0' fixup.
+0x145334e04	agree	Narrow printf integer arg formatter: fetches int arg by size modifier (1/2/4/8 bytes, sign-extend if signed flag), negates and sets minus flag, precision buffer reserve, flag 0x4c=0, emits char digits, octal leading '0' fixup.
+0x145335008	agree	Narrow printf integer arg formatter: fetches int arg by size modifier (1/2/4/8 bytes, sign-extend if signed flag), negates and sets minus flag, precision buffer reserve, flag 0x4c=0, emits char digits, octal leading '0' fixup.
+0x14533520c	agree	Wide printf integer arg formatter: fetches int arg by size modifier (1/2/4/8 bytes, sign-extend if signed flag), negates and sets minus flag, reserves wide buffer, flag 0x4c=1, emits wide digits, octal leading zero fixup with 2-byte '0'.
+0x145335418	agree	Wide printf integer arg formatter: fetches int arg by size modifier (1/2/4/8 bytes, sign-extend if signed flag), negates and sets minus flag, reserves wide buffer, flag 0x4c=1, emits wide digits, octal leading zero fixup with 2-byte '0'.
+0x145335624	agree	Same integer-arg fetch as the wide variants: fetch by size modifier, sign handling, wide flag 1, calls UIntToWideDigits64/32, octal '0' fixup; name omits 'wide' but role matches.
+0x145335830	agree	Narrow printf integer arg formatter: fetches int arg by size modifier (1/2/4/8 bytes, sign-extend if signed flag), negates and sets minus flag, precision buffer reserve, flag 0x4c=0, emits char digits, octal leading '0' fixup.
+0x145335a34	agree	Narrow printf integer arg formatter: fetches int arg by size modifier (1/2/4/8 bytes, sign-extend if signed flag), negates and sets minus flag, precision buffer reserve, flag 0x4c=0, emits char digits, octal leading '0' fixup.
+0x145335c38	agree	Narrow printf integer arg formatter: fetches int arg by size modifier (1/2/4/8 bytes, sign-extend if signed flag), negates and sets minus flag, precision buffer reserve, flag 0x4c=0, emits char digits, octal leading '0' fixup.
+0x145335e7c	partial	Funclet: calls helper on *param_2, calls FUN_145330b94(param_3), calls helper on *param_4 (lock/unlock pattern around a call); vsprintf_s identity not provable from body.
+0x14533689c	agree	%c/%C arg fetch: narrow copy or wctomb into buffer, length 1, text pointer set.
+0x1453369ec	agree	Fetches %s arg, null placeholder, precision -1 -> INT_MAX, length via narrow or wide strnlen helper.
+0x145336a88	agree	Float formatting: default precision 6, g/G handling, conversion helper, locale decimal point, sign and inf/nan handling, sets text and length.
+0x145336cdc	agree	%n store: reads pointer arg and stores printed count by size modifier; invalid parameter on failure.
+0x1453372ac	agree	Wide type-char dispatch (d,i,u,o,x,X,p,c,s,Z,e,f,g,a,n) to formatters, then emits sign/0x prefix, padding and field text directly into wide output buffer.
+0x145337710	agree	Wide %c/%C char arg: mbtowc if narrow else copy wchar, length 1, text pointer.
+0x1453377d4	agree	%Z counted string arg: ushort length at +0, buffer ptr at +8; null gives placeholder length 6; wide halves length.
+0x145337964	agree	Wide-format float formatting: default precision, g/G, conversion helper, locale handling, sets text and length.
+0x145337bcc	agree	%n store by size modifier into pointer arg; invalid parameter on failure.
+0x1453383fc	agree	strtoul/strtol-style core: sign, base detect (0x/0 prefix), digit accumulate with overflow flag, ERANGE (0x22) clamps 0x7fffffff/0x80000000/0xffffffff, EINVAL on bad base, end pointer output.
+0x1453386b0	agree	Reserves printf work buffer: size*4, reuses existing if large enough or small default, else malloc and free old; sets ENOMEM (0xc) on huge size.
+0x145339400	agree	Writes 64-bit unsigned value as decimal/hex wide digits backwards from buffer end (0x30 base, letter adjust by case flag), sets text ptr and length.
+0x1453394c4	agree	Same as 64-bit variant but for 32-bit value: wide digit emission backwards with letter case flag, sets text ptr and length.
+0x1453398c8	agree	Wide printf integer arg formatter: fetches int arg by size modifier (1/2/4/8 bytes, sign-extend if signed flag), negates and sets minus flag, reserves wide buffer, flag 0x4c=1, emits wide digits, octal leading zero fixup with 2-byte '0'.
+0x145339ad4	agree	Wide printf integer arg formatter: fetches int arg by size modifier (1/2/4/8 bytes, sign-extend if signed flag), negates and sets minus flag, reserves wide buffer, flag 0x4c=1, emits wide digits, octal leading zero fixup with 2-byte '0'.
+0x145339eec	agree	Narrow printf integer arg formatter: fetches int arg by size modifier (1/2/4/8 bytes, sign-extend if signed flag), negates and sets minus flag, precision buffer reserve, flag 0x4c=0, emits char digits, octal leading '0' fixup.
+0x14533a0f0	agree	Narrow printf integer arg formatter: fetches int arg by size modifier (1/2/4/8 bytes, sign-extend if signed flag), negates and sets minus flag, precision buffer reserve, flag 0x4c=0, emits char digits, octal leading '0' fixup.
+0x14533a2f4	agree	Narrow printf integer arg formatter: fetches int arg by size modifier (1/2/4/8 bytes, sign-extend if signed flag), negates and sets minus flag, precision buffer reserve, flag 0x4c=0, emits char digits, octal leading '0' fixup.
+0x14533aab0	agree	Writes 64-bit unsigned value as narrow digits backwards from buffer end, letter case adjust, sets text ptr and length.
+0x14533ab60	agree	Writes 32-bit unsigned value as narrow digits backwards from buffer end, letter case adjust, sets text ptr and length.
+0x14533ac84	agree	memcpy_s: zero count ok; null dest -> EINVAL; null src or count>dest size -> memset dest and EINVAL/ERANGE; else memcpy.

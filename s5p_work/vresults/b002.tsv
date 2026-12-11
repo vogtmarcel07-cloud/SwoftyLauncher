@@ -1,0 +1,32 @@
+0x1452a3f90	partial	Generic MAC newctx (zalloc 0x20, strdup propq, EVP_MAC fetch by string &UNK_145474a84, MacCtx_New); same body as Siphash/Poly1305/Cmac twins, HMAC qualifier only via the string constant (not shown; same string used by HmacFetch).
+0x1452a3fb0	partial	Same generic MAC newctx body with string &UNK_145547c10 (not visible); Siphash qualifier not provable from body.
+0x1452a3fd0	partial	Same generic MAC newctx body with string &UNK_145547c18 (not visible); Poly1305 qualifier not provable from body.
+0x1452a3ff0	partial	Same generic MAC newctx body with string &UNK_14539e498 (not visible); Cmac qualifier not provable from body.
+0x1452a4010	agree	Takes key object (up-ref, free old legacy key at +0x10), derives cipher/digest names, loads params into MAC ctx +0x18 and inits with key bytes: MAC digest sign init.
+0x1452a4190	agree	Checks ctx +0x18 and calls evp_mac_final with out/len params: legacy MAC sig digest-sign final.
+0x1452a4200	agree	Frees propq +8, EVP_MAC ctx +0x18, legacy MAC key +0x10, then ctx.
+0x1452a4260	agree	Zalloc 0x20, copies, strdup propq, up-refs key, EVP_MAC_CTX_dup, cleanup on failure: dup.
+0x1452a4370	partial	Calls vtable slot +0x88 of object at ctx+0x18 (or returns 1 if null): generic forward of set-ctx-params to the MAC; slot meaning inferred, no strings or direct callee naming it.
+0x1452a4390	partial	Fetches EVP_MAC with string &UNK_145474a84, queries via FUN_1450b3bc0, frees; fetch/query/free shape right, HMAC qualifier only via string (not shown).
+0x1452a43f0	partial	Same fetch/query/free body with string &UNK_145547c10; Siphash qualifier not provable from body.
+0x1452a4450	partial	Same fetch/query/free body with string &UNK_145547c18; Poly1305 qualifier not provable from body.
+0x1452a44b0	partial	Same fetch/query/free body with string &UNK_14539e498; Cmac qualifier not provable from body.
+0x1452a4510	agree	Same generic body but MAC name is a parameter (param_3): zalloc 0x20, strdup propq, EVP_MAC fetch and MacCtx_New: generic mac newctx.
+0x1452a4800	agree	Computes DER signature size, then ossl_sm2_internal_sign into out buffer with size checks: SM2 sign with DER output.
+0x1452a48b0	agree	Decodes DER sig (EcdsaSig_New), re-encodes and memcmp (canonical check), converts digest to BN and calls ossl_sm2_sig_verify.
+0x1452a4900	agree	Sets EC key, SetCtxParams, SetMdName, allocates mdctx +0x168, builds SM3 AlgorithmIdentifier DER, inits digest: SM2 signature init.
+0x1452a4aa0	agree	Calls Sm2UpdateZDigest first (adds ZA once) then EVP_DigestUpdate on mdctx +0x168.
+0x1452a4b20	agree	Size query via DerEncode, else Sm2UpdateZDigest, digest final, ossl_sm2_internal_sign: SM2 digest sign final.
+0x1452a4c40	agree	Checks md size < 0x41, Sm2UpdateZDigest, digest final, siglen check, ossl_sm2_internal_verify: SM2 digest verify final.
+0x1452a4fb0	partial	Getter for algorithm-id octets (+0x150), size (+0x170), digest name (+0x160/0x1c); body identical in shape to ECDSA getter, SM2 qualifier only from ctx layout.
+0x1452a5470	agree	If flag bit set clears it, zallocs buffer, calls ossl_sm2_compute_z_digest with id/ec key and feeds result into digest update: SM2 ZA digest update.
+0x1452a5530	agree	Zalloc 0x40, sets libctx: RSA asym-cipher newctx.
+0x1452a55a0	agree	Checks RSA key with op 0x200 (encrypt), stores key, default pad 1, then parses OSSL params (digest, pad mode, oaep md, label, tls versions).
+0x1452a5680	agree	Size query via Rsa_Size; pad mode 4 builds OAEP via padding_add_PKCS1_OAEP_mgf1_ex then RSA pub-enc call, else direct pub-enc: rsa encrypt.
+0x1452a58e0	agree	Same init body as encrypt init but with op 0x400 (decrypt): check key, store key, parse params.
+0x1452a59c0	agree	Size query, priv-dec call, then OAEP padding_check_mgf1 or PKCS1 type-2 TLS check with constant-time result masking: rsa decrypt.
+0x1452a5dc0	agree	Frees RSA key +8, two mds +0x18/+0x20, label +0x28, then ctx.
+0x1452a5e20	agree	Zalloc 0x40, copies struct, up-refs RSA key and md fields with cleanup on failure: dup ctx.
+0x1452a5f10	agree	Getter: pad mode (int or string via table), oaep digest name, mgf1 digest name, label octets, tls client/negotiated versions.
+0x1452a6140	agree	Parses params: digest name/propq fetch into +0x18, pad mode (int or string table), mgf1 md, label octets, tls version ints: RSA asym-cipher set ctx params.
+0x1452a64d0	agree	Zalloc 0x28, sets libctx: SM2 asym-cipher newctx (SM2 qualifier by class sibling names only).

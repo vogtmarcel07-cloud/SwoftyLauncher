@@ -1,0 +1,26 @@
+0x1452cd730	agree	Carryless multiply of word pairs into temp BN, then BN_GF2m_mod_arr; if both args same calls sqr_arr
+0x1452cda10	agree	Squares by spreading each bit to double width (mask/shift ladder) then reduces with mod_arr
+0x1452ce0b0	agree	Square-and-multiply MSB first using mod_sqr_arr and mod_mul_arr; special cases exponent 0 -> 1 and 1 -> copy of reduced base (header shows old name ModExpSimple)
+0x1452ce2b0	agree	Solves z^2+z=a: odd degree half-trace loop of squarings/adds, even degree random-trial loop (max 0x32); errors on no solution
+0x1452ce670	agree	Scans BN bits MSB to LSB, stores set bit positions into int array up to max, terminates with -1: poly2arr
+0x1452ce990	agree	Binary extended Euclid inversion over GF(2m): poly2arr (max 6 terms), reduces a by mod_arr, word-shift loops swapping u/v, copies result (header shows old name BN_GF2m_mod)
+0x1452d16b0	agree	Vector<dword> free: begin/end/cap at +0/8/0x10, size mask ~3, big-alloc header check, release via registry, zeroes pointers
+0x1452d20e0	agree	Free of qword array sized count*8: big-block header check, then global heap object vcall is-registered (+0xe0) and release (+0x38)
+0x1452d2130	partial	Throws std exception with message at 0x145384518, but claimed name encodes address 145386518 which body does not reference; role right, address qualifier mismatches
+0x1452d2150	agree	Vector free with begin at +8, end +0x10, cap +0x18 (8-byte element mask), registry release, zeroes
+0x1452d3d70	agree	Vector<ptr8> realloc-insert: 1.5x growth, max 0x1fffffffffffffff elements, copy before/after insertion point, free old
+0x1452d63e0	agree	Builds zeroed message with header 0x208ff and sends via obj at +0x20 vtable[0]; logs if target null
+0x1452d6460	agree	Builds zeroed message with header 0x207ff and sends via obj at +0x20 vtable[0]; logs if target null
+0x1452d6930	agree	If param_2==4 sends message header 0x609f800 (value byte xor 0x100000000) to obj +0x20, then forwards (param_2,param_3,+0x10) to obj +0x28 vtable +0xc0; logs if +0x28 null
+0x1452de450	agree	Writes to next BIO, then digests written bytes with EVP_DigestUpdate; md bio write
+0x1452de540	agree	Reads from next BIO then DigestUpdate on bytes read (header shows DigestUpdateFromBio); md bio read
+0x1452de5f0	agree	Checks buffer size >= md size, DigestFinal into buffer, returns size: md gets (header shows DigestFinalSized)
+0x1452de960	partial	Generic BIO_callback_ctrl forward to next BIO (cmd 0xe only), byte-identical to the enc twin; 'Md' qualifier only from vtable neighbours
+0x1452deb60	agree	Cipher bio read: drains pending decrypted buffer, reads 0x1000 from next BIO, cipher update into caller buffer, final via PBE crypt-final at EOF
+0x1452dee20	agree	Switch on ctrl cmd: reset(1), eof(2), pending(10/0xd), flush(0xb, writes buffer then final), dup(0xc cipher ctx copy), 0x71 status, 0x81 get cipher ctx, 0x65 callback ctrl
+0x1452df170	agree	Zalloc 0x1150, creates EVP cipher ctx, sets init fields (buf ptrs at +0x150), attaches as BIO data and init flag
+0x1452df260	agree	Frees cipher ctx, clear-frees 0x1150 ctx, clears BIO data and init flag
+0x1452df2e0	partial	Generic BIO_callback_ctrl forward to next BIO (cmd 0xe only), identical to md twin; 'Enc' qualifier only from vtable neighbours
+0x1452df340	agree	NID 0x34 (signingTime), type 0x17 UTCTime; uses gmtime_adj(0) if time null, replaces existing attr of that nid or pushes new
+0x1452df3c0	agree	Octet string new + set data, adds PKCS7 attribute nid 0x33 (messageDigest) type 4 (octet string) (header shows Pkcs7AddAttribString)
+0x1452df450	agree	Hex dumps ASN1 string bytes using hex table, inserts line break after every 35 bytes (0x23), returns count/-1: i2a style print

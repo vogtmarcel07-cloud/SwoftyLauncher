@@ -1,0 +1,30 @@
+0x14529ffc0	agree	RSA sign: size query, digest length check, branches on padding mode (1 PKCS1 via RSA_sign, 5 X9.31, 6 PSS via padding_add_PKCS1_PSS_mgf1) then private encrypt; returns sig len.
+0x1452a0a40	agree	Thunk: sets operation 0x10 (sign) and calls RsaSig_DigestInit.
+0x1452a0aa0	partial	Generic EVP_DigestUpdate-style body (dispatch on md ctx flags) operating on ctx slot +0x28 (mdctx); update role right, RSA qualifier only from slot/ctx layout.
+0x1452a0b80	agree	Thunk: sets operation 0x20 (verify) and calls RsaSig_DigestInit.
+0x1452a0be0	agree	Sets flag, digest final on mdctx at +0x28, then calls rsa_verify with sig, siglen and digest.
+0x1452a0fd0	agree	Writes ctx values out via Param_Set* (algorithm-id octets from PssComputeSaltLen, padding mode int or name string, md name, mgf1 md name, salt length int/string): get_ctx_params despite decompile header saying SetCtxParams.
+0x1452a1a70	agree	Builds DER AlgorithmIdentifier via WPACKET: padding mode 1 writes digest alg id with NULL, mode 6 computes PSS salt len and writes RSA-PSS alg id params, then stores DER; decompile header name ComputeSaltLen is misleading, body builds algid DER.
+0x1452a26d0	agree	Rejects non-empty digest name, sets key, builds DER AlgorithmIdentifier for EdDSA key type 2 or 3 (ed25519/ed448) via WPACKET into ctx+0x118/0x110.
+0x1452a28e0	agree	Ed25519 one-shot sign: requires out buf >= 0x40, calls Ne_Ed25519_Sign with key blobs, sets siglen 0x40.
+0x1452a2a30	agree	Ed448 one-shot sign: out buf >= 0x72, calls Ed448 sign routine, sets siglen 0x72.
+0x1452a2b90	agree	Requires siglen == 0x40, then calls Ne_Ed25519_Verify with public key at +0x14: checked Ed25519 verify.
+0x1452a2c20	agree	Requires siglen == 0x72, then calls Ed448 verify with public key at +0x14.
+0x1452a2cc0	agree	Frees key at +8 via EcxKey_Free then frees ctx via HeapFree path.
+0x1452a2d00	agree	Zalloc 0x120, copies struct, up-refs key at +8 with cleanup on failure: dupctx.
+0x1452a2e40	agree	Locates algorithm-id param and sets octet string from ctx +0x110/+0x118 (DER algid): get param for algorithm id.
+0x1452a2ec0	agree	Zalloc 400, sets libctx, flag bit, strdup propq with error on failure: ECDSA newctx (ECDSA only via sibling ctx layout/size).
+0x1452a2fb0	agree	Body is ecdsa signverify init with operation 0x10 (sign): checks EC key, parses digest/propq, SetupMd, optional length param.
+0x1452a2fd0	agree	Same body with operation 0x20 (verify).
+0x1452a2ff0	agree	Computes DER signature size, then calls EcdsaSignEx dispatch with key and k/r BNs, returns sig len: ECDSA sign DER.
+0x1452a30c0	agree	Checks siglen vs md size at +0x160 then calls ECDSA_verify with key at +0x10.
+0x1452a3140	agree	Thunk: sets operation 0x10 and calls Ecdsa DigestSignInit.
+0x1452a3160	partial	Generic EVP_DigestUpdate-style body on ctx slot +0x178 (mdctx) with non-null guard; update role right, ECDSA qualifier only from ctx layout.
+0x1452a3190	agree	Digest final on mdctx +0x178, sets flag, DER-size via EcdsaSig_DerEncode, then EcdsaSignEx dispatch: digest sign final.
+0x1452a3300	agree	Digest final on mdctx +0x178, sets flag, siglen check, calls ECDSA_verify: digest verify final.
+0x1452a33e0	agree	Frees propq +8, mdctx +0x178, md +0x170, EC key +0x10, two BNs (+0x180/+0x188), then ctx.
+0x1452a3480	agree	Zalloc 400, copies struct, up-refs EC key and md, EVP_MD_CTX_copy_ex, strdup propq, refuses dup if BN fields set.
+0x1452a36b0	partial	Getter: sets algorithm-id octets, size (+0x160) and digest name params from ctx (decompile header name differs).
+0x1452a37b0	agree	Locates digest-name and size params, UTF8-dups strings, SetupMd, stores size at +0x160 under flag condition: set ctx params.
+0x1452a3a10	agree	EC key checks, replaces key at +0x10, stores op param_4 at +0x168, parses digest param, SetupMd, size param: signverify init.
+0x1452a3ec0	agree	Calls ecdsa_signverify_init, SetupMd, allocates mdctx at +0x178 and inits digest.

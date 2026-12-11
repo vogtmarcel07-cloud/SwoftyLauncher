@@ -1,0 +1,35 @@
+0x14534db70	agree	Locale-state wrapper around WcstolCore(base=param_3, signed flag 1); sets endptr to start first.
+0x14534e628	agree	32-bit wide strtol core: skips whitespace, sign, 0x/0 prefix, unicode digit ranges, overflow flags, returns 0x7fffffff/0x80000000 with errno 0x22.
+0x14534edc4	partial	Same parser as WcstolCore but 64-bit accumulate with 64-bit limits (0x7fff.../0x8000...); i64 role right, '_Ptr' qualifier unproven (param is struct of str ptr + endptr).
+0x14534f65c	agree	Converts unsigned int to wide digits in given radix (optional '-' sign), reverses in place, errno 0x22 on small buffer.
+0x14534f740	agree	Varargs thunk: builds va_list and calls StdioCommonVsprintf_S with size arg and options 0.
+0x14534ff60	agree	wcslen, alloc (len+1)*2, copy via checked copy, returns copy or 0.
+0x1453501a0	agree	Case-insensitive wide compare of up to n chars; locale tolower path or ASCII fallback; errno 0x16 on null, returns 0x7fffffff.
+0x1453501e8	agree	Same compare with locale parameter (LocaleUpdate_Ctor(param_4)); tolower per char, count-limited.
+0x145350388	agree	Thin wrapper calling Ne_Crt_GetDriveCwd with fixed args (0,p1,p2,1,0,0).
+0x1453503b0	agree	Valid for drive 1..26: builds 'X:' and GetDriveTypeW; else errno 0xf/0xd.
+0x145350434	agree	_wgetdcwd-like: drive 0 uses current dir, builds 'X:.' and GetFullPathNameW into caller buffer or newly allocated buffer.
+0x145350684	agree	Calls GetFullPathNameW, reallocates buffer to required size if too small and retries.
+0x14535075c	agree	Calls GetFullPathNameW into fixed buffer; errno 0x22 if result larger than capacity.
+0x145350890	agree	_write nolock: fd/ioinfo checks, append seek, console vs file, WriteFile or text-mode CRLF helpers by unicode mode, error mapping.
+0x145350cb8	agree	Console write: mbtowc / UTF-8 decode per char, convert to console codepage, WriteFile, adds CR before LF.
+0x145351130	agree	Copies bytes into stack buffer inserting CR before LF, WriteFile in chunks, accumulates written count.
+0x145351234	agree	Same CR-before-LF insertion on wide chars (count +2), WriteFile in chunks.
+0x145351350	agree	Wide chars with CR before LF, then convert via codepage 0xfde9 (UTF-8) helper and WriteFile loop.
+0x145351570	agree	Locale-state wrapper calling WcstolCore with base 10 and signed flag (wide atoi).
+0x1453523d0	agree	Double atan: argument range reduction with 3 table constants, rational polynomial, sign restore, NaN/large handling.
+0x1453525e8	agree	Two-argument arctan: NaN/zero/inf quadrant cases, pi constants, ratio division with table-based atan.
+0x1453532d0	agree	Binary search over array with element size and comparator(context,key,elem), errno 0x16 on bad args.
+0x145353570	agree	Double cosine: range reduction (pi/2, Payne-Hanek for huge), sin/cos polynomials, quadrant sign; FMA/non-FMA paths.
+0x145353ff0	agree	cosh-like: abs, tiny returns 1.0, <20 table-based exp, else exp reduce, overflow at 710.47 to error helper.
+0x145354360	agree	exp range reduction x*32/ln2 to index/exponent with 32-entry tables and polynomial, outputs exponent and two parts.
+0x145354bd0	agree	Float exp: x*64/ln2 (92.33), 64-entry 2^(k/64) table, cubic poly, overflow/underflow error helper (expf).
+0x145355034	agree	Returns (flags >> 3) & 1 of FILE at +0x14 (EOF bit), errno 0x16 on null.
+0x145355060	agree	Returns (flags >> 4) & 1 at +0x14 (error bit), errno 0x16 on null.
+0x14535547c	agree	getc: decrements count at +0x10, if negative fills buffer via read, sets EOF/ERR flags, returns next byte.
+0x1453554c8	agree	Null checks, calls ftell-like helper, stores position in out param, returns 0 or -1.
+0x14535551c	agree	Reads chars via getc under lock until n-1, newline or EOF, NUL terminates, returns buf or 0.
+0x145355b34	agree	Null/mode checks, strlen of string, then locked write helper (fwrite-like); errno 0x16 via InvalidParameter.
+0x145355d60	agree	Locks stream, calls write helper, unlocks (funclet for fputs lock).
+0x1453560dc	agree	Frexp: errno on null exp, handles inf/NaN and zero, otherwise helper splits mantissa/exponent, saves/restores MXCSR.
+0x1453561d4	agree	Null checks then calls FseekCommon with position *param_2 and origin 0 (fsetpos), locale/errno wrapper.

@@ -1,0 +1,34 @@
+0x14536e33c	agree	Scans argv for '*' '?' (0x3f2a) via strpbrk, expands via FindFiles or copies, then packs all into one block
+0x14536e580	agree	Copies string (with optional prefix) and appends pointer to growing pointer vector
+0x14536e704	agree	FindFirstFileExW/FindNextFileW over pattern, skips . and .., adds paths to vector, sorts new entries
+0x14536eba0	agree	Locale ctype lookup: table byte & mask or ctype16 table & mask, returns 0/1 (isctype_l core)
+0x14536ec14	partial	If flags&0x1f==0 store 0 else store (fp helper result & translated flags); masking visible, fp status role not provable from body
+0x14536f1b4	agree	memcpy_s semantic: null dest EINVAL, null src zero dest, size too small ERANGE (0x22)
+0x14536f23c	agree	Double to decimal digit string using bigint arithmetic, 10^n tables, quotient digit loop; also writes INF/NAN strings for exp 0x7ff
+0x145370b10	agree	Parses fopen mode chars r/w/a/+/b/t/c/n/S/R/D/T/N/x and ccs=UTF-8/UTF-16LE/UNICODE into flag words, EINVAL on bad
+0x145371138	agree	realloc: null->malloc, size 0->free, HeapReAlloc retry with new-handler, ENOMEM
+0x1453711b4	agree	_wfullpath: empty path -> getdcwd, else GetFullPathNameW into caller buffer or grown buffer
+0x145371268	agree	_waccess_s: validates mode bits, GetFileAttributesExW, readonly+write -> EACCES
+0x1453715a4	agree	Seeks to end/start, SetEndOfFile when shrinking, writes zero blocks of 0x1000 when extending, restores position
+0x145371738	agree	Joins argv strings with spaces into command line, then builds environment block
+0x145371a38	agree	Builds double-null env block from pointer array, appends SystemRoot if missing
+0x145371d30	agree	Converts narrow args (exe, cmdline, cwd) to wide using codepage then CreateProcessW
+0x145371fe8	agree	GetCurrentDirectoryW into 0x105 buffer, if larger allocates and retries; no output, probe-style
+0x1453720e8	agree	Validates y/m/d/h/m/s ranges, computes day of year with leap years, calls tzset and gets daylight/dstbias/timezone; mktime64 core
+0x14537231c	agree	Calls Utf8 mbrtoc32, replaces >0xFFFF by 0xFFFD and stores 16-bit char
+0x145372360	agree	Loops mbrtoc32 over UTF-8 string, writes UTF-16 with surrogate pairs, updates src pointer, EILSEQ on -1
+0x145372680	agree	Takes double bits, exponent, multiplies by 2/pi table (0x1455d0a20), returns quadrant &3 (Payne-Hanek)
+0x145372cdc	agree	Float with exp all ones: inf -> 0xffc00000 plus math error domain call, NaN -> quieted
+0x145372f30	agree	Kind 2 -> underflow code 4, kind 3 -> overflow code 3, calls float math error handler, returns value
+0x145373228	agree	Validates fd (not -2, in range, open flag) then calls locked flush worker (FlushFileBuffers inside); _commit shape
+0x1453732bc	agree	Locked part: if fd open FlushFileBuffers, on failure sets doserrno, EBADF, returns -1; unlocks
+0x1453735a8	agree	Checks stream flags/mode, resets read state, calls Fputwc_Nolock, sets error flag 0x10 and returns 0xFFFF on failure
+0x1453737e8	agree	Writes one wchar to stream: unbuffered via write of 2 bytes, buffered stores into buffer after flush
+0x1453738e4	partial	Calls raise-exception helper, sets errno for math error, updates MXCSR or dispatches by code; role right, B variant vs sibling not provable
+0x1453739d8	partial	Same math-error raise/dispatch skeleton with extra operand param; ldexp specifically not provable from body
+0x145373e7c	partial	Pure thunk calling RaiseExcEx with no visible args; WithArgs qualifier not provable
+0x145373ea4	agree	Scans table of error codes (16-byte entries), calls matching handler, updates MXCSR, sets errno
+0x1453745b4	agree	_strnicmp_l: null args EINVAL, size check, uses locale compare function or CompareString path
+0x1453748b0	agree	Float unscale: extracts exponent, handles inf/nan, normalises denormals, rewrites exponent bits to 0x3f00 and returns exp-0x7e
+0x145374ab0	agree	Maps kind codes to math error type (domain/sing/overflow/underflow) and calls handler, returns quieted value
+0x145374da8	agree	Float sin/cos kernel: classifies arg, large-arg reduction, polynomial with quadrant bits for sign/swap

@@ -1,0 +1,39 @@
+0x145356638	agree	Argument-less thunk that just calls the dupenv core (decompile shows StrdupWithSize); pure forwarder, consistent with thunk role.
+0x1453568a8	agree	Locks env (0xb), looks up env var by name (param_3), allocs strlen+1, copies into *param_1, stores length in *param_2, errno 0xc/0x16 (_dupenv_s).
+0x145356ac0	agree	ctype lookup (table or locale ptd) masked 0x103 (upper|lower|alpha) for c in -1..255, else locale ctype helper.
+0x145356c20	agree	Same ctype lookup with mask 2 (lowercase).
+0x145356cd0	agree	Same ctype lookup with mask 4 (digit).
+0x145356d80	agree	Same ctype lookup with mask 0x80 (hex digit).
+0x145356f90	agree	Same ctype lookup with mask 0x157 (printable classes).
+0x145357048	agree	ldexp: classifies x, frexp-like split, adds exponent with overflow/underflow range checks, math error helper on over/underflow.
+0x145357250	agree	Natural log: exponent extraction, table-based reduction, 0.693147 ln2 constants, handles 0 (-inf), negative (NaN), inf.
+0x145357780	agree	log10: same reduction as log with 0.30103 (log10 2) and 0.43429 (1/ln10) constants.
+0x145358208	agree	Float log core with base selector param_2 (0 ln, <0 log2 via 1.4427, >0 log10 via 0.4343), zero->-inf, negative->NaN.
+0x1453583d0	agree	Single-precision natural log with table reduction, ln2 float constants, special cases for 0/neg/inf.
+0x1453587c8	agree	Classifies double, converts via helper, checks -2^31..2^31-1 range, returns int else raises FP error and returns 0.
+0x145358bcc	agree	mbstowcs_s core: arg validation (errno 0x16), clamps count, calls convert helper, NUL terminates, 0x22 on overflow, returns converted count.
+0x145358e70	agree	pow(x,y): special cases for 0,1,inf,NaN,negative base/integer exponent, log2 via table then exp via 64-entry table, math error handler.
+0x14535bad0	agree	signal(): validates sig set (0x608044 mask), console ctrl handler for SIGINT/SIGBREAK, encoded handler table swap; per-thread table for FPE/SEGV/ILL; returns old handler.
+0x14535bf4c	agree	Returns -1 and sets errno 0x16 unless sig is 1,3,0xd,0x10,0x11.
+0x14535c408	partial	Calls classify/trunc helper (mode 1), second helper (mode 0), then adds +1.0 or -1.0 by sign if nonzero; round-away-from-zero role plausible but helper semantics not visible.
+0x14535ca00	agree	Double sin: small-arg shortcut, range reduction by pi/2 (Payne-Hanek for huge), sin/cos polynomials by quadrant, sign handling.
+0x14535de60	agree	Builds 256-bit set bitmap of reject chars (adds NUL), scans first string for first member, returns index (strcspn).
+0x14535f200	agree	Builds 256-bit set bitmap of accept chars, counts leading chars of first string in the set (strspn).
+0x14535f2d0	agree	Locale ctor, sets endptr=str, calls strtod core SetEndptr with 4-byte result slot (float), errno 0x22 on range error.
+0x14535f378	agree	Same as strtof variant but 8-byte result slot (double) via StrtodConvertCore.
+0x145360394	agree	tanh: tiny returns x, |x|>20 returns +-1, >1 via exp reduction 1-2/(e^2x+1), else rational polynomial, sign restore.
+0x145360754	agree	Float gamma: handles 0 (+-inf,errno), negative ints NaN, <=-38 underflow, >38 overflow, positive via rational core, negative via reflection pi/sin(pi x).
+0x14536099c	agree	Float pow core: DUnscale base/exponent, special cases, log via polynomial, y*log, Fexp with exponent scaling, errno raises.
+0x145361090	agree	Rational approximation (num/den cubic) for gamma with recurrence shift ranges (-0.5..2.5, >=31 branch); returns poly result and scale exponent.
+0x14536139c	agree	toupper under current locale: LocaleUpdate_Ctor, table lookup <0x100, else LCMapStringA with 0x200 uppercase flag for multibyte.
+0x1453622d4	agree	If global FLS index != -1 frees it via FlsFree wrapper, resets to -1, returns 1.
+0x145362314	agree	Preserves LastError, FlsGetValue(index); if NULL allocs 1 block, FlsSetValue, init +0x78=-2, returns ptd or 0.
+0x1453623fc	agree	Scans IP-to-state map (8-byte entries: ip offset,state) for last entry with ip<=target, returns state or -1; invalid-param abort on null.
+0x145362464	agree	If state field at table offset equals -2, calls IpToStateMap lookup with the IP; otherwise nothing.
+0x145363228	agree	Saves/restores EH context from frame (+0x20/+0x28/+0x78), calls catch funclet, runs unwind on rethrow codes (-0x1f928c9d), returns continuation address.
+0x1453634c8	agree	Copy ctor: sets vtable, zero fields, copies exception message from source +8, then sets derived vtable; std exception derived copy.
+0x145363504	agree	Sets base vtable, resets optional member at +8, deleting flag (&1) releases object of size 0x18.
+0x145363e58	agree	Catch-object build: resolves destination, FUN selects copy mode 1/2, calls copy-ctor or copy helpers on thrown object (+0x18 offset), handler type info.
+0x145363f18	agree	Same structure as variant A with different field layout (+4,+0xc offsets); builds catch parameter by calling copy helpers.
+0x145363fdc	agree	C++ EH frame handler: C++ exception codes (0xe06d7363 as -0x1f928c9d), magic 0x19930520/21/22 checks, FindHandler or unwind to state, invalid-param abort.
+0x145364214	agree	FH4-style handler: same exception-code checks but reads compressed byte-coded header (nibble tables UNK_1455c6630/40), flags bit 0x20/0x40, dispatches handler.

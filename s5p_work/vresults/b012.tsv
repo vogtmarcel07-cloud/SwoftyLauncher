@@ -1,0 +1,28 @@
+0x1452f28b0	agree	DRBG reseed: state checks, entropy from get_entropy, calls reseed cb at +0x20, sets state 1, time64, parent reseed count, err line 0x204..
+0x1452f2c10	agree	DRBG generate: state/instantiate check, strength/outlen/adin limits, reseed triggers (counter, time, parent), calls generate cb +0x28
+0x1452f2f00	agree	Allocs secure memory, calls drbg_generate to produce seed bytes, returns buffer/len; frees on failure
+0x1452f3050	agree	Secure-heap aware clear-free of buffer (cleanse, sh_free or crypto free); matches drbg clear_seed
+0x1452f3080	agree	If lock null: calls parent enable_locking cb (+0x38), then CRYPTO_THREAD_lock_new into *param_1, err on failure
+0x1452f3140	agree	Null-safe: AcquireSRWLockExclusive on lock, sets write flag; returns 1
+0x1452f3170	agree	If lock non-null calls thread Unlock
+0x1452f31a0	agree	Fills OSSL_PARAM list with state, strength, max_request, min/max entropy/len, nonce, reseed counter/time etc. from struct
+0x1452f3400	agree	Reads reseed_requests (+0xc4) and reseed_time_interval (+0xd0) from params into struct
+0x1452f34a0	agree	If state==error(2) calls uninstantiate cb, if state==uninit(0) calls drbg_instantiate; returns state==ready
+0x1452f3500	agree	If parent exists and parent lock cb (+0x40) set, calls it; error line 0x46 on failure
+0x1452f3570	agree	If parent and cb at +0x48 present, tail-calls parent unlock; body matches unlock_parent
+0x1452f35a0	agree	Builds param request, locks parent, calls parent get_ctx_params (+0x50), unlocks; returns strength result
+0x1452f3740	agree	Builds reseed_counter param, locks parent, get_ctx_params cb, unlocks; returns counter value
+0x1452f3870	agree	No parent: calls provider core get_entropy; with parent: checks strength, locks parent, calls parent get_seed (+0x60), unlocks
+0x1452f39b0	agree	No parent: core cleanup_entropy callback; with parent: lock parent, call parent clear_seed (+0x68), unlock; cleanup of entropy
+0x1452f3a40	agree	Wrapper: runs FFC validate-LN (variant by param_2) and increments counter at +0xc0 if result>0; name qualifier loosely supported
+0x1452f3ab0	agree	FFC params validate: copies params, validates LN via digest/LN checks, MR-rounds check on p and q, error lines
+0x1452f3af0	agree	DH_check_pub_key: pub in (1,p-1) flags 1/2, and pub^q mod p ==1 flag 4
+0x1452f3c20	agree	SM2 private key check: 1 <= priv < order-1 (order minus 1), errors otherwise
+0x1452f3d60	agree	RSA key check by operation flags with key-type (pss) check; err on unsupported op/keytype
+0x1452f3fc0	agree	Maps NID to precompiled digest OID, writes DER SEQUENCE{OID, NULL}
+0x1452f42f0	agree	DER SEQUENCE with precompiled 5-byte OID (EdDSA alg id); A/B suffix arbitrary
+0x1452f4360	agree	DER SEQUENCE with a different precompiled 5-byte OID (EdDSA alg id twin); A/B suffix arbitrary
+0x1452f44f0	agree	SM2 Z digest: ENTL, ID, a,b,Gx,Gy,Px,Py digested via EVP md ctx, final
+0x1452f4970	agree	SM2 internal sign: bin2bn digest, sm2_sig_gen, DER-encode signature
+0x1452f4aa0	agree	SM2 internal verify: decode sig, re-encode and compare, bin2bn digest, sm2_sig_verify
+0x1452f4c30	agree	SM2 sig gen: random k, kG, r=e+x1, s=(1+d)^-1(k-r d), creates ECDSA_SIG

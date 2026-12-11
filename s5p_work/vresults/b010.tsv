@@ -1,0 +1,37 @@
+0x1452eb240	agree	Loops 3 entries of a 16-byte-stride table {id, name}, strcasecmp against input, returns id or -1; caseless name->id lookup over a 3-entry table.
+0x1452eb2c0	agree	XORs two buffers into a third (overlap check, 64-byte unrolled, 8-byte and byte tails); XOR of buffers.
+0x1452eb6d0	agree	Picks AES key-schedule/block fn by mode (ecb/cbc/ctr/cfb) and CPU cap bit 0x200 (vpaes vs generic), stores fns in ctx, error 0x65 on failure; hw aes initkey (non-AESNI).
+0x1452eb920	agree	AES-NI: SetEncryptKey or MakeDecryptKey depending on mode/enc flag, sets block and stream fn pointers, error on failure.
+0x1452eba60	agree	ECB do_cipher: if inl >= blocksize calls ecb block fn with enc flag (bit1 of flags); returns 1.
+0x1452ebb90	agree	XTS init: key split in halves, sets enc or dec key schedule for key1 at +0xc0 and encrypt schedule for key2 at +0x1b8, sets xts fn pointers (non-AESNI path).
+0x1452ebd40	agree	XTS init with AES-NI: MakeDecryptKey/SetEncryptKey for first half and SetEncryptKey for second half, stores AES-NI xts fn pointers.
+0x1452ebe50	agree	Copies min(blocksize - buffered, inl) input bytes into the block buffer, advances in/inl/buflen, returns remaining full-block bytes (inl & ~(bs-1)); fillblock.
+0x1452ebed0	agree	If trailing bytes pending in *len, memcpy buffered bytes to out at offset, errors if out space short, advances; trailing data flush.
+0x1452ebf70	agree	Fills remaining block bytes (blocksize - buffered) with pad value (blocksize-buflen) via inlined memset with SIMD paths; padblock.
+0x1452ebfb0	agree	Checks buffered len == blocksize, last byte pad length in 1..bs, verifies all pad bytes equal, reduces length; unpadblock.
+0x1452ec090	agree	Switch on TLS version: SSL3.0 -> Ssl3CbcRemovePadding_CT, TLS1.0-1.2/DTLS -> const-time remove padding (explicit IV adjust for 1.1+); by version.
+0x1452ec180	agree	Frees old OCB ctx, sets AES enc/dec key schedules (vpaes or generic by cap bit), calls CRYPTO_ocb128_init, sets key-set flag; non-AESNI OCB init key.
+0x1452ec2c0	agree	Same as OCB init but uses AES-NI SetEncryptKey/MakeDecryptKey and AESNI block fns, then ocb128_init.
+0x1452ec3b0	agree	Thunk to gcm_init with enc flag 1.
+0x1452ec3f0	agree	Thunk to gcm_init with enc flag 0.
+0x1452ec430	agree	Writes ivlen, keylen, taglen (default 16), updated iv, iv, tls aad pad size, buf into OSSL_PARAMs; handles iv generation param via gcm_iv_generate; gcm get_ctx_params.
+0x1452ec880	agree	Reads aead tag, keylen, tls aad (13 bytes, pad adjust by 16 when enc), iv fixed, iv generation, tls iv params; gcm set_ctx_params.
+0x1452ecce0	agree	Checks running, outsize >= inl, calls cipher_internal, sets outl = inl; gcm one-shot cipher.
+0x1452ecda0	agree	If inl==0 sets outl 0, else checks outsize and calls internal gcm cipher, error codes on failure; stream update.
+0x1452ece50	agree	Calls internal gcm cipher with NULL input and length 0 (finalize/tag), sets outl=0; stream final.
+0x1452eced0	agree	Sets ctx flags, ivlen=keybits>>3, mode, tag/tls aad len = -1, iv len 12, stores provctx and hw table; gcm initctx.
+0x1452ecf30	agree	Body begins with TLS aad branch (len>=24, explicit iv, tag) then general path: random iv generation, setiv, aad (in==NULL), update, final with tag; matches gcm_cipher_internal incl. inlined tls path.
+0x1452ed1f0	agree	Sets enc flag, optional iv copy (len 1..128), key init via hw table when key given (keylen check), then set_ctx_params.
+0x1452ed310	agree	If iv-set flags 0x14, calls hw setiv, copies tail of iv to out, increments counter big-endian, state=2; iv generate.
+0x1452ed3e0	agree	Checks state flags, copies fixed iv bytes into the start of iv buffer, calls hw setiv, state=2; tls iv set fixed.
+0x1452ed500	agree	AES-GCM encrypt/decrypt update via gcm128 ctr32 with AES-NI fast path for large blocks; chooses enc/dec by flag.
+0x1452ed7c0	agree	Thunk to ccm_init with enc flag 1.
+0x1452ed800	agree	Thunk to ccm_init with enc flag 0.
+0x1452ed840	agree	Writes ivlen (15-L), taglen, tls aad pad/tag buffer, keylen, iv params; tag buffer via hw get_tag; ccm get_ctx_params.
+0x1452edc20	agree	Reads tag (even, 4..16), ivlen (L), tls aad 13 bytes with pad adjust, tag buffer params; ccm set_ctx_params.
+0x1452ee020	agree	Checks outsize, calls ccm_cipher_internal, error 0x66 on failure, returns 1; stream update.
+0x1452ee150	agree	Checks running and outsize >= inl, calls ccm_cipher_internal, sets outl=inl; one-shot ccm cipher.
+0x1452ee240	agree	TLS aad branch (len>=8, enc/dec with tag) and general path (set iv, aad via hw, encrypt/decrypt with tag compare); ccm_cipher_internal.
+0x1452ee490	agree	Sets enc flag, copies iv if given (len 15-L), key init via hw table when key given, then ccm set_ctx_params; ccm_init.
+0x1452ee690	agree	Sets AES-NI encrypt key at +0xa8, calls ccm128 init with L/M and block fn, selects enc/dec ccm stream fn, sets key-set flag; AES-NI CCM init key.
+0x1452ee7c0	agree	Calls Aria_SetKeyRounds, ccm128 init with AriaCryptBlock, sets key-set flag and clears stream fns; ARIA CCM init key.

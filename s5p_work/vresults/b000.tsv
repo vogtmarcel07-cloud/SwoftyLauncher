@@ -1,0 +1,37 @@
+0x14529d880	agree	Checks key type match (param_2+0x58 == *param_1), up-refs, frees old param_1[2] via EcxKey_Free, stores peer key; err on mismatch.
+0x14529d920	agree	Derive: key lengths 0x20/0x38 (X25519/X448), size query when out NULL, calls X25519/X448 shared-secret helpers, returns len.
+0x14529da90	agree	Frees two key objects at +8 and +0x10 via EcxKey_Free then frees ctx (HeapFree via Crypto_Free); exchange ctx free.
+0x14529dad0	agree	Zalloc 0x18, copies 0x18 struct, up-refs key fields at +8 and +0x10 with cleanup on failure: dupctx.
+0x14529dc30	agree	Zalloc 0x18, stores libctx param, error on alloc failure: newctx.
+0x14529dcb0	agree	Zalloc 0x40 ctx, sets libctx, field +0x18 = -1 (cofactor mode unset): ECDH exchange newctx.
+0x14529df40	agree	Derive with mode 1 branch: ECDH derive into secure buffer then Ne_Ossl_Ecdh_KdfX963 over it; mode 0 does plain ECDH_compute_key.
+0x14529e1b0	agree	Zalloc 0x40, copies struct, up-refs two EC keys, md and memdups ukm buffer; cleanup on failure: dup.
+0x14529e310	agree	Locates OSSL params (cofactor mode int, kdf-type utf8 compared to string, digest name/propq fetch EVP_MD, outlen, ukm octet) and stores into ctx.
+0x14529e5a0	agree	Sets params out: cofactor mode, kdf type string, digest name, outlen, ukm octets from ctx fields.
+0x14529e710	agree	EC group degree size query, ECDH_compute_key with cofactor flag handling; out size to param_3.
+0x14529e8c0	partial	Generic KDF newctx (zalloc 0x18, EVP_KDF fetch by string &UNK_145475ed0, EVP_KDF_CTX_new); body identical to HKDF/Scrypt twins, only the string constant (not visible) selects Tls1Prf.
+0x14529e8e0	partial	Same generic KDF newctx body; only string constant &UNK_1454760d8 (not shown) distinguishes Hkdf; role correct, qualifier unprovable from body.
+0x14529e900	partial	Same generic KDF newctx body; only string constant &UNK_145589c50 (not shown) distinguishes Scrypt; role correct, qualifier unprovable.
+0x14529e920	partial	Checks args, up-refs object param_2, stores at ctx+0x10, calls vtable slot +0x80 of ctx+8 object; init-set-keydata shape plausible but KDF-specific part not visible (decompile header shows generic SetRefField).
+0x14529e9a0	agree	Gets KDF size, size query when out NULL, size check error, calls EvpKdfDerive into out buffer: kdf derive.
+0x14529ea60	agree	Frees object at +8 with dtor, KdfLegacyKeydata_Free at +0x10, then frees ctx: KDF exchange free.
+0x14529eaa0	agree	Zalloc 0x18, copies fields, EVP_KDF_CTX_dup of +8 and up-refs +0x10 with cleanup: KDF exch dup.
+0x14529eb70	partial	Fetches EVP_KDF with string &UNK_145475ed0, calls FUN_1450b5560 on it then frees; fetch/query/free shape right, Tls1Prf qualifier only by string not visible.
+0x14529ebd0	partial	Same fetch/query/free body with string &UNK_1454760d8; Hkdf qualifier not provable from body.
+0x14529ec30	partial	Same fetch/query/free body with string &UNK_145589c50; Scrypt qualifier not provable from body.
+0x14529ec90	agree	Zalloc 0x18, EVP_KDF_fetch with caller-given name param_1, EVP_KDF_CTX_new; generic KDF exchange newctx.
+0x14529ed50	agree	Zalloc 0x178, sets libctx and flag, strdup propq param_2 with error on fail: DSA sig newctx.
+0x14529ee40	agree	Body is dsa signverify init with operation constant 0x10 (sign): checks DSA key, stores key, parses digest param, SetupMd.
+0x14529ee60	agree	Same signverify init body with operation constant 0x20 (verify).
+0x14529eff0	agree	Thunk calling OpensslDsa_DigestSignInit with operation 0x10 (sign).
+0x14529f010	partial	Generic EVP_DigestUpdate-like body on ctx slot +0x168 (mdctx), with dispatch on flags 0x10/0x80/0x20/0x100/0x40; digest update role right, DSA qualifier only from ctx layout.
+0x14529f040	agree	Digest final on ctx+0x168, sets flag, size check vs md size, then Dsa_DoSign into out: DSA digest sign final.
+0x14529f1a0	agree	Thunk calling OpensslDsa_DigestSignInit with operation 0x20 (verify).
+0x14529f1c0	partial	Digest final on ctx+0x168 then calls a callee named ECDSA_Verify (arg key=ctx+0x10) with sig; DSA ctx layout (0x168 mdctx) but callee name says ECDSA, so Dsa qualifier unsure.
+0x14529f2d0	agree	Frees propq at +8, mdctx at +0x168, md at +0x160, DSA key at +0x10, then ctx: DSA sig free ctx.
+0x14529f350	agree	Zalloc 0x178, copies struct, up-refs DSA key and md, copies mdctx via EVP_MD_CTX_copy_ex, strdup propq: dup.
+0x14529f580	agree	Locates two params, sets octet string from ctx+0x150/0x158 and utf8 string from ctx+0x1c: algorithm id and digest name params getter.
+0x14529f630	agree	Locates digest-name param, copies utf8 strings into stack buffers, calls DsaSig_SetupMd: set ctx params.
+0x14529faf0	agree	Checks key, up-refs/frees DSA key, stores operation param_4 at +0x170, parses digest param, SetupMd: signverify init.
+0x14529fcd0	agree	Calls dsa_signverify_init, SetupMd, allocates EVP_MD_CTX at +0x168 and inits digest: digest sign init.
+0x14529fda0	agree	Zalloc 0xc0, strdup propq, sets libctx and flag, +0xb0 = -2 (pad/saltlen default): RSA newctx.

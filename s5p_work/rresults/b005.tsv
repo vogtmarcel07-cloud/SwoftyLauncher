@@ -1,0 +1,52 @@
+0x1452a9ab0	RAISE	Ne_Openssl_CipherCtx_NewOfb_Sz198	0x1593ae3a4,0x145e1038c	Init check, zalloc 0x198 (same file tag as the 0x198 ctx free/dup), CipherGeneric_InitKey(0x80,8,0x40) with mode 4 (OFB). Matches name.
+0x1452a9b50	RENAME	Ne_Openssl_CipherGeneric_GetParams_Cfb_K128_B8_Iv64_F0	0x1593ae3c8	Thunk to cipher_generic_get_params with mode 3, flags 0, key 0x80; the visible stack args are 0x40 (iv) and 8 (block), so iv is 64 bits not 128 (twin of the OFB thunk with mode 4).
+0x1452a9b90	RAISE	Ne_Openssl_CipherCtx_NewCfb_Sz198	0x1593ae3d4,0x145e103c0	Zalloc 0x198 (line 0x3b) then InitKey(0x80,8,0x40), mode 3 (CFB).
+0x1452a9c30	RAISE	Ne_Openssl_Cast5CtxFree	0x1593ae3f8	CipherCtx_FreeKey then clear-free of 0x148 bytes with file tag 0x14558cfd0 line 0x21 (cipher_cast5.c).
+0x1452a9c70	RAISE	Ne_Openssl_cast5_dupctx	0x1593ae404	Init check, malloc 0x148 (line 0x2c), copies 0x148 bytes, error with function string on alloc failure.
+0x1452a9d80	RAISE	Ne_Openssl_CipherGeneric_GetParams_Ecb_K128_B64_Iv0_F100_B	0x1593ae410	Thunk to get_params: mode 1, flags 0x100, key 0x80, stack args iv 0 and block 0x40. Matches name.
+0x1452a9dc0	RAISE	Ne_Openssl_CipherCtx_NewEcb_Sz148	0x1593ae41c,0x145e10404	Zalloc 0x148 (cast5 tag line 0x37), InitKey(0x80,0x40,0), mode 1.
+0x1452a9e50	RAISE	Ne_Openssl_CipherGeneric_GetParams_Cbc_K128_B64_Iv64_F100_B	0x1593ae440	Thunk: mode 2, flags 0x100, key 0x80, stack args iv 0x40 and block 0x40. Matches.
+0x1452a9e90	RAISE	Ne_Openssl_CipherCtx_NewCbc_Sz148	0x1593ae44c,0x145e10438	Zalloc 0x148 (line 0x39), InitKey(0x80,0x40,..), mode 2.
+0x1452a9f20	RAISE	Ne_Openssl_CipherGeneric_GetParams_Ofb_K128_B8_Iv64_F100_B	0x1593ae470	Thunk: mode 4, flags 0x100, key 0x80, iv 0x40, block 8. Matches.
+0x1452a9f60	RAISE	Ne_Openssl_CipherCtx_NewOfb_Sz148	0x1593ae47c,0x145e1046c	Zalloc 0x148 (line 0x3b), InitKey(0x80,8,0x40), mode 4.
+0x1452aa000	RAISE	Ne_Openssl_CipherGeneric_GetParams_Cfb_K128_B8_Iv64_F100_B	0x1593ae4a0	Thunk: mode 3, flags 0x100, key 0x80, iv 0x40, block 8. Matches.
+0x1452aa040	RAISE	Ne_Openssl_CipherCtx_NewCfb_Sz148	0x1593ae4ac,0x145e104a0	Zalloc 0x148 (line 0x3d), InitKey(0x80,8,0x40), mode 3.
+0x1452aa0e0	RAISE	Ne_Openssl_SeedCtxFree	0x1593ae4d0	CipherCtx_FreeKey then clear-free of 0x140 bytes with file tag 0x14558d3e0 line 0x1e (cipher_seed.c).
+0x1452aa120	RAISE	Ne_Openssl_seed_dupctx	0x1593ae4dc	Init check, malloc 0x140 (line 0x29), copies 0x140 bytes, error with function string on failure.
+0x1452aa210	RAISE	Ne_Openssl_CipherGeneric_GetParams_Ecb_K128_B128_Iv0_F0_A	0x1593ae4e8	Thunk: mode 1, flags 0, key 0x80, stack args iv 0 and block 0x80. Matches.
+0x1452aa250	RAISE	Ne_Openssl_CipherCtx_NewEcb_Sz140	0x1593ae4f4,0x145e104e4	Zalloc 0x140 (seed tag line 0x34), InitKey(0x80,0x80,0), mode 1.
+0x1452aa550	RAISE	Ne_Openssl_Rc2_EncryptInit	0x1593ae5a8	Calls CipherGenericEncryptInit then (inlined, spliced) the rc2 set-params body: var-keylen params, rc2 keybits at +0x1c0, rc2 iv via ASN1 d2i and CipherCommon_InitIv; encrypt-side wrapper. Spliced listing but structure clear.
+0x1452aa5a0	RAISE	Ne_Openssl_Rc2_DecryptInit	0x1593ae5b4	Same as the encrypt wrapper but calls CipherGenericDecryptInit first, then the same rc2 set-params logic.
+0x1452aa5f0	RAISE	Ne_Openssl_Rc2CtxFree	0x1593ae5c0	CipherCtx_FreeKey then clear-free of 0x1c8 bytes with file tag 0x14558dc20 line 0x29 (cipher_rc2.c).
+0x1452aa630	RAISE	Ne_Openssl_rc2_dupctx	0x1593ae5cc	Init check, malloc 0x1c8 (line 0x34), copies 0x1c8 bytes, error with function string on failure.
+0x1452aa760	RAISE	Ne_Openssl_Rc2_SetCtxParams	0x1593ae5d8,0x1452aa550,0x1452aa5a0	Body: var_keylen_set_ctx_params, locates keybits param into +0x1c0, locates rc2 iv param (octet string), d2i ASN1 type, int_octetstring decode, magic 0x3a/0x78/0xa0 maps to keybits 128/64/40, sets +0x18. Called by the rc2 init wrappers.
+0x1452aa980	RENAME	Ne_Openssl_Rc2_GetCtxParams	0x1593ae5e4,0x145e105e8	Body: cipher_generic_get_ctx_params, writes keybits (+0x1c0) param, builds an ASN1 type with magic (0x28->0xa0, 0x40->0x78, 0x80->0x3a) plus iv, i2d to the octet-string param; this is the rc2 get-ctx-params function with the keybits-to-magic step inlined, not only the helper.
+0x1452aac40	RAISE	Ne_Openssl_Rc2Key128Mode1NewCtx	0x1593ae620	Init check, zalloc 0x1c8 (rc2 tag line 0x110), InitKey(0x80,0x40,0) mode 1, sets keybits +0x1c0 = 0x80.
+0x1452aad20	RAISE	Ne_Openssl_Rc2Key128Mode2NewCtx	0x1593ae638	Zalloc 0x1c8 (line 0x112), InitKey(0x80,0x40,..) mode 2, +0x1c0 = 0x80.
+0x1452aae00	RAISE	Ne_Openssl_Rc2Key40NewCtx	0x1593ae650	Zalloc 0x1c8 (line 0x114), InitKey(0x28,0x40) mode 2, +0x1c0 = 0x28.
+0x1452aaee0	RAISE	Ne_Openssl_Rc2Key64NewCtx	0x1593ae668	Zalloc 0x1c8 (line 0x116), InitKey(0x40,0x40,0x40) mode 2, +0x1c0 = 0x40.
+0x1452aafc0	RAISE	Ne_Openssl_Rc2Key128Mode4NewCtx	0x1593ae680	Zalloc 0x1c8 (line 0x119), InitKey(0x80,8,0x40) mode 4, +0x1c0 = 0x80.
+0x1452ab0a0	RAISE	Ne_Openssl_Rc2Key128Mode3NewCtx	0x1593ae698	Zalloc 0x1c8 (line 0x11b), InitKey(0x80,8,0x40) mode 3, +0x1c0 = 0x80.
+0x1452ab140	RAISE	Ne_Openssl_CipherGeneric_NewCtx_Cbc_K192_Iv64	0x1593ae6a4	Stack probe then tail call Ne_Openssl_CipherGeneric_NewCtx(ctx, mode 2, 0xc0, 0x40) with a cipher fn pointer from a getter; matches CBC, 192-bit key, 64-bit iv.
+0x1452ab190	RAISE	Ne_Openssl_Des3Cbc_GetParams	0x1593ae6b0	cipher_generic_get_params(mode 2, flags 0x10, key 0xc0) with stack args iv 0x40 block 0x40: 192-bit key, 64-bit block CBC (triple-DES shaped); flags 0x10 same as the DES getters.
+0x1452ab1d0	RAISE	Ne_Openssl_DesCtxFree	0x1593ae6bc	CipherCtx_FreeKey then clear-free of 0x148 bytes with file tag 0x14558e490 line 0x46 (cipher_des.c).
+0x1452ab210	RAISE	Ne_Openssl_DesCipher_InitEncrypt	0x1593ae6c8	Init check, sets flag bit 1 at +0x3c, zeroes +0x70/+0x30, copies iv or InitIv, checks keylen vs +0x18 (error line 0x60 des_init), calls cipher vtable slot 0 with key, then generic set_ctx_params.
+0x1452ab310	RAISE	Ne_Openssl_DesCipher_InitDecrypt	0x1593ae6d4	Twin of the encrypt init but clears flag bit 1 (& 0xfffffffd); same iv/key/set_ctx_params flow with des_init error line 0x60.
+0x1452ab410	RAISE	Ne_Openssl_des_get_ctx_params	0x1593ae6e0	Calls generic get_ctx_params then locates a param and fills it with RandPrivBytes of keylen (+0x18); error with des_get_ctx_params string line 0x91 on failure.
+0x1452ab4d0	RAISE	Ne_Openssl_des_dupctx	0x1593ae6ec,0x145e10740	Init check, malloc 0x148 (line 0x37), error with function string on failure, calls the cipher vtable dup slot (+0x10) (new, old).
+0x1452ab580	RAISE	Ne_Openssl_DesEcb_NewCtx	0x1593ae710	Calls CipherGeneric_NewCtxInitKey(ctx,0x40,0x40,0) with mode 1 and a cipher fn pointer from getter 0x1452f8370: DES ECB shape.
+0x1452ab5d0	RAISE	Ne_Openssl_DesEcb_GetParams	0x1593ae71c	get_params mode 1, flags 0x10, key 0x40, iv 0, block 0x40.
+0x1452ab610	RAISE	Ne_Openssl_DesCbc_NewCtx	0x1593ae728	NewCtxInitKey(ctx,0x40,0x40,0x40) mode 2 with getter 0x1452f8360.
+0x1452ab660	RAISE	Ne_Openssl_DesCbc_GetParams	0x1593ae734	get_params mode 2, flags 0x10, key 0x40, iv 0x40, block 0x40.
+0x1452ab6a0	RAISE	Ne_Openssl_DesOfb_NewCtx	0x1593ae740	NewCtxInitKey(ctx,0x40,8,0x40) mode 4 with getter 0x1452f8380.
+0x1452ab6f0	RAISE	Ne_Openssl_DesOfb_GetParams	0x1593ae74c	get_params mode 4, flags 0x10, key 0x40, iv 0x40, block 8.
+0x1452ab730	RAISE	Ne_Openssl_DesCfb_NewCtx_A	0x1593ae758	NewCtxInitKey(ctx,0x40,8,0x40) mode 3 with cipher getter 0x1452f8390; differs from the _B/_C twins only by the getter address.
+0x1452ab780	RAISE	Ne_Openssl_DesCfb_GetParams_A	0x1593ae764	get_params mode 3, flags 0x10, key 0x40, iv 0x40, block 8; identical body to the _B/_C twins.
+0x1452ab7c0	RAISE	Ne_Openssl_DesCfb_NewCtx_B	0x1593ae770	Same as _A but cipher getter 0x1452f83a0.
+0x1452ab810	RAISE	Ne_Openssl_DesCfb_GetParams_B	0x1593ae77c	get_params mode 3, flags 0x10, key 0x40, iv 0x40, block 8 (twin of _A/_C).
+0x1452ab850	RAISE	Ne_Openssl_DesCfb_NewCtx_C	0x1593ae788	Same as _A but cipher getter 0x1452f83b0.
+0x1452ab8a0	RAISE	Ne_Openssl_DesCfb_GetParams_C	0x1593ae794	get_params mode 3, flags 0x10, key 0x40, iv 0x40, block 8 (twin of _A/_B).
+0x1452ab8e0	RAISE	Ne_Openssl_CipherGeneric_NewCtxInitKey	0x1593ae7a0,0x145e10714,0x1452ab580	Init check, zalloc 0x148 (des tag line 0x28), passes cipher fn/args through to CipherGeneric_InitKey(ctx,kbits,blkbits,ivbits); called by the DES NewCtx thunks.
+0x1452ab990	RAISE	Ne_Openssl_VarKeylen_EncryptInit	0x1593ae7c4	Calls CipherGenericEncryptInit; if params given runs generic set_ctx_params then locates keylen param and stores it at +0x18 (error line 0x80 on failure).
+0x1452ab9e0	RAISE	Ne_Openssl_VarKeylen_DecryptInit	0x1593ae7d0	Same as encrypt twin with CipherGenericDecryptInit first.
+0x1452aba30	RAISE	Ne_Openssl_Rc4CtxFree	0x1593ae7dc	CipherCtx_FreeKey then clear-free of 0x4c8 bytes with file tag 0x14558e6e0 line 0x22 (cipher_rc4.c).

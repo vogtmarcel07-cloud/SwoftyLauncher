@@ -1,0 +1,51 @@
+0x1452aac40	agree	Zalloc 0x1c8, mode=1, flags 0x100, InitKey(0x80,0x40,0), keybits field +0x1c0=0x80; RC2 128-bit mode1 ctor
+0x1452aad20	agree	Zalloc 0x1c8, mode=2, InitKey(0x80,0x40), +0x1c0=0x80; RC2 128 mode2 ctor
+0x1452aae00	agree	Zalloc 0x1c8, mode=2, key 0x28 bits, +0x1c0=0x28; RC2 40-bit ctor
+0x1452aaee0	agree	Zalloc 0x1c8, mode=2, key 0x40 bits, +0x1c0=0x40; RC2 64-bit ctor
+0x1452aafc0	agree	Zalloc 0x1c8, mode=4, InitKey(0x80,8,0x40), +0x1c0=0x80; RC2 128 mode4 ctor
+0x1452ab0a0	agree	Zalloc 0x1c8, mode=3, InitKey(0x80,8,0x40), +0x1c0=0x80; RC2 128 mode3 ctor
+0x1452ab140	agree	Wrapper calling generic NewCtx with mode 2 (CBC), keybits 0xc0 (192), iv 0x40, flags 0x10
+0x1452ab190	agree	generic get_params mode2 CBC flags 0x10 keybits 0xc0 iv 0x40 block 0x40 = 3DES-CBC
+0x1452ab1d0	agree	FreeKey then cleanse+free 0x148 with DES source file string
+0x1452ab210	agree	Sets enc flag (|2), IV init, calls hw key init via vtable (+0xa8) after keylen check, then generic set_ctx_params; same source file as DES ctx
+0x1452ab310	agree	Same as encrypt init but clears enc flag (&~2); decrypt init
+0x1452ab410	agree	Generic get_ctx_params plus random-key param: RandPrivBytes of keylen into param (DES weak-key fix loop callee)
+0x1452ab4d0	agree	Malloc 0x148 and call hw copyctx via vtable +0xa8->0x10
+0x1452ab580	agree	Calls NewCtxInitKey with mode 1, keybits 0x40, block 0x40, iv 0; ECB ctor
+0x1452ab5d0	agree	generic get_params mode1 flags 0x10 key 0x40 iv 0 block 0x40
+0x1452ab610	agree	NewCtxInitKey mode 2 with iv 0x40; CBC ctor
+0x1452ab660	agree	generic get_params mode2 flags 0x10 key 0x40 iv 0x40
+0x1452ab6a0	agree	NewCtxInitKey mode 4, block 8; OFB ctor
+0x1452ab6f0	agree	generic get_params mode4 flags 0x10 key 0x40 iv 0x40 block 8
+0x1452ab730	agree	NewCtxInitKey mode 3 (CFB) with distinct hw fn; variant suffix A only disambiguates sibling CFB ctors
+0x1452ab780	agree	generic get_params mode3 CFB flags 0x10 key 0x40 iv 0x40 block 8
+0x1452ab7c0	agree	NewCtxInitKey mode 3 (CFB) with its own hw fn; sibling variant B
+0x1452ab810	agree	generic get_params mode3 CFB, same as A
+0x1452ab850	agree	NewCtxInitKey mode 3 (CFB) with its own hw fn; sibling variant C
+0x1452ab8a0	agree	generic get_params mode3 CFB, same as A
+0x1452ab8e0	agree	Zalloc 0x148 then CipherGeneric_InitKey with passed args; shared by DES ctors
+0x1452ab990	agree	Generic encrypt init then set_ctx_params and keylen param (+0x18) update
+0x1452ab9e0	agree	Generic decrypt init then set_ctx_params and keylen param update
+0x1452aba30	agree	FreeKey then cleanse+free 0x4c8 (RC4 key 1032 + base)
+0x1452aba70	agree	Malloc 0x4c8 and copy loop, err on OOM
+0x1452abb80	agree	generic get_params mode0 (stream) flags 0x100 key 0x28 (40 bits) iv 0 block 8
+0x1452abbc0	agree	Zalloc 0x4c8, mode 0, InitKey(0x28,8,0): RC4 40-bit ctor
+0x1452abc50	agree	generic get_params mode0 flags 0x100 key 0x80 block 8
+0x1452abc90	agree	Zalloc 0x4c8, mode 0, InitKey(0x80,8,0): RC4 128-bit ctor
+0x1452abd20	agree	Generic encrypt init, then params keylen/ivlen checks, tls aad (vtable +0x18 returns mac size stored at +0x5e8), tls mac key (+0x20), tls version param; rc4-hmac-md5
+0x1452abd70	agree	Same param logic as encrypt init after generic decrypt init
+0x1452abdc0	agree	Zalloc 0x5f0 (rc4 ctx + md5/hmac state), flags 0x101, InitKey(0x80,8,0)
+0x1452abe50	agree	FreeKey then cleanse+free 0x5f0
+0x1452abe90	agree	Returns keylen(+0x18), ivlen(+0x20), tls mac size (+0x5e8) via params
+0x1452abff0	agree	Sets keylen/ivlen with equality checks, tls aad via vtable+0x18 -> +0x5e8, tls mac key via vtable+0x20, tls version param
+0x1452ac370	agree	Zalloc 0x48 KDF ctx, stores provctx at +0; PBKDF1 source file string
+0x1452ac3f0	agree	Calls Pbkdf1Ctx_Free then frees the ctx
+0x1452ac430	agree	Saves provctx (*param_1), calls Ctx_Free, restores it: reset keeping provctx
+0x1452ac460	agree	Digest set, then hash(pass||salt), iterate hash iter-1 times, memcpy dkLen: PBKDF1 derive with param setup inline
+0x1452ac760	agree	Digest param, password, salt, iteration params set into ctx; error handling returns bool
+0x1452ac850	partial	Sets a size_t param (locate "size") to SIZE_MAX with int/uint/real conversion checks; role fine but body is generic constant setter, Pbkdf1 qualifier only from vtable neighbours
+0x1452ac890	agree	Clears evp md ctx, frees salt, clear-frees password, zeroes the 9 fields
+0x1452ac900	agree	Clear-free old buffer, reset; if param has no data malloc(1) else copy octet string
+0x1452ac9f0	agree	Sets block size, size and flags (xof=bit0, custom=bit1) params from args
+0x1452acba0	agree	Fetches KDF, builds params (digest name, pass, salt, id, iter), EVP KDF derive: PKCS12 key gen
+0x1452acdb0	agree	Converts UTF-8 password to unicode, calls Pkcs12KeyGen, clear-frees buffer

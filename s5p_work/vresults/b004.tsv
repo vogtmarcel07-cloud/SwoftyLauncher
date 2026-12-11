@@ -1,0 +1,59 @@
+0x1452a89a0	partial	Reads utf8-string params, finishes old ENGINE, looks up ENGINE_by_id and inits it; engine load helper, 'Prov'/'Common' qualifier not provable
+0x1452a8b20	partial	Wrapper calling a global function pointer (4 args, size masked to 32 bit) if set; entropy role not provable from body
+0x1452a8b90	partial	Calls global hook pointer with (ctx,param_2,param_3) if non-null; DRBG generate role not provable from body
+0x1452a8ce0	agree	Provider NewCtx: zalloc 0x5c bytes (sizeof MD4_CTX) after provider-ok check
+0x1452a8d20	agree	Provider FreeCtx: cleanse 0x5c bytes then free
+0x1452a8d50	agree	Provider DupCtx: malloc 0x5c and copy 0x5c bytes
+0x1452a8de0	agree	Digest final: needs outsz>=16, calls MD5 final, sets outl=0x10
+0x1452a8e50	agree	Digest get_params: blocksize 0x40, size 0x10, flags via param locate; MD5 numbers
+0x1452a8e80	agree	Locates param, writes uint at ctx+0x1c (pad_type slot of 0x20-byte MDC2 ctx), error on failure
+0x1452a8f20	agree	Provider check then same pad-type param write to ctx+0x1c, returns 1
+0x1452a8fd0	agree	Zalloc 0x20 (MDC2_CTX size) with provider check
+0x1452a9010	agree	Cleanse 0x20 and free
+0x1452a9040	agree	Malloc 0x20 and copy 0x20 bytes
+0x1452a9140	agree	Provider check then Whirlpool_Init
+0x1452a9180	agree	Zalloc 0xa8 (sizeof WHIRLPOOL_CTX)
+0x1452a91c0	agree	Cleanse 0xa8 and free
+0x1452a91f0	agree	Malloc 0xa8 and copy 0xa8
+0x1452a92b0	agree	Whirlpool final, needs outsz>=0x40, outl=0x40
+0x1452a9320	agree	Digest get_params blocksize 0x40, size 0x40
+0x1452a9350	agree	CipherCtx free key then cleanse+free 0x1108 (BF key 4168 + 192 base)
+0x1452a9390	agree	Malloc 0x1108 and memcpy, err on failure; blowfish ctx size
+0x1452a9440	agree	generic get_params mode1(ECB) flags 0x100 keylen 0x80 iv 0 block 0x40
+0x1452a9480	agree	Zalloc 0x1108, sets mode=1, flags 0x100, InitKey(0x80,0x40,0); generic ctor mode 1
+0x1452a9510	agree	generic get_params mode2(CBC) flags 0x100 key 0x80 iv 0x40 block 0x40
+0x1452a9550	agree	Zalloc 0x1108, mode=2, InitKey(0x80,0x40); generic ctor mode 2
+0x1452a95e0	agree	generic get_params mode4(OFB) key 0x80 iv 0x40 block 8
+0x1452a9620	agree	Zalloc 0x1108, mode=4, InitKey(0x80,8,0x40); generic ctor mode 4
+0x1452a96c0	agree	generic get_params mode3(CFB) flags 0x100 key 0x80 iv 0x40 block 8 matches name
+0x1452a9700	agree	Zalloc 0x1108, mode=3, InitKey(0x80,8,0x40); generic ctor mode 3
+0x1452a97a0	agree	FreeKey then cleanse+free 0x198 (IDEA schedule 216 + 192 base)
+0x1452a97e0	agree	Malloc 0x198 and copy via loop, error on OOM
+0x1452a98d0	agree	get_params mode1 ECB flags 0 key 0x80 iv 0 block 0x40 matches name
+0x1452a9910	agree	Zalloc 0x198 mode=1 InitKey(0x80,0x40,0)
+0x1452a99a0	agree	get_params mode2 CBC flags 0 key 0x80 iv 0x40 block 0x40
+0x1452a99e0	agree	Zalloc 0x198 mode=2 InitKey(0x80,0x40)
+0x1452a9a70	agree	get_params mode4 OFB flags 0 key 0x80 iv 0x40 block 8
+0x1452a9ab0	agree	Zalloc 0x198 mode=4 InitKey(0x80,8,0x40)
+0x1452a9b50	agree	get_params mode3 CFB flags 0 key 0x80 iv 0x40 block 8
+0x1452a9b90	agree	Zalloc 0x198 mode=3 InitKey(0x80,8,0x40)
+0x1452a9c30	agree	FreeKey then cleanse+free 0x148 (CAST_KEY 136 + 192 base)
+0x1452a9c70	agree	Malloc 0x148 and copy loop, err on OOM
+0x1452a9d80	agree	get_params mode1 ECB flags 0x100 key 0x80 iv 0 block 0x40
+0x1452a9dc0	agree	Zalloc 0x148 mode=1 flags 0x100 InitKey(0x80,0x40,0)
+0x1452a9e50	agree	get_params mode2 CBC flags 0x100 iv 0x40 block 0x40
+0x1452a9e90	agree	Zalloc 0x148 mode=2 flags 0x100
+0x1452a9f20	agree	get_params mode4 OFB flags 0x100 iv 0x40 block 8
+0x1452a9f60	agree	Zalloc 0x148 mode=4 flags 0x100
+0x1452aa000	agree	get_params mode3 CFB flags 0x100 iv 0x40 block 8
+0x1452aa040	agree	Zalloc 0x148 mode=3 flags 0x100
+0x1452aa0e0	agree	FreeKey then cleanse+free 0x140 (SEED schedule 128 + 192 base)
+0x1452aa120	agree	Malloc 0x140 and copy loop, err on OOM
+0x1452aa210	agree	get_params mode1 ECB flags 0 key 0x80 iv 0 block 0x80 matches name
+0x1452aa250	agree	Zalloc 0x140 mode=1 InitKey(0x80,0x80,0)
+0x1452aa550	agree	Calls generic EncryptInit then inlined RC2 set-params: keybits param at +0x1c0, ASN1 IV param with magic 0x3a/0x78/0xa0 to 128/64/40 bits
+0x1452aa5a0	agree	Calls generic DecryptInit then same inlined RC2 params (keybits, ASN1 IV magic 0x3a/0x78/0xa0)
+0x1452aa5f0	agree	FreeKey then cleanse+free 0x1c8 (RC2 key 256+8+192 base)
+0x1452aa630	agree	Malloc 0x1c8 and copy loop, err on OOM
+0x1452aa760	agree	var keylen set_ctx_params, keybits at +0x1c0, ASN1 d2i IV and magic to bits mapping 0x3a->128 0x78->64 0xa0->40
+0x1452aa980	agree	Generic get_ctx_params plus keybits param (+0x1c0) and ASN1 algorithm-id param (bits->magic 0xa0/0x78/0x3a, packs IV, i2d) - RC2 get_ctx_params

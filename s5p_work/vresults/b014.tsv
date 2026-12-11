@@ -1,0 +1,28 @@
+0x1452f97b0	agree	Opus comb_filter: g0==g1==0 path is inlined memmove; else tapset-weighted 5-tap IIR with window^2 cross-fade over overlap, then constant-gain tail
+0x145300d50	agree	Levinson-Durbin: reflection coeff from autocorr, update lpc symmetric pair, err*=1-r^2, stop when err < ac[0]*0.001
+0x145301ca0	agree	Opus exp_rotation: gain len/(len+f*K), theta=0.5*g^2, cos/sin, stride loops calling rotation helper forward/backward
+0x145301e90	agree	alg_quant: exp_rotation, pulse search, encode pulse index, normalise residual with gain/sqrt, inverse rotation, collapse mask
+0x145302830	agree	Opus extract_collapse_mask: per-block OR of pulses, sets bit i when block nonzero; returns 1 if B<=1
+0x1453030e0	agree	SILK stereo predictor decode: joint index /5 %5, 3 sub-indices, interpolation with 0.1 (0x199a) scaling, pred[0]-=pred[1]
+0x145303240	agree	Decodes one symbol with 8-bit icdf table and stores it to *param_2
+0x14530c8a0	agree	MSVC std::deque _Growmap: power-of-2 map of 8-byte block pointers, realloc and rotate-copy of old map
+0x14530ca90	agree	deque push_back: grow map if needed, allocate 16-byte block (2 elems), store elem at (off+size) with >>1 block / &1 slot
+0x14530cb60	agree	deque assign from deque iterator range: overwrite existing elems, shrink or push_back remainder
+0x14530e430	agree	Allocates 2*n bytes (aligned >=0x1000 with header), sets first/last/end pointers; 2-byte elements
+0x14530e4e0	agree	Computes phase of FIR response at w+-1e-9 via Chebyshev recurrence and atan2, returns d(phase)/dw (group delay), unwrap by 2pi
+0x14530e900	agree	Modified Bessel I0 polynomial approximations (Abramowitz-Stegun 3.75 split)
+0x145312d70	agree	Locked cache of FFT plans keyed by log2 size: pop from free list else allocate plan (size 1<<n, scale 2/n, aligned work buffers)
+0x145312ef0	agree	Homomorphic min-phase: FFT, log magnitude, cepstrum fold (zero neg quefrency, x2 pos), exp with cos/sin, IFFT; returns group delay and recycles plan; input used only for its magnitude
+0x145313650	agree	Kaiser filter design: beta/Fc from attenuation and transition via polynomial fits, Bessel I0 normalised Kaiser window, scaling, optional min-phase conversion
+0x1453151f0	agree	Upsample by zero stuffing: copies each u64 sample then factor-1 zeros (special cases 3,5), carries phase offset at +0x78
+0x145318f30	agree	std::vector<2-byte> assign(first,count): realloc if too small else memcpy and set end
+0x14531a710	agree	std::vector<2-byte> insert range: in-place shift when capacity allows, else reallocate and copy segments
+0x14531a990	agree	vector emplace with reallocation (growth 1.5x), insert one 2-byte element at pos, return pointer to it
+0x14531aae0	agree	memcpy of [first,last) to dest, returns dest end rounded to 2-byte elems
+0x14531ab20	agree	memcpy [first,last) to dest, returns dest+len
+0x14531ab50	agree	Deallocates buffer of count*4 bytes (aligned-alloc header check for >=0x1000) via global allocator object vtable
+0x14531abc0	agree	Frees vector buffer at +8 (size from end-cap minus begin, aligned header), zeroes three pointers
+0x14531b300	agree	std::vector<u32> realloc-insert one element at pos with 1.5x growth, copy halves, free old
+0x14531eba0	agree	Looks up X509 attribute by NID in bag attrib stack (+0x10) and returns first value (index 0) of the attr value stack
+0x14531ebc0	agree	Inlined OBJ_obj2nid: returns obj nid, else lookup by name via lhash / bsearch in object table
+0x14531ebe0	agree	Gets bag type nid, requires 0x98..0x9a (cert/crl/secret bag), then inlined obj2nid of inner value type; -1 otherwise

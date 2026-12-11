@@ -1,0 +1,48 @@
+0x1452a65d0	agree	Ensures digest set (default string), size query via Sm2_CiphertextLen when out NULL, else calls ossl_sm2_encrypt with key at +8: SM2 asym encrypt.
+0x1452a66b0	agree	Ensures digest, size query via ossl_sm2_plaintext_size when out NULL, else Sm2 decrypt with key at +8.
+0x1452a6760	agree	Frees EC key at +8, clears md holder at +0x10, then frees ctx.
+0x1452a67a0	agree	Zalloc 0x28, copies, up-refs EC key and copies md holder (HmacCtx_Copy callee) with cleanup on failure: dup.
+0x1452a6890	agree	Locates digest-name param and sets it from md holder at +0x10 (Get0Name or empty string): get digest ctx param.
+0x1452a6930	agree	Returns false on null ctx, true if params null, else calls Kdf_SetDigestParam on holder at +0x10: checked wrapper.
+0x1452a6990	agree	Zalloc 0x18, sets libctx, operation field = -1: RSA KEM newctx.
+0x1452a6a10	agree	Returns -2 if operation field (+0x10) != 0, else RSASVE generate: random in [2,n-2], bn2binpad, RSA pub-enc; size query when out NULL. Wrapper with inlined sve body.
+0x1452a6a60	partial	Operation check (-2 if +0x10 != 0) then size query, size check and RSA priv-dec of the ciphertext; role is recover but with operation dispatch included this is more the rsakem_recover wrapper than rsasve_recover.
+0x1452a6b60	agree	Frees RSA key at +8 then frees ctx.
+0x1452a6ba0	agree	Zalloc 0x18, copies, up-refs RSA key (+8) with cleanup on failure: dup.
+0x1452a6c50	agree	Locates one param (operation), compares string case-insensitively with a constant and sets operation field +0x10 = 0; returns 0 on mismatch: set ctx params (operation only).
+0x1452a6e60	agree	RSASVE generate: Rsa_Size query, random value in [2,n-2] via BN rand, padded to modulus size, RSA pub-enc as ciphertext, secret returned: no operation check.
+0x1452a7060	agree	Clears passphrase data at +0x10 then frees ctx.
+0x1452a70b0	agree	Zalloc 0x40, stores provctx and field = 2 (selection/format default); newctx for key-to-MS encoder (MS part from sibling names only).
+0x1452a7100	partial	Locates a param by string &UNK_14558bf20 (not shown) and reads int into ctx+8; getter/setter direction and Encrypt level meaning not provable from body.
+0x1452a7150	agree	Scans OSSL dispatch table at 0x145585070 for ids 1 (newctx), 10 (freectx) and 0x28 (set params), then newctx, set, free-on-fail: generic dispatch helper.
+0x1452a71a0	partial	Body is PVK encode (i2b_PVK_bio_ex with passphrase callback, selection bit 1 only, error if param_4 set) with key-setter FUN_1449e3b40; role right but DSA qualifier only from that unnamed callback.
+0x1452a7210	agree	Same dispatch helper as sibling _A, same table 0x145585070.
+0x1452a7260	partial	Body is MS blob encode (selection bit 1/2 -> PVK write level 0/1) with key-setter FUN_1449e3b40; DSA qualifier only from that unnamed callback.
+0x1452a72d0	agree	Same dispatch helper with table 0x145585200.
+0x1452a7320	partial	Body is PVK encode identical to dsa2pvk except key-setter FUN_144d9c6c0; RSA qualifier only from that unnamed callback.
+0x1452a7390	agree	Same dispatch helper with table 0x145585200 (twin of _A).
+0x1452a73e0	partial	Body is MS blob encode identical to dsa2msblob except key-setter FUN_144d9c6c0; RSA qualifier only from that unnamed callback.
+0x1452a7450	agree	Shared MS-blob encode: new EVP_PKEY, set key via callback, new BIO, write PVK/blob level by selection bit, free.
+0x1452a7510	agree	Shared PVK encode: requires selection bit 1, sets key, optional passphrase callback, i2b_PVK_bio_ex.
+0x1452a7640	agree	Same dispatch helper with table 0x1455868a0.
+0x1452a7700	agree	Rejects selection param_4 != 0, i2o_ECPublicKey into buffer, writes it to BIO and frees: EC public key blob encode.
+0x1452a7760	agree	Same dispatch helper with table 0x145586a10.
+0x1452a7820	partial	Body identical to ec2blob_encode (i2o_ECPublicKey to BIO); SM2 qualifier not provable from body.
+0x1452a7880	agree	Core of EC blob encode: i2o_ECPublicKey, write to BIO, free buffer.
+0x1452a7940	partial	Zalloc-like: allocates 0x18 bytes through crypto malloc hook path and memsets to zero; generic zero-alloc, provider ctx purpose not visible from body (only file/line constants).
+0x1452a7a00	agree	Loops over dispatch array, switch on function ids 0x28..0x32 and stores each pointer into globals if not set: provider core dispatch import.
+0x1452a7bd0	agree	BIO_meth_new(0x419) and sets 7 callbacks that are the ProvCoreUpcall wrappers: core BIO filter method new.
+0x1452a7d20	agree	Gets handle then calls function pointer stored in global 0x146013a18 (0 if null): core upcall wrapper.
+0x1452a7d90	agree	Same wrapper calling global pointer 0x146013a20.
+0x1452a7e00	agree	Same wrapper calling global pointer 0x146013a38 with two int-truncated args, -1 if null.
+0x1452a7e70	agree	Same wrapper calling global pointer 0x146013a28 (3 args), -1 if null.
+0x1452a7ec0	agree	Same wrapper calling global pointer 0x146013a30 (2 args), -1 if null.
+0x1452a7f30	agree	Calls helper then global pointer 0x146013a48 with handle, returns 1: core upcall wrapper.
+0x1452a7f70	agree	Loads common props from params, locates cipher name param, frees old, EVP_CIPHER_fetch with fallback to by-name lookup, manages error marks.
+0x1452a8090	agree	Frees fetched cipher at +8, zeroes +0/+8, finishes engine at +0x10: cipher holder clear.
+0x1452a80e0	agree	Copies {cipher, fetched cipher, engine}: up-refs cipher, Engine_Init, rollback on failure.
+0x1452a8180	partial	Frees md at +8 then EVP_MD_fetch into +8 and +0; param_1 is a {md, fetched md} holder rather than an EVP_MD_CTX, so the EvpMdCtx qualifier is doubtful (decompile header says Sm2_SetDigest).
+0x1452a81e0	partial	Loads common props, locates digest-name param, fetches EVP_MD with fallback by-name lookup into holder; digest-from-params role right but Kdf qualifier not provable from body.
+0x1452a82d0	partial	Frees md at +8, zeroes +0/+8, finishes engine at +0x10: clears a md holder not an EVP_MD_CTX, so EvpMdCtx qualifier doubtful.
+0x1452a8320	partial	Copies {md, fetched md, engine} with md up-ref and Engine_Init and rollback; generic md holder copy, HMAC qualifier not provable from body.
+0x1452a8610	agree	Locates mac name, cipher and digest params, fetches EVP_MAC, creates MacCtx, builds OSSL param array (digest, properties, cipher, engine) and sets on MAC ctx.

@@ -1,0 +1,103 @@
+0x145374f1c	agree	Float argument reduction by pi/2 (2/pi=0.63661975, split pi/2 constants), big-arg path with bigint-like arrays
+0x145375ad0	agree	Loops c16rtomb over UTF-16 string into buffer, tracks remaining size and source pointer; wcsrtombs-style
+0x145375c24	agree	Lazy-resolved slot 0 with fallback to TlsAlloc; FlsAlloc shape
+0x145375c6c	agree	Lazy-resolved slot 1 with fallback to TlsFree; FlsFree shape
+0x145375cb4	agree	Lazy-resolved slot 2 with fallback to TlsGetValue; FlsGetValue shape
+0x145375db4	agree	Cached encoded function pointer by index, LoadLibraryExW over module list, GetProcAddress, caches pointer or -1
+0x145376e9c	agree	Binary search over 0xE4 entries of 16 bytes keyed by LCID, copies locale name string into buffer
+0x145377050	agree	_mbsdec_l: null check EINVAL, steps back one char using lead-byte table of locale (DBCS aware)
+0x1453770e4	agree	Calls helper with flags, returns result masked with 0x1f (exception mask bits)
+0x1453771e4	agree	Reads fp env, saves it to out param, ORs 0x1f (mask all exceptions), writes back, updates control word; feholdexcept shape
+0x145377234	agree	UTF-8 decoder with mbstate: lead byte lengths 2-4, continuation checks, overlong and surrogate/0x110000 checks
+0x145377524	agree	If global handle < -2 (valid) calls CloseHandle
+0x145377650	partial	Normalises lengths with strlen-like helper, handles zero-length cases, calls CompareStringEx wrapper; role of Mapped qualifier not provable
+0x14537779c	agree	Converts both narrow strings to wide via MultiByteToWideChar-like helper into stack/heap buffers then CompareStringEx wrapper
+0x145377b20	agree	UTF-16 to UTF-8 char conversion with surrogate state in mbstate; 1-3 byte encoding, EILSEQ on invalid
+0x145377be0	agree	Plain byte-by-byte forward copy loop of param_3 bytes
+0x145377cf0	agree	Plain byte-by-byte forward copy loop of param_3 bytes (twin)
+0x145377e0c	agree	Reads MXCSR, maps exception flag bits (0x1,0x4,0x8,0x10,0x20) to x87 control-word bits and denormal bit
+0x145379020	agree	Calls AssertFailed_Inner with kind 0 and two values, does not return; assert_eq failure
+0x145379120	agree	Vec grow amortized: doubles cap, min 4, element size 2 (cap*2 bytes), FinishGrow, handles alloc error/overflow panic
+0x145379220	agree	BufWriter-like write: flush if not enough space, memcpy into buffer else write directly via WriteAll loop
+0x145379b00	partial	Builds fmt::Arguments pieces with two params and calls panic helper, no return; WithLocation qualifier not provable
+0x145379b40	partial	Calls FUN_145379c80 then traps; EH funclet role not provable from this body
+0x145379bb0	partial	Builds Arguments from two params and calls Panic_UnwrapNone with location; FromStrRadix qualifier not provable
+0x145379c00	agree	Formats two u64 values with Fmt_U64Decimal into fmt::Arguments (2 pieces) and calls Panic_Fmt, no return
+0x145379fb0	agree	Same pattern: two u64 formatted via U64Decimal with pieces table, Panic_Fmt, no return
+0x14537a030	agree	Two u64 args with U64Decimal formatter and pieces at 1454a2b68, Panic_Fmt, no return
+0x14537a0b0	partial	Panic_Fmt with one piece (1454a2bb8) and no args; NumFromStrRadix qualifier not provable from body
+0x14537a110	partial	Packs three params and calls FUN_14003c4d0, no return; DllSymbol/NoLastError meaning not provable from body
+0x14537a130	agree	Vec reserve: overflow check, doubling, min cap 8, TryAllocate, alloc error handler on failure
+0x14537a1f0	agree	Thin noreturn wrapper calling AllocHandleErrorImpl
+0x14537a200	agree	Same amortized grow as Elem2 variant, min cap 4, elem size 2, using FinishGrow_B
+0x14537a360	agree	Reads field +0x30 of param_2 and calls Ne_Registry_ReleaseObjectIfRegistered with size 0xb0; offset and size match the name
+0x14537a380	agree	Reads field +0x30 of param_2 and calls Ne_Registry_ReleaseObjectIfRegistered with size 0x80; offset and size match the name
+0x14537a510	agree	CxxThrowException(0,0), i.e. rethrow current exception
+0x14537a6e3	agree	Funclet: resets std::string (frees heap buffer if cap>15, size=0, cap=15, nul) then rethrows
+0x14537a900	agree	Reads field +0x28 of param_2 and calls Ne_Registry_ReleaseObjectIfRegistered with size 0x350; offset and size match the name
+0x14537a920	agree	Reads field +0x28 of param_2 and calls Ne_Registry_ReleaseObjectIfRegistered with size 0x308; offset and size match the name
+0x14537acb0	agree	Reads field +0x60 of param_2 and calls Ne_Registry_ReleaseObjectIfRegistered with size 0x10; offset and size match the name
+0x14537acd0	agree	Reads field +0x60 of param_2 and calls Ne_Mem_FreeIfOwned_Sized with size 0x20; offset and size match the name
+0x14537ad00	agree	Reads field +0x30 of param_2 and calls Ne_Registry_ReleaseObjectIfRegistered with size 0x10; offset and size match the name
+0x14537ad90	agree	Reads field +0x20 of param_2 and calls Ne_Registry_ReleaseObjectIfRegistered with size 0x10; offset and size match the name
+0x14537af80	agree	Reads field +0x20 of param_2 and calls Ne_Registry_ReleaseObjectIfRegistered with size 0x10; offset and size match the name
+0x14537afe0	agree	Reads field +0x50 of param_2 and calls Ne_Mem_FreeIfOwned_Sized with size 0x20; offset and size match the name
+0x14537b050	agree	Reads field +0x38 of param_2 and calls Ne_Registry_ReleaseObjectIfRegistered with size 0x20; offset and size match the name
+0x14537b0e0	agree	Reads field +0x70 of param_2 and calls Ne_Registry_ReleaseObjectIfRegistered with size 0xd8; offset and size match the name
+0x14537b20e	agree	Funclet: loads exception record, if code 0xE06D7363 stores into ptd and calls terminate, else returns 0
+0x14537b670	agree	Reads field +0x60 of param_2 and calls Ne_Registry_ReleaseObjectIfRegistered with size 0xd8; offset and size match the name
+0x14537be60	agree	Reads field +0x50 of param_2 and calls Ne_Registry_ReleaseObjectIfRegistered with size 0x120; offset and size match the name
+0x14537be80	agree	Reads field +0x30 of param_2 and calls Ne_Registry_ReleaseObjectIfRegistered with size 0x60; offset and size match the name
+0x14537bea0	agree	Reads field +0x30 of param_2 and calls Ne_Registry_ReleaseObjectIfRegistered with size 0x30; offset and size match the name
+0x14537bec0	agree	Reads field +0x30 of param_2 and calls Ne_Registry_ReleaseObjectIfRegistered with size 0x20; offset and size match the name
+0x14537bee0	agree	Reads field +0x30 of param_2 and calls Ne_Registry_ReleaseObjectIfRegistered with size 0x60; offset and size match the name
+0x14537bf00	agree	Reads field +0x30 of param_2 and calls Ne_Registry_ReleaseObjectIfRegistered with size 0x60; offset and size match the name
+0x14537bf20	agree	Reads field +0x30 of param_2 and calls Ne_Registry_ReleaseObjectIfRegistered with size 0x60; offset and size match the name
+0x14537bf40	agree	Reads field +0x30 of param_2 and calls Ne_Registry_ReleaseObjectIfRegistered with size 0x30; offset and size match the name
+0x14537bf60	agree	Reads field +0x30 of param_2 and calls Ne_Registry_ReleaseObjectIfRegistered with size 0x70; offset and size match the name
+0x14537bf80	agree	Reads field +0x30 of param_2 and calls Ne_Registry_ReleaseObjectIfRegistered with size 0x30; offset and size match the name
+0x14537bfa0	agree	Reads field +0x30 of param_2 and calls Ne_Registry_ReleaseObjectIfRegistered with size 0x20; offset and size match the name
+0x14537bfc0	agree	Reads field +0x30 of param_2 and calls Ne_Registry_ReleaseObjectIfRegistered with size 0x70; offset and size match the name
+0x14537bfe0	agree	Reads field +0x30 of param_2 and calls Ne_Registry_ReleaseObjectIfRegistered with size 0x30; offset and size match the name
+0x14537c000	agree	Reads field +0x30 of param_2 and calls Ne_Registry_ReleaseObjectIfRegistered with size 0x58; offset and size match the name
+0x14537c020	agree	Reads field +0x30 of param_2 and calls Ne_Registry_ReleaseObjectIfRegistered with size 0x488; offset and size match the name
+0x14537c040	agree	Reads field +0x30 of param_2 and calls Ne_Registry_ReleaseObjectIfRegistered with size 0x160; offset and size match the name
+0x14537c060	agree	Reads field +0x40 of param_2 and calls Ne_Registry_ReleaseObjectIfRegistered with size 0x828; offset and size match the name
+0x14537c0a0	agree	Reads field +0x40 of param_2 and calls Ne_Registry_ReleaseObjectIfRegistered with size 0x8100; offset and size match the name
+0x14537c0e0	agree	Reads field +0x58 of param_2 and calls Ne_Registry_ReleaseObjectIfRegistered with size 0x30; offset and size match the name
+0x14537c110	agree	Reads field +0x58 of param_2 and calls Ne_Registry_ReleaseObjectIfRegistered with size 0x128; offset and size match the name
+0x14537c3b0	agree	Reads field +0x40 of param_2 and calls Ne_Registry_ReleaseObjectIfRegistered with size 0x60; offset and size match the name
+0x14537c3d0	agree	Reads field +0x40 of param_2 and calls Ne_Registry_ReleaseObjectIfRegistered with size 0x80; offset and size match the name
+0x14537c3f0	agree	Reads field +0x60 of param_2 and calls Ne_Registry_ReleaseObjectIfRegistered with size 0x60; offset and size match the name
+0x14537c410	agree	Reads field +0x60 of param_2 and calls Ne_Registry_ReleaseObjectIfRegistered with size 0x80; offset and size match the name
+0x14537c810	agree	Reads field +0x38 of param_2 and calls Ne_Registry_ReleaseObjectIfRegistered with size 0x18; offset and size match the name
+0x14537c8c0	agree	If bit0 of flags at +0x20 set clears it and destroys pointer array at +0x68
+0x14537cab0	agree	Writes saved end pointer (+0x88) back into **(+0x20) then rethrows
+0x14537cb40	agree	Identical restore-end then rethrow funclet
+0x14537cdcc	agree	Funclet calling DosMapErr with *(int*)*param_1
+0x14537cf5e	agree	Funclet: if exception code 0xE06D7363 and magic 0x19930520/21/22, stores into ptd and calls terminate
+0x14537d045	agree	Funclet calling DosMapErr with *(int*)*param_1
+0x14537d063	agree	Funclet calling DosMapErr with *(int*)*param_1
+0x14537d777	agree	Funclet wrapper calling CxxException_TerminateFilter_C
+0x14537d7b0	agree	Funclet wrapper calling CxxException_TerminateFilter_C
+0x14537dcb0	agree	std::string destructor of a static: if cap>0xf free heap buffer (with 0x1000 aligned-alloc header check), then size=0, cap=0xf, buf[0]=0
+0x14537dd20	agree	std::string destructor of a static: if cap>0xf free heap buffer (with 0x1000 aligned-alloc header check), then size=0, cap=0xf, buf[0]=0
+0x14537dd90	agree	std::string destructor of a static: if cap>0xf free heap buffer (with 0x1000 aligned-alloc header check), then size=0, cap=0xf, buf[0]=0
+0x14537de00	agree	std::string destructor of a static: if cap>0xf free heap buffer (with 0x1000 aligned-alloc header check), then size=0, cap=0xf, buf[0]=0
+0x14537de70	agree	std::string destructor of a static: if cap>0xf free heap buffer (with 0x1000 aligned-alloc header check), then size=0, cap=0xf, buf[0]=0
+0x14537dee0	agree	std::string destructor of a static: if cap>0xf free heap buffer (with 0x1000 aligned-alloc header check), then size=0, cap=0xf, buf[0]=0
+0x14537dfa0	agree	std::string destructor of a static: if cap>0xf free heap buffer (with 0x1000 aligned-alloc header check), then size=0, cap=0xf, buf[0]=0
+0x14537e010	agree	std::string destructor of a static: if cap>0xf free heap buffer (with 0x1000 aligned-alloc header check), then size=0, cap=0xf, buf[0]=0
+0x14537e080	agree	std::string destructor of a static: if cap>0xf free heap buffer (with 0x1000 aligned-alloc header check), then size=0, cap=0xf, buf[0]=0
+0x14537e0f0	agree	std::string destructor of a static: if cap>0xf free heap buffer (with 0x1000 aligned-alloc header check), then size=0, cap=0xf, buf[0]=0
+0x14537e160	agree	std::string destructor of a static: if cap>0xf free heap buffer (with 0x1000 aligned-alloc header check), then size=0, cap=0xf, buf[0]=0
+0x14537e1d0	agree	If global module handle set, FreeLibrary and zero four proc pointers following it
+0x14537e210	agree	std::string destructor of a static: if cap>0xf free heap buffer (with 0x1000 aligned-alloc header check), then size=0, cap=0xf, buf[0]=0
+0x14537e480	agree	Atomic decrement of use count, calls vtable[0] dispose, then weak count decrement and vtable[1] delete; shared_ptr release of global
+0x14537e4d0	agree	Same shared_ptr release for a different global
+0x14537e550	agree	DeleteCriticalSection on 0x145fbd468 and 0x145fbd440
+0x14537e860	agree	If TLS index global != -1 calls TlsFree and sets it to -1
+0x14537eb50	partial	FreeLibrary of global handle and zeroes four following proc pointers; Psapi and Crt_LoadPsapiProcs not provable from body
+0x14537ebb0	agree	std::string destructor of a static: if cap>0xf free heap buffer (with 0x1000 aligned-alloc header check), then size=0, cap=0xf, buf[0]=0
+0x14537ec20	agree	If global object ptr set, calls its vtable+0x20 destructor with flag (ptr != static SBO storage), then clears pointer
+0x156e85f4c	partial	CreateEventW, CreateThread (FUN_144d2f360), SetThreadPriority, affinity mask, ResumeThread; Wwise BankManager part not provable from body (fragment, 315 bytes)

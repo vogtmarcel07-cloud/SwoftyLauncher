@@ -1,0 +1,50 @@
+0x1453622d4	RENAME	Ne_Crt_Fls_FreeIndexIfSet	none	Body: if global index (0x145f8caf0) != -1 calls Ne_Crt_WinApi_FlsFree then sets index to -1; returns 1. It is fiber-local storage, not plain TLS, so the Tls prefix was wrong.
+0x145362314	RAISE	Ne_Crt_Fls_GetOrCreatePtd	none	Saves GetLastError, FlsGetValue on the index, allocates a per-thread block via helper and FlsSetValue, sets +0x78 = -2, restores LastError: per-thread data get-or-create.
+0x1453623fc	RAISE	Ne_Crt_CxxIpToStateMap_Lookup	none	Scans (rva,state) table, count at +0x14, returns state of last entry with rva+base <= ip, else -1; aborts with Ne_Crt_InvalidParameterAbort on null; MSVC ip-to-state map lookup.
+0x145362464	RAISE	Ne_Crt_CxxEh_ResolveStateIfUnset	none	Funclet: if state field at param_3+0x1c is -2 calls Ne_Crt_CxxIpToStateMap_Lookup with ip; result discarded.
+0x145363228	RAISE	Ne_Crt_CxxCallCatchBlock	none	Saves/swaps per-thread EH fields (+0x20,+0x28,+0x78), calls catch funclet FUN_145375f90, checks code 0xe06d7363 (-0x1f928c9d), restores state; classic CxxCallCatchBlock.
+0x1453634c8	RAISE	Ne_StdExc_CopyCtor_1453634c8	none	Copy ctor: sets base vtable 0x14539dab8, zeroes two fields, copies via Ne_Crt_StdExceptionCopy(src+8), sets derived vtable 0x1455cda58.
+0x145363504	RAISE	Ne_Std_ExceptionDerived_DeletingDtor_145363504	none	Deleting dtor: sets vtable 0x14539dab8, Ne_Std_OptionalReset(+8), frees object size 0x18 when flag bit0 set.
+0x145363e58	RAISE	Ne_Crt_EhBuildCatchObject_A	none	Computes catch object address from handler-type offset, callee returns mode 1 (copy ctor) or 2 (virtual-base copy ctor) from catchable type; copy-construct helpers at 0x145363478/0x145363484.
+0x145363f18	RAISE	Ne_Crt_EhBuildCatchObject_B	none	Twin of EhBuildCatchObject_A with different handler-type layout (param_3+4, +0xc); mode 1/2 copy construct, read separately.
+0x145363fdc	RAISE	Ne_Crt_InternalCxxFrameHandler	none	Checks 0xE06D7363 / 0x80000029 (-0x7fffffd7) and FuncInfo magic 0x19930520/21/22, calls Ne_Crt_CxxEh_FindHandler, returns 1; MSVC __InternalCxxFrameHandler.
+0x145364214	RENAME	Ne_Crt_InternalCxxFrameHandler4	none	Same exception-code/magic checks as the InternalCxxFrameHandler, but the unwind map is a variable-length compressed encoding (nibble table at 0x1455c6630/0x1455c6640 decoding), i.e. the compact FuncInfo4 variant; calls FUN_145364978 (find handler) and FUN_145362f20.
+0x1453644a8	RAISE	Ne_Crt_CxxEh_FindHandler	none	Walks try blocks via Ne_Crt_EhGetRangeOfTrysToCheck and calls Ne_Crt_EhCatchIt for matching catch types; handles rethrow (code 0xe06d7363, 4 params); Terminate on failure.
+0x145364e7c	RAISE	Ne_Crt_EhCatchIt	none	Builds catch object (Ne_Crt_EhBuildCatchObject_A when param exists) then Ne_Crt_EhUnwindNestedFrames with handler address.
+0x145364f50	RAISE	Ne_Crt_EhFindHandler_CatchTryBlocks	none	Skips 0x80000003, gets try range via Ne_Crt_EhGetRangeOfTrysToCheck, loops catch handlers and calls Ne_Crt_EhCatchIt; called from Ne_Crt_CxxEh_FindHandler.
+0x145365294	RENAME	Ne_Crt_CxxEh_FindHandler4	none	Reads compressed (nibble-varint, tables 0x1455c6630/40) try-block records while scanning handlers, calls FUN_1453651c0 (catch it) per match; skips 0x80000003 and CLR codes; called from FUN_145364978/frame handler 4 path. Not a generic InternalFrameHandler.
+0x1453655d0	RENAME	Ne_Crt_DeleteAllInitedCriticalSections	none	Loops count at 0x146014800 downwards calling DeleteCriticalSection on 0x28-byte entries starting 0x1460147d8, decrementing count; returns 1. Static CS table teardown.
+0x145365f5c	RAISE	Ne_Crt_UpdateLocaleInfo	0x14532e9fa	If *locinfo != global[state_idx] and flag mask test passes stores result of update call into *locinfo; __acrt_update_locale_info shape.
+0x145365f94	RAISE	Ne_Crt_UpdateMultibyteInfo	0x14532ea0a	Same shape with mbc table 0x146014eb8 and Ne_Crt_UpdateThreadMultibyteData; multibyte info update.
+0x145366078	RAISE	Ne_Crt_CompareStringExWrap	0x1453776d4,0x145377abe	TryGetWinApiFunction(1) for CompareStringEx; falls back to LocaleNameToLCID + CompareStringW.
+0x145366164	RAISE	Ne_Crt_EnumSystemLocales	0x14536d27b,0x14536d60b	TryGetWinApiFunction(2) for EnumSystemLocalesEx; fallback Ne_Crt_EnumSystemLocalesW_Locked.
+0x1453662e4	RAISE	Ne_Crt_GetLocaleInfoEx	0x145345c6f,0x145345db9,0x14536d052	TryGetWinApiFunction(8) for GetLocaleInfoEx; fallback GetLocaleInfoW with LCID.
+0x145366428	RAISE	Ne_Crt_GetUserDefaultLocale	0x14536d743	TryGetWinApiFunction(0xc); fallback GetUserDefaultLCID + Ne_Crt_LcidToLocaleName.
+0x145366494	RAISE	Ne_Crt_WinApi_InitializeCriticalSectionEx	none	TryGetWinApiFunction(0xf); fallback InitializeCriticalSectionAndSpinCount; matches the InitializeCriticalSectionEx thunk.
+0x145366504	RAISE	Ne_Crt_IsValidLocaleName	0x145345c4d,0x145345ccf	TryGetWinApiFunction(0x10) then fallback LocaleNameToLCID + IsValidLocale.
+0x145366654	RAISE	Ne_Crt_LcidToLocaleName	0x145366483,0x14536dacc,0x14536dae6	TryGetWinApiFunction(0x12); fallback Ne_Crt_LcidTableLookup; LCIDToLocaleName thunk.
+0x1453667b4	RAISE	Ne_Crt_WinApi_RoInitialize	none	Thunk: TryGetWinApiFunction(0x17) then calls it, no fallback; index/shape fits RoInitialize (string not visible in body).
+0x145366800	RAISE	Ne_Crt_WinApi_RoUninitialize	none	Thunk: TryGetWinApiFunction(0x18), no args, no fallback; fits RoUninitialize by pattern.
+0x145366840	RAISE	Ne_Crt_WinApi_SystemFunction036	none	Thunk: TryGetWinApiFunction(0x1e); if absent calls Ne_Crt_InvalidParameterAbort; fits SystemFunction036 (RtlGenRandom) used as required API.
+0x14536689c	RAISE	Ne_Crt_WinApi_AppPolicyGetProcessTerminationMethod	0x14536b7c2	Thunk: TryGetWinApiFunction(0x19), calls with (-6,out); absent returns 0xc0000225; AppPolicyGetProcessTerminationMethod (caller Ne_Crt_IsTerminationMethodNotExitProcess).
+0x1453669fc	RAISE	Ne_Crt_WinApi_SetThreadStackGuarantee	none	Thunk: TryGetWinApiFunction(0x1d) then call with one arg, no fallback; fits SetThreadStackGuarantee (caller 0x14534b68c).
+0x145366ab8	RAISE	Ne_Crt_HasCompareStringEx	0x145345bb1	Returns TryGetWinApiFunction(1,...) != 0 (same slot as CompareStringEx wrapper).
+0x145366ae8	RENAME	Ne_Crt_WinApi_TryGetFunction_PreloadLocaleSlots	0x14534a4f8,0x14535c481,0x1453459cd	Body is an inlined try-get: calls TryGetWinApiFunction for slots 0,1,2,4,8,0xb,0xc,0x10,0x11,0x12, then resolves a function by GetProcAddress in a module list into its own encoded cache 0x146014968 and returns the pointer (not a bool). Name AreFileApisAnsi is unprovable from the body.
+0x145366db0	RAISE	Ne_Crt_TryGetWinApiFunction	0x1453668bf,0x1453660b1,0x145366701	BOUND: encoded cache 0x1460148d0 per index, module handle cache 0x146014820, LoadLibraryExW(0x800) fallback, GetProcAddress; UCRT try_get_function.
+0x145366fa4	RAISE	Ne_Crt_EnumSystemLocalesW_Locked	0x1453661ee	Locks, stores encoded callback in 0x1460149c8, calls EnumSystemLocalesW(cb,1), resets, unlocks; only caller Ne_Crt_EnumSystemLocales.
+0x145367380	RAISE	Ne_Crt_Tzset_ParseTzString	none	Parses TZ string (offset hours*3600, :min, :sec, sign, dst name) via Ne_Crt_Wcstol_Locale; sets timezone/daylight through accessors; copies string; _tzset_nolock-like core.
+0x145367c78	RAISE	Ne_Crt_GetLocaleInfoAlloc	none	Mode 1 uses Ne_Crt_GetLocaleInfoA, mode 0/2 Ne_Crt_GetLocaleInfoEx; queries size, allocs, fills, retries on 0x7a; result in *param_5.
+0x145367e40	RAISE	Ne_Crt_GetLocaleInfoA	none	GetLocaleInfoEx wide into stack/heap buffer (<=0x400 bytes) then wide-to-multibyte conversion with locale code page; ANSI GetLocaleInfo.
+0x14536857c	RENAME	Ne_Crt_Lowio_FreeAllIoinfoBlocks	none	Loops 128 pointer slots at 0x146014aa0 (the same array Ne_Crt_Printf_WriteWchar indexes as ioinfo[fd>>6] with 0x48-byte entries), calls Ne_Pool_Destroy then nulls each non-null slot; returns 1. It frees the CRT lowio block table, not a generic pool.
+0x145369598	RAISE	Ne_Crt_CloseAllStreams	none	Locks, loops stream table from index 3, flushes open streams, DeleteCriticalSection+free each, returns closed count; fcloseall style.
+0x14536984c	RAISE	Ne_Crt_PutEnvCommon	0x14536983c	Finds '=', EINVAL on bad, dups environ array, replace/remove/append entry, calls Ne_Crt_SetEnvironmentVariableA; _putenv core.
+0x145369ba4	RAISE	Ne_Crt_WPutEnvCommon	0x145369844	Wide twin of PutEnvCommon: '=' split, wide environ array 0x1460142b0, SetEnvironmentVariableW.
+0x145369f08	RAISE	Ne_Crt_DupCharPtrArray	0x1453698be,0x145369924	Counts NULL-terminated char* array, allocates, strdup-copies each string; aborts on failure.
+0x145369ff0	RAISE	Ne_Crt_DupWcharPtrArray	0x145369c16,0x145369c7e	Wide twin of DupCharPtrArray copying wchar_t strings.
+0x14536a3c8	RAISE	Ne_Crt_Float_FormatExponentDigits	0x14536a688	Float exponent fixup: inserts locale decimal point, writes 'E'/'e', sign and exponent digits from param_6; returns 0x22 on too-small buffer.
+0x14536b1d0	RAISE	Ne_Crt_Mbtowc_Locale	0x145350f80,0x145350fa0,0x145333507	mbtowc with locale object: UTF-8 cp 0xfde9 path via Ne_Crt_Utf8_MbrtoWc16, single-byte fast path, lead-byte check, error 0x2a.
+0x14536b360	RAISE	Ne_Crt_Printf_WriteWchar	none	Writes one wchar to printf output context: decrements remaining by 2 and stores, or converts via Ne_Crt_WctombSL when stream not wide; falls back to Ne_Crt_Fputwc_CheckedNolock.
+0x14536b67c	RENAME	Ne_Crt_ExpandInPlace	none	HeapReAlloc with flags 0x10 (HEAP_REALLOC_IN_PLACE_ONLY) on the CRT heap 0x146014a98, errno EINVAL for null and ENOMEM for size >= 0xffffffffffffffe1, size 0 becomes 1: this is _expand, not a realloc.
+0x14536b76c	RENAME	Ne_Crt_Msize	none	Null pointer sets errno 0x16 and returns -1; otherwise returns HeapSize(CRT heap 0x146014a98, 0, ptr): _msize.
+0x14536b7a8	RAISE	Ne_Crt_IsTerminationMethodNotExitProcess	0x145344f24	Calls helper, if zero calls Ne_Crt_WinApi_AppPolicyGetProcessTerminationMethod(out), returns out != 1.
+0x14536b8c4	RAISE	Ne_CxxException_TerminateFilter_B	0x145e1bccc,0x145e1bcf4,0x145e1c24c	If code 0xE06D7363, flags &0x66 == 0 and helper returns 1, stores record/context in per-thread data (+0x20/+0x28) and calls Ne_Crt_Terminate; referenced from many unwind data cells as handler.

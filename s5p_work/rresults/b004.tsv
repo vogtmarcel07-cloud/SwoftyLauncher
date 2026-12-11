@@ -1,0 +1,56 @@
+0x1452a7760	RAISE	Ne_Ossl_DispatchTable_NewCtxCallFree_T586a10	0x1593adf6c	Body scans the (id,fn) table at 0x145586a10 for ids 1, 0x28 and 10, calls fn(1)(param_1) to create a ctx, fn(0x28)(ctx,p2,p3) and returns ctx on success; fn(10)(ctx) frees it only on failure. Matches name.
+0x1452a7820	RAISE	Ne_Openssl_sm22blob_encode	0x1593adf90	Body: if param_4 != 0 raises an error via Err_New/SetDebug(file,0xb1,func)/SetError(0x39,0x80106); else i2o_ECPublicKey into a buffer, writes it to a BIO (Ne_Ossl_Bio_WriteExLenResult) and clears the buffer. Error-debug function string supports the encoder name.
+0x1452a7880	RAISE	Ne_Openssl_Key2Blob_EcEncode	0x1593adf9c	Body is the EC branch of the key2blob encoder: i2o_ECPublicKey(param_2,&buf), new BIO from (param_1,param_4), writes buf/len, frees BIO and buffer. Same tail as sm22blob_encode.
+0x1452a7940	RAISE	Ne_Openssl_ProviderCtx_Alloc	0x1593adfa8	Body is an inlined CRYPTO_zalloc of 0x18 bytes (malloc hook check, memset 0) with file string tag 0x14558c100 line 0x10.
+0x1452a7a00	RAISE	Ne_Openssl_ProvCoreDispatch_Import	0x1593adfc0	Walks an (id,fn) dispatch array until id 0; switch on ids 0x28-0x2e and 0x30-0x32 stores the fn pointers into globals 0x146013a08..a50 when still null; returns 1.
+0x1452a7bd0	RAISE	Ne_Ossl_Bio_CoreFilterMethNew	0x1593adfe4	Body: BIO_meth_new(0x419,name) then sets seven callbacks to ProvCoreUpcall thunks (13a20,13a18,13a30,13a28,13a38,FUN_1452a7f00,13a48); frees the method on any failure. Provider core BIO method constructor.
+0x1452a7d20	RAISE	Ne_Openssl_ProvCoreUpcall_Call_13a18	0x1593adffc	Thunk: fetches core handle via helper then tail-calls the global fn pointer at 0x146013a18 with (handle,p2,p3,p4), 0 if null; referenced by the BIO method constructor 0x1452a7bd0.
+0x1452a7d90	RAISE	Ne_Openssl_ProvCoreUpcall_Call_13a20	0x1593ae008	Thunk: fetches core handle then tail-calls global fn pointer 0x146013a20 with (handle,p2,p3,p4), 0 if null; referenced by 0x1452a7bd0.
+0x1452a7e00	RAISE	Ne_Openssl_ProvCoreUpcall_Call_13a38	0x1593ae014	Thunk: core handle then fn pointer 0x146013a38 with (handle,uint32 p2,uint32 p3,p4); returns -1 if null.
+0x1452a7e70	RAISE	Ne_Openssl_ProvCoreUpcall_Call_13a28	0x1593ae020	Thunk: core handle then fn pointer 0x146013a28 with (handle,p2,uint32 p3); returns -1 if null.
+0x1452a7ec0	RAISE	Ne_Openssl_ProvCoreUpcall_Call_13a30	0x1593ae02c	Thunk: core handle then fn pointer 0x146013a30 with (handle,p2); returns -1 if null.
+0x1452a7f30	RAISE	Ne_Openssl_ProvCoreUpcall_Call_13a48	0x1593ae044	Calls a helper, gets core handle, calls fn pointer 0x146013a48(handle) if set, returns 1.
+0x1452a7f70	RAISE	Ne_Ossl_EvpCipher_FetchFromParams	0x1593ae050,0x145286750,0x1452867e0	Loads common engine/props via Prov_LoadCommon, locates the cipher name param (utf8 type 4), frees old cipher, EVP_CIPHER_fetch with fallback to GetCipherByName, pops/clears error mark; returns whether cipher set.
+0x1452a8090	RAISE	Ne_Openssl_EvpCipherCtxClear	0x1593ae05c,0x145286530	Frees cipher at +8 (EvpCipher_FreeImpl), zeroes +0/+8, Engine_Finish on +0x10 and zeroes it.
+0x1452a80e0	RAISE	Ne_Openssl_CipherEngineRef_Copy	0x1593ae068,0x145286530	Copies {x,cipher,engine} record src->dst; up-refs the cipher, Engine_Init on engine, frees cipher on engine failure.
+0x1452a8180	RENAME	Ne_Ossl_EvpMdCtx_ReplaceFetchedMd	0x1593ae074,0x1452a65d0,0x1452a66b0	Body only frees the md at +8 (EvpMd_Free) and stores EvpMd_Fetch(p2,p3,p4) into +8 and +0; nothing SM2-specific is visible so the class guess is not provable.
+0x1452a81e0	RAISE	Ne_Openssl_Kdf_SetDigestParam	0x1593ae080,0x1452875b0,0x145287700	Prov_LoadCommon, locates the digest param (utf8), frees old md, EvpMd_Fetch by name with fallback to Evp_GetDigestByName, stores to +8/+0, error mark pop/clear. Called from several KDF set-params.
+0x1452a82d0	RAISE	Ne_Ossl_EvpMdCtx_Clear	0x1593ae08c,0x145287280	Frees md at +8, zeroes +0/+8, Engine_Finish on +0x10, zeroes it.
+0x1452a8320	RAISE	Ne_Openssl_HmacCtx_Copy	0x1593ae098,0x145287280,0x1452a67e3	Copies {x,md,engine} record; up-refs md, Engine_Init on engine, frees md on failure. Twin of cipher record copy with md instead of cipher.
+0x1452a8610	RAISE	Ne_Openssl_ossl_prov_macctx_load_from_params	0x1593ae0b0,0x14528bf30,0x14528e9b0	Locates mac-name/properties params, fetches EVP_MAC, replaces MAC ctx, builds utf8 param array (digest/cipher/properties/engine) and calls EvpMacCtxSetParams; frees on error.
+0x1452a89a0	RAISE	Ne_Ossl_Prov_LoadCommon	0x1593ae110,0x1452a7fa6,0x1452a821b	Locates a utf8 param into *p2, finishes old engine in *p3, locates engine id param, ENGINE_by_id + init and stores; returns 0 on type mismatch.
+0x1452a8b20	RAISE	Ne_Openssl_ProvCoreGetEntropy_Call	0x1593ae11c,0x1452f3870	Returns 0 if global fn pointer 0x146013a58 is null else calls it with (handle,p2,uint32 p3,p4); caller is get_entropy glue.
+0x1452a8b90	RAISE	Ne_Openssl_DrbgGenerateHook	0x1593ae128,0x1452f39b0	If global fn pointer 0x146013a60 is set, calls it with (core handle,p2,p3).
+0x1452a8ce0	RAISE	Ne_Md4Prov_NewCtx	0x1593ae158	Init check then zeroed 0x5c byte alloc with file tag 0x14558c1b0 line 0x18; NULL on failure.
+0x1452a8d20	RAISE	Ne_Md4Prov_FreeCtx	0x1593ae164	Clear-free of 0x5c bytes with same file tag/line 0x18.
+0x1452a8d50	RAISE	Ne_Md4Prov_DupCtx	0x1593ae170	Init check, malloc 0x5c with same tag, copies 0x5c bytes from source.
+0x1452a8de0	RAISE	Ne_Openssl_Md5Digest_FinalProv	0x1593ae17c	Requires outsz >= 0x10, calls Md5_Final(out,ctx) and sets *outl=0x10.
+0x1452a8e50	RAISE	Ne_Openssl_Md5Digest_GetParams	0x1593ae188	Digest default get_params body: blocksize 0x40, size 0x10, flags 0 set via param setters with error reports.
+0x1452a8e80	RAISE	Ne_Ossl_Mdc2_SetPadType	0x1593ae194	Locates the pad-type param and sets ctx+0x1c; on failure reports error with mdc2_prov.c tag line 0x33; returns 1 otherwise.
+0x1452a8f20	RAISE	Ne_Ossl_Mdc2_SetCtxParamsChk	0x1593ae1a0	Same pad-type set as the sibling but preceded by init check and ctx validity check.
+0x1452a8fd0	RAISE	Ne_Mdc2Prov_NewCtx	0x1593ae1ac	Zalloc 0x20 with mdc2_prov.c tag line 0x3d.
+0x1452a9010	RAISE	Ne_Mdc2Prov_FreeCtx	0x1593ae1b8	Clear-free 0x20 bytes with same tag.
+0x1452a9040	RAISE	Ne_Mdc2Prov_DupCtx	0x1593ae1c4	Malloc 0x20 with mdc2 tag and copies 32 bytes.
+0x1452a9140	RAISE	Ne_Ossl_Whirlpool_InitProv	0x1593ae1e8	Init check then Whirlpool_Init(ctx), returns 1 on success.
+0x1452a9180	RAISE	Ne_WpProv_NewCtx	0x1593ae1f4	Zalloc 0xa8 with wp_prov.c tag line 0x18.
+0x1452a91c0	RAISE	Ne_Openssl_WpFreeCtx	0x1593ae200	Clear-free of 0xa8 bytes with wp_prov.c tag.
+0x1452a91f0	RAISE	Ne_Openssl_WpDupCtx	0x1593ae20c	Malloc 0xa8 with wp tag and copies 0xa8 bytes.
+0x1452a92b0	RAISE	Ne_Ossl_Whirlpool_FinalProv	0x1593ae218	Requires outsz >= 0x40, calls Whirlpool_Final(out,ctx), sets *outl=0x40.
+0x1452a9320	RAISE	Ne_Openssl_WhirlpoolDigest_GetParams	0x1593ae224	Default digest get_params body with blocksize 0x40 and size 0x40, flags 0.
+0x1452a9350	RAISE	Ne_Openssl_BlowfishCtxFree	0x1593ae230	CipherCtx_FreeKey then clear-free of 0x1108 bytes with cipher_blowfish.c tag line 0x20.
+0x1452a9390	RAISE	Ne_Openssl_blowfish_dupctx	0x1593ae23c,0x145e1020c	Init check, malloc 0x1108 with tag line 0x2b, error with function string on failure, memcpy 0x1108 bytes.
+0x1452a9440	RAISE	Ne_Openssl_BlowfishEcb_GetParams	0x1593ae260	Tail call to cipher_generic_get_params with mode 1, flags 0x100, key 0x80, block 0x40, iv 0; table is adjacent to blowfish ctx functions.
+0x1452a9480	RAISE	Ne_Openssl_CipherGeneric_NewCtx_Mode1	0x1593ae26c,0x145e10244	Init check, zalloc 0x1108 (blowfish tag line 0x36), CipherGeneric_InitKey with 0x80 bits mode 1.
+0x1452a9510	RAISE	Ne_Openssl_BlowfishCbc_GetParams	0x1593ae290	get_params with mode 2, flags 0x100, key 0x80, block 0x40, iv 0x40.
+0x1452a9550	RAISE	Ne_Openssl_CipherGeneric_NewCtx_Mode2	0x1593ae29c,0x145e10278	Zalloc 0x1108 (line 0x38), InitKey 0x80 bits mode 2.
+0x1452a95e0	RAISE	Ne_Openssl_BlowfishOfb64_GetParams	0x1593ae2c0	get_params with mode 4, flags 0x100, key 0x80, block 8, iv 0x40.
+0x1452a9620	RAISE	Ne_Openssl_CipherGeneric_NewCtx_Mode4	0x1593ae2cc,0x145e102ac	Zalloc 0x1108 (line 0x3a), InitKey 0x80 bits mode 4.
+0x1452a96c0	RAISE	Ne_Openssl_CipherGeneric_GetParams_Cfb_K128_B8_Iv64_F100_C	0x1593ae2f0	Thunk to get_params with mode 3, flags 0x100, key 0x80, block 8, iv 0x40 (stack args 0x40 and 8). Name matches.
+0x1452a9700	RAISE	Ne_Openssl_CipherGeneric_NewCtx_Mode3	0x1593ae2fc,0x145e102e0	Zalloc 0x1108 (line 0x3c), InitKey 0x80 bits mode 3.
+0x1452a97a0	RAISE	Ne_Openssl_IdeaCtxFree	0x1593ae320	CipherCtx_FreeKey then clear-free of 0x198 bytes with cipher_idea.c tag line 0x1f.
+0x1452a97e0	RAISE	Ne_Openssl_idea_dupctx	0x1593ae32c	Init check, malloc 0x198 (tag line 0x2a), copies 0x198 bytes, error with function string on alloc failure.
+0x1452a98d0	RENAME	Ne_Openssl_CipherGeneric_GetParams_Ecb_K128_B64_Iv0_F0	0x1593ae338	Thunk to get_params with mode 1, flags 0, key 0x80; the stack args visible in the body are 0 (iv) and 0x40 (block), so block is 64 bits not 128 (idea-sized table, ctx 0x198 neighbours).
+0x1452a9910	RAISE	Ne_Openssl_CipherCtx_NewEcb_Sz198	0x1593ae344,0x145e10324	Zalloc 0x198 (idea tag line 0x35), InitKey 0x80 bits mode 1.
+0x1452a99a0	RENAME	Ne_Openssl_CipherGeneric_GetParams_Cbc_K128_B64_Iv64_F0	0x1593ae368	Thunk to get_params with mode 2, flags 0, key 0x80; stack args are 0x40 (iv) and 0x40 (block), so block and iv are 64 bits, not 128.
+0x1452a99e0	RAISE	Ne_Openssl_CipherCtx_NewCbc_Sz198	0x1593ae374,0x145e10358	Zalloc 0x198 (line 0x37), InitKey 0x80 bits mode 2.
+0x1452a9a70	RENAME	Ne_Openssl_CipherGeneric_GetParams_Ofb_K128_B8_Iv64_F0	0x1593ae398	Thunk to get_params with mode 4, flags 0, key 0x80; stack args 0x40 (iv) and 8 (block), so iv is 64 bits, not 128.

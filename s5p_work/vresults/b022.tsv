@@ -1,0 +1,55 @@
+0x1453644a8	agree	C++ EH FindHandler: checks 0xE06D7363 magic, 0x19930520, iterates try ranges via EhGetRangeOfTrysToCheck, calls EhCatchIt, terminate/unwind paths
+0x145364e7c	agree	Builds catch object, calls EhUnwindNestedFrames with handler address from table; catch-it step of C++ EH
+0x145364f50	agree	Foreign-exception/try-block scan: gets try range, matches state, calls EhCatchIt for each candidate handler
+0x145365294	agree	Same frame-handler scan but decodes compressed varint tables (nibble tables, 0xf mask), consistent with FindHandler4 compressed format
+0x1453655d0	agree	Loops count down calling DeleteCriticalSection on 0x28-sized entries, decrementing count
+0x145365f5c	agree	Compares cached locinfo pointer to global and refreshes it when flag not set; update-locale-info pattern
+0x145365f94	agree	Same pattern for multibyte info via UpdateThreadMultibyteData
+0x145366078	agree	Lazy-loaded CompareStringEx with CompareStringW fallback via LCID conversion
+0x145366164	agree	Lazy EnumSystemLocalesEx, fallback EnumSystemLocalesW locked path
+0x1453662e4	agree	Lazy GetLocaleInfoEx, fallback GetLocaleInfoW via LCID
+0x145366428	agree	Lazy GetUserDefaultLocaleName, fallback GetUserDefaultLCID + LcidToLocaleName
+0x145366494	agree	Lazy InitializeCriticalSectionEx, fallback InitializeCriticalSectionAndSpinCount
+0x145366504	agree	Lazy IsValidLocaleName, fallback IsValidLocale after name to LCID
+0x145366654	agree	Lazy LCIDToLocaleName, fallback table lookup
+0x1453667b4	agree	Lazy wrapper slot 0x17 one arg, returns nothing if missing; matches RoInitialize in UCRT order
+0x145366800	agree	Lazy wrapper slot 0x18 no args; matches RoUninitialize
+0x145366840	agree	Lazy wrapper slot 0x1e two args, abort if missing; RtlGenRandom shape
+0x14536689c	agree	Lazy wrapper, passes -6 (thread token) and out pointer, returns 0xc0000225 if missing; AppPolicyGetProcessTerminationMethod shape
+0x1453669fc	agree	Lazy wrapper slot 0x1d one arg void; SetThreadStackGuarantee shape
+0x145366ab8	agree	Returns whether slot 1 (CompareStringEx) function resolves
+0x145366ae8	partial	Preloads slots 0,1,2,4,8,0xb,0xc,0x10,0x11,0x12 then does an extra own-cache lookup (GetProcAddress); role right but exact one-slot-vs-preload naming not provable
+0x145366db0	agree	Encoded-pointer cache by index, LoadLibraryExW over module list, GetProcAddress, caches result or -1
+0x145366fa4	agree	Locks, stores encoded callback in global, calls EnumSystemLocalesW, restores, unlocks
+0x145367380	agree	Parses TZ wide string: name, sign, hh:mm:ss offset, DST name; sets timezone/daylight globals
+0x145367c78	agree	GetLocaleInfo wrapper by mode (0 byte, 1 ANSI, 2 wide) allocating and returning result buffer via param_5
+0x145367e40	agree	Gets locale-info wide string via GetLocaleInfoEx into stack/heap buffer then converts to multibyte using codepage of locale
+0x14536857c	agree	Loops 128 pointer slots of global array, destroys non-null and clears; lowio ioinfo block table cleanup
+0x145369598	agree	Locked loop over stream table from index 3, flushes/closes, DeleteCriticalSection, frees, returns count
+0x14536984c	agree	putenv: find '=', search env array, replace/remove/append, SetEnvironmentVariableA, EINVAL on null
+0x145369ba4	agree	Wide twin of putenv with SetEnvironmentVariableW and wide env array
+0x145369f08	agree	Counts null-terminated pointer array, allocates, strdup each char string
+0x145369ff0	agree	Wide version duplicating pointer array of wchar strings
+0x14536a3c8	agree	Moves digits, inserts decimal point and writes 'e'/'E', sign and exponent digits (div 100/10), three-digit fix for 2-digit mode
+0x14536b1d0	agree	mbtowc with locale: handles null/empty, UTF-8 (0xfde9) path, SBCS, DBCS via MultiByteToWideChar-like call
+0x14536b360	agree	Writes wchar to FILE: converts via wctomb in non-unicode mode, else direct 2-byte store, falls back to fputwc
+0x14536b67c	agree	HeapReAlloc with flag 0x10 (in-place only), EINVAL on null, ENOMEM on huge size
+0x14536b76c	agree	Null -> EINVAL return -1; else HeapSize on process heap (_msize)
+0x14536b7a8	agree	Queries AppPolicy termination method, returns value != 1
+0x14536b8c4	partial	EH filter: if exception flags clear, code 0xE06D7363 and helper==1, stores exception info in ptd and calls terminate; role right but _B variant qualifier not provable
+0x14536c0d4	agree	Frees monetary lconv string fields unless they equal the C-locale static defaults
+0x14536c4c8	agree	Frees numeric lconv strings (decimal, thousands, grouping etc.) unless default statics
+0x14536c5d0	agree	Frees arrays of 7/12/2 strings and extra strings in time locale data block
+0x14536ca18	agree	Loop frees each pointer in an array of given count
+0x14536cbf4	agree	Frees locinfo members (lconv, ctype tables, time data, per-category strings) with refcount checks then HeapFree
+0x14536cdbc	agree	Frees time data if not the static default and refcount zero
+0x14536cecc	agree	Resolves locale name and codepage using name tables, GetACP/IsValidCodePage, fills locale name, lang, country strings
+0x14536d140	agree	Binary search over 16-byte entries by wcsicmp of name, updates pointer on match, returns found
+0x14536d710	agree	Gets user default locale name into locale struct, sets flags, copies name
+0x14536d7b8	agree	Maps codepage string (ACP/OCP/UTF8 strings, numeric) to codepage number via GetLocaleInfoEx
+0x14536d8e0	agree	Qualified locale resolution: searches name tables, EnumSystemLocales fallback, validates codepage and locale, outputs name/lang/country/codepage
+0x14536db60	agree	Binary search table by wcsicmp, sets pointer to match and returns bool
+0x14536dcb0	agree	Enum callback comparing GetLocaleInfoW language/country names with requested ones, setting match flags
+0x14536def8	agree	Measures requested name length, sets flags, calls EnumSystemLocalesW with callback UpdateFromLcid
+0x14536df90	agree	Enum callback comparing locale info to requested name and setting match flag and LCIDs
+0x14536e180	agree	Code page from locale: parses string or uses GetLocaleInfoW codepage, falls back to GetACP

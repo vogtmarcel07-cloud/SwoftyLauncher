@@ -1,0 +1,44 @@
+0x14533af50	agree	In-place big-integer long division of limb arrays (u32 count prefix), single-limb fast path, Knuth-style estimate/multiply-subtract; returns quotient, remainder stays in param_1.
+0x14533b3ec	agree	Checked accessor: if flag byte at +8 is nonzero returns *param_1 else calls FastFailTerminate with source line constant 0x1db and int3.
+0x14533b428	agree	Checked accessor: if flag byte at +8 is zero returns *param_1 else FastFailTerminate with line constant 0x1e1 and int3.
+0x14533e7f0	agree	Parses scanf %[...] set in wide format: optional ^ negation, leading ] literal, ranges a-b, sets bits in 0x2000-byte bitmap, inverts for negation, advances format pointer; error 0x16/0xc.
+0x14533ea08	agree	Sets bit (value>>3 byte, 1<<(v&7)) in lazily allocated 0x2000-byte bitmap.
+0x14533ea74	agree	Tests bit (v>>3, 1<<(v&7)) in lazily allocated 0x2000-byte charset bitmap; returns bool.
+0x14533f3d4	agree	Ungets last wide char when param_2==1, then dispatches on size at +0x20: 1 -> ReadWideStringWorker (narrow dest), 2 -> ReadWideStringArg (wide dest).
+0x14533f510	agree	Ungets wide char, parses integer via stream helper, on success stores via StoreIntArg unless suppression flag set.
+0x14533f648	agree	Pops pointer arg from va list (null -> EINVAL) and stores value by size 1/2/4/8.
+0x14533f76c	agree	Parses float via StrtodToFloat from stream context, stores to pointer arg unless assignment-suppress flag; EINVAL on null pointer.
+0x14533f80c	agree	Parses double via StrtodToDouble from stream context, stores to pointer arg unless suppress flag; EINVAL on null pointer.
+0x14533f9b0	agree	Reads wide input chars (width limit, %s whitespace stop or charset stop) and stores via helper into narrow dest byte buffer, NUL terminates; ENOMEM on zero buffer size.
+0x14533fb8c	agree	Reads wide input chars (width limit, whitespace or charset stop) copying 16-bit chars into wide dest buffer, NUL terminates, ungets terminator.
+0x14533fd50	agree	Narrow-context twin: parses float via StrtodToFloat, stores to pointer arg unless suppress flag (fields at +0x78/+0x80/+0x3a).
+0x14533fdf8	agree	Narrow-context twin: parses double via StrtodToDouble, stores to pointer arg unless suppress flag.
+0x14533ffa0	agree	Narrow scanf string/charset token reader: width limit, whitespace stop (9-13,32) or bitmap charset test, copies bytes to dest, NUL terminates, ungets terminator.
+0x145340334	partial	Wrapper: null checks, calls parser FUN_14534133c into 784-byte scratch then StoreSpecialValue_Float, clears flag byte; float strtod core for stream context. Scanf qualifier only from callers, not in body.
+0x1453403dc	partial	Same wrapper as float version but stores double via StoreSpecialValue_Double; Scanf qualifier only from callers, not in body.
+0x145340484	agree	Wide stream strtoull/strtoll core: skips whitespace, sign, base detect (0x/0), accepts many Unicode digit ranges, 64-bit accumulate with overflow, ERANGE clamps 0x7fff../0x8000.. / -1.
+0x145340db0	agree	Wrapper: null checks, calls parser FUN_145342738 then StoreSpecialValue_Float, clears flag byte; strtod-to-float.
+0x145340e58	agree	Wrapper: null checks, calls parser FUN_145342738 then StoreSpecialValue_Double, clears flag byte; strtod-to-double.
+0x145340f00	agree	Narrow stream strtoull/strtoll core: ctype whitespace skip, sign, base detect, 64-bit accumulate with overflow detect, ERANGE clamps, unget of terminator.
+0x1453423b0	agree	Maps parse status code to float bit pattern: signed zero, inf, qNaN 0xffc00000, max, nan payload; codes 0/1 call round helpers; returns status.
+0x145342520	agree	Double version of special-value store: signed zero, inf 0x7ff0.., qNaN 0xfff8.., max; codes 0/1 call round helpers (flag=1).
+0x145343c54	partial	Frees pointer stored just before aligned block (*(p&~7)-8) via heap free helper; matches _aligned_free, but the MemorySystem module part is not provable from body.
+0x145343cf0	agree	_aligned_offset_malloc: validates power-of-two alignment and offset<size, overallocates, aligns (ptr+offset), stores original pointer before block, ENOMEM on overflow.
+0x145343db8	agree	_aligned_msize: null -> EINVAL -1; reads original block pointer at p-8, gets its heap size and subtracts alignment/offset padding.
+0x145343e20	agree	_aligned_realloc: null ptr -> aligned alloc; size 0 -> free; validates alignment, tries in-place heap resize else alloc new, memcpy, free old, stores original pointer at p-8.
+0x1453440b0	agree	strtod entry: null -> EINVAL, constructs locale update object, calls StrtodConvertCore with string cursor, returns double result, restores locale flag.
+0x145344124	agree	strtof core: null checks, ParseSignAndSpecial into 784-byte scratch, StoreSpecialValue_Float, sets end pointer.
+0x1453441c4	agree	strtod core: null checks, ParseSignAndSpecial into 784-byte scratch, StoreSpecialValue_Double, sets end pointer.
+0x145344264	partial	Narrow string parse: whitespace, sign, inf/nan dispatch, 0x prefix, mantissa digit collection (dec/hex), decimal point, exponent parse with clamp; much more than sign/special, name undersells scope.
+0x14534470c	agree	Matches 'inf' then optional 'inity' case-insensitively against string tables, backs up cursor on partial match; returns 3 or 7.
+0x145344850	agree	Matches 'nan' case-insensitively, optional (...) payload with alnum/underscore check, helper calls for quiet/signaling forms; returns 4/5/6/7.
+0x145344acc	agree	_beginthreadex: null start -> EINVAL; allocates thread context, CreateThread suspended, stores handle, ResumeThread, on failure maps error, closes handle, frees context; returns handle or -1.
+0x145344cec	agree	Thread start proc: null -> ExitThread; stores context in PTD, RoInitialize when apartment mode 2, calls user fn (return value ignored), then end-thread helper.
+0x145344d5c	agree	Thread start proc: null -> ExitThread; stores context in PTD, RoInitialize, calls user fn and passes its return as exit code to end-thread helper.
+0x145344dcc	agree	_endthreadex: if PTD context present, RoUninitialize if inited, CloseHandle, FreeLibraryAndExitThread if module ref else ExitThread(code).
+0x145344e68	agree	If globals equal (cookie check) stores param rotated by cookie bits XOR cookie into global; else calls Terminate and int3.
+0x145344eb0	agree	GetModuleHandleExW on a module, GetProcAddress for export, calls it with exit code (CorExitProcess pattern), FreeLibrary. Strings not visible, pattern fits mscoree CorExitProcess.
+0x145344f44	agree	Process exit: optional TerminateProcess(GetCurrentProcess) when helper says so, then CorExitProcess, then ExitProcess; int3 after.
+0x145344f78	agree	Exit path: if no skip flag, checks main module PE header has CLR directory then calls CorExitProcess; runs exit-handler helper; if flag not set calls Ne_Proc_Exit.
+0x145345894	agree	wcsdup with bound: wide strlen limited to 0x55, fails (null) if >=0x55, mallocs len*2+2, copies with checked copy (fast-fail on error).
+0x145345a34	agree	Resolves locale name to name/codepage: handles 'C', caches in PTD buffers (0x83/0x55 wchars), validates locale name, GetLocaleInfoEx code page (0xfde9 for UTF-8), parses components; fast-fail on copy errors.

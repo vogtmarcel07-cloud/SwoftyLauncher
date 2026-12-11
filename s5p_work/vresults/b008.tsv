@@ -1,0 +1,21 @@
+0x1452df560	agree	Loops over SCT stack, prints version/log id/timestamp/extensions/signature via BIO printf and hex dump; SCT list print.
+0x1452df920	agree	Calls pkcs12_gen_mac then compares computed MAC length/bytes against stored mac digest; sets errors otherwise.
+0x1452dfa50	agree	Checks PBMAC1/nid 0x15 (pkcs7 data), fetches md, derives key via PKCS12_key_gen or PBKDF2, runs HMAC init/update/final over authsafes.
+0x1452dffa0	agree	Verifies MAC (also tries empty/NULL pass), unpacks authsafes, decrypts/parses bags, pulls key and matching cert into outputs and CA stack.
+0x1452e0360	agree	Reads friendlyName/localKeyID attrs, switch on bag nid (key, shrouded key, cert, safecontents recursive) and stores pkey/certs.
+0x1452e6020	agree	Closes handle and releases/free fields incl. CertFreeCertificateContext; frees all members of a cert context holder struct.
+0x1452e6420	agree	Allocates BN temps, checks key bits 1024/2048/3072+ thresholds, finds primes p,q by decrement and calls fips186_4_derive_prime; FIPS186-4 prime derivation wrapper.
+0x1452e6730	agree	Computes 2*r, gcd, mod inverses, CRT-style X, loops with prime tests (MR rounds) up to 20*nlen/2 tries; matches fips186_4 derive_prime.
+0x1452e6b70	agree	Copies input, sets low bits, tests primality with MR rounds and subtracts 2 until prime, gencb calls; find prime by decrementing.
+0x1452e6c50	agree	Writes DER SEQUENCE with hash/mgf1/saltlen/trailer fields from PSS params, maps hash NIDs to precompiled DER blobs.
+0x1452e6ef0	agree	param_3==0 writes rsaEncryption oid blob, ==0x1000 (PSS) writes PSS params; wraps in SEQUENCE. Name covers both RSA and PSS.
+0x1452e6ff0	agree	Walks OSSL_DISPATCH ids 1,10,0x28; calls newctx(provctx), then init-like fn; on failure calls the free fn and returns 0. Free only on failure.
+0x1452e7120	agree	Creates mem BIO from data, asn1_d2i_read_bio, returns buffer ptr and length, frees; read DER from bio-like input.
+0x1452e71d0	partial	Body is a tail-shared i2b blob writer (PvkBitLen_Check then BIO write); byte-identical to the 71f0 twin, so private vs public key cannot be told from body.
+0x1452e71f0	partial	Identical body to 1452e71d0 (shared i2b writer then BIO write); public-vs-private qualifier not provable from the body.
+0x1452e7210	agree	Calls i2b_PVK to buffer, writes to BIO, frees, error 0x76 on short write; i2b_PVK_bio_ex.
+0x1452e72e0	agree	Parses MS blob header: type 6 public / 7 private, version 2, magic RSA1/RSA2/DSS1/DSS2, sets isdss/ispub, advances pointer by 16.
+0x1452e75e0	agree	Checks PVK magic 0xb0b5f11e, reads salt/key lengths with limits 0x19000 and 0x2800, advances pointer; PVK header check.
+0x1452e77a0	agree	Reads little-endian BNs p,q,g,y/x, optional recomputes y via mod_exp, sets DSA pqg and keys; b2i DSA after header.
+0x1452e79d0	agree	Reads exponent word and LE BNs n,p,q,dmp1,dmq1,iqmp,d into RSA; sets fields; b2i RSA after header.
+0x1452e7dc0	agree	Calls do_blob_header, validates length by key bits, dispatches to RSA or DSA after_header by isdss flag.

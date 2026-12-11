@@ -1,0 +1,42 @@
+0x145345fc0	agree	Splits lang_country.codepage string into 0x1ca struct fields (0x40/0x40/0x10 limits), fast-fail on copy error.
+0x145346128	agree	Resolves locale name, replaces category name/codepage in locinfo for category param_2, ref-count swap, restores on failure.
+0x145346660	agree	Parses LC_xxx=name;... composite string or single name, calls SetCategory per category index 1..5.
+0x145346a70	agree	Loops wchars, checks ctype table mask 0x103 (alpha), returns 0 on first non-alpha, else 1.
+0x145346bf8	partial	Accepts 2 alpha or 3 digit chars, copies to +0x80 and builds name at +0x120 with separator; looks like region/country component rather than language; role is locale-part parser.
+0x145346d34	agree	Splits locale name on - _ . into up to 4 tokens, validates via component parsers, fills 0x1ca struct.
+0x145347018	agree	Under lock calls LocaleCategoryParse, updates globals, frees locinfo on failure, unlock.
+0x1453477a4	agree	Walks encoded onexit table (XOR/rotate with cookie) from end, calls entries, resets table.
+0x145347cf4	agree	Allocates 0x15d static buffer in ptd, calls FcvtS clamped to 0x15b digits, returns buffer or 0; locale/errno wrapper.
+0x145347f54	agree	Size check (digits+2), calls digit conversion, sets sign flag (*==0x2d) and decimal point; errno 0x22 on small buffer.
+0x145348008	partial	Same shape as FcvtS: null checks, FormatSpecial to 352B scratch, then ConvertDigitsChecked with adjusted ndigits (0x7fffffff when positive); Core qualifier/difference vs FcvtS unproven.
+0x14534812c	agree	Null checks (errno 0x16), format double into scratch, ConvertDigitsChecked, truncate buffer at count; fcvt_s-like.
+0x14534835c	agree	Validates fd, locks, gets current pos via seek(cur), seeks end for length, restores pos.
+0x1453485f0	agree	Locale/errno-state wrapper calling Ne_Crt_FseekCommon, restores state flags.
+0x145348918	agree	fopen_s: null check errno 0x16, opens file with share flag 0x80 helper, stores FILE*, returns errno.
+0x145348970	agree	Same as fopen_s but calls a sibling open helper (likely wide variant); name twin with suffix is consistent.
+0x145348cf8	agree	Adjusts ftell position in text mode: re-reads 0x1000 buffer, counts CR LF translation up to buffered offset.
+0x145349670	agree	Loops 0x1200/0x48 = 64 entries DeleteCriticalSection then frees block (ioinfo block).
+0x145349868	agree	Validates args (index<2), copies tzname string from table to buffer, returns length/0x22/0x16.
+0x145349ae4	agree	gmtime_s: range check on time64, computes sec/min/hour/mday/mon/year/wday/yday from 86400/3600 divisions, errno 0x16.
+0x14534a484	agree	Loop over counter deleting critical sections at 0x28 stride until zero, returns 1.
+0x14534a520	agree	Locale/errno wrapper around internal lseek function (func_0x14534a668).
+0x14534a844	agree	Normalizes tm fields with overflow-checked arithmetic, year range, tz/dst handling (tzset, dstbias, timezone) via 64-bit mktime path.
+0x14534ad1c	agree	_read nolock: fd validation, ReadFile/ReadConsoleW, handles pushed-back chars, text-mode translation, EOF ctrl-Z.
+0x14534b16c	agree	Converts CRLF->LF, handles ctrl-Z 0x1a EOF and lone CR peek read, UTF-8 (0xfde9) multibyte tail handling.
+0x14534b68c	agree	VirtualQuery stack, SetThreadStackGuarantee, VirtualAlloc/VirtualProtect with guard page 0x104 (_resetstkoflw).
+0x14534b7c8	agree	Looks up exception code in ptd action table (12 entries), SIG_DFL/SIG_IGN handling, FP exception code to FPE subcode mapping, calls handler.
+0x14534b95c	agree	Validates mode in {0x4000,0x8000,0x10000,0x20000,0x40000}, locks fd, calls Setmode_Nolock (_setmode).
+0x14534bab8	agree	Returns global DAT_146014f00 via out param, null check errno 0x16; matches _get_fmode (global default mode).
+0x14534bae8	agree	Sets/clears text flag 0x80 and unicode/utf8 mode byte for fd per requested mode, returns previous mode.
+0x14534bd84	agree	CreateFileW with computed access/share/disposition, GetFileType pipe/char flags, fills ioinfo for fd (_wsopen nolock).
+0x14534c970	agree	Packs varargs into stack array and calls BuildSpawnFdInheritInfo_Locked with lock ids 7.
+0x14534c9c8	agree	Builds lpReserved2 style block: count + flags array + handle array from ioinfo table, inherit flags, allocs 9 bytes/fd.
+0x14534cbc4	agree	Finds extension in path, if none tries 4 suffix strings (5 chars each) probing existence then calls Spawnve_Core.
+0x14534ce14	agree	Takes lock, calls BuildSpawnFdInheritInfo, unlocks.
+0x14534ce54	agree	Validates mode (<=4), builds cmdline/env, builds fd inherit info, CreateProcess, wait/GetExitCodeProcess by mode, closes handles.
+0x14534d1b4	agree	Maps file attributes to st_mode bits (0x4000 dir, 0x8000 reg, exec by .com/.exe/.bat/.cmd ext, write bit).
+0x14534d2f0	agree	Parses drive letter 'X:' to 1..26, else current directory drive probe; error 2 if only drive.
+0x14534d3f4	agree	Probes path via fullpath and checks length 3 or UNC root then GetDriveTypeW to validate drive root.
+0x14534d504	agree	Zeroes stat struct, CreateFileW (attribute query), falls back to drive-root stat, else StatFromHandle, closes handle.
+0x14534d658	agree	GetFileType branches: file uses GetFileInformationByHandle for mode/times/size, char/pipe sets mode, PeekNamedPipe size.
+0x14534d800	agree	FileTimeToSystemTime, SystemTimeToTzSpecificLocalTime, then converts broken-down time to time_t via helper.

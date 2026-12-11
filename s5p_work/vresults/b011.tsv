@@ -1,0 +1,39 @@
+0x1452ee850	agree	Aria key setup: InitKeyCopy for enc/dec modes else Aria_SetKeyRounds, stores AriaCryptBlock as block fn, error 0x65 on failure; hw aria initkey.
+0x1452eea20	agree	Calls CamelliaInitKey with keybits, picks block fn variant by mode/enc flag, error 0x65 on failure; hw camellia initkey.
+0x1452eed70	agree	Checks running, zallocs 0x248-byte ctx and runs generic cipher InitKey with sizes passed in; tdes newctx.
+0x1452eee20	agree	Allocates 0x248 bytes and calls the vtable dupctx fn (+0x10 of hw table) to copy; tdes dupctx.
+0x1452eeed0	agree	Frees key material (CipherCtx_FreeKey), cleanse-frees the 0x248-byte ctx (file line 0x3d); tdes ctx free.
+0x1452eef10	agree	Sets enc flag (|2), handles iv (InitIv or copy oiv), calls hw initkey via vtable if key given with keylen check, then generic set_ctx_params; encrypt init.
+0x1452ef020	agree	Same as encrypt init but clears enc flag (&~2); decrypt init.
+0x1452ef130	agree	Calls generic get_ctx_params, then for the random-key param fills keylen random bytes and fixes DES parity for each 8-byte key; tdes get_ctx_params (randkey).
+0x1452ef230	agree	Sets three DES key schedules from 3 x 8-byte keys at +0xc0,+0x140,+0x1c0; DES-EDE3 init key.
+0x1452ef340	agree	CBC: uses ede cbc fn if set else DES_ncbc/ede3 cbc encrypt in 1 GiB chunks with iv at +0x94 and enc flag; 3DES CBC do_cipher.
+0x1452ef480	agree	ECB: per 8-byte block calls DES_ecb3_encrypt with three schedules and enc flag; 3DES ECB.
+0x1452ef550	agree	Two key schedules, third schedule copied from first (k3=k1) via 0x80-byte copy; DES-EDE2 init key.
+0x1452ef610	agree	OFB64: loops DES_ede3_ofb64_encrypt in 1 GiB chunks with iv and num (+0x70); 3DES OFB64.
+0x1452ef750	agree	CFB64: loops Des3Cfb64_Encrypt in 1 GiB chunks with iv, num and enc flag; 3DES CFB64.
+0x1452ef8b0	agree	CFB1: processes bit by bit (len in bits if flag 0x40 else bytes*8), one-bit CfbEncrypt per bit and repacks output bit; 3DES CFB1.
+0x1452efa00	agree	CFB8: loops DesEde3_CfbEncrypt with width 8 over 1 GiB chunks; matches 3DES CFB8 do_cipher (decompile name differs, judged by claim).
+0x1452efcd0	agree	ChaCha20 stream update: consumes leftover keystream (+0xf0, 64 bytes), 32-bit counter with carry, bulk blocks via ChaCha20_ctr32 up to 2^28 blocks, tail block via zero-buffer keystream.
+0x1452f00b0	agree	Zeros state, builds 16-byte counter+nonce from ctx iv, runs chacha20 enc/dec init by enc flag, copies 3 nonce words, sets iv-set flag; chacha20-poly1305 initiv-like (name generic, not contradicted).
+0x1452f0510	agree	TLS ChaCha20-Poly1305: derives poly key via ChaCha block, xor/encrypt payload, Poly1305 over aad/payload/lengths, writes or verifies 16-byte tag, resets tls payload len.
+0x1452f0960	agree	Clears CMAC-ish state at +0x18, frees cipher impl at +0x60 and drops refcount/free of cipher at +0x58 (inlined EVP_CIPHER_free); frees two cipher handles.
+0x1452f09a0	partial	Frees both cipher handles, fetches two ciphers by key-size-dependent names (16/24/32), then calls Cmac_Init; names are string data not visible, so CBC/CTR identity of the pair is not provable here.
+0x1452f0ab0	agree	Struct copy of the ctx, zeroes some fields, CMAC_CTX_copy of embedded cmac, up-refs the two cipher pointers; dup with cmac copy.
+0x1452f0c30	agree	Mallocs 0x90 struct (cmac.c lines 0x38+), EVP_CIPHER_CTX_new into first field, sets nlast_block = -1; CMAC_CTX_new.
+0x1452f0ce0	agree	Cleans cipher ctx, cleanses k1,k2,tbl,last_block (0x20 each), sets nlast=-1, frees cipher ctx and struct; CMAC_CTX_free.
+0x1452f0d80	agree	If source initialized (nlast != -1) copies EVP_CIPHER_CTX and k1,k2,tbl,last_block with block size, copies nlast; CMAC_CTX_copy.
+0x1452f0e40	agree	CMAC init: encrypt-init with key, encrypt zero block to get L, k1=double(L), k2=double(k1), cleanse, re-init, set nlast=0; init key and derive subkeys.
+0x1452f1010	agree	CMAC update: fills buffered last block, processes full blocks via cipher update into scratch, keeps last (partial/full) block buffered in +0x68 and sets nlast.
+0x1452f1280	agree	Left-shift block by 1 bit, XOR 0x87 (16-byte block) or 0x1b (8-byte) when MSB was set; CMAC subkey doubling.
+0x1452f14d0	agree	SipHash update: accumulates length, tops up partial 8-byte buffer, per 8-byte word xor into v3, runs c rounds of SipRound (rotl 13,16,32,17,21), xor v0, buffers tail.
+0x1452f1a50	agree	Thin wrapper calling WriteIntegerViaCallback with a fixed callback and a stack-address argument; writes an integer field from a stack value.
+0x1452f1a80	agree	Writes DER NULL: starts subpackets (optional context tag <=30), closes, puts tag byte 5, ends context; DER NULL writer.
+0x1452f1b10	agree	Writes DER OCTET STRING (tag 4): subpacket, append data buffer, close, put tag 4, end context.
+0x1452f1bc0	agree	Converts uint32 to 4-byte big-endian buffer and writes it as DER OCTET STRING (tag 4).
+0x1452f1e40	agree	Writes DER INTEGER (tag 2): callback produces value into stack buffer, prepends 0 byte if top bit set, closes subpacket, puts tag 2.
+0x1452f1f60	agree	Zallocs 0x10-byte struct and creates a thread lock stored in first field; frees on failure; struct with lock (nonce-global like) constructor.
+0x1452f1fd0	agree	Frees the lock stored in field 0 and frees the 0x10-byte struct.
+0x1452f2010	agree	Zalloc 0x128 DRBG struct, stores parent/callbacks, scans OSSL_DISPATCH ids 7-0x13 into slots, sets limits (0x7fffffff, 0x100, 0xe10), calls init cb, checks parent strength.
+0x1452f2320	agree	Frees the lock (field 0) and the struct; drbg free (matches the free-on-failure tail of drbg_new).
+0x1452f2360	agree	Checks strength vs requested, state must be uninitialised, gets entropy (parent callback or get_entropy), personalisation/nonce, calls instantiate fn, sets state=ready, records time.

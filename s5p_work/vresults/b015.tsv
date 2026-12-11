@@ -1,0 +1,52 @@
+0x14531ec20	agree	Requires bag nid 0x98 (certBag) and cert type nid 0x9e (x509Certificate), then ASN1 d2i of octet string into item; err on failure
+0x14531ec80	agree	Returns param_1[1] only if obj nid == 0x9b (safeContentsBag), else 0
+0x14531ecc0	agree	Returns param_1[1] only if obj nid == 0x96 (keyBag), else 0
+0x14531ed00	agree	Thin wrapper calling PKCS12 item decrypt d2i with param_1+8 and extra 0 arg
+0x14531ed30	agree	Requires content type nid 0x15 (pkcs7-data) else error, then ASN1 d2i unpack of octet string
+0x14531eda0	agree	Requires nid 0x1a (encrypted), then calls PKCS12_item_decrypt_d2i_ex with alg params, password, flag 1
+0x14531ee50	agree	Requires data nid 0x15, unpacks stack of PKCS7 items, sets propq on each, frees stack on failure
+0x14531fd20	agree	If callback at +8 set calls it with enc flag; else CBC encrypt (flag&2) or decrypt core on ctx
+0x14531fdc0	agree	ECB update: callback if set, else loop per block (size +0x28) calling block fn
+0x14531fe70	agree	OFB128 update: calls Ofb128Encrypt with num at +0x70 saved back
+0x14531ff70	agree	Single-shot CFB block update: calls one CFB routine with enc flag, iv +0x94, num +0x70, no chunk loop
+0x145320000	agree	CFB1: uses cfb128_1_encrypt, chunk loop only when flag 0x40 clear, num at +0x70
+0x1453202f0	agree	CFB block update with 1GB chunk loop, num at +0x70
+0x1453203d0	agree	CFB128 update chunked 1GB loop calling Cfb128Encrypt
+0x1453204b0	agree	OFB128 chunked 1GB update, remainder via Ofb128_Update
+0x145320600	agree	GCM finish/get-tag: on encrypt path stores tag (iv/seq helper, len 0x10, sets taglen), on decrypt calls gcm128_finish and compares
+0x1453206f0	agree	GCM ctr32 stream: encrypt flag -> gcm128_encrypt_ctr32 else decrypt_ctr32 on ctx+0xf8
+0x1453207d0	partial	CCM: runs ccm128_encrypt (or ccm64 variant) on the payload and then fetches tag; role is auth-encrypt+tag, not only finish/get tag
+0x145320910	agree	CMAC init: frees old ctxs, builds cipher/key params, fetches mac, sets params, EncryptInit, final over constant block into param_1, sets flags
+0x145320b90	agree	Copies 16-byte state and fields, copies cipher ctx, dups MAC ctx
+0x145320f60	agree	Frees cipher/mac ctxs, cleanses two 16-byte buffers, resets flags (CMAC ctx cleanup)
+0x145321000	agree	128-bit big-endian block doubling via byte swap and shift left by 1 across halves; no 0x87 reduction constant visible
+0x145321160	agree	Dups MAC ctx, updates all but last block, XORs last block with subkey (doubling again and 0x80 pad if short), final output
+0x145322e30	agree	Opus encode_pulses: combinatorial pulse index via table sums then ec_enc_uint with raw-bit carry/range update
+0x145326260	agree	SILK shell decoder: nested binary split decoding of pulse counts into 16 entries using icdf tables
+0x145327420	agree	Gets X509 attribute by NID (inlined get_attr_by_NID/get_attr) and returns value at index 0 (identical to GetAttrFirstValueByNid)
+0x1453297e4	agree	MSVC EH: scans try-map entries (0x14 each) to find try blocks covering state; returns begin/end index pair
+0x145329954	partial	Builds EH context record (0x19930520 magic, catch-call funclet) and calls RtlUnwindEx; 'Consolidate' part of name not provable
+0x145329c98	agree	Unlinks head node of per-thread list at ptd+0x58, aborts with invalid-parameter if node not found
+0x145329edc	agree	__RTDynamicCast: reads RTTI via vptr, finds base via SI/MI/VI helpers, throws bad_cast on failure if flag set
+0x14532a05c	agree	std::exception-derived copy ctor: base vtable, zero fields, copies what via StdExceptionCopy, sets vtable 1455c6790
+0x14532a098	agree	Deleting dtor: base vtable, destroys exception data, frees 0x18 bytes if flag&1
+0x14532a108	agree	Copy ctor twin setting vtable 1455c67a8
+0x14532a144	agree	Deleting dtor twin: reset exception data, free 0x18 if flag&1
+0x14532a188	agree	RTTI single-inheritance base lookup over base class array comparing type descriptor pointers then names, with private/ambiguity flag 4
+0x14532a2c0	agree	RTTI multiple-inheritance lookup: matches source and target types, offset check, ambiguity flags
+0x14532a444	agree	RTTI virtual-inheritance base lookup with offset reconciliation and ambiguity handling
+0x14532a74c	agree	SEH filter: decrements ptd counter for 0xE0434352/CLR-type codes, for C++ code stores record/context in ptd and calls terminate; C suffix arbitrary
+0x14532a850	partial	If flag at +8 set frees pointer at +0 then zeroes both; acts as __std_exception_data destroy (what, doFree), not an optional
+0x14532a8c8	agree	If arg==0 frees TLS index and deletes critical section, returns 1
+0x14532d370	partial	Returns thread locale info pointer + 0x128 after locale update; collate-specific meaning not provable from body
+0x14532d444	agree	Calls FreeNullTermPtrArrays_Cleanup and returns 1
+0x14532d4a4	agree	Atomic decrement of global refcount, frees block and resets to default static if it hit zero and not default
+0x14532d4e4	agree	Frees four global buffers and zeroes the pointers
+0x14532d6e4	agree	Closes all stdio streams, deletes 3 critical sections of lock array, frees array
+0x14532d804	agree	Frees several global null-terminated pointer arrays (if not default) incl. manual loop over one
+0x14532d92c	agree	If *param_1 differs from default global array, FreeAll
+0x14532d948	agree	If *param_1 differs from default global array, free array
+0x14532d964	agree	Frees each element until NULL then the array itself
+0x14532d9a8	agree	Twin: frees each element until NULL then array itself
+0x14532de70	partial	CRT stdio common printf entry: validates two pointer args (EINVAL 0x16), locale, calls locked funclet; arg shape looks like stream+format (vfprintf_s) so sprintf qualifier unproven
+0x14532eb70	agree	Table-driven printf format state machine: normal char, flags, width, precision, size modifier, type dispatch

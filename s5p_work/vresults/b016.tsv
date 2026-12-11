@@ -1,0 +1,26 @@
+0x14532ef98	partial	Body is size-modifier parser (F,N,I32/64,L,T,h,hh,j,l,ll,t,w,z) but the F branch continues into the type dispatch/field emit code (merged function); name covers only the first half.
+0x14532f120	agree	Dispatches on type char at +0x39 (d,i,u,o,x,X,p,c,s,Z,e,f,g,a,n) to arg formatters then emits sign/0x prefix, padding and the field text.
+0x14532f558	agree	Fetches a char arg for %c/%C: narrow copy or wctomb into the field buffer, sets length 1 and text pointer.
+0x14532f744	agree	Float formatting: default precision 6, calls float conversion helper, handles g/G, trailing zero/inf-nan handling, sets text and length.
+0x14532f998	agree	%n handler: reads pointer arg and stores the printed count by size modifier (char/short/int/long long); invalid-parameter otherwise.
+0x14532fb6c	agree	Loops writing wchar run through WriteWchar, on failure writes '?' for error 0x2a, counts written chars, sets -1 on failure.
+0x14532ffac	partial	Wide version of size-modifier parse (ushort type char) but F branch falls into type dispatch and field emit (merged function); name covers only the first part.
+0x14533015c	agree	Wide dispatch on type char (d,i,u,o,x,X,p,c,s,Z,e,f,g,n) to formatters, then emits sign/prefix/padding/field text via WriteWchar.
+0x145330620	agree	Wide %c/%C: fetches char arg, if narrow converts via mbtowc else copies wchar, length 1, text pointer set.
+0x1453306e4	agree	%Z counted string: arg ptr to struct with ushort length at +0 and buffer at +8; null gives literal placeholder with length 6; wide halves length.
+0x145330874	agree	Wide-format float formatting: default precision, helper conversion call, g/G, strips/handles exponent and sign, sets text and length.
+0x145330adc	agree	%n store: reads pointer arg and writes count by size modifier; invalid parameter if pointer check fails.
+0x14533104c	agree	Parses decimal number from format pointer-1 via StrToUl_Core base 10, stores result in param_2, advances format pointer if no overflow error.
+0x1453310dc	partial	Size-modifier parse (h,l,ll,I32/I64,j,t,w,z,L,T) merged with following type dispatch/field emit; name covers only first half.
+0x145331264	agree	Narrow dispatch on type char to formatters then emits sign/0x prefix, padding and field text (twin of other EmitFieldByType).
+0x14533169c	agree	%c/%C arg fetch: narrow copy or wctomb into buffer, length 1, text pointer set.
+0x1453317ec	agree	Fetches string arg for %s/%S: null gives placeholder string, precision -1 becomes INT_MAX, computes length via narrow or wide strnlen helper.
+0x145331888	agree	Float formatting with default precision, g/G, locale decimal handling, sign and inf/nan check, sets text and length.
+0x145331adc	agree	%n store by size modifier into pointer arg; invalid parameter on failure.
+0x145332be8	agree	Writes N wide chars into a bounded output buffer struct (memcpy with clamp to remaining), updates pointers and count, -1 on overflow.
+0x14533360c	agree	Wide %c/%C char arg: mbtowc if narrow else copy wchar, length 1, text pointer.
+0x1453336d0	agree	%Z counted string arg (length ushort + buffer ptr at +8), null -> placeholder length 6, wide halves length.
+0x145333750	agree	Fetches %s string arg, null placeholder, precision default INT_MAX, narrow counts mb chars else wide strlen helper, stores length.
+0x1453337ec	agree	Counts multibyte chars in string up to limit using locale ctype lead-byte flag (bit 15) to skip trail byte; stops at NUL.
+0x145333860	agree	Wide-variant float formatting: default precision, conversion helper, g/G, locale handling, sets text and length.
+0x145333ac8	agree	%n store by size modifier; invalid parameter on failure.

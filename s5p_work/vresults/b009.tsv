@@ -1,0 +1,24 @@
+0x1452e7f00	agree	Builds MS key blob: header (type 6/7, magic RSA1/RSA2/DSS1/DSS2, bitlen), writes RSA or DSA BIGNUMs little-endian; returns size or writes into buffer (do_i2b).
+0x1452e8500	agree	Calls the i2b size/serialize helper with NULL out buffer, writes result to BIO, frees buffer, returns length or -1; do_i2b_bio.
+0x1452e8580	agree	Fetches SHA1 digest, updates with salt then password, finalizes into key buffer; PVK key derivation hash.
+0x1452e8670	agree	Derives key via SHA1(salt+pass), RC4 fetch, decrypt body (keeps 8 bytes), retries with weak 40-bit key (zeroed bytes), checks RSA2/DSS2 magic, then do_b2i_key.
+0x1452e8a70	agree	Reads 24-byte PVK header, checks magic 0xb0b5f11e and length limits, allocates and reads body, calls do_PVK_body_key, clear-frees.
+0x1452e8de0	agree	Writes PVK header magic 0xb0b5f11e, optional random salt, passphrase callback, SHA1 key, RC4 encrypt of blob; i2b_PVK.
+0x1452e91c0	agree	Creates BIO, asn1_d2i_read_bio into BUF_MEM, frees on error, reports buffer via object callback; DER reader for decoder.
+0x1452e9280	agree	Reads 16-byte MS blob header, ossl_do_blob_header, computes remaining length, grows buffer and reads body, reports via callback.
+0x1452e9460	agree	Reads 24-byte PVK header, PvkHeader_Check, reads salt+key bytes into BUF_MEM, reports via callback.
+0x1452e9610	agree	Builds OSSL_PARAMs (int object type, octet string of buffer data, end) and calls object callback, then frees BUF_MEM.
+0x1452e9730	agree	If ctx alloced flag (+0x50) set, frees buffer at +0x48 and clears both; same fields used with TlsCbcRemovePadding in block_update, i.e. tlsmac free.
+0x1452e9780	agree	Tail thunk to generic_init_internal with enc flag = 1.
+0x1452e97c0	agree	Tail thunk to generic_init_internal with enc flag = 0.
+0x1452e9800	agree	Block update: handles buffered partial block (+0x30 vs blocksize), padding/TLS removal, calls cipher func in vtable; matches generic block_update logic.
+0x1452e9d90	agree	Block final: pad fill on encrypt, unpadblock on decrypt, error codes for wrong final length, runs cipher func on last block.
+0x1452e9fe0	agree	Stream update: runs cipher func over whole input, then strips TLS padding/mac lengths when tls mode fields set.
+0x1452ea160	agree	One-shot cipher: checks outsize >= inl, calls cipher vtable func over input, sets outl.
+0x1452ea250	agree	Locates params and writes keylen, padding flag, iv, updated iv, num, ivlen, tlsmac; get_ctx_params.
+0x1452ea560	agree	Reads padding, tls-version/ mac size (0x40 bit), tlsmacsize, num; set_ctx_params.
+0x1452ea7d0	agree	Calls generic set_ctx_params then reads keylen param into ctx->keylen (+0x18).
+0x1452ea8b0	agree	Writes mode, aead, custom iv, cts, tls1 multiblock, has_randkey flags and keylen/ivlen/blocksize in bytes (>>3); generic get_params.
+0x1452eac40	agree	Initializes ctx: flags from param bits, vtable hw pointer, mode, keylen/blocksize/ivlen = bits>>3, sets 'enabled' flag; generic initkey.
+0x1452eacd0	agree	Copies iv of expected length (<=16) into iv and oiv buffers, sets iv-set flag, error otherwise; init iv.
+0x1452ead80	agree	Sets enc flag, resets state, handles iv copy, calls hw init (key) in vtable then set_ctx_params; generic init_internal.

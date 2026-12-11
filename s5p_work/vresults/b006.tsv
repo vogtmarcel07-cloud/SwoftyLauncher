@@ -1,0 +1,14 @@
+0x1452acef0	agree	Builds KDF params (pass, salt, N, r, p, maxmem default 0x2000000) and derives via fetched EVP KDF; checks N,r,p < 2^32 - PBE scrypt ex
+0x1452ad200	agree	Checks pub>1 (flag1), pub<p-1 (flag2), and pub^q mod p==1 when q present (flag4); DH check pub key impl
+0x1452ad390	agree	Only pub>1 and pub<p-1 range checks setting flags 1 and 2, 0x40 on null input; range-only variant
+0x1452b7c30	agree	Opus CELT decode: range-decoder reads silence, postfilter (gain n*0.09375), transient, tf, spread, allocation, PVQ, anti-collapse, comb filter, energy reset -28.0; visible body full
+0x1452bb650	agree	Iterates icdf table bytes comparing against range decoder value, updates rng/val, normalizes, returns symbol index: ec_dec_icdf (header shows older name DecBits)
+0x1452bc3d0	agree	Opus SILK decode: per-channel VAD/LBRR flag reads, stereo predictor decode, frame decode, resampling and stereo mid-side to LR, sample-rate/frame-size checks (-200 error codes)
+0x1452cb480	agree	Affine EC point add with infinity checks (memcmp vs zero point 0x420), slope via signed sub and mod inverse, then combine; bignum ops are custom
+0x1452cb6c0	agree	Windowed scalar multiply: precomputes 16 odd multiples table, sliding window up to 4 bits, doubles via helper, time-sliced 16 iterations per call
+0x1452cb930	agree	Two-scalar multiply (Shamir) step: precomputes P+Q, per bit double then add P, Q or P+Q by scalar bit pair, 16 iterations per call
+0x1452cd110	agree	GF(2^m) add: word-wise XOR of two BNs, copies tail of longer, fixes top
+0x1452cd1f0	agree	Converts modulus poly to array form then calls BN_GF2m_mod_mul_arr, frees temp
+0x1452cd320	agree	Random nonzero blind r, a*r mod, invert, multiply by r again: blinded field inverse (middle callee carries mod label in KB but role matches inversion)
+0x1452cd420	agree	Computes blinded inverse of b then multiplies by a: GF(2m) mod div
+0x1452cd4d0	agree	GF(2m) polynomial reduction by array of exponents with XOR shifts across words: mod_arr
