@@ -1,0 +1,29 @@
+0x144f36650	agree	Limits queue to <100 items, allocs 0x88 record copy of rbuf/rrec/packet state, pitem insert, resets state; dtls1_buffer_record.
+0x144f36870	agree	Frees current rbuf and restores rbuf/rrec/packet/seq fields from queued record item.
+0x144f36960	agree	Drains queue at d1+0x118, freeing each item (statem free) and pitem; clear received/buffered messages.
+0x144f369d0	agree	Same drain loop on queue at d1+0x120 (sent messages).
+0x144f36a50	agree	Computes remaining time to timer expiry (GetSystemTime based), zero if expired; get_timeout.
+0x144f36b60	agree	Increments timeout counter, lowers mtu via BIO ctrl after 2, fatal after 12 timeouts; check_timeout_num.
+0x144f36c30	agree	Checks timer expired, backs off (x2 max 60s), check_timeout_num, restarts timer, retransmits buffered sent messages.
+0x144f36e60	agree	Sets initial timeout 1s if unset, gets time, adds timeout, BIO ctrl 0x2d (set next timeout); dtls1_start_timer.
+0x144f36f60	agree	Zeroes timer fields, resets timeout to 1s, BIO ctrl to clear timeout, then clears sent buffer.
+0x144f36fe0	agree	Calls CalcTimeout and returns true when both sec and usec remaining <= 0.
+0x144f37020	agree	BIO_ctrl(wbio, 0x31 get mtu overhead) and returns 0x100 minus it; matches name.
+0x144f371f0	agree	Record layer new, ssl3 init, zalloc 0x208 dtls1 state, two pqueues, then ssl method hook; dtls1_new.
+0x144f37330	agree	Frees record layer, ssl3 conn, clears queues, frees both pqueues and d1 struct.
+0x144f373c0	agree	Clears record layer and queues, memset d1 while preserving queues/timer cb/mtu fields, ssl3 clear, resets version to DTLS1; dtls1_clear.
+0x144f37530	agree	DTLS ctrl dispatcher: set MTU, get timeout, handle_timeout (inlined), min mtu, plus inlined ssl3_ctrl switch.
+0x144f37610	agree	GetSystemTime -> FILETIME -> unix sec/usec pair.
+0x144f376b0	agree	Drains both queues at d1+0x118 and d1+0x120.
+0x144f37830	agree	Sends 2-byte alert via do_ssl3_write type 0x15, flushes BIO, calls msg/info callbacks.
+0x144f37950	agree	Computes read/write state flag (0x11/0x21), copies session, calls method enc ops change_cipher_state.
+0x144f37a30	agree	Handshake-done handling, rejects len > 0x4000, calls dtls1_write_bytes.
+0x144f37b30	agree	DTLS alert send via do_dtls1_write type 0x15, flush BIO, callbacks.
+0x144f37c60	agree	Zallocs 0x60 BIO_METHOD, strdups name, stores type; error path.
+0x144f37d30	agree	Frees name string and BIO_METHOD struct.
+0x144f37eb0	agree	PEM_bytes_read_bio then calls d2i callback on data, error if NULL, frees buffer.
+0x144f37f90	agree	Parses Proc-Type: 4,ENCRYPTED and DEK-Info lines, looks up cipher by name, parses hex IV; PEM_get_EVP_CIPHER_INFO.
+0x144f395d0	agree	Compares suffix of string with arg and checks preceding char is space, returns index; matches name.
+0x144f39650	agree	Frees buffer: secure-heap free (cleanse, sh free, lock) if flag bit0 else normal heap free; uses pem_lib source constant.
+0x144f396a0	agree	Alloc: secure heap alloc if flag bit0 else HeapAlloc malloc path; pem_lib source constant and line.
+0x144f39cb0	agree	Strips UTF-8 BOM (EF BB BF), trims line by flags, appends newline+NUL; name matches.

@@ -1,0 +1,27 @@
+0x144f24b50	agree	Validates peer sigalg against sigalg table, checks curve/ec point format/group, security callback, sets peer sigalg; fatal alerts on mismatch.
+0x144f251c0	agree	Checks cipher mask/version range against ctx and runs security callback; returns true when cipher is disabled.
+0x144f252c0	agree	Loops shared sigalgs, skips legacy/rsa-pss, verifies against cert/key per sig_idx, returns first usable lookup entry or 0.
+0x144f254d0	agree	Checks one sigalg lookup entry: version constraints, md availability, security callback; returns allowed flag.
+0x144f25760	agree	Parses provider group params (name, name-internal, id, algorithm, secbits, min/max tls/dtls, is_kem), allocates group_list slot, fetches keymgmt to verify.
+0x144f25c40	agree	Callback for group-name list parsing: matches name against group table by strcmp, appends group id if not already present, errors on unknown.
+0x144f25dd0	agree	Checks EC point format compliance of key against peer-offered point formats (uncompressed/prime/char2); returns 1/0.
+0x144f25ea0	agree	Gets curve NID then scans 0x2a-entry table mapping nid -> group id (ushort); returns 0 if not found.
+0x144f25f00	agree	Gets cert pubkey, verifies EC point format, curve->group id, group allowed check, and extra suite B sigalg condition.
+0x144f262f0	agree	Iterates peer sigalg list, matches against local sigalg table, checks allowed, collects shared lookup entries into output array; returns count.
+0x144f263f0	agree	Frees old shared sigalgs, picks local/peer sigalg lists by server flag/suiteB, calls collect twice (count then fill) and stores array+count.
+0x144f26600	agree	Maps sigalg name strings (RSA, RSA-PSS, PSS, ECDSA, ...) to sig NID constants 6/0x390/0x74/0x198 else object name lookup to hash nid.
+0x144f26710	agree	Parses sigalg name (optionally SIG+HASH split on '+') and appends matching sigalg code to list, with dedupe of duplicate entry.
+0x144f269e0	agree	Takes name, iterates stack comparing with X509 name cmp; returns 1 if present else 0.
+0x144f26a70	agree	Sigalg digest verify via one-shot, then checks cert signature algo vs peer cert sigalgs list (usage flags); matches OpenSSL check_cert_usable.
+0x144f26b90	agree	Body is index-resolved (param_3==-1 uses lu sig_idx), requires cert and key present in cert table then runs the check_cert_usable logic inline.
+0x144f26c40	agree	ssl3_do_write-style: writes bytes, updates handshake mac for type 0x16, advances init_off/num, calls msg callback on completion.
+0x144f26d80	agree	Starts 3-byte sub packet, adds cert chain, closes; fatal error on failures.
+0x144f26e70	agree	Closes WPacket (unless DTLS HelloVerifyRequest 0x101), gets length, stores init_num and clears init_off; fits tls_close_construct_packet.
+0x144f272a0	agree	Version-method table walk (TLS/DTLS table selects), compares versions incl DTLS inversion, checks method function and version enabled.
+0x144f276f0	agree	Server picks protocol version from client_version/supported_versions ext using method table; handles supported_versions parse, DTLS cmp, 0x304 handling.
+0x144f2778c	agree	Decompiler-split continuation chunk of ChooseServerVersion (supported_versions parse loop and table walk) using register-carried params.
+0x144f27a30	agree	Client side: sets version, parses custom exts, validates against method table / min-max version, fatal alerts, picks method.
+0x144f27fc0	agree	Scans group list for param group id; if checkallow set also calls tls group lookup callback; returns 1/0.
+0x144f28050	agree	Builds synthetic message_hash handshake message (0xfe + hash len) into finish mac, then hrr data, plus extra; matches create_synthetic_message_hash.
+0x144f28170	agree	Parses length-prefixed list of X509 names into stack with decode, errors on malformed length, replaces peer_ca_names.
+0x144f283c0	agree	Server: gets client CA list (sk count nonzero) else falls back to s->client_ca_names / ctx; matches get_ca_names.

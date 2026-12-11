@@ -1,0 +1,30 @@
+0x144f33f20	agree	Loads ssl client cert via ENGINE_load_ssl_client_cert(engine from ctx+0x1f8, ssl, ...).
+0x144f33fa0	partial	Stores new HMAC ctx (Hmac_NewInit) at +8, returns nonzero; HMAC init proven, 'Ticket' qualifier not visible in body.
+0x144f33fd0	partial	Resets and frees three EVP_MD ctxs of the HMAC ctx at +8 then frees it; HMAC free role right, 'Ticket' not provable.
+0x144f33ff0	agree	Looks up digest by name and calls HmacCtx_InitKey(ctx+8, key, len, md).
+0x144f34050	partial	Body is an inlined EVP_DigestUpdate/DigestSignUpdate dispatch (flags 0x80/0x100, update fn pointers); update role right, 'Hmac' qualifier not supported.
+0x144f34070	agree	Calls HMAC_Final on ctx+8 and stores out length; returns 1 on success.
+0x144f340e0	agree	SRP server: builds server key via SRP_Calc_server_key, converts BN to bytes, calls ssl_generate_master_secret; frees BNs.
+0x144f34250	agree	SRP client: calc x from password callback, SRP_Calc_client_key, ssl_generate_master_secret; error paths and cleanse of password.
+0x144f34530	agree	Checks B, N/g validity, min bits, optional verify callback; raises fatal alerts; matches srp_verify_server_param.
+0x144f346b0	agree	Frees login/info strings and 8 BIGNUMs in ctx srp block (+0x310..0x380), zeroes, sets strength 0x400.
+0x144f34820	agree	Same free pattern on SSL srp block (+0xbc8..0xc38): frees strings and BNs, resets strength 0x400.
+0x144f34930	agree	Copies callbacks from ctx srp block to SSL, BN_dup/strdup each field with error cleanup.
+0x144f34ca0	agree	Generates 48 random bytes -> BN a, computes A via SRP_Calc_A (FUN_1450b86f0) into +0xc10.
+0x144f34d70	agree	Calls username callback, generates random b, computes B via SRP_Calc_B_ex stored at +0xc08.
+0x144f34ec0	agree	Checks response type NID 0x16d (id-pkix-OCSP-basic) and d2i's basic response; error codes otherwise.
+0x144f34f70	partial	Returns count (first int) of stack at param+0x20 or -1; stack count role right, 'Obj' qualifier unproven.
+0x144f34fa0	partial	Bounds-checked get of item i from stack at param+0x20; role right, 'Obj' qualifier unproven.
+0x144f34fd0	agree	Finds extension by NID in list at +0x20 (idx/crit out), detects duplicates (-2), then ext method d2i; X509_get_ext_d2i.
+0x144f350e0	agree	Fixed-item ASN1 d2i wrapper: local fallback ptr, null-arg error (0xc0102), calls embed d2i with tag -1/aclass 0 and frees item on failure.
+0x144f35100	agree	ASN1_item_ex_i2d wrapper: sizes with null out, mallocs if *out==NULL, encodes.
+0x144f35140	agree	Same d2i wrapper as D2iItemWrap bound to another static item: embed d2i with tag -1, free on failure; twin read independently.
+0x144f35180	agree	Mallocs 0x60 record-layer struct at +0xfb8 and creates three pqueues with failure cleanup.
+0x144f35280	agree	Frees record layer: dtls1 record layer free, three pqueues, struct, zero ptr at +0xfb8.
+0x144f35300	agree	Drains three pqueues freeing buffered records (cleanse if flag), then zeroes struct keeping queue pointers: record layer clear.
+0x144f35540	agree	Large dtls1_read_bytes: type checks, buffered records, get_record, alert/handshake/CCS handling, copy to buffer.
+0x144f35ce0	agree	Rejects len > 0x4000, sets flag, calls do_dtls1_write.
+0x144f35d60	agree	Builds DTLS record header (type, version, epoch/seq, len), MAC/encrypt via enc fns, ssl3_write_pending.
+0x144f36310	agree	Epoch reset logic: increments epoch, moves seq numbers, clears queues, or advances other counter; dtls1_reset_seq_numbers.
+0x144f363f0	agree	Loops popping buffered records, restore, check, process_record, re-buffer; epoch/seq handling.
+0x144f365e0	agree	Pops one record from queue at param_2+8, restores it, frees data and item, returns 1/0; retrieve_buffered_record.

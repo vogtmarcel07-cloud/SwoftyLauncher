@@ -1,0 +1,34 @@
+0x144f3ef50	agree	Switch on item type (primitive/compound/choice/ext/msstring/ndef) computing/encoding DER with templates and callbacks; ASN1_item_ex_i2d.
+0x144f3f370	agree	Computes content length via ExI2c, writes tag/length header (Asn1Header_Write) then content, indefinite handling; primitive header+content encode.
+0x144f3f490	agree	For SET OF: encodes each element to temp buffer, qsort by length-prefixed compare, copies sorted DER back; otherwise encodes in order.
+0x144f3f790	agree	Template i2d: explicit tagging, SET/SEQUENCE OF loops over stack elements summing lengths and writing via item_ex_i2d and set_seq_out.
+0x144f3fc40	agree	Primitive value to content bytes by type (BOOLEAN, INTEGER, BIT STRING, NULL, OBJECT, strings); asn1_ex_i2c.
+0x144f3fe10	agree	Comparator of {ptr,len} pairs: memcmp over min length then length difference.
+0x144f3feb0	agree	Thin thunk forwarding its stack-arg area to Asn1_ItemEmbedFree.
+0x144f3fed0	agree	Same fixed-template d2i wrapper (template 1454c8690): embed d2i with tag -1, free on failure, null-arg error.
+0x144f3fef0	agree	NULL clears aux string at +0x10; else ensures aux struct at +0x140 (item_new), allocs UTF8 string and sets bytes; X509_alias_set1.
+0x144f3ffd0	agree	Same pattern with octet string at aux +0x18; X509_keyid_set1.
+0x144f40130	partial	Calls ASN1 item embed-new with fixed template 1454c8760 and returns the new object; role is item_new but AuthorityKeyid type is not provable from the body.
+0x144f401c0	agree	Builds stack of DIST_POINT from conf values: general names, reasons, crlissuer, set_dist_point_name; v2i_crld.
+0x144f40450	agree	Loops distpoints printing dist point name, reasons and CRL issuer via helpers; i2r_crldp.
+0x144f40540	agree	DIST_POINT_NAME callback: op1 zeroes the cached dpname field, op3 frees X509_NAME at +0x10.
+0x144f40580	agree	Prints IDP fields: distpoint, onlyuser/onlyCA/onlyattr flags, onlysomereasons, indirectCRL; i2r_idp.
+0x144f406a0	agree	Builds ISSUING_DIST_POINT from conf values: onlyuser/onlyCA/onlyattr/indirectCRL booleans, onlysomereasons list; error for unknown name.
+0x144f408b0	agree	Twin of ItemEmbedFree thunk: forwards stack-arg area to Asn1_ItemEmbedFree.
+0x144f408d0	agree	Twin of ItemEmbedFree thunk, identical body forwarding to Asn1_ItemEmbedFree.
+0x144f40910	agree	For relativename type dpn, dup issuer X509_NAME, add RDN entries, compute i2d encoding, free on failure; DIST_POINT_set_dpname.
+0x144f409f0	agree	Section name starting with '@' -> get_section else parse_list, then v2i_GENERAL_NAMES, frees list.
+0x144f40ac0	agree	Handles fullname/relativename conf entries, creates DIST_POINT_NAME, errors for duplicate/multi-valued RDN.
+0x144f40ce0	agree	Parses reason list, matches names in table (strcmp) and sets bits in new BIT_STRING; set_reasons.
+0x144f40df0	agree	Prints 'name:' then comma-separated reason names for set bits in table; PrintReasons.
+0x144f40ed0	agree	Loops over general names printing indent and formatted entries separated by newline.
+0x144f40f70	agree	Prints distpoint: fullname general names or relative name via X509_NAME_print with 'Relative Name' label.
+0x144f41020	agree	sk_find in stack at +8 then sk_value of found index (find-and-get).
+0x144f41060	agree	Frees policy cache: policy data, stack with pop_free, struct; X509 policy cache free.
+0x144f410b0	partial	Under write lock lazily calls policy_cache_new and returns cache at +0xf8; get-or-create role clear, 'Tree' qualifier not provable.
+0x144f41110	agree	Compares two ASN1_OBJECT-bearing records: length then memcmp with sign result.
+0x144f41140	agree	Builds policy cache entries from certificate policies, detects anyPolicy (nid 0x2ea) and duplicates, sets flags on error.
+0x144f41340	agree	Allocs policy cache, reads policy constraints/extensions via get_ext_d2i, creates cache, mappings, inhibit values.
+0x144f41540	partial	Tries OSSL_DECODER for private key (selection 0x87) three times then legacy d2i_PrivateKey; private key decode role clear, 'PrivKeyInfo' input type not provable.
+0x144f416e0	agree	Decoder attempts then legacy: inspects ASN1 sequence count 6/4/3 to pick RSA/DSA/PKCS8 and decode; d2i_AutoPrivateKey.
+0x144f41980	partial	Thin wrapper calling d2i_AutoPrivateKey_legacy with an extra zero arg; wrapper role clear but name omits Auto detection.

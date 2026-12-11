@@ -1,0 +1,28 @@
+0x144f39de0	agree	Reads BIO lines until -----BEGIN x-----, strips BOM/trim, extracts name between markers into alloc buffer; PEM get_name.
+0x144f3a000	agree	Reads PEM header/body lines, detects ':' header, matches -----END name-----, writes to BIO; get_header_and_data.
+0x144f3a2f0	agree	select() on fd for read/write with timeout = deadline - time(); bails if deadline passed; wait until deadline.
+0x144f3a3b0	agree	getsockopt(SOL_SOCKET=0xffff, SO_ERROR=0x1007), returns value or WSAGetLastError.
+0x144f3a410	agree	ioctlsocket(fd, FIONBIO 0x8004667e, &arg) with error push on failure.
+0x144f3a480	agree	One-time WSAStartup(0x202) with error push; returns 1 or -1.
+0x144f3a550	agree	If initialized flag set clears it and calls WSACleanup.
+0x144f3a580	agree	FormatMessageA into static 0x400 buffer at 0x146008b00 and returns it.
+0x144f3a5d0	agree	strlen + calloc(len+1) + copy; returns 0 on NULL.
+0x144f3a650	agree	Allocs 0x30 addrinfo-like node and 0x10 sockaddr_in (family 2, port, ip), fills fields.
+0x144f3a700	agree	gethostbyname loop, builds linked addrinfo list per h_addr via MakeSockAddr, optional canonname copy.
+0x144f3a940	agree	Walks addrinfo list freeing canonname (+0x18), addr (+0x20) and node, next at +0x28; legacy emulation freeaddrinfo.
+0x144f3ae10	agree	getnameinfo emulation for IPv4: getservbyport/gethostbyaddr/inet_ntoa with flags into out buffers.
+0x144f3b040	agree	Once-only: LoadLibrary ws2_32/wship6, GetProcAddress for 3 addrinfo APIs (getaddrinfo/getnameinfo/freeaddrinfo), falls back to local impls; selects by index.
+0x144f3b340	agree	Lazily resolves freeaddrinfo pointer (index 2) and calls it on the list if non-null.
+0x144f3b380	agree	Parses host:port / [v6]:port / '*' wildcard, strndup parts, error codes on bad syntax; BIO_parse_hostserv.
+0x144f3b640	agree	BIO_sock_init then getaddrinfo via lazy pointer (index 0) with hints from family/socktype, retry with flags, error with FormatMessage.
+0x144f3b850	agree	getnameinfo via lazy pointer (index 1) for sockaddr, port printed with ntohs, strdup host/service outputs; addr_strings.
+0x144f3bcc0	agree	Calls ASN1 item embed-new into local ptr, returns it if >0 else 0; item-new getter.
+0x144f3bd00	agree	Thin wrapper forwarding to Asn1_ItemEmbedNew with embed flag 0.
+0x144f3c670	agree	Frees ASN1 primitive/embedded value by type (boolean, NULL, OBJECT, string, ASN1_TYPE) honoring item free callbacks.
+0x144f3ca80	agree	Null check, calls embed d2i, frees item on failure (error 0xc0102 on null args).
+0x144f3d740	agree	Scans nested ASN1 objects counting indefinite-length EOCs until balanced; asn1_find_end.
+0x144f3d8e0	agree	Walks ASN1 chunks, recursion depth limit (>4 error), grows BUF_MEM and memcpy's primitive contents; asn1_collect.
+0x144f3dc50	agree	Handles explicit-tag template: get_object, tag/class check, then calls noexp d2i and checks EOC/length; asn1_template_ex_d2i.
+0x144f3dfd0	agree	SET OF/SEQUENCE OF parsing: sk new/clear, loops embed d2i per element, sk push, EOC handling; asn1_template_noexp_d2i.
+0x144f3e560	agree	Primitive d2i: parse header, tag check, handle indefinite/constructed via collect_data, then c2i; asn1_d2i_ex_primitive.
+0x144f3eb70	agree	Primitive content-to-internal switch: BOOLEAN/INTEGER/BITSTRING/NULL/OBJECT/default strings with length checks; asn1_ex_c2i.

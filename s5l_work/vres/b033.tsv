@@ -1,0 +1,11 @@
+0x144f7c000	agree	BN_bn2dec: sizes buffer from bit count*3/10, dups bn, repeatedly BN_div_word by 10^19 into word array, prints top word then remaining with zero-padded 19-digit format, handles zero and sign
+0x144f7c6c0	agree	Zallocs 0x18-byte asn1 string struct and sets type field to 4 (octet string): ASN1_STRING_new
+0x144f7c730	agree	Frees data unless flag 0x10 (NDEF), frees struct unless flag 0x80 (embedded): ASN1_STRING_free
+0x144f7c820	agree	Copies type and flags (preserving embed bit) and data of source string into dest with realloc len+1, NUL terminate; fails on length >=0x7fffffff: ASN1_STRING_copy (header named Asn1StringSet)
+0x144f7c980	agree	Allocs new 0x18 string, copies type, length, data with NUL and flags from source, frees on failure: ASN1_STRING_dup
+0x144f7cb70	agree	Zallocs 0x18-byte string struct and stores caller-supplied type: ASN1_STRING_type_new
+0x144f7cc30	agree	ASN1_STRING_set(str, data, len): len<0 uses strlen, realloc len+1 buffer if needed, memcpy and NUL terminate, error on too long
+0x144f7cd60	agree	Frees existing data pointer, stores new data pointer at +8 and length at +0: ASN1_STRING_set0
+0x144f7cdd0	agree	ASN1_get_object: reads identifier byte, handles high-tag-number form (0x1f), length short/long/indefinite (0x80), checks max 4 length bytes and remaining size, returns constructed/class bits
+0x144f7cfe0	agree	Writes tag byte (constructed 0x20 bit + class), high-tag base-128 form, then length: indefinite 0x80, short, or long-form: ASN1 header write (ASN1_put_object style)
+0x144f7d170	agree	Frees data unless NDEF flag, frees struct unless embedded flag param is set: asn1_string_embed_free

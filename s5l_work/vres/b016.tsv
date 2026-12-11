@@ -1,0 +1,21 @@
+0x144f28420	agree	Starts 2-byte subpacket, serializes each X509_NAME via i2d into WPacket, closes; fatal on error. CA names list construction.
+0x144f285c0	agree	Allocates len+0x40, copies client+server random (2x32 bytes) then params bytes; returns len+64 (ServerKeyExchange TBS).
+0x144f286a0	agree	Reads 4-byte handshake header via record read, handles CCS record (0x14) with DTLS-ish checks, sets message type and length, fatal on wrong record type.
+0x144f28950	agree	Reads remaining handshake body bytes via record layer, runs finish_mac for non-CCS messages and msg callback; reads body part (name in header differs, judged on claimed).
+0x144f28c10	agree	Validates CCS message length (0, or 2 for DTLS 0x100 variant), checks read-side pending cipher, calls do_change_cipher_spec, resets DTLS seq numbers.
+0x144f28db0	agree	Finished processing: PHA digest save, checks buffered data, compares peer finished with expected via CRYPTO_memcmp, stores finish_md, TLS1.3 secret derivation.
+0x144f29190	agree	Writes single byte 1 to WPacket (CCS payload); fatal on failure.
+0x144f29200	agree	Computes finish MAC via method callback with sender label, appends to buffer, logs secret, stores peer/own finish_md (<=0x40).
+0x144f293d0	agree	Writes key_update_request byte (from field) into WPacket, resets field to -1.
+0x144f29450	agree	Reads 1-byte request, validates 0/1 (else illegal parameter), sets update-requested flag, calls tls13_update_key.
+0x144f29560	agree	Handshake completion: frees init buffer, resets handshake state, updates session cache/stats counters, sets statem to connect/accept, calls info callback.
+0x144f29840	agree	Builds sigalg (writes 2 bytes), tbs data, EVP_DigestSign init (PSS saltlen), signs and writes signature to WPacket, frees; Certificate Verify construction.
+0x144f29c40	agree	Reads peer sigalg/signature len, checks sigalg, builds tbs data, EVP verify (PSS saltlen), digest verify final; Certificate Verify processing.
+0x144f2a240	agree	If PHA digest ctx absent, caches records, creates MD ctx and copies handshake digest ctx into it.
+0x144f2a330	agree	Errors if saved PHA digest ctx missing; copies saved ctx back into handshake digest (EVP_MD_CTX_copy_ex).
+0x144f2a3e0	agree	TLS1.3 path builds 64 spaces + context string (server/client) + 0 + handshake hash; older path gets cached handshake data from BIO; returns tbs ptr/len.
+0x144f2a550	agree	i2d-measures cert, writes 3-byte length-prefixed DER to WPacket, and for TLS1.3 constructs cert extensions; fatal on error.
+0x144f2a680	agree	Builds chain (store ctx verify or provided chain), security-checks chain and writes each cert via add_cert_to_wpacket.
+0x144f2ab80	agree	Pointer-to-pointer X509_NAME comparator: derefs both, i2d-encodes if needed, compares lengths then memcmp.
+0x144f2aba0	agree	Gets cipher/md EVP objects for session cipher via ssl_cipher_get_evp, frees previous ones and stores into ssl fields; fatal on failure.
+0x144f2ac50	agree	Gets handshake md, hashes handshake, picks finished key (client/server/PHA via hkdf_expand), computes HMAC with EVP_Q_mac; fatal on failure.

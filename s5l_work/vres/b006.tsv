@@ -1,0 +1,29 @@
+0x144f07ec0	agree	Loops stack, calls ASN1_item_ex_i2d per element with item 0x1454c3810 and sums lengths (i2d length of list)
+0x144f07f70	agree	Loops stack calling X509NameEntry_Free on non-null entries then frees data array and stack
+0x144f08010	agree	zalloc 0x30, X509_ALGOR new, BIT_STRING new, sets libctx/propq strdup (X509_PUBKEY ex_new_ex)
+0x144f08170	agree	Allocs pubkey if null, d2i with item 0x1454c3a30, then x509_pubkey_decode, decoder fallback via OSSL_DECODER on failure
+0x144f08580	partial	Generic ASN1_item_ex_i2d switch on item type (primitive/sequence/choice/ext); item pointer is an unrecovered register so the T1454c3a30 pubkey binding cannot be seen
+0x144f085c0	agree	ItemEmbedNew with item 0x1454c3aa8, same item PUBKEY_set allocates (X509_PUBKEY new)
+0x144f08600	partial	Generic item d2i wrapper; item pointer not visible in body (register-passed), so X509_PUBKEY item not provable
+0x144f08620	partial	Generic i2d wrapper with optional alloc of output; item pointer not visible in the body, X509_PUBKEY item not provable
+0x144f08650	agree	Encodes/sets pkey into new X509_PUBKEY (item 0x1454c3aa8), via ameth pub_encode or OSSL_ENCODER, stores pkey; X509_PUBKEY_set
+0x144f088e0	agree	Null checks, takes pkey at +0x10 and up-refs it, returns it (X509_PUBKEY_get)
+0x144f089d0	agree	Calls X509Pubkey_D2iInt with flag 0 and D2iFixed callback
+0x144f08a10	agree	d2i X509_PUBKEY then EVP_PKEY_get1_RSA; frees old RSA
+0x144f08c20	agree	d2i X509_PUBKEY then get DSA from pkey, frees old DSA
+0x144f08e30	agree	d2i X509_PUBKEY, pkey id 0x198/0x494 (EC/SM2) then EC_KEY
+0x144f09050	agree	X509_ALGOR_set0 then replaces key bytes at +8, length, bit-string flags (X509_PUBKEY_set0_param)
+0x144f09130	agree	zalloc pubkey and ItemExD2iIntern with item 0x1454c3a30 (internal pubkey item, no decode of pkey)
+0x144f091e0	agree	d2i DSA PUBKEY then requires p,q,g all non-null else frees
+0x144f09290	agree	d2i X509_PUBKEY, pkey id 0x1c (DH) then DH key
+0x144f094a0	agree	d2i X509_PUBKEY, pkey id 0x398 (DHX) then DH key
+0x144f096b0	agree	d2i X509_PUBKEY then GetEd25519Key from pkey, frees old ECX key
+0x144f098c0	agree	d2i X509_PUBKEY, pkey id 0x440 (ED448) then GetEd448Key
+0x144f09ad0	agree	d2i X509_PUBKEY, pkey id 0x40a (X25519) then GetX25519Key
+0x144f09ce0	agree	d2i X509_PUBKEY, pkey id 0x40b (X448) then GetX448Key
+0x144f09ef0	agree	Calls X509Pubkey_D2iInt with flag 1 and D2iFixed callback (twin of NoFlag variant)
+0x144f09f30	agree	Obj2Nid of algor, engine lookup, EVP_PKEY_new+set_type, ameth pub_decode (x509_pubkey_decode)
+0x144f0a080	agree	Builds pubkey ctx (libctx/propq) and calls d2i callback, validates pkey, up-ref, returns pkey
+0x144f0a2e0	agree	Calls X509_check_purpose to fill cache then outputs mdnid/pknid/secbits/flags from +0xa8..+0xb4, returns flags&1 (X509_get_signature_info)
+0x144f0a450	agree	Maps sig OID via FindSigidAlgs to md/pk NIDs, secbits by digest size, flags; matches x509_sig_info_init
+0x144f0a670	agree	Gets pubkey of cert, EVP_PKEY_match against key, error codes by result (X509_check_private_key)

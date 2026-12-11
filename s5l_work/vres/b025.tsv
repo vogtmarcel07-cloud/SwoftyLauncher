@@ -1,0 +1,27 @@
+0x144f45a10	agree	Asn1 i2d of PKCS8 info, OSSL_DECODER_CTX_new_for_pkey/from_data, fallback Pkcs8_PkeyGet0+EVP_PKEY_new+set type+priv_decode; ex/libctx-style variant
+0x144f45a30	agree	Same PKCS8->EVP_PKEY decoder path (overlapping entry in same code as Ex variant): decoder ctx then legacy priv_decode fallback
+0x144f45cd0	agree	Legacy path only: Pkcs8_PkeyGet0, EVP_PKEY_new, set type from OID nid, call ameth priv_decode (0x138/0x40), errors on failure
+0x144f45e90	agree	Inits WPACKET with maxsize from lenbytes (param_3-1<7), allocs 0x28 sub, reserves and advances lenbytes
+0x144f45f00	agree	WPACKET init with buf param_2, maxsize -1, allocs sub packet (0x28); init_len with 0 lenbytes
+0x144f45fb0	agree	buf=NULL, maxsize computed from lenbytes arg, allocs sub; matches WPACKET_init_null(pkt,lenbytes)
+0x144f46080	agree	flag bit0 set (endfirst), buf NULL, maxsize -1, allocs sub; DER null-buffer init
+0x144f46120	agree	static buffer param_2, maxsize=min(param_3, lenbytes max), allocs sub, reserves lenbytes
+0x144f46480	agree	Allocs 0x28 sub-packet, links into subs list, reserves/advances param_2 length bytes
+0x144f46610	agree	Calls reserve bytes then advances written/curr by param_2
+0x144f46660	agree	start sub packet, reserve+advance param_2, then close sub (InternClose) - sub_allocate_bytes
+0x144f46810	agree	reserve bytes (unless endfirst flag and len!=0) then advances out pointer *param_3 by len when non-null
+0x144f469a0	agree	reserve len bytes, advance counters, memset output if pointer non-null
+0x144f46a20	agree	start sub packet, reserve, advance, memcpy, close sub (sub_memcpy flavour; name omits sub)
+0x144f46bd0	agree	zero written/curr, zalloc 0x28 subs, reserve initial len bytes; wpacket_intern_init_len
+0x144f46f70	agree	Closes WPACKET, gets length, creates hm_fragment, memcpy, fills header fields, pitem_new and inserts into buffered_messages queue
+0x144f471c0	agree	Fragmenting DTLS handshake writer: MTU calc, writes 12-byte hs header, dtls1_write_bytes loop, finish_mac, msg callback
+0x144f476e0	agree	Read-failure/timeout handling: fatal if code>0, timeout expired, doubling timer capped 60s, MTU fallback, >12 retries fatal, retransmit loop inlined
+0x144f47790	agree	Iterates buffered_messages queue, copies each frag into init buf, restores state and calls dtls1_do_write
+0x144f47ad0	agree	Frees cipher ctx/md ctx if flagged, frees frag data, reassembly bitmap and struct
+0x144f47b50	agree	Loops dtls_get_reassembled_message, builds 12-byte msg header, bumps handshake seq, returns type via param_2
+0x144f47d10	agree	Gets msg length, ssl3_finish_mac over body, invokes msg_callback (0x16) and returns length; CCS 0x101 path
+0x144f47e20	agree	DTLS only: increments seq and WPACKET_put_bytes 2-byte seq, fatal on failure
+0x144f47ec0	agree	Reads 12-byte hs header via record method, validates length/seq, reassembles/preprocesses fragments, CCS 0x14 handling
+0x144f483c0	agree	Mallocs 0x68 hm_fragment, data buffer, optional reassembly bitmap (len+7>>3)
+0x144f48550	agree	Validates frag len/offset against max (0x454c), BUF_MEM_grow_clean, stores msg len/type/seq
+0x144f486b0	agree	Walks buffered_messages queue, frees stale frags, copies matching fragment into message buffer, returns length

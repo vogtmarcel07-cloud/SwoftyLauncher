@@ -1,0 +1,21 @@
+0x144f79550	agree	ssl3_final_finish_mac: builds handshake md ctx from cached BIO data if absent, copies ctx, updates with sender label, sets master secret via param, DigestFinal into output
+0x144f79880	agree	ssl3_finish_mac: if no md ctx writes data into handshake buffer BIO (length check), else EVP_DigestUpdate; fatal on error
+0x144f799b0	agree	Frees handshake buffer BIO and md ctx and nulls both: free of handshake digest list
+0x144f79a00	agree	ssl3_digest_cached_records: gets buffered BIO data, creates md ctx, picks handshake md, DigestInit + Update with cached data, frees BIO unless keep flag
+0x144f79d00	agree	ssl3_generate_key_block: fetches MD5 (nid 4) and SHA1 (nid 0x40), loops up to 16 rounds hashing 'A','BB',... + master secret + randoms, outputs 16-byte MD5 blocks
+0x144f7a020	agree	Thin wrapper calling EVP_PKEY_CTX_ctrl with keytype 0x1c (DH), optype 2, ctrl 0x1005 and an int argument
+0x144f7a060	partial	Checks ctx op is paramgen/keygen (2 or 4) and DH keytype 0x1c/0x398, builds uint param and calls EVP_PKEY_CTX_set_params; param key string not visible so Pbits (vs Qbits twin) unprovable
+0x144f7a180	partial	Identical body to Pbits twin with a different param-key constant (14549e0cc); role is DH paramgen int-length param, P vs Q distinction cannot be proven from body
+0x144f7a2a0	partial	Same op/keytype checks, builds an int param (different key const) and set_params; role DH paramgen option but that it is safe-prime generator type is not provable from body
+0x144f7a3b0	agree	Requires op 0x800 (derive), builds uint32 param and EVP_PKEY_CTX_set_params: set dh pad param
+0x144f7a490	partial	Refcount decrement then frees name, provider, lock and object with kem source file; this is EVP_KEM free (not a ctx), same shape as KEYEXCH free
+0x144f7a520	agree	Entry sets operation 0x1000 (encapsulate) and runs the common KEM init body: fetch EVP_KEM, export key to provider, call provider encapsulate_init (+0x38)
+0x144f7a540	agree	Checks op==0x1000 (encapsulate) and provider ctx, calls provider encapsulate vtable +0x40
+0x144f7a600	agree	Entry sets operation 0x2000 (decapsulate) and falls into the common KEM init body, calling provider decapsulate_init (+0x48)
+0x144f7a620	agree	Checks op==0x2000 (decapsulate), provider ctx non-null and args, calls provider decapsulate vtable +0x50
+0x144f7a700	agree	evp_kem_init(ctx, operation, params): frees old op data, fetches EVP_KEM (id 0xe), exports key, dispatches encapsulate_init (0x1000) or decapsulate_init (0x2000)
+0x144f7abc0	agree	Constructs EVP_KEM from algorithm dispatch: zalloc 0x88, lock, provider upref, name dup, switch function ids 1..0xb filling slots, checks required combos
+0x144f7af80	agree	BN_mod_word: w<=2^32 does word-wise 64-bit remainder loop, else dups bn, normalizes with shift and BnDivWords, returns remainder, -1 on error
+0x144f7b120	agree	BN_div_word: normalizes divisor via shift, lshift the bignum, divides word by word in place, strips top zero word, returns remainder shifted back
+0x144f7b5a0	agree	BN left shift by n bits: expands target, shifts words with carry using n&63 and word offset n>>6, zero low words, updates size/sign (negative n errors)
+0x144f7bcd0	agree	BN_bn2hex: zero check returns strdup "0", else allocs len*16+2, optional '-' sign, emits hex digits from the top words skipping leading zero bytes

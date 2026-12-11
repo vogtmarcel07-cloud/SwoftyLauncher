@@ -1,0 +1,13 @@
+0x144f2de80	agree	Parses ClientHello (version, random 32, session id <=32, DTLS cookie, cipher suites, compression, extensions) into a malloc'd struct, collects extensions; renegotiation checks; process_client_hello.
+0x144f2e530	agree	Post-processes ClientHello by msg state: early_post_process, session ticket/ALPN callbacks, cipher choice (pre-1.3), sigalg choice, ALPN, SRP username param; tls_post_process_client_hello.
+0x144f2e920	agree	Writes server version (0x303 for 1.3/HRR), 32-byte random (HRR magic vs s->s3.server_random), session id, cipher via method callback, compression, extensions (ctx 0x100/0x200/0x800), HRR path resets session and finish mac.
+0x144f2ebc0	agree	Calls cookie generate callback (cookie len <0x100), stores it, writes version 0xfeff and cookie to WPacket; fatal on failure.
+0x144f2ed00	agree	Fails if no server cert; for TLS1.3 writes a 0 context byte, then calls ssl3_output_cert_chain.
+0x144f2ee10	agree	ServerKeyExchange: DH/ECDH params (BN lengths, curve id 3, pubkey), PSK identity hint, signs params with sigalg via DigestSign over client+server random TBS, writes signature.
+0x144f2fab0	agree	Certificate request: TLS1.3 context (random 32 bytes for PHA or 0 byte) + extensions; older: cert types, sigalgs (TLS1.2), CA names; bumps counters.
+0x144f2fd40	agree	If cert_request flag is zero, runs ssl3_digest_cached_records(0); returns success; matches tls_construct_server_done.
+0x144f2fd80	agree	Reads cert list (3-byte lengths), d2i_X509 each, TLS1.3 per-cert extensions, verifies chain, sets session peer cert and chain, handles no-cert cases; process_client_certificate.
+0x144f30500	agree	Dispatches on cipher auth/kx mask to cke_rsa/dhe/ecdhe/srp/gost/gost18/psk or generates master secret for plain PSK; clears psk buffer on failure.
+0x144f30690	agree	Builds NewSessionTicket: TLS1.3 ticket nonce, age_add, resumption master secret via hkdf, session id, ticket callback, create_ticket_prequel/stateless_ticket, extensions ctx 0x2000.
+0x144f30be0	agree	Runs ALPN select callback on client ALPN list, stores selected protocol copy (memdup) in s->s3, compares with session ALPN, errors on no-ack alert; tls_handle_alpn.
+0x144f30e80	agree	Calls tls_construct_extensions with context 0x400 (TLS1.3 encrypted extensions) and returns success flag.

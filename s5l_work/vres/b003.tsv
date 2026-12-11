@@ -1,0 +1,38 @@
+0x144edcaf0	partial	Dispatches on first char: 'T' -> ParseTemplateParam, 'D' -> ParseDecltype (pushed to substitutions), else 'S' std/seq substitution. Role fits unresolved-type parse; 'TemplateParamDecl' in name is misleading (it is not the Ty/Tn decl parser) and decltype is missing.
+0x144edcb80	agree	Top-level demangle entry: accepts _Z/__Z/___Z/____Z prefixes (+_block_invoke suffix handling, '.' clone suffix) else parses a type; requires full consumption.
+0x144edd2e0	agree	Arena-allocates a 0x28 name node (kind 7) holding the given string span.
+0x144edd330	agree	Hashtable insert: asks prime rehash policy, if needed allocates new bucket array and rehashes chain nodes, then links new node (+0xb8 next) and updates count.
+0x144ede020	agree	Creates kind 0x1f node with (param kind, running per-kind counter) and pushes it onto the current template-param list: synthetic template param node.
+0x144ede250	agree	Scalar deleting dtor releasing size 0x28.
+0x144edec70	partial	Formats (current or given) local time via strftime with a fixed format; that format is a constant not visible, 'Hms' unproven.
+0x144edecd0	partial	Formats (current or given) local time via strftime choosing between two format constants by a flag; 'Ymd' unproven from body.
+0x144eded40	agree	Calls GetComputerNameA into buffer, falls back to a constant string on failure.
+0x144eded90	agree	VirtualQuery address, GetModuleFileName, walks PE section headers to find section containing RVA; outputs module path, section index+1, offset.
+0x144edeec0	agree	Calls vtable +0xe8 to look up symbol for address into buffer; formats address with symbol string if found, else just address.
+0x144edfcf0	agree	Writes process path and constant keys via writer vtable and reads VS_FIXEDFILEINFO version fields (GetFileVersionInfo style) to format app version.
+0x144edfe70	agree	NtQuerySystemInformation(0x10 handles) loop with growing buffer, filters current-pid handles of file types, NtQueryObject name, resolves path and logs file/dir entries.
+0x144ee0160	agree	Toolhelp thread snapshot of current process; prints each thread and for non-current ones OpenThread and calls callstack writer vtable.
+0x144ee0430	agree	Hex-dump of memory range: checks page protection, ReadProcessMemory per byte, prints address, hex bytes and ASCII column (? for unreadable).
+0x144ee09b0	agree	LoadLibrary psapi, EnumProcessModules/GetModuleFileNameEx/GetModuleBaseName/GetModuleInformation, prints module list (max 256).
+0x144ee0cd0	agree	Formats 15 CONTEXT register values (offsets 0x78..0xf0) with hex format and writes each via report writer key/value.
+0x144ee1290	agree	Captures thread callstack context (self or Suspend/Resume other thread) and invokes report writer callstack output vtable.
+0x144ee1570	agree	For each address in list looks up symbol info and writes module name, symbol, file:line (or compact formats) to report writer.
+0x144ee1b00	agree	VirtualQuery; if MEM_COMMIT maps PAGE_* protection bits to compact r/w/x flag value.
+0x144ee2130	agree	QueryPerformanceCounter * 1000 / frequency: milliseconds.
+0x144efd800	agree	Silk NSQ state scaling: scales input to Q-domain by inverse gain, rescales LTP/LPC/AR states by gain_adj when gain changed (silk_nsq_scale_states pattern).
+0x144f009f0	agree	Speex resampler per-channel process: handles magic samples, copies strided input into channel memory, calls basic resampler, tracks consumed/produced counts.
+0x144f01f00	agree	Ogg stream packet-in: lacing values (255 runs + remainder), grows body/lacing buffers, copies packet data, records granulepos/eos and pages when needed.
+0x144f02470	agree	Shifts stream body and lacing buffers down by already-consumed offsets, adjusting page records.
+0x144f025f0	agree	Compares negative flag (0x100) of two ASN1 strings then calls string compare, negating result for negatives (ASN1_INTEGER_cmp).
+0x144f02640	partial	Gets int64 from ASN1 string with type check hard-coded to INTEGER (2) incl. NEG flag handling; this is the ASN1_INTEGER_get_int64 specialization, not generic 'asn1_string_get_int64' with itype.
+0x144f02660	partial	Gets uint64 from ASN1 string: type check hard-coded 2 (INTEGER), rejects negative; ASN1_INTEGER_get_uint64 specialization rather than generic asn1_string_get_uint64.
+0x144f02740	agree	Serializes int64 magnitude into big-endian bytes, sets type 2 with NEG flag for negatives and calls ASN1_STRING_set (ASN1_INTEGER_set_int64).
+0x144f02800	agree	Returns 0xffffffff unless type is ENUMERATED (10) with length<5 and value fits int32; else the value (ASN1_ENUMERATED_get).
+0x144f02860	disagree	Type check is against 10 = V_ASN1_ENUMERATED (not INTEGER 2); body is BN_bin2bn on data plus BN_set_negative, i.e. ASN1_ENUMERATED_to_BN, not ASN1_INTEGER_to_BN.
+0x144f02880	partial	Computes DER content length and writes two's-complement bytes of an ASN1_INTEGER-style struct (len,type/neg flag,data): i2c_ASN1_INTEGER with i2c_ibuf inlined, not the bare i2c_ibuf (that is 0x144f02b10).
+0x144f028b0	agree	c2i of ASN1_INTEGER: sizes via c2i_ibuf, allocs/sets string, converts bytes, sets NEG flag 0x100, advances input pointer.
+0x144f029c0	agree	Reads len bytes via c2i_ibuf into 8-byte buffer (error if >8), assembles big-endian uint64 and returns neg flag.
+0x144f02b10	agree	Two's-complement byte serialization with leading 0x00/0xff handling for negative/high-bit values: i2c_ibuf.
+0x144f02c90	agree	Parses DER integer content: zero length error, padding check (0x00/0xff followed by same sign bit), negates magnitude if negative, writes bytes: c2i_ibuf.
+0x144f02e80	agree	Reads up to 8 big-endian bytes into uint64, error 'too large' if len>8.
+0x144f030f0	agree	Writes int64 magnitude as big-endian bytes into ASN1 string with given type and NEG flag (0x100) for negatives.

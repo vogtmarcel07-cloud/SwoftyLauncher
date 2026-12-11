@@ -1,0 +1,32 @@
+0x144f14bc0	agree	Secure-mallocs new buffer, memcpy from old, SecureClearFree old, nulls old pointer, returns new: move to new buffer.
+0x144f14c40	agree	Zalloc ctx, stores method, calls method init (+0x10), frees on failure; ERR lib 0x29 (COMP): COMP_CTX_new.
+0x144f14df0	agree	WSASetLastError, send() on fd at +0x38, retry flag handling: socket BIO write.
+0x144f14e70	agree	recv() on fd at +0x38, EOF flag set on 0, retry handling: socket BIO read.
+0x144f14f20	agree	Inline strlen (cap 0x80000000) then send(): socket BIO puts / write C string.
+0x144f14fc0	agree	Switch on ctrl cmd: 0x68 set fd, 0x69 get fd, close-flag 8/9, flush 0xb/0xc; socket BIO ctrl.
+0x144f15190	agree	If close flag set: closes socket if init, clears init and flags, returns 1: sock_free.
+0x144f151e0	agree	Checks ret -1/0 then WSAGetLastError against EINTR/EAGAIN/EWOULDBLOCK/etc set: BIO_sock_should_retry.
+0x144f15250	agree	Buffering BIO write: memcpy into out buffer, flush to next BIO via WriteEx when full.
+0x144f153d0	agree	Buffering BIO read: serve from internal buffer, refill from next BIO or read directly (name Buffer vs Buff only cosmetic).
+0x144f15520	agree	Inline strlen then identical buffer-write body (memcpy to out buffer / flush to next BIO): buffer puts.
+0x144f15570	agree	Reads next BIO into buffer, copies bytes up to newline or size-1, NUL terminates: buffer gets (line read).
+0x144f15690	agree	Big ctrl switch on buffer BIO (reset, pending, flush 0xb, set buf size 0x75, peek 0x1d, set read buf 0x7a, passthrough to next BIO): buffer_ctrl.
+0x144f15bc0	agree	Zalloc 0x28 struct, two 0x1000 byte buffers, stores at bio+0x40, init=1: buffer BIO new.
+0x144f15cc0	agree	Frees both buffers and struct at bio+0x40, clears init/flags: buffer BIO free.
+0x144f15d50	agree	Inlined BIO_callback_ctrl on next BIO (+0x48): requires cmd 0xe, calls next's callback_ctrl (+0x58) with bio callbacks wrapper.
+0x144f15ea0	agree	Walks all buckets freeing every node, then frees bucket array and table struct: lh free.
+0x144f15f80	agree	Same node-free loop over all buckets, resets count (+0x30), does not free table: lh flush.
+0x144f16440	agree	Iterates buckets high to low, each chain node, calls callback with node data: lh doall.
+0x144f165e0	agree	Case-insensitive string hash (tolower per char, rotate/xor mix, final fold): lh_strcasehash.
+0x144f16680	agree	cmd 2 (ADD_DIR): type 3 -> getenv default dir then add_cert_dir; else parses ';' separated dirs, dedups, pushes new entries: dir_ctrl.
+0x144f16730	agree	Allocs 0x18 struct, BUF_MEM_new, lock_new, stores at x509 lookup +0x10: new_dir.
+0x144f16840	agree	pop_free dirs stack, BUF_MEM_free, thread lock free, free struct: by_dir free (x509 lookup free).
+0x144f16890	agree	Thin wrapper calling get_cert_by_subject_ex with two zero extra args: get_cert_by_subject.
+0x144f168c0	agree	Builds name hash, formats dir/hash.N path, loads cert/CRL file, tracks hash index under lock, looks up in store: get_cert_by_subject_ex.
+0x144f16dd0	agree	Splits ';' list, skips duplicates by strncmp, allocs 0x18 entry with dir string and hash stack, pushes: add_cert_dir.
+0x144f17060	agree	Only frees its argument (CRYPTO_free); used as pop_free callback for the hash stack (see 0x144f170b0) -> BY_DIR_HASH free.
+0x144f170b0	agree	Frees dir string, pop_frees hash stack with ByDirHash free, frees entry: BY_DIR_ENTRY free.
+0x144f17110	agree	cmd 1 (LOAD_FILE): type 3 -> env/default cert file with cert_crl load, type 1 -> cert_crl load, else load_cert_file; no libctx args (non-ex by_file_ctrl).
+0x144f17200	agree	Same cmd-1 logic as by_file_ctrl but forwards extra libctx/propq args to load_cert_file_ex/load_cert_crl_file_ex: by_file_ctrl_ex.
+0x144f17330	agree	BIO file new, read PEM (type 1) loop adding to X509_STORE, DER (type 2) single cert, error handling: X509_load_cert_file_ex.
+0x144f175a0	agree	BIO file, PEM loop or DER read of CRLs, X509_STORE_add_crl, counts: X509_load_crl_file.

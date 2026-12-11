@@ -1,0 +1,18 @@
+0x144f1de90	agree	Dereferences two X509_NAME* args, i2d both, compares length then memcmp, frees buffers: xname_sk_cmp (stack-compare wrapper).
+0x144f1deb0	agree	Opens OSSL_STORE, loops infos: type 1 recurses with depth-1, type 5 cert -> dup subject name pushed if unique: add_uris_recursive.
+0x144f1e050	partial	Sets state 0xf0 (READ_HEADER), zeroes record-layer fields, resets sub-structures; only calls Dtls1RecordLayer_Free if a DTLS pointer is set -> generic RECORD_LAYER_clear, DTLS part conditional.
+0x144f1e2d0	agree	Writes app/handshake data: early-data count check, pending write resume, multi-block split (pipelines, 4/8 x block), then do_ssl3_write loop, partial-write bookkeeping: ssl3_write_bytes. Body fully visible.
+0x144f1eb10	agree	Builds records with WPACKET: header (type, version, len), IV/explicit nonce, MAC, padding, calls enc, fires msg callback, then write_pending: do_ssl3_write. Body fully visible.
+0x144f1f8e0	agree	Reads record via get_record, handles handshake/alert/app data types, alert parsing and fatal handling, copies to caller buffer, partial reads: ssl3_read_bytes. Body fully visible.
+0x144f20370	agree	Checks resumed-write args, loops BIO_write on pending buffers until all written, handles retry/error, sets wnum: ssl3_write_pending.
+0x144f20530	agree	Ensures read buffer, aligns/moves data, loops BIO read until n bytes available (readahead aware), updates rbuf offset/left: ssl3_read_n.
+0x144f20af0	agree	Frees buffer pointer at +0 and nulls it: SSL3_BUFFER release/free.
+0x144f20b30	agree	If read buf unset: computes size (0x4148/0x4150, compression 0x4548/0x4550, x pipelines), mallocs, stores buf and len: ssl3_setup_read_buffer.
+0x144f20e90	agree	Mallocs 0x18 item: priority copy (8 bytes), data, next=NULL: pitem_new.
+0x144f20f30	partial	Body only frees its argument (CRYPTO_free); identical to Pqueue free at 0x144f20fd0, so item vs queue qualifier cannot be proven from the body.
+0x144f20f60	agree	Zallocs 0x10 pqueue header (items, count): pqueue_new.
+0x144f20fd0	partial	Body only frees its argument (CRYPTO_free); byte-identical to 0x144f20f30, pqueue vs pitem qualifier not provable from body.
+0x144f21000	agree	Sorted singly-linked insert by memcmp of 8-byte priority, returns NULL on duplicate, else item: pqueue_insert (DTLS record buffering).
+0x144f21170	agree	Zallocs 0x10 holder; either legacy HMAC init or EVP_MAC fetch (HMAC) + MAC ctx new, frees on failure: ssl_hmac_new for ticket keys.
+0x144f21270	agree	Frees EVP_MAC ctx, legacy HMAC ctx, then struct: ssl_hmac_free.
+0x144f212d0	agree	If EVP_MAC ctx exists: builds digest-name param and calls mac init; else legacy HMAC init with digest name: ssl_hmac_init.

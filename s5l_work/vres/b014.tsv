@@ -1,0 +1,25 @@
+0x144f213c0	agree	Body dispatches to EVP_MAC update vtable when first member set, else inlined HMAC/digest update on second member; matches ssl_hmac_update.
+0x144f214b0	agree	Checks group name (X25519/X448 size or EC uncompressed 0x04 point), sets octet-string pubkey param on the key; matches key-share pubkey setter.
+0x144f21550	disagree	Body mallocs 0x460 and copies 28 entries of 0x28 bytes (sigalg lookup table), probing EVP_PKEY_CTX per entry and caching in ctx slot; this is sigalg lookup cache load, not a group info table.
+0x144f21690	agree	Registers provider groups via callback then builds supported-groups u16 array from default group-id table into ctx; matches ssl_load_groups.
+0x144f21820	agree	Frees many ssl3 state fields, SrpCtx_Free and memset of s3 block; role matches tls1_free with inlined ssl3_free.
+0x144f21860	agree	Calls ssl3_clear then sets version to TLS1.3 (0x304) when method version is 0x10000 else method version; matches tls1_clear.
+0x144f21920	agree	Checks group id against cert-derived restrictions (0x17/0x18), peer/own supported list, then group callback; matches tls1_check_group_id.
+0x144f21d10	agree	Converts nid list to group ids via 0x2a-entry table, rejects duplicates, replaces stored array and count; matches tls1_set_groups.
+0x144f22000	agree	Finds group in ctx table and checks min/max TLS/DTLS version ranges plus secp256r1/384/521 name strcmp; matches tls_valid_group.
+0x144f22280	agree	Finds group by id, maps to nid and calls security callback with group op; matches tls_group_allowed.
+0x144f223e0	agree	Frees shared sigalgs, calls set_shared_sigalgs, fills per-sigalg mask, defaults to cert-type check; matches tls1_set_server_sigalgs.
+0x144f22670	agree	Checks tls version and NO_TICKET option, runs ticket callback and calls tls_decrypt_ticket on session ticket ext; matches tls_get_ticket_from_client.
+0x144f22730	agree	Zallocs HMAC ctx, EVP cipher ctx, ticket callback or key-name match, verifies MAC, decrypts and d2i_SSL_SESSION; matches tls_decrypt_ticket.
+0x144f22ec0	agree	Returns 0 if NO_TICKET option bit set else security callback; matches tls_use_ticket.
+0x144f22f00	agree	Iterates sigalg list, uses lookup table and Tls12_SigAlgAllowed to clear bits of a mask; matches ssl_set_sig_mask.
+0x144f231e0	agree	Maps (md nid, sig nid) pairs to sigalg u16 values, mallocs array, stores in conf or client sigalgs; matches tls1_set_sigalgs.
+0x144f23ad0	agree	Computes security bits from cert/cipher and picks RFC3526 prime 3072-8192 to build DH pkey via fromdata; matches ssl_get_auto_dh.
+0x144f23c80	agree	Security callback checks on cert pubkey bits, CA/EE ops and key usage flags returning error codes 0x18d/0x18e/399; matches ssl_security_cert.
+0x144f23e30	agree	Runs same cert security checks on leaf then loops over each chain cert; matches ssl_security_cert_chain.
+0x144f240c0	agree	Selects sigalg for TLS1.3 or via shared sigalgs/cert-type checks, sets s->s3 cert and shared sigalg; matches tls_choose_sigalg.
+0x144f24540	agree	Loops input sigalgs, checks lookup and allowed, WPACKET writes u16, errors if none usable; matches tls12_copy_sigalgs.
+0x144f24690	agree	Reads PACKET of u16 values into malloced array, frees old, stores array and count; matches tls1_save_u16.
+0x144f247e0	agree	Gates on version flag, picks peer or conf sigalgs slot by param then inlined save_u16 loop; matches tls1_save_sigalgs.
+0x144f24860	agree	Calls set_shared_sigalgs, clears mask, fills per-sigalg mask from shared list; matches tls1_process_sigalgs.
+0x144f249a0	agree	Maps sigalg lookup entry md nid to EVP_MD via fetch, optional out param; matches tls1_lookup_md.

@@ -1,0 +1,16 @@
+0x144f4c110	agree	Parses lifetime hint, ticket age add, nonce (TLS1.3), ticket length; dups session, stores ticket, SHA hash as session id, HKDF resumption secret, update cache
+0x144f4c760	agree	Requires status_type==1, reads 3-byte length equal to remaining, mallocs and copies OCSP response into ssl ocsp resp buffer
+0x144f4c900	agree	Calls client cert callback/engine load, use_certificate+use_PrivateKey, no-cert alert for SSL3, digest cached records; client cert prepare
+0x144f4cbd0	agree	TLS1.3 writes cert request context (memcpy or 0), ssl3_output_cert_chain, then flush-ish callback check
+0x144f4cd90	agree	Dispatches on cipher kex mask: PSK preamble, RSA, DHE, ECDHE (keygen+derive+encoded pub), GOST/GOST18, SRP; cleans psk/premaster on failure
+0x144f4d120	agree	ServerKeyExchange: PSK identity hint, dispatches to ske_srp/dhe/ecdhe, sigalg check, EVP_DigestVerify over tbs with client/server randoms
+0x144f4d780	agree	Parses certificate list (3-byte lengths), d2i_X509 each, collects TLS1.3 per-cert extensions, pushes to peer chain stack
+0x144f4dc30	agree	Verifies cert chain, checks pubkey/cert type vs cipher auth mask, stores peer cert, TLS1.3 handshake hash
+0x144f4dea0	agree	Checks server cert pubkey type against cipher auth mask, ECC cert/alg check, errors for dh/ecdh-incompatible combos
+0x144f4e080	agree	Writes next protocol selection via WPACKET memcpy and padding length 32-((len+2)&31) zero bytes
+0x144f4e160	agree	Requires early_data state in {3,7} else fatal; sets state 7 (finished writing)
+0x144f4e210	agree	Fetches MD by nid 0x3d6 (GOST R 34.11-2012 256), digests two 32-byte randoms from ssl struct, final to output; gost18 cke key hash
+0x144f4e310	agree	Iterates cipher stack, checks allowed, calls method put_cipher_by_char, tracks version range, adds SCSV (0x145f81230/0x...280); errors if none
+0x144f4e610	agree	Looks up cipher from bytes, checks allowed, verifies in client cipher list, hello-retry cipher consistency, sets s->cipher
+0x144f4e900	agree	Parses 4 length-prefixed values (N,g,s,B) into BIGNUMs stored in srp fields, srp_verify_server_param, optional peer pubkey out
+0x144f4eb70	agree	Parses DH p,g,pub, builds OSSL_PARAM, EVP_PKEY fromdata, param/public check, security bits callback, stores peer key

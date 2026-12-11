@@ -1,0 +1,28 @@
+0x144f03370|agree|Type-gated (0x17 UTCTIME) wrapper of the shared ASN1 time parser: fixed-width 2-digit fields with range tables, year rule <50 -> +100, Z or +-hhmm offset, fills tm.
+0x144f033a0|agree|Converts time_t to tm, applies day/sec offset via Gmtime_AdjToTm, formats with type 0x17 (UTCTIME): ASN1_UTCTIME_adj.
+0x144f03430|agree|Returns false unless string type is 0x17, then calls ASN1 time print: ASN1_UTCTIME_print.
+0x144f03460|agree|Same shared parser body gated on type 0x18 (GENERALIZEDTIME), 4-digit year, optional fractional seconds, Z/offset: GENERALIZEDTIME to tm.
+0x144f03490|agree|time_t -> tm, optional Gmtime_AdjToTm offset, formats with type 0x18: ASN1_GENERALIZEDTIME_adj.
+0x144f03520|agree|Builds temp string (type 0x18, strlen), validates via Asn1TimeToTm, then copies into destination if non-null: ASN1_TIME_set_string.
+0x144f035e0|agree|Converts both times to tm (null = now), then computes day/second difference: ASN1_TIME_diff.
+0x144f03700|agree|time_t -> tm, on failure raises error (0xd,0xad), else adj offset and format with auto type (-1): ASN1_TIME_adj.
+0x144f037c0|agree|Dispatches on type 0x17 or 0x18 into the shared time parser (same body as UTC/GenTime variants), else returns 0.
+0x144f03800|agree|Converts compare time (null=now) and ctm (null=now) to tm and computes day/second diff, matching X509_cmp_time internals (result sign lost by decompiler).
+0x144f04130|agree|tm -> ASN1_TIME: auto-selects 0x17 vs 0x18 by year range, allocs 0x14-byte string, snprintf with 4-digit or 2-digit year format.
+0x144f04310|agree|obj_trust with flags|0x18 (SS_COMPAT|OK_ANY_EKU): scans aux reject/trust OID stacks for nid or anyEKU (0x38e), falls back to compat; matches trust_1oidany.
+0x144f04330|agree|Same obj_trust body with flags & ~0x18 (clears SS_COMPAT and ANY_EKU): trust_1oid.
+0x144f04350|agree|check_purpose(x,-1,0)==1 and no NO_SS flag: returns 1 if self-signed (ex_flags 0x2000) else 3: trust_compat.
+0x144f045c0|agree|Zalloc 0x68 in x509_vpm.c, sets default fields (-1 for auth_level/depth), error path with ERR_raise: X509_VERIFY_PARAM_new.
+0x144f046e0|agree|Merges src param into dest honoring inherit/override/reset flags: purpose, trust, depth, flags, policies stack deep copy, hosts (sk deep copy), email, ip: X509_VERIFY_PARAM_inherit.
+0x144f049e0|agree|Null check with error (line 0xe4), temporarily ORs inherit flag bit 0 into dest, calls inherit, restores flags: X509_VERIFY_PARAM_set1.
+0x144f04a90|agree|Moves peername pointer from src param (+0x40) to dest, freeing the old dest value and nulling src: peername move.
+0x144f04b00|agree|Accepts length 0, 4 or 16 only (error otherwise), mallocs copy with NUL, frees old ip (+0x58) and stores ptr/len: X509_VERIFY_PARAM_set1_ip.
+0x144f04c40|agree|Searches dynamic param stack by name (sk_find) else bsearch in static table of 5 entries x 0x68 bytes with string compare: X509_VERIFY_PARAM_lookup.
+0x144f04cc0|agree|strlen (capped 0x7fffffff) + malloc + strcpy duplicate of a C string, used as vpm host-stack dup callback.
+0x144f04cf0|agree|Free wrapper (inlined CRYPTO_free: HeapFree with errno mapping on failure), used as stack element free callback for vpm hosts.
+0x144f04d20|agree|strcmp on two pointers-to-char* (dereferences both args), word-at-a-time optimized; used as bsearch compare for the name table.
+0x144f04d40|agree|Runs tree_init, handles flags (explicit policy), builds policy tree from user policies, frees tree on failure/no-policy cases and returns 1/0/-2: X509_policy_check.
+0x144f05160|agree|Frees tree: user policies stack, node levels (each cert + node stack + extra nodes), data stack, level array (alloc line 0x287) and tree (0x288): X509_policy_tree_free.
+0x144f05220|agree|Frees the node only if its data has the extra-node flag (bit 8): pcy node free helper for extra nodes (exnode_free).
+0x144f05260|agree|Policy tree init: counts chain certs, policy cache checks, explicit/inhibit counters, allocs 0x40 tree and level array, adds anyPolicy root data (NID 0x2ea) and per-level nodes: tree_init.
+0x144f055c0|agree|Creates policy data from parent/given OID with critical flag, sets shared-qualifiers flag, links to parent and adds node to level: tree_add_unmatched-style new+add node.

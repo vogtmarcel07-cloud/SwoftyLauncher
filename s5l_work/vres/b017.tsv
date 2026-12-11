@@ -1,0 +1,18 @@
+0x144f2aed0	agree	Selects client/server handshake or application traffic secret by flag bits, derives key/iv via derive_secret_key_and_iv, hkdf-expands finished/resumption/exporter secrets, logs secrets; TLS1.3 change cipher state.
+0x144f2b760	agree	Derives next application traffic secret (hkdf label ~11 bytes), key and iv for read or write ctx, stores new secret, logs it; key update.
+0x144f2b930	agree	Builds HKDF-Expand-Label KDF params (mode 2 expand-only, digest name, key, info label prefix 'tls13 ' + label + context) and derives into output; error paths with label length limit 0xfa.
+0x144f2bce0	agree	Tiny stub passing label length 8 (finished), empty context, preserve flag 1 into tls13_hkdf_expand; finished-key derivation.
+0x144f2bd30	agree	HKDF-Extract (mode 1) with salt/prev secret and input key material via KDF params, output md-size secret; generate_secret.
+0x144f2c060	agree	Gets handshake md and calls generate_secret with early secret (s+0x53c) as salt, key-exchange secret as input, output handshake secret field (+0x57c).
+0x144f2c0e0	agree	Gets md size, stores it in out size, calls generate_secret with previous secret and NULL input (zero IKM) to produce master secret.
+0x144f2c160	agree	Hashes context and empty string, hkdf-expands exporter master secret with label (derive-secret) then expands into output with context hash; keying material export.
+0x144f2c370	agree	hkdf-expand secret into key (label 3 'key') and iv (label 2 'iv') sized per cipher, then initialises EVP cipher ctx with key and sets iv len/ccm tag len.
+0x144f2c660	agree	If remaining >= n, memcpy n bytes from packet cursor to out, advance cursor, decrement remaining; returns 1/0.
+0x144f2c6c0	agree	Reads 2-byte big-endian length, checks fits, returns subpacket (ptr,len) and advances parent; PACKET_get_length_prefixed_2.
+0x144f2c7b0	agree	Switch on current handshake state with incoming message type (1 ClientHello,0xb Cert,0xf CertVerify,0x14 Finished etc.), updates state or raises unexpected message fatal.
+0x144f2cba0	agree	Switch on current state to choose next state/return code, TLS1.3 and legacy branches, calls setup handshake when state 1.
+0x144f2ceb0	agree	Pre-work state switch (DTLS buffer free, tls_finish_handshake for done states, cipher bookkeeping); returns work status 1/2.
+0x144f2d4e0	agree	State switch assigning construct function ptr and message type per state (ServerHello 2, Cert 0xb, SKE 0xc, CertReq 0xd, SHDone 0xe, NST 4, Finished 0x14, CCS 0x101...).
+0x144f2dc30	agree	Dispatches by state: state 0x14 (client hello) runs early post-process/ALPN/cipher choice/SRP, state 0x1c digest cached records; matches server post_process_message (inlined helpers).
+0x144f2dd20	agree	Writes status_type byte then length(3)-prefixed OCSP response bytes into WPacket; fatal on failure.
+0x144f2ddd0	agree	Byte-identical twin of the cert-status body writer (status type + 3-byte prefixed OCSP response); referenced from construct_message table for state 0x22 as the cert status constructor.

@@ -1,0 +1,20 @@
+0x144ed7de0	agree	Parses 'f' + L/R/l/r fold direction, operator code (binary or '*'-type), operands, builds fold-expression node.
+0x144ed8280	agree	Large switch on first mangled char: builtins, P/R/O/M/C/G/A/F/D/S/T/U cases, qualifiers, builds type nodes and pushes substitutions.
+0x144ed9190	agree	Parses cv-quals (r,V,K), exception spec (Do/DO/Dw), 'F' [Y] return type, param types until E, ref-qualifier RE/OE: function type.
+0x144ed98b0	agree	Parses 'Dt' or 'DT' expression 'E' into decltype node (prefix string 'decltype' via shared node).
+0x144ed99a0	agree	Parses 'A' dimension (number or expression or empty) '_' element type: array type node.
+0x144ed9b30	agree	Matches 'Ts'/'Tu'/'Te' elaborated class-key prefix (struct/union/enum strings) then parses nested/local name and wraps in elaborated-type node.
+0x144ed9cc0	agree	Parses 'U' <len> source-name: 'objcproto' prefix -> ObjC proto node, else vendor qualifier with optional template args; or r/V/K cv qualifiers around type.
+0x144eda3e0	agree	Parses call-offset: 'h' nv-offset '_' or 'v' v-offset '_' with optional 'n' and digits; returns 0 on success.
+0x144eda5a0	agree	Parses special names: GI/GR/GV (guard, init, ref temp), T prefixes TV/TT/TI/TS/TH/TW/TC/TA/Tc/T<call-offset> (vtable, typeinfo, thunks).
+0x144edabb0	agree	Dispatches on 'N' nested-name loop (cv/ref quals, prefix components, template args, 'S' substitutions) / 'Z' local-name / else unscoped name (+template args).
+0x144edacf0	agree	Parses 'Z' encoding 'E' then 's' [discriminator] or 'd' [num] '_' name or nested name + discriminator: local-name node.
+0x144edaed0	agree	Parses operator name via operator-code table, 'li' literal operator, 'v<digit>' vendor operator, or conversion operator type.
+0x144edb150	agree	Loops on 'W' [P] module name, builds module-name node chain, pushes to substitution table.
+0x144edb2e0	agree	Parses module prefix, optional 'L', source-name, 'Ul' lambda/unnamed, 'DC' structured binding, ctor/dtor, operator, then abi tags and ctor/module wrapping.
+0x144edb540	agree	Parses 'Ut' [n] '_' unnamed type, 'Ul' <template params> <param types> E [n] '_' closure type, and a third 2-char variant ('Ub'-style) giving constant name.
+0x144edbaa0	agree	Parses decimal length then that many chars as identifier node; maps '_GLOBAL__N' prefix to '(anonymous namespace)'.
+0x144edbc20	agree	Optional 'St' prefix, then std-substitution or unqualified name with std:: wrapping: unscoped name.
+0x144edc2c0	agree	Loops on 'B' <source-name> wrapping node in abi-tag nodes.
+0x144edc3a0	agree	Binary-searches 16-byte operator table by 2-char code at cursor; advances 2 and returns entry on match.
+0x144edc450	agree	Parses 'sr' unresolved names: srN ... E, sr<type/decltype>, base-unresolved-name chain, 'gs' prefix variants.

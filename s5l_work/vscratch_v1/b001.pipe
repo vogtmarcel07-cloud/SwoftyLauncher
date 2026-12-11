@@ -1,0 +1,37 @@
+0x144ed29e0|agree|Appends literal 'fp' then stored number/string range: function parameter print.
+0x144ed2ae0|agree|Scalar deleting dtor releasing size 0x28.
+0x144ed2cf0|agree|Scalar deleting dtor releasing size 0x30.
+0x144ed2f10|agree|Scalar deleting dtor releasing size 0x38.
+0x144ed3050|agree|Scalar deleting dtor releasing size 0x30.
+0x144ed31c0|agree|Scalar deleting dtor releasing size 0x30.
+0x144ed31f0|agree|Prints '[' child ' ... ' child ']' then ' = ' unless init node kind is 'M'/'N', then init child: braced range expr.
+0x144ed3410|agree|Deleting dtor releasing size 0x30.
+0x144ed3840|agree|Scalar deleting dtor releasing size 0x40.
+0x144ed3a40|agree|Scalar deleting dtor releasing size 0x20.
+0x144ed3a70|agree|Selects one of two constant strings by bool at +0x18 (true/false) and appends to buffer.
+0x144ed3b40|agree|Scalar deleting dtor releasing size 0x20.
+0x144ed3c80|agree|Scalar deleting dtor releasing size 0x20.
+0x144ed3db0|agree|Scalar deleting dtor releasing size 0x20.
+0x144ed3de0|agree|Prints '(' type ')' then literal digits, turning leading 'n' into '-': integer cast expr.
+0x144ed4040|agree|Scalar deleting dtor releasing size 0x30.
+0x144ed4380|agree|Scalar deleting dtor releasing size 0x38.
+0x144ed43b0|agree|Small-vector pointer push_back with inline buffer at +0x18 and doubling growth.
+0x144ed4470|agree|Move-assign of small vector with inline storage of 8 pointers (+0x18..+0x58): steals heap buffer or memcpy's inline data.
+0x144ed4560|partial|Identical to generic ptr small-vector push_back; 'Demangle/Node' qualifier only from context, not provable from body.
+0x144ed4620|agree|Move-assign of small vector with inline storage of 4 pointers (+0x18..+0x38).
+0x144ed4710|agree|Generic small-vector pointer push_back (inline buffer, doubling growth).
+0x144ed47d0|agree|Parses '_' digit | '__' digits '_' | digits using ctype: Itanium discriminator.
+0x144ed48b0|agree|Bump allocator: 16-byte aligned from 0x1000-byte blocks, big requests get own block.
+0x144ed4980|agree|Copies node-vector tail beyond index into arena memory, returns (ptr,count), truncates the vector.
+0x144ed4a20|agree|If remaining >= literal length and strncmp matches, advances cursor and returns true.
+0x144ed4af0|agree|Parses decimal length then returns span of that many chars, advancing input (source-name style).
+0x144ed4bd0|agree|Parses base-36 sequence id (0-9,A-Z) into value, returns 1 if no digits.
+0x144ed4c80|agree|Parses 'S' substitution: a/b/s/i/o/d std abbreviations, or S_ / S<seq-id>_ substitution table lookup.
+0x144ed4e80|agree|Parses 'T' [L<n>_] [<n>] '_' template param, indexes template param table or creates placeholder node.
+0x144ed51f0|agree|Parses template param decl prefixes (Ty/Tn/Tt/Tp style) creating type/non-type/template/pack decl nodes.
+0x144ed55a0|agree|Parses 'I' ... 'E' template argument list, pushes args, builds template-args node.
+0x144ed5b20|partial|Parses a template-arg: 'J'..'E' pack, 'L' expr-primary (or LZ encoding), 'X' expr 'E', else type; role fine but 'EncodedArg' qualifier is not evident from body.
+0x144ed5d00|agree|Large expression parser: optional 'gs', operator-code table dispatch (unary/binary/ternary/new/delete/call/cast), then L/T/fp/fold/il/sizeof.../sP/tl/tr/tw/u/sr branches.
+0x144ed6ef0|agree|Parses optional 'n', digit run, 'E' and builds integer-literal node with given type prefix string.
+0x144ed6ff0|agree|Parses 'L' literal expression: switch on type letter (A/D/U/_Z/a/b/c/d/e/f/h/i/j/l/m/n/o/s/t/w/x/y) building bool/float/int literal nodes.
+0x144ed7c10|agree|Parses braced init: 'dX' range, 'di' field designator, 'dx' index designator, recursive, else plain expression.

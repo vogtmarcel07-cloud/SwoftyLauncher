@@ -1,0 +1,36 @@
+0x144f177b0	agree	type 1: opens file, PEM_X509_INFO_read, adds each cert and CRL to X509_STORE, error if none; else falls into load_cert_file path (inlined): X509_load_cert_crl_file_ex.
+0x144f17970	agree	Gets method-data stack, calls X509ByStoreFree on each non-null entry, frees array and stack: by_store free (pop_free of URIs).
+0x144f179a0	agree	cmd 3 adds strdup'd URI (default from env/dir) to lookup stack; cmd 4 calls StoreCerts_Load with extra libctx/propq-style args: by_store_ctrl_ex.
+0x144f17aa0	agree	cmd 3 same URI-add; cmd 4 opens OSSL_STORE, loops infos, adds certs (type 5) and CRLs (type 6) to X509_STORE: by_store_ctrl.
+0x144f17c50	agree	Builds OSSL_STORE_SEARCH by name, tries each stored URI via StoreCerts_Load, looks up result in store, copies cert/CRL out; has extra forwarded args (_ex).
+0x144f17db0	agree	Same flow as FindByNameEx but passes zero for the extra args: by_store get_cert_by_subject.
+0x144f17f00	agree	OSSL_STORE_open, optional find(search), loops infos: type 1 recurses (depth-1), type 5 adds cert, type 6 adds CRL to X509_STORE: by_store_load.
+0x144f18070	agree	Only frees its argument (CRYPTO_free); used as pop_free element destructor for URI stack in by_store free (0x144f17970).
+0x144f180a0	agree	If path non-null: add_lookup(store, dir method), lookup ctrl cmd 2 (ADD_DIR) with type 1: X509_STORE_load_path-like add dir lookup.
+0x144f18110	agree	add_lookup with file method, then lookup ctrl cmd 1 (LOAD_FILE) with file arg: add file lookup.
+0x144f181a0	agree	add_lookup with store method, then lookup ctrl cmd 3 (ADD_STORE) with URI: add store lookup.
+0x144f18260	partial	Wraps Ne_OsslAsn1_ItemEmbedD2i with zeroed local slot and static item ptr, frees item on failure; no input buffer/length visible, so d2i role and 'B' variant not provable (looks more like item new).
+0x144f18280	agree	If *out==NULL: item_ex_i2d for length, malloc, item_ex_i2d into it, store pointer; else i2d into *out: ASN1_item_i2d style wrapper (C suffix just a variant tag).
+0x144f18390	agree	Zalloc 0x30 ctx, stores libctx, strdup propq, sets time = (now+300)*1000: CT_POLICY_EVAL_CTX_new_ex.
+0x144f184c0	agree	Frees two X509 members, propq string, struct: CT_POLICY_EVAL_CTX free.
+0x144f185e0	agree	Zalloc 0x68 SCT, version and entry type set to -1: SCT_new.
+0x144f18660	agree	Frees four owned buffers (log_id, ext, sig, name) then struct: SCT_free.
+0x144f18740	agree	Frees old sig, memdup new sig and stores length (+0x50), sets sig_nid 0: SCT_set1_signature.
+0x144f18840	agree	Iterates SCT list: finds log by id, builds SCT_CTX with pubkey/issuer/cert, runs verify and sets validation_status (1/2/3/4/5): SCT_LIST_validate.
+0x144f18aa0	agree	Computes/writes 2-byte length prefix then per-SCT 2-byte length plus serialized SCT, size cap 0xffff, allocs if *pp NULL: i2o_SCT_LIST.
+0x144f18d00	agree	Reads 2-byte list length, loops 2-byte item lengths, Sct_O2i each, pushes to stack, frees on error: o2i_SCT_LIST.
+0x144f18f20	agree	i2o_SCT_LIST into temp buffer then ASN1 octet string i2d, frees temp: i2d_SCT_LIST-style octet-string encode.
+0x144f18f90	agree	d2i octet string from pp, then o2i_SCT_LIST over its data, advances *pp by len on success, frees octet string: d2i_SCT_LIST-style parse.
+0x144f19030	partial	Serializes whole SCT (version byte, 32B log id, 8B timestamp, ext len+ext, then hash/sig alg, sig len, sig; unknown version memcpy) = i2o_SCT; i2o_SCT_signature is only the inlined tail.
+0x144f192d0	agree	Parses SCT bytes: version, 32B log id, 8B big-endian timestamp, extensions, hash/sig alg, signature via set1_signature; unknown version kept raw: o2i_SCT.
+0x144f19600	agree	Frees name, EVP_PKEY, log id and struct (CTLOG free); callee named CtLog_FreeKey is used as pop_free callback.
+0x144f19690	agree	Zalloc 0x18 store, stores libctx, strdups propq, sk_new_null for logs, cleanup on failure: CTLOG_STORE_new_ex.
+0x144f197e0	agree	Frees propq, pop_free logs with CtLog_FreeKey, frees struct: CTLOG_STORE_free.
+0x144f19840	agree	Loops log stack at +0x10 and memcmp(log+0x18, id, len), returns match: CTLOG_STORE_get0_log_by_id.
+0x144f19930	agree	Calls CustExt_Add with endpoint=1 (server) and context 0x1d0 (TLS1.2-and-below | CLIENT_HELLO | TLS1_2_SERVER_HELLO | IGNORE_ON_RESUMPTION): SSL_CTX_add_server_custom_ext.
+0x144f19990	agree	Calls CustExt_AddChecked with endpoint=2 (both) and caller-supplied context: SSL_CTX_add_custom_ext.
+0x144f19a80	agree	Finds ext by type in ctx custom-ext table, checks side/context, runs parse callback, fatal alert on failure: custom_ext_parse.
+0x144f19c20	agree	Iterates custom ext table, calls add callback, writes type+length+data via WPACKET, tracks sent flag, calls free callback: custom_ext_add.
+0x144f19ea0	agree	Memdups 0x38-byte ext array and deep-copies old-style ext callback data (0x18/0x10 blocks), frees on failure: custom_exts_copy.
+0x144f1a1c0	agree	Rejects reserved ext types, duplicate (type, endpoint), reallocs table by 0x38 and fills entry with callbacks: add_custom_ext_intern.
+0x144f1a390	agree	Allocs 0x18 and 0x10 old-callback holders, passes wrapper callbacks (FUN_144f1a0f0/1a140/1a170) to CustExt_AddChecked, frees on failure: add_old_custom_ext.

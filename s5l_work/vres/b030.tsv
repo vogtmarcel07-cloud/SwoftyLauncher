@@ -1,0 +1,14 @@
+0x144f70b30	agree	Accumulates per-frame stats (bytes, samples, luma pixels), ring buffer of 128 frame records, max bitrate/CPB/ref-frame counts, compares to level table (UNK_1454d90a0 stride 0x40) and logs level-violation flags: update level info
+0x144f711a0	partial	Allocates mv array and frame buffer for free ref slots then fills ref-frame list entries (4 pointers, then per-GF-group slot structs with counters); alloc part right but second half builds ref list, not only slot alloc
+0x144f71e40	partial	Computes min SATD cost over 10 intra modes (Hadamard 8/16 on subtract) then over up to 3 inter refs with scaled predictor, stores min intra/inter costs normalized by block area; covers intra too, name only mentions inter
+0x144f74150	partial	Null checks, divides offset at +0x48 by size at +0x28, maps quotient through helper, if <0x8000 dispatches to one of two functions by predicate; dispatch by quotient right, Range part not provable
+0x144f74d50	agree	Thread-safe function-local static (guard 1460090a0): constructs object at 146009070, atexit, returns address 146009080
+0x144f74dc0	agree	OpenSSL derive init: null ctx -> ERR 0xc0102, sets operation 0x800, fetches keyexch (3 attempts: fetch, legacy, provider), keymgmt export, calls provider derive_init (this entry runs the same body as _ex with NULL params)
+0x144f74de0	agree	EVP_PKEY_derive_init_ex: sets operation EVP_PKEY_OP_DERIVE 0x800, fetches EVP_KEYEXCH (id 0xb), exports key to provider, calls newctx/derive_init(ctx,key,params), legacy fallback via ctx->pmeth derive init
+0x144f75270	agree	EVP_PKEY_derive_set_peer_ex: checks op 0x800, provider set_peer, optional public check when validate_peer, legacy path with key type and parameter comparison errors
+0x144f75620	agree	EVP_PKEY_derive: checks op 0x800, provider derive via vtable +0x48, legacy path with max size check (buffer too small error) and pmeth derive
+0x144f75860	agree	EVP_KEYEXCH_free: atomic refcount decrement, on zero frees name, provider, lock and object
+0x144f758e0	agree	Calls generic fetch with operation id 0xb passing from-algorithm constructor and free function: EVP_KEYEXCH_fetch
+0x144f75940	agree	Constructs EVP_KEYEXCH from algorithm dispatch table: zalloc 0x80, lock new, uprefs provider, name dup, switch on function ids 1..10 filling newctx/derive_init/derive/set_peer/freectx/dupctx/settable/gettable params, validates counts
+0x144f75c70	agree	ssl3_enc: cipher from ctx, block padding for encrypt (memset pad + length byte), EVP cipher update, decrypt with constant-time padding removal ssl3_cbc_remove_padding, provider mac-key params
+0x144f75f70	agree	ssl3_mac: picks read/write hash ctx and seq num, pad1/pad2 constants (0x36/0x5c), digest of secret+pad+seq+type+len+data twice, constant-time CBC variant when applicable

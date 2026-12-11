@@ -1,0 +1,25 @@
+0x144f0eee0	agree	Validates name/len (embedded NUL check), strips trailing NUL, calls DoCheck with type 2 (host) and flags (X509_check_host)
+0x144f0efb0	agree	Same validation, calls DoCheck with type 1 (email) (X509_check_email)
+0x144f0f140	partial	Splits 'addr/mask' at '/', parses both with a2i ip parser, requires equal lengths, builds OCTET STRING (a2i_IPADDRESS_NC shape); the 'Nh' suffix is unexplained
+0x144f0f260	agree	Walks conf values, skips prefix up to ':' ',' '.', handles '+' multi-RDN, adds entry by txt (X509V3_NAME_from_section)
+0x144f0f370	agree	If no ':' parse IPv4 else split on ':' with IpAddrParse callback and fill 16 bytes with :: expansion (a2i_ipadd)
+0x144f0f590	agree	Skips leading whitespace, trims trailing whitespace, returns NULL on empty string
+0x144f0f650	partial	Parses 'a.b.c.d' with sscanf-like call into 4 bytes (range <256, trailing space allowed); dotted IPv4 handling right but it parses text to bytes rather than formatting
+0x144f0f740	agree	Callback per ':' group: hex group (<=4 digits) to 2 bytes, '::' bookkeeping, or embedded IPv4 tail via dotted parser
+0x144f0f840	agree	Dups name, strndup value (no NUL), mallocs 0x18 CONF_VALUE, creates stack, pushes (x509v3_add_len_value)
+0x144f0f9d0	agree	BN >=128 bits: hex string with '0x' prefix; else decimal via DivWord chunks (bignum_to_string)
+0x144f0fb20	agree	Length compare (with wildcard-subdomain flag 0x8000/0x10 skip) then case-insensitive char compare (equal_nocase)
+0x144f0fbd0	agree	Same flag/length logic then memcmp, case-sensitive equality (equal_case)
+0x144f0fc50	agree	Email compare: finds '@', domain part case-insensitive via EqualNoCase, local part memcmp (equal_email)
+0x144f0fd20	agree	Scans hostname chars, validates single '*' placement/label rules and dots, returns star pointer or NULL (valid_star)
+0x144f0fe90	agree	Splits at valid star, compares prefix and suffix case-insensitively, validates star-matched chars (equal_wildcard)
+0x144f10040	agree	Compares ASN1_STRING (type check, UTF8 conversion) using match callback, optional peername strndup (do_check_string)
+0x144f101d0	agree	Selects matcher by type (email/host/other), walks SAN GeneralNames then subject CN entries, calls DoCheckString, peername out (do_x509_check)
+0x144f10620	agree	Prints asnum and rdi choices via PrintRange (i2r_ASIdentifiers)
+0x144f106a0	agree	Parses conf values 'AS:'/'RDI:' with ranges and 'inherit', builds ASIdentifiers, canonizes both (v2i_ASIdentifiers)
+0x144f10c50	partial	Wrapper calling Asn1_ItemEmbedFree on a pointer held on stack; item not visible, 'X509' part not provable
+0x144f10c70	agree	Validates AS identifier inheritance/containment along cert chain with verify-callback error codes 0x29/0x2e (asid_validate_path_internal)
+0x144f10cd0	agree	Prints inherit or list of asid/range entries using integer-to-string (i2r_ASIdentifierChoice)
+0x144f10e80	agree	Compares ASIdOrRange entries: id vs range min/max with ASN1_INTEGER compare (ASIdOrRange_cmp)
+0x144f10f30	agree	Checks list is sorted, non-overlapping, non-adjacent (min-1 via BN) (ASIdentifierChoice_is_canonical)
+0x144f111e0	agree	Sorts list, merges adjacent/abutting ranges, then verifies canonical (ASIdentifierChoice_canonize)

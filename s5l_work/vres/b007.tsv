@@ -1,0 +1,40 @@
+0x144f0a780	agree	Suite B chain check: iterates chain pubkeys, group NID via param query, checks flags 0x30000, error codes 0x3b/0x3c adjustments, returns level; matches X509_chain_check_suiteb
+0x144f0aa40	agree	Duplicates stack then X509_up_ref on each element, on failure frees refs and stack (X509_chain_up_ref)
+0x144f0aae0	agree	Derefs field at +0x48 of both objects and compares encoded X509_NAME via i2d, length then memcmp
+0x144f0ab00	agree	Optional dup checks (flag 4), self-signed skip (flag 8), stack insert, up_ref (flag 1); X509_add_cert
+0x144f0ad00	agree	Loops source stack (optionally reversed) calling X509_add_cert with flags (X509_add_certs)
+0x144f0ae40	agree	CheckPurpose to cache hash, compares SHA1 hash at +0x128 then enc len and bytes (X509_cmp)
+0x144f0b010	agree	Fetches digest, i2d X509_NAME to canonical/encoded buf and EVP_Digest over it (X509_NAME_digest)
+0x144f0b0e0	agree	Derefs field at +0x18 of both objects and compares encoded X509_NAME bytes
+0x144f0b100	agree	Compares cached 20-byte hash at +0xb0 of two CRLs unless hash-invalid flag (X509_CRL_cmp)
+0x144f0b160	agree	Creates stack if *param null then inlines add_cert logic (flags dedupe/self-signed/insert/up_ref)
+0x144f0b5c0	agree	Inserts dup'd NAME_ENTRY into names stack at loc with set number handling (X509_NAME_add_entry)
+0x144f0b720	agree	OBJ_txt2obj, create/reuse entry, set object and string data (mbstring or raw) (X509_NAME_ENTRY_create_by_txt)
+0x144f0b8a0	agree	Creates entry by txt then calls X509_NAME_add_entry, frees entry
+0x144f0b960	agree	Searches extension stack at +0x68 for OID of NID from start index, returns index/-1/-2
+0x144f0b980	agree	Bounds-checked get of element idx from stack at +0x68 (X509_get_ext)
+0x144f0b9a0	agree	Bounds-checked delete of element idx from stack at +0x68, memmove, count--, returns removed
+0x144f0b9e0	agree	Same NID search over CRL extension stack at +0x38
+0x144f0ba00	agree	Bounds-checked get of element from stack at +0x38 (CRL extensions)
+0x144f0ba20	agree	Finds ext by NID in stack at +0x38, crit out, -2 on duplicate, decodes via ext method d2i (X509V3_get_d2i on CRL)
+0x144f0ba40	agree	Same X509V3_get_d2i over revoked entry extension stack at +0x20
+0x144f0ba90	agree	Searches stack of attributes for OID of NID (X509at_get_attr_by_NID shape)
+0x144f0bb50	agree	Bounds-checked get of element from stack (X509at_get_attr)
+0x144f0bc90	agree	Generic ASN1 item embed new with fixed item 0x1454c3eb0, returns object or 0
+0x144f0bea0	agree	ASN1 item embed new with item 0x1454c3cf0, returns object or 0
+0x144f0bee0	agree	Parses conf values with prefix strncmp (permitted/excluded, 9 and 8 chars), v2i GeneralName into subtree stacks; v2i_NAME_CONSTRAINTS
+0x144f0c560	partial	Wrapper calling Asn1_ItemEmbedFree on a pointer held on stack; item pointer not visible, 'X509' part not provable
+0x144f0c580	agree	Loops subtrees printing indent; IP names (type 7) printed as addr/mask via IpAddrToString else othername formatter (print of name constraint subtrees)
+0x144f0d340	agree	check_ca logic: keyUsage/extkeyusage flags, basicConstraints cA, pathlen/version checks returning 0..5
+0x144f0d4d0	agree	Compares AKID keyid/serial/issuer name with cert fields, returns 0x1e/0x1f error codes (X509_check_akid)
+0x144f0d5e0	agree	Caches extensions then returns flags at +0xd8 (X509_get_extension_flags)
+0x144f0d610	agree	Caches extensions, returns key usage at +0xdc if present flag else -1 (X509_get_key_usage)
+0x144f0dec0	agree	Compares issuer/subject names, caches exts, check AKID, pubkey sig-alg match; returns X509_V_ERR codes (X509_check_issued)
+0x144f0e030	agree	Gets CRL distribution points ext into +0x100, derives reasons flags (mask 0x807f), copies issuer names (setup_dp)
+0x144f0e2e0	agree	Formats 4-byte (dotted) or 16-byte (colon hex) IP to string and strdup (ipaddr_to_asc)
+0x144f0e480	agree	Compares value string against many true/false spellings, sets 0xff or 0, else error (X509V3_get_value_bool)
+0x144f0e6c0	agree	Dups name/value strings, mallocs CONF_VALUE 0x18, creates stack, pushes (x509v3 add value)
+0x144f0e780	agree	Converts ASN1_INTEGER to decimal string via BN and adds as value with given name (X509V3_add_value_int)
+0x144f0e880	agree	ASN1_INTEGER -> BN -> decimal string (i2s_ASN1_INTEGER)
+0x144f0eae0	agree	Converts enumerated value to BN then decimal string (i2s_ASN1_ENUMERATED); callee name is ambiguous but flow matches
+0x144f0eb70	agree	State machine splitting 'name:value,' lists, strips spaces, adds conf values (X509V3_parse_list)

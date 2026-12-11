@@ -1,0 +1,34 @@
+0x144f53390	agree	Locks mutex, finds/adds entry in id table by kind, creates object for kind 0 (0x18 alloc) or 1 (0xd8 alloc with worker thread start) as ref-counted block, stores shared_ptr, returns copy; throws for other kinds
+0x144f53690	agree	Deallocates array of 0x38-byte elements: size check >=0x1000 reads aligned-alloc header, validates, frees via heap vtable
+0x144f536d0	partial	Destroys each 0x38-byte element via a helper then frees storage and zeroes begin/end/cap; vector destroy right, element type (Int/String/SharedPtr) only from callee name, not provable here
+0x144f53820	partial	Loop calling element destroy over [begin,end) stride 0x38; role right, Int/String element qualifier not provable from body
+0x144f53c20	agree	Loop destroying 0x38-byte elements from begin to end of a vector-like object
+0x144f54060	agree	std::string grow: checks max size, computes new cap (1.5x, 15-aligned), allocs (aligned for >=0x1000), memcpy old, frees old, updates size/cap/ptr
+0x144f55530	agree	Canonical Huffman code assignment from code lengths (next-code table of 33 entries, over-subscription checks), then bit-reverses each code
+0x144f64b80	agree	Allocates size+0x17, aligns to 16, stores original pointer at -8; size limit check
+0x144f64bc0	agree	calloc-style: overflow check on count*size, aligned alloc as above, memset zero
+0x144f64d20	agree	Loop over 3 planes filling plane descriptors (buffer pointer, stride, dims copied from luma vs chroma fields) and sets frame-level fields
+0x144f64e80	agree	vp9 create compressor: aligned alloc of 0xcd610 encoder, setjmp error handler, callocs for many tables, SetConfig, buffers, cost tables, function pointer tables, ResetContexts
+0x144f66180	agree	Applies new config into encoder: copies config struct, level lookup, recomputes sizes, reallocs buffers if frame size changed, updates rate-control params (change_config)
+0x144f666f0	agree	Realloc frame buffers by format/bitdepth, acquire next frame buffer, timing via QPC, profile/format consistency checks (4:4:4 vs profile errors): receive raw frame
+0x144f67510	agree	Maps scale mode 0..3 to numerator/denominator pairs (1/1, 4/5, 3/5, 1/2) and sets scaled width/height, then resets frame buffers
+0x144f675e0	agree	Sets width/height literal with clamp to initial size and warning printf when too large, then resets frame buffers
+0x144f67cf0	agree	Validates map dims against mb rows/cols, checks delta arrays (q range 63, lf 63, ref 3, skip 1), copies map and per-segment params or clears ROI when all zero
+0x144f69a80	agree	callocs four arrays of count (0x44,0x44,8,8 byte elems), stores count, returns failure bool
+0x144f69c40	agree	Frees many encoder buffers (frees, zeroing pointers), slot arrays and tile token slots; large teardown of context
+0x144f6ab40	agree	Allocates lookahead/alt-ref slot buffers and reallocs a frame buffer, errors on failure
+0x144f6ac30	agree	Reallocs several scaled/temp frame buffers (last_frame_uf, scaled source, 2x downscale) with error messages
+0x144f6ae50	partial	Allocates grid, mi array, tile-token/coef arrays, pc trees and coefficient contexts: this is alloc_compressor_data in general; TileTokens only covers part
+0x144f6b020	agree	Resets frame-size-dependent state: init planes, memset mi, computes max ref frames from level table: frame size update
+0x144f6b0b0	agree	Copies config struct into encoder, sets dimensions, level lookup, allocs tile tokens, calls apply-config, init of frame counters and thresholds: init config
+0x144f6c360	agree	Calls 8-wide abs-diff sum and returns >>2
+0x144f6c380	agree	Calls 8-wide abs-diff sum and returns >>4
+0x144f6c4c0	agree	Calls 4-wide abs-diff sum and returns >>2
+0x144f6c4e0	agree	Calls 4-wide abs-diff sum and returns >>4
+0x144f6d2c0	agree	Allocs per-segment/block byte buffers (w*h) plus a segment array with error messages
+0x144f6d3f0	agree	Lazily allocs previous-frame buffers (several calloc, each if null) sized from mi grid dims
+0x144f6d540	agree	Fills symmetric int tables with 2*(log2(8k)+0.6)*256 values: log cost table (twin of B)
+0x144f6d600	agree	Identical body to A: fills symmetric log-cost tables; separate instance on other tables
+0x144f6e580	agree	Allocs w*h*12-byte mv array for a frame buffer slot if missing or too small, records dims
+0x144f6ec90	agree	Per-frame encode body: ref buffer selection, scale references, loop filter/decision, cost tables, bitstream steps, segmentation reset, returns status
+0x144f70850	agree	If dims/format changed, stores them, reallocs lookahead/scaled buffers, clears ref slots, recomputes layout, updates cached sizes

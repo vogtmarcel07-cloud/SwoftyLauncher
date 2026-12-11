@@ -1,0 +1,88 @@
+0x144ec8fe0|agree|Scalar deleting dtor: vtable reset, frees member buffer at +0x18, releases object size 0xe8 if flag&1.
+0x144ec9350|agree|Opens ELF, finds debug section headers by name (.debug_* strings) and loads them into memory streams; sets PDB path fallback.
+0x144eca070|agree|Reads u32 length; if 0xffffffff reads u64 and sets size tag 8 else 4 (DWARF initial-length style).
+0x144eca100|agree|Reads 4- or 8-byte word depending on param (4/8) with endian flag; returns success.
+0x144eca160|agree|Reads u16 then u8, combines into 24-bit value according to endian flag.
+0x144ecaaa0|agree|Iterates CU headers in debug_info, parses DIEs and checks low/high pc or range lists containing the address.
+0x144ecb190|agree|Scalar deleting dtor: tears down members, releases object size 0x908 if flag&1.
+0x144ecb320|partial|Undecorates symbol name (UnDecorateSymbolName under lock or cxa demangle); 'MapFile' qualifier not provable from body.
+0x144ecb5a0|partial|Compares param with a short constant string prefix and returns equal; 'Label' meaning not provable (constant unseen).
+0x144ecb5e0|agree|__cxa_demangle-style: (mangled,buf,len*,status*) sets up parser state and returns malloced string, status -3/-2/-1.
+0x144ecb9b0|agree|Converts unsigned to decimal digits with optional '-' and appends to growable buffer.
+0x144ecbab0|agree|Appends range [begin,end) to growable string buffer with realloc growth.
+0x144ecbf10|agree|Scalar deleting dtor: releases object size 0x28 if flag&1.
+0x144ecc0c0|agree|Scalar deleting dtor: releases object size 0x30.
+0x144ecc230|agree|Deleting dtor releasing size 0x38.
+0x144ecc460|agree|Deleting dtor releasing size 0x28.
+0x144ecc490|agree|Appends literal 'operator ' (0x726f74617265706f+space) then calls child node print vtable slot 0x20/0x28.
+0x144ecc540|agree|Deleting dtor releasing size 0x20.
+0x144ecc570|agree|Prints child (+0x18) then appends stored postfix string range (+0x20..0x28).
+0x144ecc610|agree|Deleting dtor releasing size 0x30.
+0x144ecc650|agree|Appends stored name string range (+0x18..+0x20) to output buffer.
+0x144ecc6e0|agree|Deleting dtor releasing size 0x28.
+0x144ecc8e0|agree|Deleting dtor releasing size 0x28.
+0x144ecc910|agree|Appends stored string (elaborated kind), a space, then prints child node (+0x28).
+0x144ecca40|agree|Deleting dtor releasing size 0x30.
+0x144ecca70|agree|Prints child (+0x18), appends literal '[abi:' then stored tag string then ']'.
+0x144eccbe0|agree|Deleting dtor releasing size 0x30.
+0x144eccd00|agree|Deleting dtor releasing size 0x28.
+0x144eccd30|agree|Prints child via vtable, then appends '<', stored string range, '>'.
+0x144ecceb0|agree|Deleting dtor releasing size 0x30.
+0x144ecd340|agree|Deleting dtor releasing size 0x20.
+0x144ecd800|agree|Deleting dtor releasing size 0x28.
+0x144ecdaa0|agree|Deleting dtor releasing size 0x28.
+0x144ecdc90|agree|Deleting dtor releasing size 0x28.
+0x144ece0b0|agree|Deleting dtor releasing size 0x40.
+0x144ece230|agree|Scalar deleting dtor releasing size 0x20.
+0x144ece3b0|agree|Scalar deleting dtor releasing size 0x28.
+0x144ece820|agree|Scalar deleting dtor releasing size 0x48.
+0x144ece900|agree|Scalar deleting dtor releasing size 0x20.
+0x144ece9f0|agree|Deleting dtor releasing size 0x30.
+0x144eceb60|agree|Deleting dtor releasing size 0x28.
+0x144ecec80|agree|If flag&1 releases registered object size 0x28.
+0x144eced50|agree|If flag&1 releases registered object size 0x30.
+0x144ecee60|agree|If flag&1 releases registered object size 0x28.
+0x144ecef60|agree|If flag&1 releases registered object size 0x28.
+0x144ecf080|agree|If flag&1 releases registered object size 0x28.
+0x144ecf1d0|agree|If flag&1 releases registered object size 0x28.
+0x144ecf320|agree|Deleting dtor releasing size 0x20.
+0x144ecf3f0|agree|Scalar deleting dtor releasing size 0x20.
+0x144ecf420|agree|Prints '$T', '$N' or '$TT' by kind (+0x18) then (index-1) decimal if nonzero (+0x1c): synthetic template param name.
+0x144ecf570|agree|Deleting dtor releasing size 0x20.
+0x144ecf660|agree|Deleting dtor releasing size 0x20.
+0x144ecf790|agree|Deleting dtor releasing size 0x28.
+0x144ecf930|agree|Deleting dtor releasing size 0x30.
+0x144ecf9f0|agree|Deleting dtor releasing size 0x20.
+0x144ecfbd0|agree|Scalar deleting dtor releasing size 0x28.
+0x144ecfc10|agree|Scalar deleting dtor releasing size 0x28.
+0x144ecfdd0|agree|Scalar deleting dtor releasing size 0x20.
+0x144ecff10|agree|Scalar deleting dtor releasing size 0x28.
+0x144ed00c0|agree|Scalar deleting dtor releasing size 0x30.
+0x144ed0180|agree|Scalar deleting dtor releasing size 0x28.
+0x144ed0270|agree|Scalar deleting dtor releasing size 0x20.
+0x144ed0350|agree|Appends 'std::', prints name via vtable, and for kind>1 appends '<char, std::char_traits<char>' (+', std::allocator<char>' for kind 2) and '>'.
+0x144ed05c0|agree|Scalar deleting dtor releasing size 0x20.
+0x144ed06c0|agree|Appends 'std::' then dispatches via jump table on kind (+0x18) to print abbreviation name (jumptable not recovered).
+0x144ed0870|agree|Scalar deleting dtor releasing size 0x20.
+0x144ed09a0|agree|Scalar deleting dtor releasing size 0x28.
+0x144ed0a50|agree|Scalar deleting dtor releasing size 0x20.
+0x144ed0a80|agree|Appends literal "'unnamed", stored string range, then "'".
+0x144ed0be0|agree|Scalar deleting dtor releasing size 0x28.
+0x144ed0c10|agree|Optionally prints '<' list '>' (+0x18 when +0x20 nonzero) then '(' list ')' (+0x28) using list-print helper.
+0x144ed0de0|agree|Appends "'lambda", stored string, "'", then optional <template params> and (params) lists: closure/lambda name print.
+0x144ed0f60|agree|Deleting dtor releasing size 0x48 (name Sz48 is hex).
+0x144ed1080|agree|Scalar deleting dtor releasing size 0x28.
+0x144ed1390|agree|Scalar deleting dtor releasing size 0x38.
+0x144ed14d0|agree|Scalar deleting dtor releasing size 0x28.
+0x144ed15a0|agree|Scalar deleting dtor releasing size 0x30.
+0x144ed1710|agree|Scalar deleting dtor releasing size 0x30.
+0x144ed1820|agree|Scalar deleting dtor releasing size 0x38.
+0x144ed1b90|agree|Scalar deleting dtor releasing size 0x50.
+0x144ed1bc0|agree|Appends prefix string, '(' child print ')' then suffix string: enclosing expression print.
+0x144ed1dc0|agree|Deleting dtor releasing size 0x40.
+0x144ed2050|agree|Deleting dtor releasing size 0x38.
+0x144ed2210|agree|Deleting dtor releasing size 0x20.
+0x144ed2350|agree|Scalar deleting dtor releasing size 0x30.
+0x144ed26d0|agree|Scalar deleting dtor releasing size 0x48.
+0x144ed28d0|agree|Scalar deleting dtor releasing size 0x28.
+0x144ed29b0|agree|Scalar deleting dtor releasing size 0x30.

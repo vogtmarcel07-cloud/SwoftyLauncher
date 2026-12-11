@@ -1,0 +1,51 @@
+0x144f419b0	agree	Allocs/reuses EVP_PKEY, sets type, tries legacy priv_decode then PKCS8 d2i fallback; ossl_d2i_PrivateKey_legacy.
+0x144f41bc0	agree	Calls PEM_ASN1_read_bio with X509_d2i_AUX and cert name string; trusted cert PEM read.
+0x144f41c10	agree	Buffer BIO read: copies buffered data, refills via Grow and underlying BIO_read.
+0x144f41d30	agree	Buffer BIO gets: copies bytes until newline or limit, refilling from next BIO, NUL-terminates.
+0x144f42020	agree	Zallocs 0x28 ctx and 0x1000 byte buffer, attaches to BIO+0x40, sets init flag; read buffer new.
+0x144f420c0	agree	Frees buffer and ctx at BIO+0x40, clears init flag.
+0x144f42130	agree	BIO ctrl(cmd 0xe) on next BIO with callback pre/post (0x86) invocation; generic callback ctrl wrapper.
+0x144f42170	agree	Rounds needed size up to 4096 multiple and reallocs buffer if larger than current.
+0x144f42210	agree	ASN1 item d2i with fixed template 1454c9230: embed d2i, free item on failure.
+0x144f42230	agree	ASN1 item i2d wrapper with fixed template 1454c9230 (alloc output buffer if *out null).
+0x144f422c0	partial	Item embed new with fixed template 1454c9320 returning new object; PKCS8 PrivKeyInfo type not provable from body.
+0x144f42300	agree	ASN1 item d2i with fixed template 1454c9320 (embed d2i, free on failure); key item d2i.
+0x144f42320	agree	ASN1 item i2d wrapper with fixed template 1454c9320.
+0x144f42350	agree	Sets version integer if >=0, X509_ALGOR_set0, and optional octet string value; PKCS8_pkey_set0.
+0x144f423e0	agree	Returns algorithm OID, key octets and length, and algor from PKCS8 struct; PKCS8_pkey_get0.
+0x144f42470	agree	Wrapper to PKCS12_item_decrypt_d2i_ex passing zero libctx/propq.
+0x144f424e0	agree	Wrapper to PKCS12_item_decrypt_d2i_ex passing libctx/propq from stack args.
+0x144f42560	partial	PEM_ASN1_write_bio with i2d table A (tmpl 1454c9230) and a name string; encrypted-key role plausible but template/name content not provable.
+0x144f425b0	agree	PEM_ASN1_write_bio with i2d wrapper for tmpl 1454c9320 and a PEM name; write private key.
+0x144f42710	agree	Null check with error line 0x200, returns algodef property definition (+8 of +0x18); decoder get0_properties.
+0x144f427e0	agree	Fetches inner decoders then method-store do_all with callback for provider and global stores; do_all_provided.
+0x144f42900	agree	Calls cleanup callback, pops decoder instances, clears passphrase data, frees ctx.
+0x144f42d00	agree	Gets libctx data idx 0xb, write-locks, frees all properties via for_each, clears field, unlocks.
+0x144f42d40	agree	Gets libctx method store data idx 0xb, write-locks, sparse-array doall with callback, unlocks.
+0x144f42d90	agree	Null check with error line 0x20b, returns field +0x20 (parsed properties).
+0x144f42df0	agree	If property store at +0x20 is null, creates it via PropertyStore_New(libctx).
+0x144f42e20	agree	Gets libctx data idx 0xb if needed, AcquireSRWLockExclusive on its lock.
+0x144f42e70	agree	Gets libctx data idx 0xb, releases SRW lock exclusive or shared depending on flag.
+0x144f42ec0	agree	Resolves name to number via namemap (':' length) then MethodStore_Fetch on libctx data idx 0xb.
+0x144f42fb0	agree	Resolves name to number via namemap then MethodStore_Add with Decoder_Free destructor.
+0x144f430b0	agree	Adds names via namemap_add_names then constructs decoder from algorithm; sets error flag on failure.
+0x144f43120	agree	Atomic refcount decrement; at zero frees name, props, provider, lock, struct (line 0x41).
+0x144f431a0	agree	Twin of decoder free: atomic refcount decrement then frees fields and struct.
+0x144f43500	agree	Clears previous passphrase data and sets type 2 callback+userdata at +0x38; error line 0x3a.
+0x144f43520	agree	Same setter at param+0x38 with type 3 (ossl passphrase cb); error line 0x48.
+0x144f43540	agree	Creates decoder ctx, sets input type/structure/selection, pkey setup and extras; CTX_new_for_pkey.
+0x144f43930	agree	Locates keytype param, fetches/looks up keymgmt, imports data to build EVP_PKEY and assigns it.
+0x144f43b60	agree	Pops keymgmt stack with KeyMgmt_Free, frees two strings and struct.
+0x144f43bd0	agree	Sk push with swapped args: reserve then appends element at count (inlined insert).
+0x144f43bf0	agree	If keymgmt check passes, pushes to stack; on push failure frees the keymgmt.
+0x144f43c40	agree	Iterates decoders matching IsA, creates decoder instance and adds to ctx; collects decoder instances.
+0x144f444c0	agree	Creates memory BIO from buffer, runs decode FromBio, updates remaining length; OSSL_DECODER_from_data.
+0x144f44f30	agree	Clear-frees buffers (lines 0x15,0x1d) and zeroes the 48 byte passphrase data struct.
+0x144f44fa0	agree	Clear-frees buffer at +0x20 with size at +0x28 and nulls pointer.
+0x144f44fe0	agree	Sets passphrase type 2 (pem_password_cb) and callback/data; error line 0x3a; ossl_pw_set_pem_password_cb.
+0x144f450c0	agree	Sets passphrase type 3 (ossl_passphrase_cb) and callback/data; error line 0x48.
+0x144f451a0	agree	Sets passphrase type 4 (ui_method) and method/data; error line 0x56.
+0x144f45290	agree	Returns cached passphrase, else dispatches on type: cb, pem cb via UI, ui_method; caches result.
+0x144f45570	agree	Wrapper calling ossl_pw_get_passphrase with verify flag 1.
+0x144f455a0	agree	Wrapper calling ossl_pw_get_passphrase with verify flag 0.
+0x144f455d0	agree	Builds UI with prompt, adds input (and verify) strings, processes, copies result; do_ui_passphrase.

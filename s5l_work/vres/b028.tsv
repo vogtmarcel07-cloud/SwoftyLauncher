@@ -1,0 +1,53 @@
+0x144f4f000	agree	Reads curve type byte(3)+group id, tls1_check_group_id, generates param group key, reads length-prefixed point, EVP_PKEY_set_params, stores group; ECDHE ServerKeyExchange parse
+0x144f4f270	agree	Calls psk client callback with identity hint, validates identity/psk lengths, memdup/strdup into ssl fields, writes identity via WPACKET memcpy
+0x144f4f580	agree	RSA client key exchange: version+46 random bytes premaster, EVP_PKEY_encrypt with server pubkey into WPACKET, logs, stores premaster
+0x144f4f8e0	agree	Generates DH keypair, derives secret, gets encoded pubkey, left-pads to max size with zeros, writes via WPACKET memcpy
+0x144f4fb10	agree	GOST client key exchange: 32 random bytes, hash of randoms with md nid 0x3d6 or 0x329, EVP_PKEY encrypt, DER SEQUENCE header 0x30 (+0x81) written
+0x144f4fed0	agree	GOST18 CKE: md nid 0x3d6 over randoms, 32B random premaster, EVP_PKEY_CTX_ctrl, encrypt into WPACKET, stores premaster
+0x144f502f0	agree	ios_base clear/setstate: stores state & 0x17, if masked by exceptions throws ios_base::failure with badbit/eofbit/failbit message
+0x144f50370	partial	Dtor of exception-like class with std::string member (SSO free) then base dtor freeing msg when flag set; role dtor right but Optional/Holder qualifier unprovable
+0x144f50400	agree	Copy ctor: copies std::exception base then copies std::string member; vtable of message-holding base class
+0x144f50460	partial	Deleting dtor wrapper: calls the string-holder dtor then releases 0x38-byte object if flag&1; role right, OptionalHolder class name unprovable from body
+0x144f504a0	partial	Ctor of derived exception class with std::string member, sets final vtable 1454ca048; Json/RuntimeError qualifier cannot be proven from body
+0x144f504f0	partial	Copy ctor of same exception class (std::exception copy, string copy, final vtable 1454ca048); Json RuntimeError qualifier unprovable from body
+0x144f50560	partial	Deleting dtor wrapper: calls string-holder dtor then releases 0x38 object if flag&1; OptionalHolder qualifier unprovable
+0x144f505a0	partial	Ctor of exception class with std::string member, final vtable 1454ca060 (different from the RuntimeError one); Json error qualifier unprovable
+0x144f505f0	partial	Copy ctor of exception class with final vtable 1454ca060; Json qualifier unprovable from body
+0x144f50660	partial	Deleting dtor wrapper: calls string-holder dtor then releases 0x38 object if flag&1; OptionalHolder qualifier unprovable
+0x144f506a0	agree	Constructs the RuntimeError-style exception object on stack and throws it via CxxThrowException with typeinfo
+0x144f506d0	agree	Constructs error exception object on stack and throws via CxxThrowException (LogicError-like typeinfo 145f6c1a0)
+0x144f50700	agree	Thread-safe function-local static (guard 146008f58), clears bit 0x100 flag (allocated bit like Value), atexit; returns static address 146008f30; null singleton
+0x144f50780	partial	Copy ctor of a {char* ptr; uint policy:2|len:30} object that dups string when policy!=0 - this is the object key (CZString-like) not a Value; role copy right, JsonValue qualifier doubtful
+0x144f50810	agree	Compares two keys: min length, memcmp, throws on null; ordering compare of object keys (result lost in decompile)
+0x144f508a0	agree	Equality of two keys: lengths equal then memcmp; null check throws
+0x144f50940	agree	Value ctor by type: sets type byte, clears allocated bit, zero comments/start/limit; for 6/7 allocates map header node (0x58) and map object (0x10)
+0x144f50af0	agree	Sets type 4 (string) with allocated flag 0x100, duplicates std::string content with length prefix
+0x144f50b60	agree	Value copy ctor: copies type, switch: scalars copy, string dup+prefix, object/array deep copies map via DeepCopy, copies comments (3 entries)
+0x144f50de0	agree	Value dtor: frees allocated string, for array/object erases map subtree and frees map, destroys comments array
+0x144f50e90	agree	Swaps type byte, payload, allocated bit, comments, start, limit between two values then destroys the other: move assignment semantics
+0x144f50f70	agree	Switch on value type: int/uint/real to string, string copy, bool true/false, null empty, else error via stream and throw
+0x144f510f0	agree	Type switch: int/uint check FitsInt else throw out-of-range, real range check -2^31..2^31-1, bool/null ok, else throw not convertible to int
+0x144f51290	agree	Type switch: null/int/uint/real(!=0)/bool ok, other types throw error message
+0x144f513b0	agree	isInt: int64 +2^31 < 2^32, uint < 2^31, real within int range and integral check (modf)
+0x144f51450	agree	operator[](index): null becomes array (type 6), lower-bound in map by index key, returns existing or inserts null value
+0x144f51670	agree	If index>=0 calls operator[] else builds error message and throws (negative index)
+0x144f517f0	agree	find(begin,end): requires null or object type else error; map lower-bound, memcmp key compare; returns found pointer
+0x144f51980	agree	Takes std::string key (SSO check), calls Find on ptr range, returns result != 0: isMember
+0x144f519b0	agree	Allocates 3-slot comments array if absent, trims trailing newline, stores dup'ed comment at placement index; asserts starts with '/' or empty
+0x144f51a90	agree	operator[](key) path: null becomes object (type 7), lower_bound by key, if not equal inserts null value copy with duplicated key
+0x144f51cb0	agree	Frees old comment string, asserts new starts with 0 or '/', stores duplicated copy
+0x144f52120	agree	Clamps length to 0x7ffffffe, allocs len+1, memcpy, NUL-terminate; throws runtime error on alloc fail
+0x144f521c0	agree	Allocs len+5, writes 32-bit length prefix then memcpy+NUL; error if length too big or alloc fails
+0x144f522a0	agree	basic_ostream ctor: virtual-base init, vtables, ios flags 0x201 etc, initial state, fill char via ctype, throws failure if bad state
+0x144f524a0	agree	Constructs ostringstream: ostream ctor, stringbuf vtable, locale alloc, pointers to internal ptrs zeroed, mode 4
+0x144f525d0	agree	Builds std::string from stringbuf put/get area depending on mode flags (str())
+0x144f52690	agree	Scalar deleting dtor thunk: this-=0x88, calls dtor, if flag&1 releases object size 0xe8
+0x144f52770	agree	Destroys value at +0x10 then frees key string via HeapFree when policy==1 (duplicated key): map pair destructor
+0x144f527b0	agree	map insert(pair): GetInsertUniquePos, if new alloc 0x58 node, dup key string, copy value, link node
+0x144f52900	agree	Tree descent with key compare (memcmp on min len, then lengths), returns lower-bound location/flag
+0x144f52a00	agree	Recursively erases right subtree, destroys value, frees dup key, releases 0x58 node, iterates left
+0x144f52ad0	agree	Map dtor: erase subtree from root, free head node through allocator
+0x144f52b10	agree	Recursive deep copy of red-black tree node (alloc 0x58, copy key and value, link left/right)
+0x144f52c00	agree	Find insert position for unique key using ObjectKey_Compare with hint/neighbour checks; returns pos+inserted flag
+0x144f53090	agree	Thread-safe function-local static init (guard 146009058): constructs two objects at 146008f60/146008fc8, atexit; returns static address
+0x144f53150	agree	Locks recursive mutex at +0x68, copies exception_ptr-like object, calls std::function at +0xf0 (throws bad_function_call if empty), unlocks

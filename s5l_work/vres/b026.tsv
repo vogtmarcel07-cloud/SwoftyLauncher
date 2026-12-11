@@ -1,0 +1,15 @@
+0x144f489a0	agree	Validates frag offset/len, finds/creates hm_fragment with reassembly bitmap, reads frag body into it, sets bitmap bits, frees bitmap when complete, inserts into queue
+0x144f48d60	agree	Out-of-seq handshake msg: checks seq within window, discards (reads+drops 256B chunks) or allocs hm_fragment, reads body, pitem insert into buffered queue; fragmented goes to Reassemble
+0x144f48ff0	agree	If len<=remaining: memcpy to dest, advance pointer, shrink remaining; PACKET_copy_bytes
+0x144f49050	agree	Frees old buf, then memdup(ptr,len) into out buf and stores len (PACKET_memdup semantics)
+0x144f490e0	agree	Reads big-endian u16 length, requires it fits remaining, returns subpacket and advances parent; leftover allowed
+0x144f49160	agree	Same as length-prefixed-2 but additionally requires no remaining bytes after the sub-packet (as_length_prefixed)
+0x144f491e0	agree	Switch on hand_state x message type (cert 0xb, cert req 0xd, SH done 0xe, CCS 0x101, finished 0x14...) sets next state; fatal 0xf4 unexpected message otherwise; TLS1.3 branch present
+0x144f497c0	agree	Client write-state transition switch: next state selection (client hello 0xc, cert 0xd, key exch 0xe, cert verify 0xf, CCS 0x10, finished 0x12, key update), fatal on unknown
+0x144f49e00	agree	Switch on hand_state: flush BIO, change_cipher_state, master secret generation after key exchange, DTLS seq reset, key update; post-work actions after writing message
+0x144f4a190	agree	Maps hand_state to construct function pointer + message type (client_hello 1, cert 0xb, key_exch 0x10, cert_verify 0xf, next_proto 0x43, finished 0x14, key_update 0x18, CCS 0x101)
+0x144f4ac40	agree	Switch by state: server cert post-process (verify chain, pubkey/cert type check, store peer cert) or cert request post-process (client cert callback, use_certificate/PrivateKey); default fatal
+0x144f4acc0	agree	Calls check_cert_and_algorithm, then ocsp/status callback (fatal on fail/error), then validate_ct; initial server flight completion
+0x144f4adc0	agree	Builds ClientHello: version, random, session id, cipher list bytes, compression methods, then tls_construct_extensions(0x80)
+0x144f4b1f0	agree	Parses ServerHello: version, HRR random compare, 32B random, session id, cipher, compression, extensions; session resumption check, set ciphersuite
+0x144f4bc10	agree	Parses CertificateRequest: TLS1.3 context + extensions, or legacy cert types, sigalgs, CA names; sets cert_req

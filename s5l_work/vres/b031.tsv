@@ -1,0 +1,10 @@
+0x144f762a0	agree	tls1_enc: per-direction cipher ctx, handles stitched/multiblock ctrl (0x22-0x24), AEAD explicit IV (rand bytes / seq increment), CBC padding add on encrypt, constant-time padding remove on decrypt, MAC-then-encrypt size handling
+0x144f76dc0	agree	TLS record MAC: read/write md ctx, seq num (or DTLS epoch+seq), header type/version/len into 13-byte AAD, DigestSignUpdate over header and data, SignFinal, increments seq number
+0x144f771d0	agree	ssl3_get_record: reads 5-byte header, SSLv2-style check, version and length checks (0x4100/0x4540), reads body, decrypts via enc callback, MAC check/early-data accounting, 0-length record limit
+0x144f78180	agree	Allocs 0x4540 buffer if absent and calls decompress routine with 0x4000 out size, stores new length and data pointer: record uncompress (header name says AllocBuffer)
+0x144f78220	agree	dtls1_process_record: length check 0x4540, MAC size, decrypt via enc callback, MAC verification, optional decompress, length limit 0x4000 or max fragment, calls rr handling
+0x144f78670	agree	dtls1_get_record: processes buffered records, reads 13-byte DTLS header, validates version/length, reads body, buffers future-epoch records or processes current epoch via process_record
+0x144f78980	agree	Early data accounting: picks max_early_data from session or psksession, errors if zero or exceeded, otherwise adds length to early_data_count
+0x144f78b90	agree	Returns if key block exists; gets cipher/hash from session, frees old, computes key block size 2*(mac+key+iv), mallocs, calls generate_key_block, sets need_empty_fragments flag
+0x144f78db0	agree	Sets up read or write cipher ctx and hash ctx, compression ctx, selects key/iv/mac offsets from key block depending on server/client role (flags 0x12/0x21), cipher init, tls provider params
+0x144f792c0	agree	SSLv3 master secret: three rounds SHA1 over label ("A","BB","CCC") + premaster + client/server random (0x20 each), then MD5 over premaster + sha1 digest, concatenated into 48 bytes

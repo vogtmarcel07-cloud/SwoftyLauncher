@@ -1,0 +1,36 @@
+0x144f05670	agree	Walks policy nodes, creates unmatched policy data nodes and links them (anyPolicy node link); matches tree_link_unmatched
+0x144f05820	agree	Lazily creates stack, returns true if element already found, else pushes
+0x144f058a0	partial	Iterates policy OIDs, anyPolicy NID 0x2ea shortcut sets flag, finds/creates policy nodes and pushes to stack at +0x30; policy tree node add, 'Build' is loose
+0x144f05d20	agree	Compares sig alg with tbs alg then verifies item signature with X509 item (X509_verify); header name is old
+0x144f05de0	agree	SHA1 cached-hash shortcut (0x14 bytes copy) else generic ASN1 item digest on X509 object
+0x144f05ec0	agree	Null md check error, SHA1 cached hash shortcut at +0xb0, else item digest on CRL
+0x144f05fe0	agree	Reads DER from BIO then item d2i of X509 item; bio d2i wrapper
+0x144f06020	agree	Same bio-read + item d2i with CRL item getter
+0x144f06060	agree	Two-call i2d via function Asn1_I2dTable_A (length then write) and loops BIO writes; i2d-to-bio
+0x144f06090	agree	Identical i2d-to-bio loop calling Asn1ItemI2dWrap_B callee
+0x144f060c0	agree	Identical i2d-to-bio loop calling item i2d wrapper
+0x144f060f0	agree	Reads DER from BIO then d2i_AutoPrivateKey_legacy, frees BUF_MEM
+0x144f061a0	agree	Calls VerifyItem with CRL sig alg/sig fields (+0x50,+0x60) and pubkey param; CRL verify
+0x144f063e0	agree	Asn1 callback with ops 1/3/4/5/15: CRL init/free, extension parsing (AKID, CRL number, IDP), flags, issuer set, crl digest
+0x144f068c0	partial	Thin wrapper over asn1 item embed d2i with fixed item 0x1454c3590 and local tlc; item identity as 'Store' not provable from body
+0x144f06970	agree	Sets +0xe0 and frees/strdup string at +0xe8 on CRL object (libctx/propq set)
+0x144f06a10	agree	Compares length, memcmp of data, then type field; ASN1_STRING_cmp
+0x144f06a30	agree	Walks revoked entries, reads certificateIssuer (0x303) and reason ext, tracks issuers, sets flags
+0x144f06bf0	agree	Frees old OID, sets new, handles param type/-1 and Asn1Type_New (X509_ALGOR_set0)
+0x144f06d40	agree	ASN1 item embed new with item 0x1454c3690 which is the X509_ALGOR item used in Algor_Set0/BuildMgf1
+0x144f06d80	agree	Item d2i wrapper with algor item 0x1454c3690
+0x144f06e60	agree	Obj2Nid -> short name -> EVP digest by name, error on missing; null returns default md
+0x144f06ee0	agree	Checks NID 0x38f (mgf1) then unpacks params (sequence 0x10) via item d2i with algor item
+0x144f06f20	agree	Builds MGF1 algor: md algor, packs, sets OID NID 0x38f and param sequence; skips default md
+0x144f070b0	agree	Decodes name via entries item, builds name with sk/BUF_MEM copy of DER, canon; x509_name_ex_d2i
+0x144f073a0	agree	Re-encodes name entries grouped by set, i2d, canon, copies encoded bytes (x509_name_encode)
+0x144f07580	agree	zalloc 0x28, sk new, BUF_MEM new, modified=1 (x509_name_ex_new)
+0x144f07650	agree	Frees BUF_MEM, entries stack via NameEntry_Free, canon enc, struct (x509_name_ex_free)
+0x144f076d0	partial	Calls X509Name_Print and maps result to 2 or 0; role is print callback wrapper, 'Check' qualifier not proven
+0x144f07740	agree	i2d the object then d2i it back with same item = ASN1_item_dup, with optional callbacks 0xe/0x10/0x11/0xf
+0x144f07760	agree	ItemEmbedNew with item 0x1454c37c0, the item name_canon allocates for entries (OBJ + value)
+0x144f077a0	agree	ItemEmbedNew with item 0x1454c38d8 which is the X509_NAME item (freed with it in ex_d2i); old header name wrong
+0x144f077e0	agree	Item d2i wrapper using X509_NAME item 0x1454c38d8
+0x144f07830	agree	If pointer differs, ASN1_item_dup of name item, free old, replace (X509_NAME_set)
+0x144f078a0	agree	X509_NAME_oneline then splits on /KEY= and writes pieces with BIO separators
+0x144f07a10	agree	Builds canonical form: new entries via item, OBJ dup, lowercases/collapses whitespace, i2d to buffer (x509_name_canon)

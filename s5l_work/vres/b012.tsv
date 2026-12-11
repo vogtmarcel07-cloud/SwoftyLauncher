@@ -1,0 +1,27 @@
+0x144f1a500	agree	Write-locks ctx, walks timeout list removing sessions with time < param (or all if 0), lhash delete, remove callback, collects in stack and frees: SSL_CTX_flush_sessions.
+0x144f1a680	agree	Zalloc 0x390 session, refcount 1, timeout 0x130 (304), start time, expiry, lock_new, new ex_data: SSL_SESSION_new.
+0x144f1a990	agree	Refcount++, write-lock ctx, lhash insert/replace, refresh timeout, evict oldest while over cache size limit, callbacks: add_session / ssl_session_cache add.
+0x144f1ad20	agree	Validates protocol version, sets sid len, uses ctx/ssl generate cb or RandFill_Retry, bounds-checks resulting id length, checks matching id: ssl_generate_session_id.
+0x144f1afc0	agree	Allocates 0x390 session (inline new), sets timeout from ctx, frees old session, generates id (unless TLS1.3 path), copies sid_ctx, sets version: ssl_get_new_session.
+0x144f1b2d0	agree	If internal lookup enabled: copies session id into temp key, read-locks, lhash retrieve, bumps refcount/stats; else/miss calls external get_session_cb and CacheAdd: lookup_sess_in_cache.
+0x144f1b440	agree	Parses ClientHello session id/ticket ext, looks up in cache (inline) or from ticket, checks version/sid_ctx/timeout/ext-master-secret flag, removes expired: ssl_get_prev_session.
+0x144f1b8f0	agree	Mallocs 0x390, struct copy, nulls pointer members, new lock/ex_data, then dups strings, stacks, ex_data, ticket and secret buffers (ticket optional by flag): ssl_session_dup.
+0x144f1bf50	agree	Loop up to 10 times: RAND_bytes_ex into id then check matching session id (FUN_144c5fe90), return 1 when unique: def_generate_session_id.
+0x144f1bfe0	agree	Opens PEM file BIO, reads certs, dups subject names, pushes unique names to stack: SSL_add_file_cert_subjects_to_stack.
+0x144f1c150	agree	Iterates directory (LpFindFile), builds path, loads each PEM file's cert subjects into stack with uniqueness check: SSL_add_dir_cert_subjects_to_stack.
+0x144f1c570	agree	pop_free old X509_NAME stack at ssl+0x9c8 and stores new pointer: SSL_set0_CA_list.
+0x144f1c5b0	agree	Same pop_free-and-replace on stack at +0x120 (ctx struct): SSL_CTX_set0_CA_list.
+0x144f1c640	agree	RunOnce initializer then returns stored ex_data index or -1: SSL_get_ex_data_X509_STORE_CTX_idx.
+0x144f1c680	agree	Zalloc 0x218 CERT, sets key pointer, refcount 1, lock_new: ssl_cert_new.
+0x144f1c780	agree	Zalloc new CERT, copies key slots (9), dups chains, sigalgs arrays, stores, custom exts, strdup; cleans up on failure: ssl_cert_dup.
+0x144f1ce50	agree	Picks cert from ssl (+0x890) or ctx (+0x150), security-checks every chain cert, pop_frees old chain and installs stack (takes ownership): ssl_cert_set0_chain.
+0x144f1cf60	agree	Dups stack (with ref), calls set0_chain, frees dup on failure; NULL stack path inlines set0 body: ssl_cert_set1_chain.
+0x144f1cff0	agree	Security check of cert, create chain stack if missing, push without extra reference: ssl_cert_add0_chain_cert.
+0x144f1d0c0	agree	Same as add0 but after successful push bumps cert refcount (func at 0x144f0a3e0): ssl_cert_add1_chain_cert.
+0x144f1d190	agree	Scans 9 key slots for x509 pointer match with private key, else X509_cmp match, sets current key slot: ssl_cert_select_current.
+0x144f1d2c0	agree	Builds X509_STORE_CTX from chain, sets verify params/ex_data, runs verify callback or X509_verify_cert, stores verify result and chain: ssl_verify_cert_chain.
+0x144f1d5a0	agree	Optional temp store, X509_STORE_CTX init + verify_cert on cert with flags (untrusted/root-strip/ignore-errors), dups chain, security-checks each, installs as chain: ssl_build_cert_chain.
+0x144f1d990	agree	Selects chain-store vs verify-store slot (+0x1c8/+0x1d0) by flag, frees old, stores new, optional up_ref: ssl_cert_set_cert_store.
+0x144f1da70	disagree	Reads sec_cb from cert at ctx+0x150 and calls it with (NULL ssl, param_1 as ctx, op, bits, nid, other, ex): this is the SSL_CTX variant (ssl_ctx_security), not ssl_security which passes the SSL.
+0x144f1db50	agree	Loops 9-entry (nid,idx) table matching name against OBJ_nid2sn / nid2ln, returns entry and optional index: cert-info lookup by key name.
+0x144f1dde0	agree	i2d both X509_NAMEs, compares lengths then memcmp, frees buffers: X509_NAME comparison.
