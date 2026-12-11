@@ -19,3 +19,4 @@ S5L	done	99dc597271a9684bae4ee4b76442781bae17a1d8	-	2026-12-11T13:21:05Z	383 row
 S5O	claimed	-	-	2026-12-11T13:31:23Z	cloud: rows via apply_cli.py + demote
 R1	claimed	-	-	2026-12-11T13:31:44Z	cloud: rows via apply_cli.py + demote
 S5P	claimed	-	-	2026-12-11T13:33:20Z	cloud: rows via apply_cli.py + demote
+P5A	claimed	-	-	2026-12-11T13:34:55Z	cloud: rows via apply_add.py + demote
