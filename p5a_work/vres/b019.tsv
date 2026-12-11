@@ -1,0 +1,6 @@
+0x1413e2080	agree	One-time init (guard byte): content_sets/available_languages/available_speech_languages strings via Gdb_Find_RowByLabel, row field ints, sets bits (1<<i, 0x12 entries) in global bitmask words; fits content-set flag bitmask load.
+0x144823190	partial	Zstd lazy2 block compressor with Count2Segments and hashLog/mls 4-6 dispatch, but it reads a dictionary match state via param_1+0xf8 (dms window) not extDict lowLimit logic; looks like dictMatchState, not ExtDict.
+0x140020b8d	agree	SHA1 block transform: 5-word state, byte-swapped 16-byte message loads, constants 0x5a827999/0x6ed9eba1/0x8f1bbcdc/0xca62c1d6, CPU-feature branch; block_data_order(ctx,data,num).
+0x144ca3c70	agree	switch on NID (0x1a2,0x1a3,0x388...) lazily builds cached EVP cipher objects with AesCipher_InitKey and Padlock AesEcbCipher callbacks; OpenSSL padlock_ciphers selector.
+0x140b5ab70	agree	Introsort on 16-byte elements: depth budget param, heapsort fallback, median-of-3/ninther pivot, 0x210 insertion threshold, atomic refcount releases of (ptr,ctrl-block) pairs; shared_ptr pair sort. Digest only.
+0x140b5c300	agree	Same introsort template as 140b5ab70 (heapsort fallback, ninther pivot, 16-byte shared_ptr-like pair with atomic dec of control block), different comparator callees. Digest only.

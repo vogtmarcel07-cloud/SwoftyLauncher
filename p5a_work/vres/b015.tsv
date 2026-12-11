@@ -1,0 +1,5 @@
+0x141b8f750	agree	Insertion sort below 0x210 bytes on 16-byte shared_ptr pairs (atomic refcount inc/dec), self-recursive with heap fallback callees; digest only, introsort pattern fits
+0x1448f5bf0	agree	Generic qsort(base,n,size): insertion sort for n<10, compares first two u32 lexicographically, byte/16B swap loops; digest only
+0x1419557a0	agree	Dtor: sets vtable, repeated unlink of intrusive node handle + Vm_Release_Node(global), Vm_NodeHandleEntryVector_DestroyElements, refcount release
+0x14195b7b0	agree	Same dtor pattern as sibling: unlink node handles, Vm_Release_Node, DestroyElements, atomic release of ref at param_1[1]
+0x1403ab4c0	agree	Reads many 1-bit flags and small fields via Ne_BitStream_ReadRangedUInt into packed bitfields of param_1+0x20 (x25 calls); bitstream struct read; digest

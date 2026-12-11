@@ -1,0 +1,5 @@
+0x14484bb80	agree	Zstd BT match finder: 0x9E3779B1 hash4 and 0x1E35A7BD<<8 hash3 consts, matches (offset,len) pairs, 0x1000 sufficient-len cutoff, binary-tree descent.
+0x14412dd50	agree	Locks critical section, null/zero checks, seeds/draws from global g_Car_ObfRng (MT-like PRNG) to key a 0x60-byte entry, appends to vector at +0xd0..0xe0, unlocks.
+0x141b26750	partial	Calls Game_F1WorldGoals_GetDisplayProgressPair, builds many local fixed strings (stats text) and refcount-manages them; role as stats-record builder plausible, details of record unproven.
+0x141e61c70	agree	Move constructor: relocates several embedded rb-tree/map headers (root/left/right ptr fix-up of parent links, source zeroed) for ~9 map members; multimap struct plausible.
+0x14484f500	agree	Zstd BT getAllMatches variant: hash 0x9E3779B1 only (no hash3), Count2Segments callee, match pairs emitted, mls4 consistent.

@@ -1,0 +1,4 @@
+0x143ec59d0	agree	Introsort-style sort of 0xa0 (160) byte elements keyed on u32 at +0x2c: insertion sort below 0x14a0 bytes, partition/recursion with depth budget, heap fallback; name matches.
+0x1412c2790	agree	Sort of pointer array; comparison calls virtual slot +0x30 on each object to get a kind byte and orders by kind==6 vs not; insertion sort + heap fallback; matches PtrByVirtualKind6.
+0x144d4db50	agree	Per-sample loop scaling by 0.25118864 (-12 dB), clamping to +-1, circular delay-line read/write with wrap indexes, abs-max envelope tracking; DSP clamped delay envelope plausible (core subsystem prefix unproven).
+0x144d6b640	agree	Wide-char printf engine: callback output fn, scans for '%', parses specs via helper, switch on conversion chars (A/E/F/G/a/e/f/g, C/c, %), stack cookie check, returns via callback; matches FormatWide engine.

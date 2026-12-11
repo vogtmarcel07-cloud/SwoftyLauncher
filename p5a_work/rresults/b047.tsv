@@ -1,0 +1,4 @@
+0x142afd410	SKIP	-	-	-	-	Virtual-call walking class chain, no strings; role not recognisable
+0x144896800	SKIP	-	-	-	-	Appends 0x1c-byte records tagged 0x73746368; no strings, container/format unknown
+0x143fc0ae0	SKIP	-	-	-	-	Huge body, no strings, memcpy and tls callees only; role unclear
+0x145088720	SKIP	-	-	-	-	Float-heavy vector math body with no strings; role not recognisable

@@ -1,0 +1,9 @@
+0x14365e360	NAME	game	Game_SaveUi_Select_ErrorMessage_14365e360	-	decomp:re/decomp/14365e360.c;pat:str "load_confirmation_msg";pat:str "corrupt_save_recover_msg";pat:calls Game_SaveUi_ShowMessageAndWait;xref:0x159306794	Lazy-inits a table of save-error message id strings (load_confirmation_msg, corrupt_save_*_msg, overwrite_save_msg), selects one by error code then shows it via Game_SaveUi_ShowMessageAndWait.
+0x14225bbc0	SKIP	-	-	-	-	Customisation-context UI handler touching g_Game_MyTeamSetupData with Vm_NodeSet_Bool; exact role not grounded.
+0x1433c4460	SKIP	-	-	-	-	Float-heavy per-tick state update with 0x450 byte node alloc; no strings, role unrecognisable.
+0x141951510	NAME	core	Ne_Move_Construct_TreeContainerGroup_141951510	-	decomp:re/decomp/141951510.c;pat:repeated rb-tree header move (copy root/left/right/size, fix child parent ptr, zero source);xref:0x1592b4894	Move constructor of a struct holding several tree/map containers: each member copies head pointers, repoints child parent links to the new header and zeroes the source.
+0x14db0f040	SKIP	-	-	-	-	opaque/protection glue stub (indirect call with opaque stack arithmetic).
+0x1401be640	SKIP	-	-	-	-	Large SIMD matrix/skinning blob with no strings or KB callees; role not recognisable.
+0x14411e3c0	NAME	car	Car_Fill_ObfXorRecord_14411e3c0	-	decomp:re/decomp/14411e3c0.c;pat:g_Car_ObfRng seeded from QueryPerformanceCounter;imm:0x5d5e6971;xref:0x159321e9c	Fills a record with values XOR-masked by random words drawn from g_Car_ObfRng (LCG seeded from QueryPerformanceCounter, multiplier 0x5d5e6971); value-obfuscation helper.
+0x1452e3990	SKIP	-	-	-	-	SIMD 16-bit shuffle blob without strings or callees; not identifiable.
+0x1500e2bd0	SKIP	-	-	-	-	opaque/protection glue stub (indirect jump to fixed address).

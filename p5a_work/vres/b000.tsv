@@ -1,0 +1,15 @@
+0x14468f4d0	agree	Ctor sets vtable vt_Car_GearBoxData, zeroes fields, seeds obfuscated RNG for hardened members; ctor of GearBoxData supported by vtable symbol.
+0x140ab7720	agree	Reads type-name via stream vtable, FNV-1a lowercase hash compared to expected, then reads many u32 header fields into object; hashed type header read.
+0x144887a20	agree	HarfBuzz OT shape plan: GSUB/GPOS tags (0x47535542/0x47504f53), script tag switch (Arab, Beng, Deva...), accelerator init calls.
+0x143f46b00	agree	Allocates 0x46a78-byte state via allocator vtable, inits state fields and builds CRC32 table (0xedb88320 consts); digest only.
+0x142728400	partial	Builds string "f1_world.objectives.definitions" and walks rows via Gdb_Find_RowByLabel; objective definitions parse plausible, "Reward" prefix not proven. Digest only.
+0x144801930	agree	zstd fast/double-fast block matcher: hash multipliers prime5/6/7bytes<<k and 4-byte 0x9E3779B1 hash, repcode/match loop; mls 4..7 consistent. Digest only.
+0x1448104d0	agree	zstd double-fast block compressor variant: two hash tables, prime8bytes plus 4-7 byte multipliers, dict state; 4..8 hash lengths consistent. Digest only.
+0x1439ada80	partial	Parses blob with FNV hashing, StringPool intern by hash, strtok/strstr; shader export building plausible but no shader strings visible. Digest only.
+0x145120c60	agree	Calls Ne_Video_SubpelErrorEval and ParabolicSubpelOffset, clamps MV range in 1/8 pel units; subpel motion search.
+0x14321e1e0	partial	Static initializer: SIMD constant tables plus Game_Get_WwiseIdFromString x7 and atexit x10; Wwise id registration plausible but "Vehicle" unproven. Digest only.
+0x14125c4d0	partial	Reads proplist via StringPool_FindObjectByCStr / PropList_GetBagAtIndex into vector at +0xbd0; no strings visible, Rivalry/past rivalries not provable. Digest only.
+0x14480c0b0	agree	zstd double-fast block matcher: prime5/6/7/8bytes multipliers, 0x9E3779B1 4-byte hash, two hash tables; 4..8 consistent. Digest only.
+0x140c4cc30	partial	Clears vectors then reads proplist keys via StringPool_FindObjectByCStr with many errno trace paths; PropList read confirmed, Career_Auction not provable from visible text. Digest only.
+0x144806d20	agree	zstd lazy/fast block matcher: hash multipliers for 4..7 byte hashes (0x61c8864f, prime5/6/7 shifted), rep-offset loop; digest only.
+0x1412a8ed0	agree	Sorts/rotates 256-byte (0x100) elements comparing int key at word offset 0x29 (byte +0xA4); merge/insertion sort with threshold 0x2800.

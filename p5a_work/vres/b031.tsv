@@ -1,0 +1,3 @@
+0x1405249b0	agree	Same text-dump structure as sibling analytics printers: "{" ", indent prefix, conditional VaListForward field formatting, Game_Build_AnalyticsRecordHeader_A callee.
+0x140efdbb0	agree	Iterates a name map, calls Gdb_Get_FieldInt per entry, switches on a type byte (0-6) and allocates typed value objects into a param list; fits building game value params from Gdb fields.
+0x1411dced0	partial	Tick taking a double dt; loops entries calling Game_NetworkABSystem_OrderEntriesByKind and Game_Recommendation_FindEntryForLocalUser, float timers; update role plausible but class meaning is unproven. 

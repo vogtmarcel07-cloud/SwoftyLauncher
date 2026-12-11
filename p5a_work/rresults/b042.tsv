@@ -1,0 +1,4 @@
+0x142de88c0	NAME	core	Ne_Std_MergeAdaptive_PtrBuf_142de88c0	-	decomp:re/decomp/142de88c0.c;pat:std merge_adaptive buffered merge with rotate/memmove blocks, len1/len2/buffer-size args	buffered stable-sort merge step
+0x1451de860	SKIP	-	-	-	-	Vtable-heavy hash/list traversal with stack objects, no string or KB-named callee, role not recognisable
+0x14481cd40	NAME	core	Ne_Zstd_CompressBlock_Fast_14481cd40	-	decomp:re/decomp/14481cd40.c;imm:0x30e4432345000000;imm:0x30e4432340650000;imm:0x61c8864f	Zstd-style fast match finder: hash multipliers equal prime5bytes/prime6bytes/prime4bytes (0xCF1BBCDCBB000000, 0xCF1BBCDCBF9B0000, 2654435761) chosen by minMatch 5/6/4, 8-entry hash cache, forward match-length by 8-byte XOR
+0x157ca6e50	SKIP	-	-	-	-	Protection glue: single indirect jump to a constant address, no real body

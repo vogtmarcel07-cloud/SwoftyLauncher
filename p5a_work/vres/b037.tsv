@@ -1,0 +1,4 @@
+0x140ee8090	agree	Builds field map like the RowFieldMap builder, then allocates 0x88-byte object, resolves a value via Career_GameValueParams_GetByName, matches it by strcmp to 0x13 names and stores an index; params object creation.
+0x141e15680	agree	Scalar-deleting destructor: calls Career_ViewModelCardList_ClearMembers, Vm_RnDUpgradeCard_ReleaseNodes in loop, Vm_Node_Clear, frees when param_2!=0; matches RnD upgrade card list view model.
+0x1443f6e30	partial	Appends entry to a vector, shell-sorts by int key at +0xd0, then under critical sections links entries via OBB-style dot-product containment tests. Sort+lock supported, but name is generic and exact entry type unclear.
+0x140ee2a50	agree	Same field-map build as sibling, then allocates object, gets a value via Career_GameValueParams_GetByName and FNV-1a hashes it (case-folded) compared to a constant, stores bool; career GameValueParams object creation.

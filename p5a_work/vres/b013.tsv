@@ -1,0 +1,3 @@
+0x142ddfd10	agree	Introsort on pointer array: heapsort fallback by depth, rank table (UNK_1457e7c54) indexed by kind byte at +0x18 then tie-break xor of +0x90/+0x98; matches name.
+0x142de3bc0	agree	Same pointer-array introsort shape: kind-byte rank table lookup then xor key compare, heapsort fallback; name supported.
+0x142deaa80	agree	Pointer-array introsort with kind byte (+0x18) rank table (UNK_1457e7c6c) then xor of u32 at +0x90/+0x98; name ByKindThenXor matches.

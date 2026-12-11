@@ -1,0 +1,10 @@
+0x1452c9b60	SKIP	-	-	-	-	Obfuscated/protection glue (opaque dispatch, LOCK stubs, indirect jumps) or no string/callee grounding for a role.
+0x15146d940	SKIP	-	-	-	-	Obfuscated/protection glue (opaque dispatch, LOCK stubs, indirect jumps) or no string/callee grounding for a role.
+0x14303d8e0	SKIP	-	-	-	-	Obfuscated/protection glue (opaque dispatch, LOCK stubs, indirect jumps) or no string/callee grounding for a role.
+0x143667a50	SKIP	-	-	-	-	Obfuscated/protection glue (opaque dispatch, LOCK stubs, indirect jumps) or no string/callee grounding for a role.
+0x14480af00	SKIP	-	-	-	-	Obfuscated/protection glue (opaque dispatch, LOCK stubs, indirect jumps) or no string/callee grounding for a role.
+0x143920790	NAME	core	Ne_StaticInit_Module_143920790	int Ne_StaticInit_Module_143920790(void)	decomp:re/decomp/143920790.c;pat:calls Ne_Crt_Atexit;pat:calls Ne_Crt_OnexitRegister;pat:QueryPerformanceFrequency;pat:InitializeCriticalSection;xref:0x15930e228	CRT-style static initializer: fills globals with constants, InitializeCriticalSection, QueryPerformanceFrequency tick scale, ~95 Ne_Crt_Atexit registrations, returns (Ne_Crt_OnexitRegister(..)!=0)-1.
+0x15644b170	SKIP	-	-	-	-	Obfuscated/protection glue (opaque dispatch, LOCK stubs, indirect jumps) or no string/callee grounding for a role.
+0x1435b3550	SKIP	-	-	-	-	Obfuscated/protection glue (opaque dispatch, LOCK stubs, indirect jumps) or no string/callee grounding for a role.
+0x142de26f0	NAME	core	Ne_Sort_Introsort_PtrArray_142de26f0	void Ne_Sort_Introsort_PtrArray_142de26f0(void** first, void** last, size_t depth, void* ctx)	decomp:re/decomp/142de26f0.c;pat:insertion sort when range < 0x108 bytes (33 ptrs);pat:depth budget param_3 reduced by (d>>2)+(d>>1);pat:heap-sort fallback when depth 0;pat:calls Ne_Crt_Memcpy;xref:0x1592ed1a4	Introsort over an array of 8-byte pointers: insertion sort below 0x108 bytes, median-of-three/ninther pivot, recursion with depth limit, heap fallback when depth is exhausted.
+0x14805e860	SKIP	-	-	-	-	Obfuscated/protection glue (opaque dispatch, LOCK stubs, indirect jumps) or no string/callee grounding for a role.

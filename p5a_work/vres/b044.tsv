@@ -1,0 +1,4 @@
+0x140ed2970	agree	Same body as sibling 140efa170: map of field descriptors, switch on type 0-6 creating typed property objects, Ne_Map_InsertUnique_StringKey.
+0x1426ad5e0	agree	Introsort loop: depth limit then heap-sort fallback, median-of-3/ninther pivot, partition on pointer array; compares by rank looked up from first char in a 4-entry char/rank table at +0xc0, tiebreak byte at +2.
+0x144852b30	agree	Zstd BT getAllMatches dictMatchState: hash with 0x9E3779B1 (4-byte hash), binary-tree chain update, match-length loops, dictionary search; matches Mls4 variant.
+0x1448538e0	agree	Zstd BT getAllMatches dictMatchState: hashes 5 bytes via prime5bytes multiplier (0xCF1BBCDCBB000000), same BT structure as Mls4; matches Mls5.

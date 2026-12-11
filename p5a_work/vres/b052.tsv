@@ -1,0 +1,4 @@
+0x14218ac30	agree	Releases old intrusive node refs, then re-acquires child node refs via Vm_GetOrCreate_ChildNode / Vm_Set_NodeRef and Vm_Release_Node with refcount bookkeeping; VM node-reference rebuild fits.
+0x1411d92f0	partial	Collects 0x88-byte entries, Fisher-Yates shuffles them with Mt19937 (Ne_Rng_Mt19937_Refill), resolves entity handles, writes up to 32 bytes into a 0xFF-filled output array; shuffle/grouping proven, "GridSetup" not directly proven.
+0x14519ca40	agree	Matches opus_decode_frame: mode constants 0x3e9/0x3ea (1001/1002), Ne_Opus_SilkDecode, range decoder bits/uint, redundancy frame handling, PLC zero-fill, returns OPUS error codes -2/-3.
+0x1405d19c0	agree	Generated protobuf merge-parse: clears fields, loops on tag, switch by field with tags 0x12/0x19/0x20/0x28/0x3a..., calls Game_Build_AnalyticsRecordHeader_A, Ne_PbStream_ParseLengthDelimited, string/varint readers.

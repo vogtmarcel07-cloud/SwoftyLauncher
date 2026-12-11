@@ -1,0 +1,5 @@
+0x143f24c30	agree	Path normalisation with 260-byte fixed buffers, trailing-slash handling, pooled list insert, sets errno 0x22 (ERANGE) with trace ring on overflow.
+0x144173eb0	agree	Calls CStr_SplitByDelimiter with 0x2c (comma), then copies each item into fixed string and runs TrimWhitespace; digest only but callees match.
+0x1425a3460	agree	Calls Ui_Purchase_BuildTierButtons, builds vector of 200-byte two-string elements, then Ne_Post_BusMessage at the end.
+0x141e37b80	agree	Destructor sequence of repeated unlink-from-intrusive-list + Vm_Release_Node(node) on many property members, param_2 delete flag.
+0x14054c5c0	agree	Dtor: sets vtable, for each std::string-like member (cap>0xf) frees heap buffer via allocator vcall, resets size/cap to 0/0xf.

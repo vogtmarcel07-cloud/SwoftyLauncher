@@ -1,0 +1,4 @@
+0x1403157a0	agree	Allocates 0x950-byte object via allocator vfunc, inits vtables/defaults, loops desc entries doing Gfx2 hash lookup with refcount release, copies desc fields into object; matches create-from-desc.
+0x140e30ab0	agree	Builds reflected field entries via Gdb_Write_ReflectedFieldA/Gdb_Get_ReflectedTypeInfo, sorts field list, iterates writing per-field id/type values into reflected container; supports write field list.
+0x144d50310	partial	Multi-channel float loop: x0.2512 (-12dB) gain, clamp to +-1, abs peak tracking over channels; limiter/peak-envelope behaviour plausible but class/DSP-specific name not proven by strings.
+0x140d935c0	agree	Checks MyTeam game mode, collects matching driver contract renewal ids, calls Career_ContractRenewal_ForceToLowestTeam and posts bus messages; supports apply renewal force-lowest-team.

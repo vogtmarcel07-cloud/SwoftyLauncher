@@ -1,0 +1,39 @@
+0x1433b16d0	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x1448e2ec0	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x148b5b1e0	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x14cac6260	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x143973bf0	NAME	core	Ne_MemoryMap_ParseHeapConfig_143973bf0	-	decomp:re/decomp/143973bf0.c;pat:calls Ne_MemoryMap_ReadHeapCommon;pat:calls Ne_MemoryMap_ReadSysRamBonusAmount;pat:calls Ne_MemoryMap_FindPlatformOverrideNode	Copies a 0x58-byte config block, reads heap common settings, platform override node, sys-ram bonus and size values (Ne_Props_ParseSizeValueU64) then constructs a heap (Ne_Heap_Construct).
+0x143152410	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x14009716d	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x1520aeb60	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x14eb819b0	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x14008914d	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x14c3888f0	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x1521ed2c0	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x143ec65e0	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x14bbd5900	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x1530d3db0	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x14d049c40	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x155ae5e60	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x1419569d0	NAME	vm	Vm_Release_AllNodes_1419569d0	-	decomp:re/decomp/1419569d0.c;pat:calls Vm_Release_Node;pat:calls Vm_Node_Clear	Body is 85 Vm_Release_Node calls plus Vm_Node_Clear and Vm_NodeHandleEntryVector_DestroyElements: view-model destructor releasing all node handles.
+0x14fc64640	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x144846aa0	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x141f22b30	NAME	vm	Vm_TeamRow_BuildViewModel_141f22b30	-	decomp:re/decomp/141f22b30.c;pat:calls Vm_TeamRow_Ctor_PlayerTeamHighlight;pat:calls Vm_GetOrCreate_ListChild;pat:calls Vm_Set_Bool	Creates list child nodes, sets bool/string fields and constructs the PlayerTeamHighlight team row (Vm_TeamRow_Ctor_PlayerTeamHighlight), releasing nodes (33 Vm_Release_Node).
+0x14517de00	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x14b15f2d0	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x14b28be90	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x14ca5f1a0	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x1498df190	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x14c72f960	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x14a88bfc0	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x14fe4e2e0	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x142b08dd0	NAME	game	Game_Option_LoadContextTagsBatch_142b08dd0	-	decomp:re/decomp/142b08dd0.c;pat:calls Game_Option_LoadContextTags;pat:calls Gdb_FindMetadata	13 calls to Game_Option_LoadContextTags after Gdb_FindMetadata lookup; batch option context-tag loader.
+0x140dc0e50	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x151389030	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x142ae3f00	NAME	game	Game_OptionList_BuildFromContextTags_142ae3f00	-	decomp:re/decomp/142ae3f00.c;pat:calls Game_Option_LoadContextTags;pat:calls Game_OptionList_AppendNewOption_142ae6170	26 calls to Game_Option_LoadContextTags plus Gdb_FindMetadata and Game_OptionList_AppendNewOption: builds an option list from context-tag metadata.
+0x14bee90e0	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x14edef070	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x14c934a20	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x14d8086b0	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x14f639d20	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x152eb7220	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).

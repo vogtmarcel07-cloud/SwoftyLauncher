@@ -1,0 +1,3 @@
+0x144869780	SKIP	-	-	-	-	Bit-mask shuffling over unknown constant tables (UNK_145d03ce1/145d03a65) with no strings or KB callees; role not recognisable
+0x14339f740	SKIP	-	-	-	-	Indexed float table copies/min/abs with AVX and a 0x750 memset plus unnamed call; no strings or named callees; role not recognisable
+0x14482a2a0	NAME	core	Ne_Zstd_CompressBlock_LazyExtDict_Generic_14482a2a0	-	decomp:re/decomp/14482a2a0.c;pat:calls Ne_Zstd_Count2Segments;imm:0x3b9ac9ff;pat:searchMax dispatch on mls 4/5/6 and searchLog;xref:0x159334da8	Zstd lazy-parser block compressor, extDict variant: offset initialised to 999999999 (0x3b9ac9ff) as in ZSTD_compressBlock_lazy_generic, mls clamped 4..6 from param_1+0x110, dispatches to per-mls search functions, uses Ne_Zstd_Count2Segments.

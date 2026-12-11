@@ -1,0 +1,4 @@
+0x1404b2bc0	agree	Protobuf generated MergeFrom-stream parser: resets ~20 string/u32 fields, loops on tags (0x0a,0x12,0x18,...), calls Pb_ReadLengthDelimitedString, Varint_DecodeU32, PbStream_ParseLengthDelimited.
+0x1443fba40	agree	AVX vectorised sin/cos of angles (x*1/2pi, vroundps, polynomial consts 0.04166, -0.00138) on param_1[8],[9]...; callee list includes Mat3_ToEulerAngles; Euler trig plausible. Digest only (head).
+0x1431476d0	agree	Constructor: seeds RNG, builds string literal 'journal_entries' (0x5f6c616e72756f6a 0x73656972746e65), calls Ne_Construct_SaveDataContainer, sets vtable and fields.
+0x142b82cc0	agree	Iterates 39 preset names (case-insens compare to metadata), allocs 0x1e8 option, Game_Option_LoadContextTags, XML node lookup, Game_HardwareSettings_NodeMatchesCapabilities, adds to managed option list.

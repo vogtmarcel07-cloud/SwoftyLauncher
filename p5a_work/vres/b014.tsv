@@ -1,0 +1,9 @@
+0x143937ba0	agree	Recursive loader: clears existing child array (vtable dtors), Ne_AttrSet2_Parse, Ne_SaveObject_ReserveChildSlot, Ne_BagCodec_ReadListItem, self-recursion per child with errno trace pushes; fits attrset child object loading.
+0x14002a60d	agree	SHA-512 K constants (0x428a2f98d728ae22, 0xb5c0fbcf..., 0x3956c25b...), vpshufb byte-swap, vpaddq with K, vpalignr; AVX path gated on cpu feature flag. Decompile partly bad data.
+0x145167070	agree	Feistel with 8 SP-table lookups per round (6-bit indices of key-xored halves, rotate by 3/4), 32-word key schedule indexed 0x1f..0, encrypt/decrypt flag param_3: DES block crypt pattern.
+0x14008100d	agree	SHA-1 constants 0x5a827999, 0x6ed9eba1, (-)0x8f1bbcdc, (-)0xca62c1d6 with pshufb byte swap of message words, SSSE3 schedule; starts at unaligned addr (inner chunk of asm routine) but SHA1 transform clear.
+0x141b78e10	agree	Introsort on 72-byte (0x48) elements: threshold 0x947 = 33*72, divide by 72 via 0x71c71c71c71c71c7 magic, heapsort fallback, moves elements with shared-ptr refcount release, std::function compare (ThrowBadFunctionCall).
+0x141b75200	agree	Introsort on 16-byte elements (ptr+refcount ctrl block) with atomic refcount copies, insertion sort below 0x210 (33*16), depth param_3 heap fallback, compare callee; matches shared_ptr array sort.
+0x141b7e4c0	agree	Identical shape to 141b75200: 16-byte shared_ptr-like elements, atomic refcounts, 0x210 insertion threshold, introsort recursion; name supported.
+0x141b7fe60	agree	Identical shape to 141b75200: 16-byte shared_ptr-like elements, atomic refcounts, introsort with heap fallback; name supported.
+0x141b81800	agree	Identical shape to 141b75200: 16-byte shared_ptr-like elements, atomic refcounts, introsort with heap fallback; name supported.

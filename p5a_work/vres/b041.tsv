@@ -1,0 +1,5 @@
+0x140022dbd	agree	SHA-1 AVX block routine: loads h0-h4 from state, vpshufb byte swap of 64-byte block, round constants 0x5a827999 etc, vpalignr/vpsrld message schedule.
+0x143837870	agree	Digest only: message handler, calls Vm_Node_HandleMessage base, msg id 0x3e copies data and calls Hud_MiniMapControl_LoadCornersAndCarList, atan2/fmod, UISetRotationMessage; supports minimap handler.
+0x1435db350	agree	Digest only: stable sort of 8-byte elements, insertion sort chunks of 32 then merge, compares byte at offset 0 of each element; sibling of KeyByte1.
+0x141628b20	agree	Destructor-like routine with ~33 Vm_Release_Node calls unlinking node handle fields; consistent with node handle bundle teardown.
+0x143936dd0	agree	Recursive (calls itself) parser of tagged nodes: StringNoCase tag compares, AttrSet1_Parse, Schema_ParseFieldsA, writes via Gdb_Write_ReflectedFieldA and Gdb_Reflected_WriteChildByTypeId; error codes via errno trace.

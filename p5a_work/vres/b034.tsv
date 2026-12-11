@@ -1,0 +1,4 @@
+0x145158920	agree	Classic ed25519 sc_reduce: 21-bit limbs (>>0x15, 0x100000 rounding, *-0x200000 carries) then packs 32 output bytes into param_1.
+0x14489b500	agree	Registers feature pauses/lookups with callbacks Ui_HbKhmer_FindSyllables and Ui_HbKhmer_Reorder into growable arrays: HarfBuzz Khmer collect_features pattern.
+0x1403fb700	agree	Generated protobuf stream parser: resets fields, tag switch (0x0a,0x12..), lazily allocs sub-messages (Ne_Proto_BaseContext_Construct), PbStream_ParseLengthDelimited. Message type itself not identifiable.
+0x140ec95a0	agree	Builds a string-keyed rb-map of field values from a row: clones template map, Gdb_Get_FieldInt per entry, switch on field type 0-6 creating typed value objects, Map_InsertUnique_StringKey.

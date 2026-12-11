@@ -1,0 +1,4 @@
+0x14509e200	agree	Silk burg_modified_FLP: energy C0 accumulation per subframe, regularisation C0*(1+1e-5)+1e-9 (FIND_LPC_COND_FAC/EPSILON), reflection recursion producing negated coefficients into output A[D].
+0x140163960	agree	Renderer pass setup: Render_Gfx_RegisterNamedResourceViews, allocates per-pass objects with hashed resource ids and repeatedly Render_Gfx2_RegisterResourceNotify; registers pass resources.
+0x14215f840	agree	Partition by median guess on 184-byte (0xb8) elements: ninther median-of-3 pivot via FUN_142160d30, multi-field comparator (byte,flag,uint), swaps of 0xb8 records; MSVC std partition_by_median_guess. Digest only.
+0x14534133c	agree	CRT floating-point parse over wide chars (ushort): skips whitespace, sign +/- (0x2b/0x2d), detects I/N (inf/nan via 0x49 check), sets errno 0x16 on null input; wide parse_floating_point.

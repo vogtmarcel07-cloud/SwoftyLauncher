@@ -1,0 +1,5 @@
+0x143a57220	agree	Selects base dir by mode (param+0x3b0: known folder call with 0x8000 flag, GetTempPathW fallback), PathAppendW with UTF-8 subdir, CreateDirectoryW tolerating ERROR_ALREADY_EXISTS (0xb7).
+0x1418f7aa0	agree	Unrolled repeated unlink of intrusive handle nodes at stride 0x20 offsets (0x4c0..) with Vm_Release_Node(global,handle) and null-out; batch release.
+0x14002be0d	agree	AVX SHA-512 entry: vpshufb byte-swap of 8x16B (128B block), vpaddq with K constant table, vpalignr message schedule; truncated bad-data tail.
+0x142bdd5b0	agree	Calls PhotoModeMotion_GhostPlayerVehicles, loops per vehicle: speed unit conversion, position integration, sin/cos polynomial rotation; digest only, no strings.
+0x1429693a0	agree	Finds props by C-string in string pool, PropList_GetBagAtIndex loop filling a map, calls PracticeProgrammes_LoadFromProps, writes back via SaveData PropertyList ReplaceBagAtIndex.

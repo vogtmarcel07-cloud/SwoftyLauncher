@@ -1,0 +1,4 @@
+0x140277bc0	agree	Garage scene setup: ResetGarageSceneState, GarageCrew_ShowAll, PitStopAction_ReplaceFrontWing per crew, then repeated per-slot lookup and virtual call to configure garage slots.
+0x14517aa90	agree	SM4 block encrypt: 32 rounds with S-box table, L transform rotations 2/10/18/24, round keys param_3[0..31] forward order.
+0x14517b810	agree	SM4 block decrypt: same S-box and L transform rotations 2/10/18/24, round keys applied in reverse (param_3[0x1f] first).
+0x142c93e50	agree	Builds resolution aspect-ratio option list: snprintf of 16:9, 16:10, 21:9, 4:3, 5:4 plus multi-monitor ratios, selects current, copies option entries.

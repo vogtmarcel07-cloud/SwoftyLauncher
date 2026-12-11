@@ -1,0 +1,4 @@
+0x1435ebe70	agree	Adaptive in-place merge (buffer param_6, len params, copy loops) comparing 64-bit elements by float looked up in a 0x5C-byte-stride table via 24-bit id match; matches name
+0x14008e78d	agree	AES-128/192/256 CBC aesenc chain (param_4 round keys) interleaved with SHA-256 schedule (K 0x428a2f98, 8 state words in param_6); stitched AES-CBC+SHA256
+0x140a3c0d0	partial	Locks, dedupes line object in queues, priority/limit checks, Snd_WemStream_IsAvailable, FNV hash; plausible try-post of a voice line but SpeechSystem class not provable; digest
+0x14002ce0d	agree	SHA-512 block transform: 64-bit rotations 14/18/41, 28/34/39, sigma 1/8/7 and 19/61/6, 8 state words, vpshufb byteswap AVX

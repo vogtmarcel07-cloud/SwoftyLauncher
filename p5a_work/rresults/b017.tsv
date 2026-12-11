@@ -1,0 +1,23 @@
+0x14314cc20	SKIP	-	-	-	-	Iterates lists, releases objects, looks up pooled names; role not clearly grounded without strings.
+0x1448cffd0	SKIP	-	-	-	-	Buffer/stream decoder with 0xff0000 masks; no strings, role unclear.
+0x144e13220	SKIP	-	-	-	-	String builder with prefix and Ne_String_Concat calls but no identifying callee or string; role not grounded.
+0x14ec8d560	SKIP	-	-	-	-	opaque/protection glue (opaque arithmetic on global).
+0x1445becc0	NAME	game	Game_Replay_Write_BufferFrame_1445becc0	-	decomp:re/decomp/1445becc0.c;pat:calls Game_ReplayPagedBuffer_WriteReflectedFields;pat:calls Game_Replaybuffer_EndCompression;xref:0x159330af4	Writes a replay frame: reflected field writes (Gdb_Write_ReflectedFieldA), waits on sync object, ends compression and writes the paged buffer.
+0x141b0f4a0	NAME	ui	Ui_F1World_Refresh_SidePanelBindings_141b0f4a0	-	decomp:re/decomp/141b0f4a0.c;pat:calls Ui_F1World_SidePanelVM_Ctor;pat:calls Ui_F1WorldObjectives_FindSelectedEntryThenFallback;pat:calls Vm_EventInfoPanel_BindNodes;xref:0x1592b7ac8	F1 World side panel view-model refresh: dispatches UI events, rebinds event info/safety rating panel nodes, sets Vm nodes from F1World objectives entries.
+0x14d889e20	SKIP	-	-	-	-	opaque/protection glue (opaque predicates, LOCK/UNLOCK, indirect jump).
+0x158c04800	SKIP	-	-	-	-	opaque/protection glue (opaque predicates, LOCK/UNLOCK, indirect jump).
+0x144a61230	NAME	game	Game_Eadp_Dump_GameInviteRequest_144a61230	-	decomp:re/decomp/144a61230.c;pat:calls Live_EadpSendGameInviteRequestPropertiesEntry_Ctor;pat:calls Live_EadpSendGameInviteRequestPinPropertiesEntry_Ctor;xref:0x15934a00c	Builds a formatted text dump (indent prefix, Concat/AppendN) of an EADP send-game-invite request and its properties/pin properties entries.
+0x14ce37010	SKIP	-	-	-	-	opaque/protection glue (opaque predicates, LOCK/UNLOCK, indirect jump).
+0x14ea3a500	SKIP	-	-	-	-	opaque/protection glue (opaque predicates, LOCK/UNLOCK, indirect jump).
+0x1435ea8d0	NAME	core	Ne_Sort_Unchecked_PtrElems_1435ea8d0	-	decomp:re/decomp/1435ea8d0.c;imm:0x20;pat:calls Ne_Crt_Memcpy;pat:recursive sort with 32-element insertion threshold and custom comparator	MSVC-style std::sort _Sort_unchecked on pointer elements: recursion until <=32 elements (insertion sort), comparator reading context at param_5.
+0x142de7320	NAME	core	Ne_Sort_Unchecked_PtrElems_142de7320	-	decomp:re/decomp/142de7320.c;imm:0x21;pat:calls Ne_Crt_Memcpy;pat:insertion sort when size<=32 then recursive partition	MSVC-style std::sort on pointer elements: insertion sort for <=32 elements with comparator using table at ctx+0x350, else recursive partition.
+0x14f1bbde0	SKIP	-	-	-	-	opaque/protection glue (opaque predicates, LOCK/UNLOCK, indirect jump).
+0x152abc9d0	SKIP	-	-	-	-	opaque/protection glue (opaque predicates, LOCK/UNLOCK, indirect jump).
+0x14ee6b0e0	SKIP	-	-	-	-	opaque/protection glue (opaque predicates, LOCK/UNLOCK, indirect jump).
+0x144faa2d0	SKIP	-	-	-	-	AVX cubic-polynomial interpolation blob (t, t^2, t^3 weights) without strings or KB callees; role not grounded.
+0x140c49310	SKIP	-	-	-	-	Career-related per-entry update with bus message post; role not grounded.
+0x14d864720	SKIP	-	-	-	-	opaque/protection glue (opaque predicates, LOCK/UNLOCK, indirect jump).
+0x157ba24e0	SKIP	-	-	-	-	opaque/protection glue (opaque predicates, LOCK/UNLOCK, indirect jump).
+0x14eec6770	SKIP	-	-	-	-	opaque/protection glue (opaque predicates, LOCK/UNLOCK, indirect jump).
+0x144bfd3d0	NAME	game	Game_Eadp_Dump_GpuHangReportContext_144bfd3d0	-	decomp:re/decomp/144bfd3d0.c;pat:calls Live_EadpGpuHangReportContextDataEntry_Ctor;xref:0x1593617c0	Builds a formatted text dump (indent prefix, Concat/AppendN) of an EADP GPU hang report context and its data entries.
+0x1427a6910	SKIP	-	-	-	-	Lap-time/car data collation with Sess_LapTimes_GetCarData; exact role not grounded.

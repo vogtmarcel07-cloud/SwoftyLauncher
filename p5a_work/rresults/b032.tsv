@@ -1,0 +1,6 @@
+0x145077100	SKIP	-	-	-	-	Large body transforming points into per-entry local frames via quaternion math and calling unnamed collision helpers; no strings or KB callees, role not provable.
+0x14a3c0700	SKIP	-	-	-	-	Indirect jump through computed constants (protection or virtualised stub); no grounded role.
+0x142c680b0	SKIP	-	-	-	-	Walks intrusive hash/bitset container with ref-counted shared pointers via Game_ServiceMap lookups; purpose not recognisable, no strings.
+0x1437d2820	SKIP	-	-	-	-	Straight-line block adding constants to ~100 counter fields of param_1 after one helper call; generated bookkeeping, no strings, role not provable.
+0x140ae4c70	SKIP	-	-	-	-	Allocates a 0x550 byte object and fills it with obfuscated-RNG values (g_Car_ObfRng, QPC seeding); object type and purpose not identifiable, so no grounded name.
+0x1442e3c30	NAME	render	Render_PassReleaseResources_CreateDrawPacket_1442e3c30	-	decomp:re/decomp/1442e3c30.c;pat:calls Render_Gfx2Device_DestroyAndTrackResource_4ac8;pat:calls Render_Gfx_CreateDrawPacket;pat:calls Ne_Handle_ReleaseSlotWithErrorTrace;xref:0x159325e50	Loops over 4 resource lists destroying each entry via Render_Gfx2Device_DestroyAndTrackResource_4ac8 and releasing handles, then validates ref-counted attachments of param_2 and builds a draw packet with Render_Gfx_CreateDrawPacket. Name from callees only.

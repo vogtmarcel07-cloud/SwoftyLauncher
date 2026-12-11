@@ -1,0 +1,4 @@
+0x144898bf0	agree	Hangul jamo/syllable composition: ranges 0x1100/0x1160/0x11a7/0xac00 (0x24c, 0x2ba4), ReplaceGlyphs/MergeOutClusters callees, 0x25cc dotted circle; HarfBuzz Hangul shaper.
+0x140488cb0	agree	Builds string: copies name, appends "{\n", formatted fields via va-list with indent (0x2020), closes with '}'; brace-delimited block text dump. Analytics header callee is odd but body fits.
+0x1405141e0	agree	Same shape as sibling 140488cb0: "{\n" opener, indented formatted fields, closing '}'; different format-string constants only.
+0x14051e9b0	agree	Same shape as siblings: "{\n" opener, indented formatted fields, closing '}'; brace block text dump.

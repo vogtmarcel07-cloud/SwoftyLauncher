@@ -1,0 +1,4 @@
+0x14048d400	agree	Builds JSON text ("{
+" literal, format-string appends) with a record header via Game_Build_AnalyticsRecordHeader_A callee; string builder pattern supports name.
+0x140bc7b40	agree	Counts non-flagged entrants per class, scales to target ratio, removes random entries (Mersenne-Twister RNG), groups by team via Sess_Group_EntrantsByTeam; session entrant trimming fits.
+0x140b68390	partial	Large struct move/copy ctor: memcpy of 0x400 inline buffers, vector element copies, source vectors zeroed; role fits but the struct identity (Ne_Struct) is generic and unprovable.

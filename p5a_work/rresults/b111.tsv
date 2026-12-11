@@ -1,0 +1,6 @@
+0x14482b350	NAME	core	Ne_Zstd_CompressBlock_Lazy2_ExtDict_14482b350	-	decomp:re/decomp/14482b350.c;pat:calls Ne_Zstd_Count2Segments;imm:0x8ff;xref:0x159334db4	Zstd lazy2 block compressor, external-dictionary variant: repcode check at ip+1 via Ne_Zstd_Count2Segments, two-step lookahead (ip+1, ip+2) with the bit-length cost heuristic (offset gain weights 3 and 4), search function picked by minMatch 4/5/6, literal copy, sequence store (litLength u16, matchLength-3 u16).
+0x14ff24060	SKIP	-	-	-	-	Protection glue: opaque address arithmetic with stray LOCK/UNLOCK and unaffected registers, no recognisable role.
+0x1488b5720	SKIP	-	-	-	-	Protection glue: only LOCK/UNLOCK and returns param_2, body is junk after decompile.
+0x1435bf150	SKIP	-	-	-	-	Sequence of 64-bit-key hash-map lookups storing results into globals; keys are unnamed hashes, no string or callee to ground a role.
+0x145177dc0	SKIP	-	-	-	-	Table-driven key-schedule-like blob (four 1 KiB lookup tables plus golden-ratio constants, Chkstk); cipher/variant not identifiable with confidence.
+0x142438480	SKIP	-	-	-	-	Object initialiser with default colour/float tables, allocator vtable calls and errno trace; no string or constant ties it to a specific role.

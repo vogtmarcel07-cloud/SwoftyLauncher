@@ -1,0 +1,5 @@
+0x14484e5a0	NAME	core	Ne_Zstd_BtInsertFindMatch_Hash4_14484e5a0	-	decomp:re/decomp/14484e5a0.c;pat:calls Ne_Zstd_Count2Segments_B;imm:-0x61c8864f;xref:0x159335144	Zstd binary-tree match finder: hashes 4 bytes with the zstd prime multiplier 0x9E3779B1 (-0x61c8864f), uses hash table and chain table, extends matches via Ne_Zstd_Count2Segments_B.
+0x14ae1bfd0	SKIP	-	-	-	-	Body is only LOCK/UNLOCK return, protection glue; no role.
+0x1433c3500	SKIP	-	-	-	-	Large float math with unnamed helpers and 0x750 memset; no string or clear role.
+0x1433c5b50	SKIP	-	-	-	-	Clone of 1433c3500 float routine; role not recognisable.
+0x1433c8980	SKIP	-	-	-	-	Clone of 1433c3500 float routine; role not recognisable.

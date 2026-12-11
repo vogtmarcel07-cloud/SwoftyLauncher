@@ -1,0 +1,4 @@
+0x142163750	agree	Introsort/insertion sort on 16-byte pair elements (0x210 threshold); compares float read via vcalls from object at +0x1b8 property (type-checked), float key sort; matches name.
+0x1453179e0	agree	Ctor building resampler stage chain: table of ratio pairs (1:2,1:3,2:3,3:2,3:4...), tests n*rate_in==m*rate_out, allocates stage objects (0xa0/0x11a8), grows vector, appends stages.
+0x140486d90	agree	std::string building: copies header string, appends via ReallocGrowAppend, calls Game_Build_AnalyticsRecordHeader_A, appends '}' (0x7d), refcount releases; formats brace-delimited analytics record.
+0x14383e5a0	agree	DIGEST: switch on message type at +0x10 (0x35,0x36,0x38,0x45...), compares target id vs vcall id, calls Ui_Component_NotifyStateChange, Vm_Raise_NodeEvent, Ui_EventQueue_PostMessage; UI component message handler.

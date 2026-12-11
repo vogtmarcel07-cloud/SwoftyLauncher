@@ -1,0 +1,4 @@
+0x140efa170	agree	Iterates a string-keyed map of field descriptors, switches on type byte (0-6), creates typed property objects from Gdb_Get_FieldInt values and inserts via Ne_Map_InsertUnique_StringKey.
+0x140fd6be0	partial	Finds snapshot by key in a map, copies F1os struct, rebuilds entrant list, uses MaskedUserId and CareerOnlineManager_ReadUserEntrantInfos; career-online role fits but exact Apply-snapshot semantics are unproven.
+0x140e49730	agree	Clears an id-to-value hash map, then looks up proplist by name and per bag reads ushort id, uint value and byte via string-pool finds, inserting into map; error codes 0x57/0x58 on missing/type mismatch.
+0x140ec4dc0	agree	Same body as sibling 140efa170: map of field descriptors, switch on type 0-6 creating typed property objects, Ne_Map_InsertUnique_StringKey.

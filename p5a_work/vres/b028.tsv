@@ -1,0 +1,4 @@
+0x14050df30	agree	Builds std::string starting with an open-brace and newline, gets header via Game_Build_AnalyticsRecordHeader_A, two-space indent, vformat; text record formatter. Exact record kind unproven.
+0x140459210	agree	Same text-record pattern: copies string, appends open-brace+newline, AnalyticsRecordHeader_A header, indent and vformat call; formatting claim supported.
+0x140517f70	agree	Same text-record pattern: brace/newline prefix, AnalyticsRecordHeader_A call, two-space indent, va-list format; consistent with analytics record text.
+0x140ec0510	partial	Builds string-keyed map (Map_InsertUnique_StringKey) from Career_GameValueParams_GetByName lookups and Gdb_Get_FieldInt; map of game value params plausible, Career prefix unproven.

@@ -1,0 +1,4 @@
+0x140ec5b70	partial	Same family: string-key map inserts, Career_GameValueParams_GetByName and Gdb_Get_FieldInt; map-building supported, Career qualifier only by callee name.
+0x140efccc0	agree	Reads Gdb fields (Gdb_Get_FieldInt) and builds string-keyed map of GameValueParams via GetByName/InsertUnique; name FromGdbFields fits.
+0x144b1c7b0	agree	Debug-print of presence update fields: calls Live_PresenceUpdatePropertiesEntry_Ctor, GameJoinTokensEntry_Ctor, Live_EadpMessage_DebugPrint_Fields, string appends/va-list formatting.
+0x1433aaa90	partial	Float emitter update: spawn-rate accumulator, allocates/zero-inits 0x950-byte particle blocks into list, calls Particle_InitSpawnRandom; VFX emitter update plausible, details heavily SIMD.

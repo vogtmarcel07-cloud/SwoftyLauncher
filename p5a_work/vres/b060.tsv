@@ -1,0 +1,3 @@
+0x144d58f10	agree	Opens HID device (GetCurrentThread priority, HID caps query, report-descriptor parse, 0x29 byte feature report, RegisterDevice, cleanup/unregister on failure); ScePad pad init from HID is supported.
+0x140adb090	agree	Clears event vector, constructs FeaturedEvent, builds rewards via Reward_BuildSummaryListFromDef, points list, sets per-event state by time window (past/future/active), push_back of 0x5770-byte entries.
+0x141942a50	agree	Builds two user-id RobinHood maps from entry arrays (0x140 stride), calls LeaderboardPair_MergeEntryLists twice, copies results, finds own-user entries and updates pair slots; refresh of pair entries fits.

@@ -1,0 +1,5 @@
+0x145178970	agree	Textbook SEED block cipher: 16-byte block read big-endian, 16 Feistel rounds with G-function from four 256-entry S-box tables (SS0-SS3), 32 round-key words used in ascending order.
+0x1451797a0	agree	Identical to the SEED encrypt block function but round-key words consumed in reverse order (0x1e,0x1f,...), which is SEED decryption.
+0x142ba09b0	agree	Inlined string constant decodes to 'gamePaddockPassS...' (gamePaddockPassSystem), builds obfuscated fields via g_Car_ObfRng and calls Ne_Construct_SaveDataContainer; matches PaddockPassSystem save data.
+0x1414020b0	agree	Inlined string constant decodes to 'customisation_sy...' (customisation_system), obfuscated fields via g_Car_ObfRng, then Ne_Construct_SaveDataContainer; supports CustomisationSystem save data.
+0x142baadd0	agree	Inlined string constant decodes to 'paddockPassSeasonSystem', obfuscated fields via g_Car_ObfRng, then Ne_Construct_SaveDataContainer; matches PaddockPassSeasonSystem save data.

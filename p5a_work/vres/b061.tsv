@@ -1,0 +1,3 @@
+0x1435de390	agree	Merge-without-buffer on 8-byte elements compared by byte at offset 1, binary search + rotate/copy, temp buffer param_6; matches std inplace merge of Elem8 (visible 1 of 2 digest-trimmed parts).
+0x1442b4370	partial	Writes reflected-value node into save tree: null check returns errno 0x16, grows ptr array, Gdb_Write_ReflectedField*, Gdb_Reflected_AddValueNode, Vm_Node_CollectIdPath, ReserveNodeBuffer; save/reflected role plausible, exact value-node semantics unclear.
+0x141931a40	agree	Scalar-deleting destructor: sets vtable, then repeated pattern unlinking intrusive list node and Vm_Release_Node(vm) for ~8 node-handle members; param_2 delete flag; NodeHolder destroy fits.

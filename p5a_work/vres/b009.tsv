@@ -1,0 +1,4 @@
+0x143f21f90	partial	Copies path to 0x104 buffer, appends '/' join, allocates request objects with CreateEventW, handles flags; file-request creation plausible but 'Ne_File' class and exact role only inferred.
+0x142758810	partial	DIGEST only: loops 24-byte entries, matches ids in a list at +0x20, calls Game_F1WStatsComponent_StatMap_AccumulateStat; accumulate plausible but F1WStats class only from callee name.
+0x144ddf120	partial	Point/sphere vs oriented box: projects onto 3 axes, half-extents, clamps, computes distance and closest-point normal; it is a 3D OBB (not a 2D rect) and has a radius param, so name is loose.
+0x144131e40	agree	vector emplace_back realloc path: size>>6 (64-byte elems), 1.5x growth, memcpy, stores 3 values each XOR-obfuscated with Mersenne-like RNG g_Car_ObfRng; fits name.

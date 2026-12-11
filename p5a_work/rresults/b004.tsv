@@ -1,0 +1,22 @@
+0x152580c10	SKIP	-	-	-	-	no grounded role: opaque/obfuscated or role not recognisable
+0x140091e0d	NAME	core	Ne_Sha256_Compress_ShaNi_TwoLane_140091e0d	-	decomp:re/decomp/140091e0d.c;imm:0x428a2f98;imm:0x71374491;pat:sha256rnds2_sha/sha256msg1_sha intrinsics	SHA-256 block compression with SHA-NI instructions over two interleaved buffers; full K table starts 0x428a2f98 0x71374491 0xb5c0fbcf(0x4a3f0431 negated) and sha256rnds2 intrinsics.
+0x15167cdd0	SKIP	-	-	-	-	no grounded role: opaque/obfuscated or role not recognisable
+0x149c60410	SKIP	-	-	-	-	no grounded role: opaque/obfuscated or role not recognisable
+0x14b292700	SKIP	-	-	-	-	no grounded role: opaque/obfuscated or role not recognisable
+0x142406f50	SKIP	-	-	-	-	no grounded role: opaque/obfuscated or role not recognisable
+0x1450d6bb0	SKIP	-	-	-	-	no grounded role: opaque/obfuscated or role not recognisable
+0x14e033d50	SKIP	-	-	-	-	no grounded role: opaque/obfuscated or role not recognisable
+0x14c8217b0	SKIP	-	-	-	-	no grounded role: opaque/obfuscated or role not recognisable
+0x144848e20	SKIP	-	-	-	-	no grounded role: opaque/obfuscated or role not recognisable
+0x143c25a30	NAME	render	Render_Texture_DumpBcToTgaFiles_143c25a30	-	decomp:re/decomp/143c25a30.c;pat:calls Render_TextureCompressor_DecodeBc4Block;pat:calls Render_FileStream_WriteTga32;pat:appends suffix ".tga" bytes 0x2e 0x74 0x67 0x61	Builds output file names ending in ".tga" (byte-wise append 0x2e,0x74,0x67,0x61) and writes decoded block-compressed texture channels via Render_TextureCompressor_DecodeBc4Block and Render_FileStream_WriteTga32 (texture debug dump).
+0x143dccc60	SKIP	-	-	-	-	no grounded role: opaque/obfuscated or role not recognisable
+0x152933a10	SKIP	-	-	-	-	no grounded role: opaque/obfuscated or role not recognisable
+0x141bd9170	SKIP	-	-	-	-	no grounded role: opaque/obfuscated or role not recognisable
+0x14c941cc0	SKIP	-	-	-	-	no grounded role: opaque/obfuscated or role not recognisable
+0x14e08fb30	SKIP	-	-	-	-	no grounded role: opaque/obfuscated or role not recognisable
+0x14b42cb00	SKIP	-	-	-	-	no grounded role: opaque/obfuscated or role not recognisable
+0x145252670	NAME	core	Ne_Video_RdHandleInterMode_145252670	-	decomp:re/decomp/145252670.c;pat:calls Ne_Video_ModelRdForBlockVariance;pat:calls Ne_Vp9_BuildInterPredictorsPlanes_ZeroArgs;pat:calls Ne_Video_CostScaleByLevel	Video-codec encoder rate-distortion inter-mode evaluation: scales cost by level, builds inter predictor planes and runs RD model/variance for a block; grounded by Ne_Video_* and Ne_Vp9_BuildInterPredictors callees.
+0x149cb6160	SKIP	-	-	-	-	no grounded role: opaque/obfuscated or role not recognisable
+0x1410c7010	NAME	core	Ne_Sort_IntroSort_PtrRange_1410c7010	void Ne_Sort_IntroSort_PtrRange_1410c7010(longlong* first, longlong* last, ulonglong depthLimit, longlong ctx)	decomp:re/decomp/1410c7010.c;pat:insertion sort when range < 0x108 bytes;pat:self recursion x3 plus heap fallback FUN_1410c9e40	Introsort over an array of 8-byte pointers with a context comparator: insertion sort below 33 elements (0x108 bytes), recursive partition (self calls) and a separate fallback routine; comparator compares ushort at +0x52 using ctx list at +0x2e8.
+0x150246d50	SKIP	-	-	-	-	no grounded role: opaque/obfuscated or role not recognisable
+0x143f1f970	SKIP	-	-	-	-	no grounded role: opaque/obfuscated or role not recognisable

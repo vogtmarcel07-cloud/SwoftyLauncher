@@ -1,0 +1,3 @@
+0x14045c150	agree	Protobuf-style parse loop: resets message fields, reads tags via varint decode, switch on field number/wire type, Ne_PbStream_ParseLengthDelimited, Ne_Varint_DecodeU32, vector appends.
+0x1417ca2a0	agree	Introsort/insertion sort over index array (0x108 = 33 elems threshold), compares keys at +0xc8 of slot objects looked up by index, calls AdjustHeap/SortMedian3 and FlagSaveSlot.
+0x140021f1d	agree	SHA-1 multi-block using SSE: pshufb byte swap of 16-byte lanes, SHA-1 constants 0x5a827999 etc., state words param_1[0..4]. 

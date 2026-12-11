@@ -1,0 +1,3 @@
+0x140ed6f10	agree	Same structure as sibling: Gdb_Get_FieldInt per row field, typed value allocation, Career_GameValueParams_GetByName x2 and FNV-1a string hash switch; GameValueParams from Gdb row fits.
+0x141953f50	agree	Move ctor of several embedded red-black tree headers: copies root/left/right, repoints children parent links to the new sentinel address, zeroes source; classic RB-tree move construct group.
+0x140ecfc50	agree	Same as sibling variants: Gdb_Get_FieldInt row reads, value object allocation, Career_GameValueParams_GetByName and FNV-1a (0xcbf29ce484222325) hash to enum mapping; GameValueParams from Gdb row.

@@ -1,0 +1,12 @@
+0x1410c7010	agree	Recursive introsort on pointer range: insertion sort for small ranges (<0x108 bytes), recursion via self x3, partition helpers; digest only.
+0x143a98110	agree	Long sequence of Ne_Input_InternActionName(global slot, string) calls; static init interning input action names.
+0x142addd80	agree	Gdb_FindMetadata then Game_Option_LoadContextTags x27 and Game_OptionList_AppendNewOption; builds option list from context tags.
+0x1415a2520	agree	Updates Vm nodes (Bool/String/CStr) using Ui_F1WorldObjectives_FormatObjectiveText and Game_F1WorldTileVm_ShowUpgradeEffectEntryAtIndex; F1 World tile objectives UI.
+0x143973bf0	agree	Calls Ne_MemoryMap_ReadHeapCommon, FindPlatformOverrideNode, ReadSysRamBonusAmount, Props_ParseSizeValueU64; parses heap config.
+0x1419569d0	agree	Destructor-like: sets vtable, calls Vm_Release_Node x85 and Vm_Node_Clear plus handle vector destroy; releases all nodes.
+0x141f22b30	partial	Builds viewmodel nodes: snprintf of index, Vm_Set_Bool/String, GetOrCreate_ListChild; viewmodel build confirmed, "TeamRow" not provable (no strings).
+0x142b08dd0	agree	Gdb_FindMetadata then Game_Option_LoadContextTags x13 in batch; context tags batch load.
+0x142ae3f00	agree	Gdb_FindMetadata, Game_Option_LoadContextTags x26, AppendNewOption x3; builds option list from context tags.
+0x14289b240	agree	Reads DB rows (Gdb_Get_RowByIndex, Init_TableCursor, FindMetadata) and calls Game_Read_FrontendSceneConfig x3 with FNV hashing; frontend scene config rows.
+0x14311b9f0	agree	Bit stream reads: Ne_BitStream_ReadRangedUInt x29 sequentially into fields with bit position checks; ranged fields read.
+0x141f24e80	partial	Builds viewmodel: snprintf index, Vm_Set_Bool/String x, GetOrCreate_ListChild, token node lookup; viewmodel build confirmed, "TeamRow" not provable.

@@ -1,0 +1,13 @@
+0x144131e40	NAME	car	Car_Vector_EmplaceBackGrow_ObfEntry64_44131e40	-	decomp:re/decomp/144131e40.c;pat:calls Ne_Crt_Memcpy;pat:uses g_Car_ObfRng;imm:0x5d5e6971;imm:0x6ab9d291	vector emplace_back with 1.5x growth for 0x40-byte entries; each field stored as a pair (random from g_Car_ObfRng Mersenne-style generator, value XOR random), generator lazily seeded from QueryPerformanceCounter.
+0x144878a90	SKIP	-	-	-	-	Harfbuzz-style table accessor (big-endian reads, Ne_Harfbuzz_LazyTableBlob_GetData_Min16, tags maxp/avar) but no specific table routine identifiable.
+0x14ef70720	SKIP	-	-	-	-	Opaque protection glue: LOCK/UNLOCK stubs or indirect-jump dispatcher with junk arithmetic, no role recognisable.
+0x14312dd80	SKIP	-	-	-	-	Bitstream message reader using Ne_BitStream_ReadRangedUInt with many fields; no string or constant to identify which message.
+0x14ed36c10	SKIP	-	-	-	-	Opaque protection glue: LOCK/UNLOCK stubs or indirect-jump dispatcher with junk arithmetic, no role recognisable.
+0x14b890d20	SKIP	-	-	-	-	Opaque protection glue: LOCK/UNLOCK stubs or indirect-jump dispatcher with junk arithmetic, no role recognisable.
+0x14274f1b0	SKIP	-	-	-	-	Session/online request builder (entrant identity match, entitlement check, pending request entry) but exact role not identifiable.
+0x14522a060	SKIP	-	-	-	-	16-bit SIMD transpose/transform on 128-short block, no constants or callees to identify it.
+0x1407e2e70	SKIP	-	-	-	-	Maps several int/range globals to byte values via clamp01 lerp; role not identifiable.
+0x1490e8740	SKIP	-	-	-	-	Opaque protection glue: LOCK/UNLOCK stubs or indirect-jump dispatcher with junk arithmetic, no role recognisable.
+0x144c06be0	SKIP	-	-	-	-	Struct-to-text dump with indented fields via format callbacks; format strings not visible, role generic.
+0x148310100	SKIP	-	-	-	-	Opaque protection glue: LOCK/UNLOCK stubs or indirect-jump dispatcher with junk arithmetic, no role recognisable.
+0x144cb42f0	SKIP	-	-	-	-	Float cubic-coefficient filter with 1e-25 denormal guard and mantissa tricks; role not identifiable.

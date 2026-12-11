@@ -1,0 +1,5 @@
+0x14482b350	agree	Zstd lazy2 extDict: Count2Segments, mls 4/5/6 dispatch to match finders, depth-2 gain heuristics (*3/*4 + log2), rep-offset check, literal copy and sequence store.
+0x140faa630	agree	Introsort on 16-byte elems (ptr + owning ptr); key is a byte from virtual call at vtable+0x10; insertion sort below 0x210 bytes, median-of-3/ninther pivot, depth counter.
+0x143f60350	agree	Sets request status 2, signals event, runs completion callback with refcount under critical section, then builds a new 0x2f8-byte request from path strings (0x104 buffers) to queue next; async IO flavour.
+0x144839ae0	agree	Zstd binary-tree best-match finder with extDict (dict base/limit, chain table, hash multiplier 0xCF1BBCDCBB<<24 = prime5bytes) so MLS 5 is correct.
+0x14483a680	agree	Same BT finder as Mls5 but hash multiplier 0xCF1BBCDCBF9B<<16 (prime6bytes), so MLS 6 is correct.

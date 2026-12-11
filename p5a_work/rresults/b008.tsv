@@ -1,0 +1,30 @@
+0x142592cc0	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x14f692c80	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x150228940	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x148308d50	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x143aadde0	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x14b365130	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x14ce98700	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x144866f80	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x1406ce0d0	NAME	ui	Ui_Markdown_ParseLines_1406ce0d0	-	decomp:re/decomp/1406ce0d0.c;pat:calls Ne_Markdown_ParseHeadingPrefix;pat:calls Ui_OmniTable_ParseMarkup;pat:calls Ui_TextStyleTags_Process	Line loop over a text document: processes style tags per line, parses heading prefix, markdown type ctor, splits table delimiters via Ne_CStr_SplitByDelimiter_PushBackStrings and Ui_OmniTable_ParseMarkup; a markdown-like parser.
+0x151cab7d0	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x1404e8960	NAME	game	Game_Analytics_FormatMpLaunchFriendsRecord_1404e8960	-	decomp:re/decomp/1404e8960.c;pat:calls Game_Analytics_MpLaunchNumCrossPlatformFriendsEntry_Ctor;pat:calls Game_Build_AnalyticsRecordHeader_A;imm:0xa7b	Builds a std::string text block starting with '{' newline (0xa7b), adds the analytics record header and MpLaunchNumCrossPlatformFriends entry, formats via Ne_ProtoRecord_FormatTextBlock.
+0x1411d1b30	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x1433c6ab0	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x1403a4540	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x14d529010	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x1498b40f0	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x14ebf9f90	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x14d0abab0	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x14489dc70	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x14bbe4780	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x14533b970	NAME	core	Ne_Crt_Fp_FormatDigitsBigInt_14533b970	void Ne_Crt_Fp_FormatDigitsBigInt_14533b970(uint* bigint, void* fmt)	decomp:re/decomp/14533b970.c;pat:calls Ne_Crt_BigInt_DivideReturnQuotient;imm:0x3b9aca00	CRT-style float-to-decimal digit generator: base-1e9 big-integer multiply loop (x*1000000000 limbs), calls Ne_Crt_BigInt_DivideReturnQuotient, Ne_Crt_MemcpyS and FastFail line asserts.
+0x14b391ad0	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x144323030	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x149892fb0	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x14c45f560	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x1411fb280	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x14f954550	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x14e52c460	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x141945a80	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x140c86960	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).

@@ -1,0 +1,4 @@
+0x144a93a70	agree	Builds text dump: appends prefix, "{", per optional member formats via vtable+0x20 with format strings, loops InviteTags entries (Live_EadpFriendInviteDetailsInviteTagsEntry_Ctor), closes with "}".
+0x1412a73c0	agree	Introsort over 64-byte elements keyed by double at +0x30: median-of-3/9 pivot, insertion sort for small ranges (0x840), heap-sort fallback when depth budget exhausted, recursion on smaller half.
+0x1451b1990	agree	Multi-channel linear interpolation resampler: 16.16 fixed-point phase (0x30) and step (0x34), float lerp between adjacent samples, 1.5258789e-05 = 1/65536, updates consumed/produced counts in state.
+0x14249e5a0	agree	Bit-stream reader: checks type tag 9 then 0x10 tags, reads null-terminated 128-byte strings and 13-byte string via ReadBits/ReadCheckTypeTag, fills struct fields; tag 0x10 matches "Tag10" hex. Struct contents not identified.

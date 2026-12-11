@@ -1,0 +1,24 @@
+0x1535e8980	SKIP	-	-	-	-	No grounded role: obfuscated/opaque dispatcher glue, or no strings/KB callees to identify it.
+0x1486d76c0	SKIP	-	-	-	-	No grounded role: obfuscated/opaque dispatcher glue, or no strings/KB callees to identify it.
+0x14468f4d0	NAME	car	Car_Ctor_GearBoxData_14468f4d0	-	decomp:re/decomp/14468f4d0.c;pat:writes vt_Car_GearBoxData vtable;imm:0x5d5e6971;xref:0x159332414	Constructor: stores vt_Car_GearBoxData vtable pointer, zeroes fields and seeds the g_Car_ObfRng generator via QueryPerformanceCounter (imm 0x5d5e6971).
+0x14c575a10	SKIP	-	-	-	-	No grounded role: obfuscated/opaque dispatcher glue, or no strings/KB callees to identify it.
+0x14f402b50	SKIP	-	-	-	-	No grounded role: obfuscated/opaque dispatcher glue, or no strings/KB callees to identify it.
+0x14b643830	SKIP	-	-	-	-	No grounded role: obfuscated/opaque dispatcher glue, or no strings/KB callees to identify it.
+0x14ee008f0	SKIP	-	-	-	-	No grounded role: obfuscated/opaque dispatcher glue, or no strings/KB callees to identify it.
+0x150eeeab0	SKIP	-	-	-	-	No grounded role: obfuscated/opaque dispatcher glue, or no strings/KB callees to identify it.
+0x14a192610	SKIP	-	-	-	-	No grounded role: obfuscated/opaque dispatcher glue, or no strings/KB callees to identify it.
+0x145012780	SKIP	-	-	-	-	No grounded role: obfuscated/opaque dispatcher glue, or no strings/KB callees to identify it.
+0x1450db030	SKIP	-	-	-	-	No grounded role: obfuscated/opaque dispatcher glue, or no strings/KB callees to identify it.
+0x14a9f5820	SKIP	-	-	-	-	No grounded role: obfuscated/opaque dispatcher glue, or no strings/KB callees to identify it.
+0x1450cf2d0	SKIP	-	-	-	-	No grounded role: obfuscated/opaque dispatcher glue, or no strings/KB callees to identify it.
+0x14ed62350	SKIP	-	-	-	-	No grounded role: obfuscated/opaque dispatcher glue, or no strings/KB callees to identify it.
+0x140ab7720	NAME	core	Ne_Archive_Read_HashedTypeHeaderFields_140ab7720	-	decomp:re/decomp/140ab7720.c;pat:FNV-1a 64 lowercase hash of type name string;imm:0xcbf29ce484222325;imm:0x100000001b3;xref:0x15928c7cc	Reads a length-prefixed (<64) name from a stream object, lowercases and FNV-1a hashes it, compares to an expected hash and on match reads a sequence of 4-byte fields into the object.
+0x152815bc0	SKIP	-	-	-	-	No grounded role: obfuscated/opaque dispatcher glue, or no strings/KB callees to identify it.
+0x14b9e6290	SKIP	-	-	-	-	No grounded role: obfuscated/opaque dispatcher glue, or no strings/KB callees to identify it.
+0x144887a20	NAME	core	Ne_Harfbuzz_OtShapePlan_Init_ScriptSelect_144887a20	-	decomp:re/decomp/144887a20.c;pat:calls Ne_LanguageTag_MatchGrandfathered;pat:calls Ne_Harfbuzz_Gdef_AcceleratorInit;imm:0x47535542;imm:0x47504f53;xref:0x159335768	OpenType shape plan setup: looks up GSUB/GPOS tags (0x47535542, 0x47504f53), matches language tag and branches on a large table of script tags (Beng, Deva etc).
+0x143f46b00	NAME	core	Ne_Alloc_StateInit_Crc32Table_143f46b00	-	decomp:re/decomp/143f46b00.c;pat:allocates 0x46a78 byte state via allocator vtable;pat:ENOMEM errno trace ring;imm:0xedb88320;xref:0x15931c5c8	Allocates a 0x46a78 byte state through the allocator object (failure sets errno 0xc in the Ne errno trace ring) and builds the CRC32 table (poly 0xedb88320); compressor-like context init.
+0x142728400	NAME	game	Game_Reward_ParseObjectiveDefinitions_142728400	-	decomp:re/decomp/142728400.c;pat:calls Gdb_Define_RewardsTableColumns;pat:calls Game_Reward_BuildSummaryListFromDef;imm:0x646c726f775f3166;xref:0x1592d7bec	Builds reward summaries from gdb rows; inline string bytes spell f1_world.objectives.definitions; calls Gdb_Define_RewardsTableColumns and Game_Reward_BuildSummaryListFromDef.
+0x145116b70	SKIP	-	-	-	-	No grounded role: obfuscated/opaque dispatcher glue, or no strings/KB callees to identify it.
+0x144801930	NAME	core	Ne_Zstd_BlockMatchFinder_Hash4To7_144801930	-	decomp:re/decomp/144801930.c;imm:0x61c8864f;imm:0x30e4432345000000;imm:0x30e4432340650000;imm:0x30e44323405a9d00;xref:0x159334bf8	Match-finder loop with window-size/lowest-index logic and hash multipliers for 4..7 byte hashes (negated zstd prime4/5/6/7bytes); zstd block compressor variant (inferred from constants).
+0x1448104d0	NAME	core	Ne_Zstd_BlockMatchFinder_Hash4To8_1448104d0	-	decomp:re/decomp/1448104d0.c;imm:0x30e44323485a9b9d;imm:0x61c8864f;imm:0x30e4432345000000;xref:0x159334c40	Same family as zstd match finder but also with the 8 byte hash multiplier 0x30e44323485a9b9d (negated prime8bytes), double/long-hash variant (inferred from constants).
+0x14dd40a00	SKIP	-	-	-	-	No grounded role: obfuscated/opaque dispatcher glue, or no strings/KB callees to identify it.

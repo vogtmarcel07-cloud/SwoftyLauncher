@@ -1,0 +1,4 @@
+0x144cd5950	agree	Audio reflect FX: per-band biquad coeff tables (Snd_Dsp_FilterCoeffTable_FromFreqBandwidth), FIR block processing (Snd_AkReflectFX_FirFilter_ProcessBlock), band array of 0x400 entries, cleanup of dead bands.
+0x143ea95b0	partial	Scalar deleting-dtor style handle: vtable set, CriticalSection lock, swap-and-pop slot removal with freelist index, then optional delete. Slot-map release is supported; "Handle" and "Locked" naming is loose.
+0x14383ff50	agree	UI node update: ring-index modulo arithmetic over selection entries, snprintf of item numbers into string nodes, enqueues UI events via Game_Ui_NotifyAllListeners/MsgQueue; selection change handling.
+0x143920790	agree	Pure static initializer: fills SIMD constant tables (0x3f800000, 0x7fffffff, masks), InitializeCriticalSection, many Ne_Crt_Atexit registrations, container init (0x96-capacity arrays). Module is generic.

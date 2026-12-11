@@ -1,0 +1,16 @@
+0x144664080	NAME	car	Car_Update_ChassisPhysBodyTransform_44664080	void Car_Update_ChassisPhysBodyTransform_44664080(longlong* car)	decomp:re/decomp/144664080.c;pat:calls Ne_PhysBody_SetTransform;pat:calls Car_Compute_ChassisMatrix;pat:calls Car_Suspension_ComputeBonePairLinkVector;xref:0x1593320fc	Per-vehicle update: computes chassis matrix and suspension bone-pair basis/link vectors, writes PhysBody transform and angular velocity, posts tyre damage event; early-outs on enable flag.
+0x14e9db340	SKIP	-	-	-	-	Large body with no strings or KB-named callees giving a grounded role (generated/table-driven code or opaque logic).
+0x14237e2a0	SKIP	-	-	-	-	Large body with no strings or KB-named callees giving a grounded role (generated/table-driven code or opaque logic).
+0x142c577c0	SKIP	-	-	-	-	Large body with no strings or KB-named callees giving a grounded role (generated/table-driven code or opaque logic).
+0x1447bd9a0	SKIP	-	-	-	-	Large body with no strings or KB-named callees giving a grounded role (generated/table-driven code or opaque logic).
+0x153d3fc90	SKIP	-	-	-	-	Large body with no strings or KB-named callees giving a grounded role (generated/table-driven code or opaque logic).
+0x147772da0	SKIP	-	-	-	-	Large body with no strings or KB-named callees giving a grounded role (generated/table-driven code or opaque logic).
+0x1451be950	SKIP	-	-	-	-	Large body with no strings or KB-named callees giving a grounded role (generated/table-driven code or opaque logic).
+0x1539e41f0	SKIP	-	-	-	-	Large body with no strings or KB-named callees giving a grounded role (generated/table-driven code or opaque logic).
+0x157840f00	SKIP	-	-	-	-	Large body with no strings or KB-named callees giving a grounded role (generated/table-driven code or opaque logic).
+0x14195c9e0	SKIP	-	-	-	-	Large body with no strings or KB-named callees giving a grounded role (generated/table-driven code or opaque logic).
+0x1401378d0	SKIP	-	-	-	-	Large body with no strings or KB-named callees giving a grounded role (generated/table-driven code or opaque logic).
+0x1433c1d50	SKIP	-	-	-	-	Large body with no strings or KB-named callees giving a grounded role (generated/table-driven code or opaque logic).
+0x14a417c10	SKIP	-	-	-	-	Large body with no strings or KB-named callees giving a grounded role (generated/table-driven code or opaque logic).
+0x1451f5bc0	SKIP	-	-	-	-	Large body with no strings or KB-named callees giving a grounded role (generated/table-driven code or opaque logic).
+0x1420084d0	SKIP	-	-	-	-	Large body with no strings or KB-named callees giving a grounded role (generated/table-driven code or opaque logic).

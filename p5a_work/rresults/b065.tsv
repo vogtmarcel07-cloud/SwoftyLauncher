@@ -1,0 +1,4 @@
+0x14489b500	NAME	ui	Ui_HbKhmer_CollectFeatures_14489b500	void Ui_HbKhmer_CollectFeatures_14489b500(void* plan)	decomp:re/decomp/14489b500.c;imm:0x6c6f636c;imm:0x63636d70;imm:0x70726566;imm:0x626c7766;pat:calls Ui_HbKhmer_Reorder;pat:calls Ui_HbKhmer_FindSyllables	Appends 28-byte feature-map records tagged with OpenType tags (locl ccmp pref blwf abvf pstf cfar pres abvs blws psts, stored byte-reversed) and sets Ui_HbKhmer_FindSyllables / Ui_HbKhmer_Reorder as pause callbacks: the HarfBuzz Khmer shaper collect_features.
+0x144ddab10	SKIP	-	-	-	-	Uses Ne_OrientedRect_ClampPointToPlanePatch and sorted-ptr-array lookups with FLT_MAX init; geometric query but exact role not identifiable.
+0x14506b760	SKIP	-	-	-	-	Float/double geometry math over two structs with many float temps; no string or named callee.
+0x140512420	SKIP	-	-	-	-	String builder using Game_Build_AnalyticsRecordHeader_A and vsprintf-style appends; format strings unreadable, purpose unclear.

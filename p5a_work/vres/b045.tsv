@@ -1,0 +1,4 @@
+0x144854690	agree	ZSTD binary-tree getAllMatches: hash multiplier 0xCF1BBCDCBF9B0000 (hash6/Mls6), tree update with bytes compared, repcode matches, dict match state (param_2+0xf8) searched.
+0x1450f9520	partial	CPU-feature dispatch (flags 0x10/0x80 pick function-pointer globals, rtcd style); vpx origin not provable here, no strings; role clear.
+0x1448b6410	agree	HarfBuzz CFF2 accelerator init: table tags 0x43464632 (CFF2) and 0x6d617870 (maxp) loaded via reference_table, blob refcount, bounds checks, user-data fini.
+0x14425fd20	agree	UI node: ApplyDataContext, splits dotted binding path by djb2 hash (0x1505, *33) and walks child nodes; resolves registry nodes for several binding strings.

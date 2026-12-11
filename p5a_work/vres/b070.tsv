@@ -1,0 +1,4 @@
+0x142103650	agree	Scalar deleting destructor: sets vtable, for ~16 embedded list-node members unlinks doubly-linked node and calls Vm_Release_Node, then frees this if flag set; fits Vm Destroy of list node members.
+0x1411bf380	agree	Introsort on 16-byte elems with float key at +8 (plus byte at +0xC); comparisons put larger first (descending); insertion sort <0x210 bytes, median pivot partition.
+0x1412a6680	agree	Introsort on 64-byte elems with uint key at +0x2c (index 0xb), ascending; threshold 0x840, heapsort fallback via helper, element moves handle owned pointer with release.
+0x140793e70	agree	Handler matching request pointer to stored requests; rebuilds vector of 0x190-byte entitlement entries, parses currency code (2-3 chars), calls Game_RetrieveConsumableEntitlementsTask_RequestSteamPrices; PackageDataReceived plausible (name truncated).

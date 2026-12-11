@@ -1,0 +1,6 @@
+0x14506a350	SKIP	-	-	-	-	Large float/double math function with no strings or KB-named callees; role not recognisable.
+0x145111910	SKIP	-	-	-	-	Float math with pow/memset and local helper calls, no strings; role not recognisable.
+0x14cbf02c0	SKIP	-	-	-	-	Obfuscated: opaque stack-arithmetic dispatcher and junk ops, no recognisable role.
+0x1451128c0	SKIP	-	-	-	-	Float math with pow/memset and stack cookie, no strings; role not recognisable.
+0x147dbf8a0	SKIP	-	-	-	-	Obfuscated stub: only LOCK/UNLOCK pairs after unreachable-block removal.
+0x140f05bc0	NAME	gamedb	Gdb_Build_FieldValueMap_FromRecord_140f05bc0	-	decomp:re/decomp/140f05bc0.c;pat:calls Gdb_Get_FieldInt;pat:calls Ne_StringMap_InitFromStaticTemplate_f4b100;xref:0x1592990cc	Walks a string-keyed field map, fetches each field with Gdb_Get_FieldInt and switches on the field type byte (0..6) to allocate typed value objects, building a result map; thread-safe static init of an allocator.

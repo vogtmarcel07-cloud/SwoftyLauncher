@@ -1,0 +1,4 @@
+0x14420d8b0	agree	Resolves two registry nodes, compares child indices via Career_Ui_FindChildIndex with switch on operator 1-4 (lt/le/gt/ge, 6,7), then Vm_Raise_NodeEvent with one of two events.
+0x143f72b30	partial	Normalizes path buffer (trailing slash check), errno-trace ring writes and calls Ne_FileSystem_AsyncRequest_Complete with error code; path resolve/complete plausible, Open aspect unproven.
+0x141610b50	agree	Introsort over u32 index array comparing floats read from object (table at param_4+0x58, stride 0x60, XOR-decoded float key); insertion sort below 0x84 bytes, heapsort fallback.
+0x143f17d00	agree	Creates async read request: queries file size via vtable, clamps length/offset, sets state codes via Ne_Net_NotifyRequestStateCallback, inserts into queue and request map under lock, posts semaphore.

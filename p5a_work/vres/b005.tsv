@@ -1,0 +1,7 @@
+0x1452c6ec0	agree	Head: loads 21-bit limbs (0x1fffff masks via load3/load4 helpers) from three 32-byte scalars, outputs 32 packed bytes; ed25519 sc_muladd.
+0x143ceac30	agree	Head: copies view params into per-view 0x150-byte slots, atanf/sinf, Render_SceneView_BuildViewParams callee; computes view parameters.
+0x1403a9b20	agree	Digest: flag bits (0x1000000..0x40000000) tested then Ne_BitStream_WriteBits x23; serializes flagged struct to bit stream.
+0x144664080	agree	Digest: Ne_PhysBody_SetTransform/SetAngularVelocity, Car_Compute_ChassisMatrix, suspension bone-pair basis; updates chassis body transform.
+0x141032b50	agree	Digest: Sess_SafetyCar_CanVehicleRejoin, Rules_CanVehicleUnlap, IsVehicleOutOrCriticallyDamaged, PitLane_GetDistanceToBox; vehicle race rule state update.
+0x14365e360	agree	Strings built inline: load_confirmation_msg, load_previous_save_confirmation_msg, load_retry_confirmation_msg; selects save UI message by state.
+0x141951510	agree	Head: move ctor of several tree containers: copies head/size, fixes child parent pointers, zeroes source; repeated per member group.

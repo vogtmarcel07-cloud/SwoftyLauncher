@@ -1,0 +1,5 @@
+0x1452fc6f0	NAME	core	Ne_Celt_QuantAllBands_1452fc6f0	-	decomp:re/decomp/1452fc6f0.c;pat:calls Ne_Crt_Chkstk x7 (VLA band buffers);imm:0x3f800000	Opus CELT quant_all_bands shape: mode eBands short table (+0x20) and nbEBands (+8), per-band shift 1<<LM, 23 params incl. total_bits/balance/ec/seed, collapse masks, memcpy of band results
+0x147807930	SKIP	-	-	-	-	Obfuscated stub returning address of an odd stack slot with empty LOCK/UNLOCK, no real role
+0x1446b0420	SKIP	-	-	-	-	Copies contact/constraint-like records with repeated vector assign and 0x288-byte memcpy and sqrt normalisation; no string or KB callee to ground a name
+0x1433a7b80	SKIP	-	-	-	-	AVX float solver loop with -100000.0f and 1e-7 style constants and Logf; domain not identifiable without strings
+0x1425b3bc0	SKIP	-	-	-	-	Hash map copy plus Ne_Post_BusMessage on a byte-keyed lookup; role not determinable from body without strings

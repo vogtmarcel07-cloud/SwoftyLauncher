@@ -1,0 +1,4 @@
+0x144850180	agree	Zstd binary-tree match finder: multiplicative hash constant is the 5-byte prime (0xCF1BBCDCBB000000), BT row updates, Count2Segments match-length, best-length tracking. Matches ZSTD_insertBtAndGetAllMatches minMatch=5.
+0x144850e20	agree	Same zstd BT all-matches structure as the Mls5 sibling but with the 6-byte hash prime (0xCF1BBCDCBF9B0000); matches ZSTD_insertBtAndGetAllMatches minMatch=6.
+0x140213170	partial	Resolves ~14 u64-keyed service handles from a robin-hood map into object fields, then builds a 0x1c0 object via Game_Register_Cutscenes and registers actor entries; cutscene creation supported but it resolves many non-cutscene handles, so "Init_ResolveCutsceneHandles" is only partly proven.
+0x1452b2ab0	agree	Radix-5 FFT butterfly: n/5 division, twiddle complex multiplies, constants 0.309017/-0.809017/0.95105654/0.58778524 (cos/sin of 72 and 144 degrees), special case for stride 4.

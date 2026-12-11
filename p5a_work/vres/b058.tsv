@@ -1,0 +1,5 @@
+0x1435c1880	agree	Calls Sess_Rules_QueueInfringementEvent several times, checks formation-lap logic and SafetyCar delta window per vehicle; consistent with per-car infringement update.
+0x141b7d870	agree	Destructor: repeated Vm_Release_Node unlink of property nodes, loop calling Ui_F1WorldCompendiumCardSlot_UnbindProps and freeing card slot vector.
+0x1405a62f0	partial	Builds std::string by concatenating inputs and a header from Game_Build_AnalyticsRecordHeader_A (obj+0x50) with refcount release; analytics role from callee only, rest is string-append glue.
+0x1452c8f20	agree	ref10-style ge_scalarmult_base: 40-byte field elements, 4-fe point init (0,1,1,0), loop over scalar nibbles with table select and add/double, matches Ed25519 base mult.
+0x1440c6990	partial	Physics world teardown: destroys body lists, car rigid bodies (Car_RigidBody_DestroyAndUnlink), then frees many arrays; broader than only bodies.

@@ -1,0 +1,7 @@
+0x14008226d	agree	AES-CBC aesenc chain (param_4 round keys) interleaved with SHA-1 rounds (0x5a827999/0x6ed9eba1 constants, rol5/ror2 pattern); stitched AES-CBC+SHA1 AVX; digest
+0x14002584d	agree	SHA-256 block transform using sha256rnds2/sha256msg1 intrinsics, K constants 0x428a2f98 etc, pshufb byteswap, 8-word state at param_1; digest
+0x1442e3c30	agree	Loops 4 resource vectors calling Render_Gfx2Device_DestroyAndTrackResource and Ne_Handle_ReleaseSlot, then validates objects and calls Render_Gfx_CreateDrawPacket; digest
+0x14524dc70	agree	Inter-block motion search: per-block loops, candidate search calls, Ne_Vp9_MvRateCost x2, JointMotionSearch callee, 0x3c8-byte mode record memset; VP9 supported by callee names; digest
+0x14059f4c0	agree	Resets many std::string fields then parses protobuf-like fields via Ne_Pb_ReadLengthDelimitedString x4 and Ne_EadpProto_Timestamp_Ctor; digest, only head visible
+0x1441e9580	agree	Zeroes a global then sequentially drops ~50 global refcounted handles (atomic dec of short at +4, free via global allocator vtable) ; release of static ref globals
+0x14370a8a0	agree	Clears request list, calls Asset_RequestList_AddResolved, Game_TrackRecord_ExpandPathTokens and BuildProbeAssetGroupPath callees; collects asset requests for a track record

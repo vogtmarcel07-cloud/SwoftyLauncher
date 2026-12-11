@@ -1,0 +1,4 @@
+0x14314f070	agree	Copies key string into 32-byte inline buffer, finds in string hash table; if present overwrites 64-byte value else allocates node, FNV-1a 64 hash (0xcbf29ce4...,0x100000001b3), strcmp bucket probe and insert; insert-or-assign.
+0x143f7ba70	agree	Okumura-style LZSS streaming compressor: 18-byte lookahead (F=0x12), ring text buffer, tree-node insert helper called per position, state saved in context between calls, in/out pointer+size params.
+0x14059d960	agree	Builds std::string starting with "{\n" (0xa7b), calls Game_Build_AnalyticsRecordHeader_A, appends indented (2 spaces) input string and formats via va-forward; braced analytics record builder. Digest partly seen.
+0x1410ca800	agree	Introsort on pointer array (8-byte elems); comparator does a lookup in object at param_4+0x2b0 and tests result field +0x30==1 (flag); heapsort fallback when depth exhausted, insertion below 0x108 bytes.

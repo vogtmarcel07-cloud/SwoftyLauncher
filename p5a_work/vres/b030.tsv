@@ -1,0 +1,5 @@
+0x144084d70	agree	Calls Ne_NetSessionAdvert_ReadFromBitStream on a bitstream wrapped around param_2 buffer, then copies the raw byte buffer into the session object; digest only, no strings.
+0x145022b20	agree	Classic SHA-1 compression: big-endian load of 16 words, w[i]=rol1(xor) schedule, round constants 0x5a827999/0x6ed9eba1/0x8f1bbcdc, rol5/rol30.
+0x14051a2b0	agree	Builds text starting with "{" ", indents with param_3, appends fields via VaListForward formats gated on member non-zero checks; calls Game_Build_AnalyticsRecordHeader_A. Print role plausible.
+0x140528850	agree	Same text-dump structure as sibling analytics printers: opens "{" ", appends indented formatted fields via VaListForward, uses Game_Build_AnalyticsRecordHeader_A; no string names but role fits.
+0x140515e90	agree	Same text-dump structure as sibling analytics printers: "{" ", indent prefix, conditional VaListForward field formatting, Game_Build_AnalyticsRecordHeader_A callee. 

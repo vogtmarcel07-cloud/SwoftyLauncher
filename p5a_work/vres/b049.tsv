@@ -1,0 +1,4 @@
+0x142de26f0	agree	Introsort over pointer array: insertion sort below 0x108 bytes, median-of-3/ninther pivot (FUN_142de3650), partitioning with depth param; custom comparator on object state byte +0x18 and table lookup. Comparator is type-specific.
+0x1430253c0	agree	Introsort (insertion/heap fallback via Game_VehicleOrder_Sort, median pivots) comparing vehicles by Game_VehicleProgressSystem_GetLapProgress with clamped lap progress float.
+0x144be5a90	agree	Builds std::string: appends indent, open-brace+newline (0xa7b), then indented formatted field lines via vararg formatter with sub-object virtual describe calls, ends with closing brace; brace/indent dump pattern.
+0x144bf74d0	agree	Near-identical sibling of 144be5a90 (same size/structure, different format strings/refs): indent + open-brace + formatted fields of a struct; indented brace dump supported.

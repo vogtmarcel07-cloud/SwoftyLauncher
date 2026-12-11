@@ -1,0 +1,3 @@
+0x14002710d	agree	SHA-256 compression: K constants 0x428a2f98.., big-endian pshufb, Sigma/Ch/Maj rounds, 8-word state update per 64-byte block loop.
+0x142cc23f0	agree	Sift-down heap adjust on 0x2e8-byte elements keyed by u64 at +0x100; moves SBO-string/buffer members and calls HashMap move-assign per element.
+0x14481dda0	agree	Zstd lazy match finder: row-hash params clamped (searchLog 4..6, minMatch 4..6), ext-dict prefix/dict pointers; row-lazy extDict variant plausible but not proven.

@@ -1,0 +1,42 @@
+0x14412ee20	SKIP	-	-	-	-	no grounded role: opaque/obfuscated or role not recognisable
+0x1449177c0	SKIP	-	-	-	-	no grounded role: opaque/obfuscated or role not recognisable
+0x1433baf90	SKIP	-	-	-	-	no grounded role: opaque/obfuscated or role not recognisable
+0x1541939f0	SKIP	-	-	-	-	no grounded role: opaque/obfuscated or role not recognisable
+0x152eeefb0	SKIP	-	-	-	-	no grounded role: opaque/obfuscated or role not recognisable
+0x14cc6d9d0	SKIP	-	-	-	-	no grounded role: opaque/obfuscated or role not recognisable
+0x141b091f0	NAME	fe_home	FeHome_F1WorldHomeTab_RebuildPanels_141b091f0	void FeHome_F1WorldHomeTab_RebuildPanels_141b091f0(longlong self)	decomp:re/decomp/141b091f0.c;pat:calls Ui_F1World_SidePanelVM_Ctor;pat:calls Game_F1WorldHomeTabVm_FormatStartsInTime;pat:calls FeTile_Construct_F1WorldEventTile	Rebuilds the F1 World home tab view model: constructs the side panel VM, binds event info panel and esports tier items, formats event start time and builds F1World event tiles; grounded by those KB-named callees.
+0x14ff35580	SKIP	-	-	-	-	no grounded role: opaque/obfuscated or role not recognisable
+0x14e252bb0	SKIP	-	-	-	-	no grounded role: opaque/obfuscated or role not recognisable
+0x153fdfd20	SKIP	-	-	-	-	no grounded role: opaque/obfuscated or role not recognisable
+0x1509f8080	SKIP	-	-	-	-	no grounded role: opaque/obfuscated or role not recognisable
+0x142c3e5d0	SKIP	-	-	-	-	no grounded role: opaque/obfuscated or role not recognisable
+0x154402f00	SKIP	-	-	-	-	no grounded role: opaque/obfuscated or role not recognisable
+0x1433b7370	SKIP	-	-	-	-	no grounded role: opaque/obfuscated or role not recognisable
+0x14fdb39d0	SKIP	-	-	-	-	no grounded role: opaque/obfuscated or role not recognisable
+0x14b36b9a0	SKIP	-	-	-	-	no grounded role: opaque/obfuscated or role not recognisable
+0x149ca4bf0	SKIP	-	-	-	-	no grounded role: opaque/obfuscated or role not recognisable
+0x1442c76c0	SKIP	-	-	-	-	no grounded role: opaque/obfuscated or role not recognisable
+0x149c10de0	SKIP	-	-	-	-	no grounded role: opaque/obfuscated or role not recognisable
+0x14e318e00	SKIP	-	-	-	-	no grounded role: opaque/obfuscated or role not recognisable
+0x14c804af0	SKIP	-	-	-	-	no grounded role: opaque/obfuscated or role not recognisable
+0x14bada210	SKIP	-	-	-	-	no grounded role: opaque/obfuscated or role not recognisable
+0x14df2b960	SKIP	-	-	-	-	no grounded role: opaque/obfuscated or role not recognisable
+0x1497d2990	SKIP	-	-	-	-	no grounded role: opaque/obfuscated or role not recognisable
+0x140083d0d	NAME	core	Ne_Sha1_Compress_ShaNi_TwoLane_140083d0d	-	decomp:re/decomp/140083d0d.c;imm:0x5a827999;imm:0x6ed9eba1;pat:sha1rnds4_sha/sha1nexte_sha/sha1msg1_sha intrinsics	SHA-1 block compression using SHA-NI instructions, processing two interleaved buffers per loop (two lanes, params are state/buffer descriptors); round constants 0x5a827999 and 0x6ed9eba1 and sha1rnds4 intrinsics.
+0x14abcea60	SKIP	-	-	-	-	no grounded role: opaque/obfuscated or role not recognisable
+0x14c7d8140	SKIP	-	-	-	-	no grounded role: opaque/obfuscated or role not recognisable
+0x14cb202e0	SKIP	-	-	-	-	no grounded role: opaque/obfuscated or role not recognisable
+0x14c9a0ac0	SKIP	-	-	-	-	no grounded role: opaque/obfuscated or role not recognisable
+0x14d15f2f0	SKIP	-	-	-	-	no grounded role: opaque/obfuscated or role not recognisable
+0x14fe85220	SKIP	-	-	-	-	no grounded role: opaque/obfuscated or role not recognisable
+0x142bc6720	SKIP	-	-	-	-	no grounded role: opaque/obfuscated or role not recognisable
+0x1536ead80	SKIP	-	-	-	-	no grounded role: opaque/obfuscated or role not recognisable
+0x14deacc50	SKIP	-	-	-	-	no grounded role: opaque/obfuscated or role not recognisable
+0x1448dff50	NAME	ui	Ui_Cff_CharstringOp_PushOperand_1448dff50	-	decomp:re/decomp/1448dff50.c;pat:calls Ui_Harfbuzz_Cff2Index_GetBytes;imm:0x10000;pat:switch on charstring byte codes 0xf7-0xfe number decode	CFF/CFF2 charstring interpreter step: switch over operator/operand byte, decodes 2-byte (0xf7-0xfe) and 16.16 numbers into a bounded 0x201-entry double stack; calls Ui_Harfbuzz_Cff2Index_GetBytes (font rendering lib).
+0x14b71bc10	SKIP	-	-	-	-	no grounded role: opaque/obfuscated or role not recognisable
+0x14e0785d0	SKIP	-	-	-	-	no grounded role: opaque/obfuscated or role not recognisable
+0x14e092ec0	SKIP	-	-	-	-	no grounded role: opaque/obfuscated or role not recognisable
+0x144482980	SKIP	-	-	-	-	no grounded role: opaque/obfuscated or role not recognisable
+0x14311dbb0	SKIP	-	-	-	-	no grounded role: opaque/obfuscated or role not recognisable
+0x1516f1a10	SKIP	-	-	-	-	no grounded role: opaque/obfuscated or role not recognisable
+0x152255da0	SKIP	-	-	-	-	no grounded role: opaque/obfuscated or role not recognisable

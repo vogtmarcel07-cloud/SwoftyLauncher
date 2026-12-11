@@ -1,0 +1,4 @@
+0x14484e5a0	agree	Zstd binary-tree insert+match: hash mult 0x9E3779B1 (-0x61c8864f) 4-byte hash, hashLog/chainLog params, Ne_Zstd_Count2Segments_B callee; matches ZSTD_insertBtAndGetAllMatches Hash4.
+0x144a58250	agree	Parses protobuf fields via Ne_PbStream_ParseLengthDelimited (x11) and constructs Eadp Player/Device/Product id message objects; EADP message field parser fits.
+0x140ebf5b0	agree	Iterates a field list reading values via Gdb_Get_FieldInt per row, builds typed value objects, calls Career_GameValueParams_GetByName, FNV-1a case-folded hash of a string; GDB row to GameValueParams fits (sibling variant).
+0x143eff5f0	agree	Writes a constant/param block (pauVar4[...] fields from globals), calls Render_SkyDome_FindMaterialParamIndices, material slot param lookups, atan/trig; sky dome param block fill. Digest only.

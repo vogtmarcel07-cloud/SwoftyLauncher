@@ -1,0 +1,7 @@
+0x142551b40	SKIP	-	-	-	-	Weak-ptr list handling with FNV hash and bus post; role not clear.
+0x144a58250	NAME	game	Game_Eadp_Message_ParseFields_144a58250	-	decomp:re/decomp/144a58250.c;pat:calls Ne_PbStream_ParseLengthDelimited;pat:calls Game_Eadp_PlayerNetworkIdMessage_Construct;pat:calls Game_Eadp_DevicePlatformIdMessage_Construct;xref:0x1593499a0	Protobuf-style parse of an EADP message: loops over length-delimited fields, constructing PlayerNetworkId, DevicePlatformId, ProductId and Timestamp sub-messages into vectors.
+0x140ebf5b0	NAME	career	Career_GameValueParams_BuildFromGdbRow_140ebf5b0	-	decomp:re/decomp/140ebf5b0.c;pat:calls Career_GameValueParams_GetByName;pat:calls Gdb_Get_FieldInt;pat:calls Ne_Map_InsertUnique_StringKey;xref:0x159298d30	Builds a string-keyed map of game value params by switching on Gdb field type 0..6 and looking up Career_GameValueParams_GetByName; clone of 140ed6f10 and 140ecfc50.
+0x143eff5f0	NAME	render	Render_SkyDome_FillParamBlock_143eff5f0	-	decomp:re/decomp/143eff5f0.c;pat:calls Render_SkyDome_FindMaterialParamIndices;pat:calls Ne_Crt_Atanf;xref:0x15931b7c4	Fills a sky parameter block from globals, using Render_SkyDome_FindMaterialParamIndices to fetch material param indices (fallback to -1) and storing them per slot.
+0x14002804d	SKIP	-	-	-	-	Opaque role; no strings or named callees.
+0x14f3a8fa0	SKIP	-	-	-	-	Obfuscated opaque jump-table dispatcher, protection glue.
+0x1567bd630	SKIP	-	-	-	-	Body is only LOCK/UNLOCK return, protection glue; no role.

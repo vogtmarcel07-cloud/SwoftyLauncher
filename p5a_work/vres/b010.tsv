@@ -1,0 +1,9 @@
+0x140028fcd	agree	SHA-256 round constants (0x428a2f98, 0x71374491, ...), Sigma rotations (7/18/3,17/19/10 style), vpshufb/vpalignr AVX2 message schedule.
+0x1428418a0	agree	DIGEST: introsort on 16-byte elements (0x20f threshold, heap-sort fallback when depth<=0, median-of-3 helpers) with atomic refcount release (strong/weak) of 2nd member.
+0x142b1cd50	agree	DIGEST: 0x58-byte elements (div by 88 magic 0x2e8ba2e8ba2e8ba3), median-of-3/ninther pivot with 0xdc0 (40 elem) cutoff, byte key compare; partition role fits.
+0x141e16820	agree	Destructor-like loop over param_1[0x1c8] blocks of 0x3f0 bytes calling Vm_NodeHandleBlock_DestroyMembers..., 46 Vm_Release_Node calls, resets count; matches node-handle block array destroy.
+0x1450d9c50	agree	DIGEST: int16 SSE2 (psllw, +1 rounding, 16-row butterflies) 2-pass transform on 16x16 block; consistent with VP9-style fdct16x16.
+0x142988650	agree	DIGEST: repeated pattern per member at +0x5c0/0x5e0/0x600: unlink intrusive list node then Vm_Release_Node(global,handle) and zero; fits destroy node-handle members.
+0x14509cb40	agree	DIGEST: signature matches SILK pitch_analysis_core_FLP (prevLag, search_thres1/2 floats, Fs_kHz==16, nb_subfr), float->int16 clamps, Log10, Silk_ResamplerDown2_3 callee.
+0x144815820	agree	DIGEST: zstd ZSTD_compressBlock_doubleFast: hash multipliers prime5/6/7/8bytes (0xcf1bbcdcb...), 0x61c8864f 4-byte hash, two hash tables (+0x70,+0x80), repcode state, window/dict bounds.
+0x1448f7f70	partial	DIGEST: stride-based introsort (element stride param_3, cutoff 9, median-of-3) comparing uint at +0x10 and Ne_Crt_Strncmp x6; string-keyed plausible but key details not fully visible.

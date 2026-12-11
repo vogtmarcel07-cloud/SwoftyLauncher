@@ -1,0 +1,29 @@
+0x140fca0a0	SKIP	-	-	-	-	hash-map lookups and node-pool inserts with bus message post; no string or clear role
+0x14846f4a0	SKIP	-	-	-	-	opaque/obfuscated stub or junk arithmetic with indirect jump, no grounded role
+0x14e2d2490	SKIP	-	-	-	-	opaque/obfuscated stub or junk arithmetic with indirect jump, no grounded role
+0x14f1d5f70	SKIP	-	-	-	-	opaque/obfuscated stub or junk arithmetic with indirect jump, no grounded role
+0x140959c40	NAME	core	Ne_Ed25519_VerifyBase64Token_140959c40	void Ne_Ed25519_VerifyBase64Token_140959c40(longlong ctx, longlong msg)	decomp:re/decomp/140959c40.c;pat:calls Ne_Openssl_Ed25519_VerifySignature;pat:calls Ne_Base64_Decode_144045190;xref:0x159289358	Splits a string at ':' (0x3a), base64-decodes parts (x2) and verifies an Ed25519 signature, then reads length-prefixed string and time; signed-token verification.
+0x152bd73e0	SKIP	-	-	-	-	opaque/obfuscated stub or junk arithmetic with indirect jump, no grounded role
+0x142bdef30	NAME	core	Ne_Bus_SetSubscriptionsActive_142bdef30	void Ne_Bus_SetSubscriptionsActive_142bdef30(longlong obj, char active)	decomp:re/decomp/142bdef30.c;pat:calls Ne_Subscribe_BusMessage;xref:0x1592e6c94	Toggles byte at +0x28 and, on state change, issues 7 Ne_Subscribe_BusMessage registrations on the bus (gated on the flag); function is a subscription enable/disable toggle.
+0x145247210	NAME	core	Ne_Vp9_PickInterMode_145247210	-	decomp:re/decomp/145247210.c;pat:calls Ne_Video_EstimateRefFrameCosts;pat:calls Ne_Vp9_BuildInterPlanes;pat:calls Ne_Codec_EvalModeCost2Pass;xref:0x1593a676c	Video encoder inter-mode rate-distortion selection: estimates ref-frame costs, sets up ref frame predictors/pre-planes, builds inter planes and evaluates mode costs (Ne_Codec_EvalModeCost2Pass x4).
+0x14c5e5b10	SKIP	-	-	-	-	opaque/obfuscated stub or junk arithmetic with indirect jump, no grounded role
+0x145159790	NAME	core	Ne_Ed25519_ScMulAdd_145159790	-	decomp:re/decomp/145159790.c;imm:0xa2c13;imm:0x9fb67;imm:0x1fffff;xref:0x15939f278	Unpacks 32-byte inputs into 21-bit limbs (0x1fffff mask, 0x100000/0x200000 rounding) and uses the Ed25519 group-order reduction constants 0xa2c13 0x9fb67 0xf39ad 0xa6f7d 0x215d1 0x72d18; scalar multiply-add/reduce.
+0x141f86390	SKIP	-	-	-	-	state switch filling UI VM nodes (tyre allocation icons, objective icons); no string, role too broad to name safely
+0x14c2a57e0	SKIP	-	-	-	-	opaque/obfuscated stub or junk arithmetic with indirect jump, no grounded role
+0x144589330	NAME	game	Game_Breakable_UpdatePieces_144589330	-	decomp:re/decomp/144589330.c;pat:calls Game_Breakable_SpawnPieceRenderModel;pat:calls Ne_PhysWorld_CommitBody;xref:0x1593300bc	Iterates breakable piece/body entries, spawns piece render models (x3), commits physics bodies and updates broadphase and rigid body state; breakable-object update.
+0x1490f9f90	SKIP	-	-	-	-	opaque/obfuscated stub or junk arithmetic with indirect jump, no grounded role
+0x14a322620	SKIP	-	-	-	-	opaque/obfuscated stub or junk arithmetic with indirect jump, no grounded role
+0x140f72df0	NAME	career	Career_LeverageComponent_LoadEntryMap_140f72df0	-	decomp:re/decomp/140f72df0.c;pat:calls Career_LeverageComponent_ClearEntryMap;pat:calls Career_LeverageComponent_EntryMap_Rehash;pat:calls Ne_PropList_GetBagAtIndex;xref:0x15929a680	Loads property-list bags into the Leverage component entry map: clears it when count 0, sizes a pow2 table with 80 percent load factor, calls EntryMap_Rehash, iterates bags via Ne_PropList_GetBagAtIndex.
+0x14af051b0	SKIP	-	-	-	-	opaque/obfuscated stub or junk arithmetic with indirect jump, no grounded role
+0x14efe5790	SKIP	-	-	-	-	opaque/obfuscated stub or junk arithmetic with indirect jump, no grounded role
+0x1521cc720	SKIP	-	-	-	-	opaque/obfuscated stub or junk arithmetic with indirect jump, no grounded role
+0x147c31770	SKIP	-	-	-	-	opaque/obfuscated stub or junk arithmetic with indirect jump, no grounded role
+0x14de8a310	SKIP	-	-	-	-	opaque/obfuscated stub or junk arithmetic with indirect jump, no grounded role
+0x1442e8020	SKIP	-	-	-	-	switch on type 2..5 creating string-keyed callback entries with link resolution; role not specific enough
+0x14429dd20	SKIP	-	-	-	-	VM registry node iteration with UI event enqueue; no string, role unclear
+0x14a0bd020	SKIP	-	-	-	-	opaque/obfuscated stub or junk arithmetic with indirect jump, no grounded role
+0x144e17ff0	NAME	game	Game_Eadp_PbMessage_MergeFrom_144e17ff0	-	decomp:re/decomp/144e17ff0.c;pat:calls Ne_PbStream_ParseLengthDelimited;pat:calls Game_Eadp_StringValueMessage_Construct;pat:calls Live_Int64Value_Construct;xref:0x15937a378	Protobuf-style message field parser: tag dispatch (switch on field tag values) creating Eadp StringValue/Live Int64Value/PcMachineProfile/IpGeoLocation sub-messages via Ne_PbStream_ParseLengthDelimited into shared_ptr vectors.
+0x14ae13050	SKIP	-	-	-	-	opaque/obfuscated stub or junk arithmetic with indirect jump, no grounded role
+0x144ec54c0	NAME	core	Ne_Dwarf_ParseEntries_144ec54c0	-	decomp:re/decomp/144ec54c0.c;pat:calls Ne_Dwarf_ReadUleb128;pat:calls Ne_DwarfSectionReader_ReadSleb128;xref:0x159384464	Decodes DWARF-style data with inline ULEB128 reads, SLEB128, big-endian U16/U24/U32 reads and opcode dispatch (0x16, 0x21...); debug-info/CFI section parser.
+0x1512490d0	SKIP	-	-	-	-	opaque/obfuscated stub or junk arithmetic with indirect jump, no grounded role
+0x141e64420	NAME	core	Ne_Sort_SharedPtr16Pairs_141e64420	-	decomp:re/decomp/141e64420.c;pat:insertion sort below 0x210 bytes (33 x 16-byte elems) with recursive self calls;xref:0x1592c0294	Introsort/insertion-sort over 16-byte shared_ptr pair elements (atomic refcounts), comparing a float property fetched by tag 9 with default 1.0; recursive for large ranges.

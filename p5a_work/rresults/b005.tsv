@@ -1,0 +1,22 @@
+0x143a98110	NAME	core	Ne_Input_InternActionNames_StaticInit_143a98110	int Ne_Input_InternActionNames_StaticInit_143a98110(void)	decomp:re/decomp/143a98110.c;pat:calls Ne_Input_InternActionName x~500 on consecutive global slots;pat:calls Ne_Crt_OnexitRegister	Static initializer: interns several hundred input action name strings into consecutive 8-byte globals via Ne_Input_InternActionName, then registers an onexit handler via Ne_Crt_OnexitRegister.
+0x140c3d3c0	SKIP	-	-	-	-	no grounded role: opaque/obfuscated or role not recognisable
+0x14e1b2070	SKIP	-	-	-	-	no grounded role: opaque/obfuscated or role not recognisable
+0x14746c820	SKIP	-	-	-	-	no grounded role: opaque/obfuscated or role not recognisable
+0x14b5c37a0	SKIP	-	-	-	-	no grounded role: opaque/obfuscated or role not recognisable
+0x14f397150	SKIP	-	-	-	-	no grounded role: opaque/obfuscated or role not recognisable
+0x143119420	SKIP	-	-	-	-	no grounded role: opaque/obfuscated or role not recognisable
+0x14b3890d0	SKIP	-	-	-	-	no grounded role: opaque/obfuscated or role not recognisable
+0x14b82cd10	SKIP	-	-	-	-	no grounded role: opaque/obfuscated or role not recognisable
+0x14449b070	SKIP	-	-	-	-	no grounded role: opaque/obfuscated or role not recognisable
+0x1412d6450	SKIP	-	-	-	-	no grounded role: opaque/obfuscated or role not recognisable
+0x14d837af0	SKIP	-	-	-	-	no grounded role: opaque/obfuscated or role not recognisable
+0x14bd2bac0	SKIP	-	-	-	-	no grounded role: opaque/obfuscated or role not recognisable
+0x14fd943a0	SKIP	-	-	-	-	no grounded role: opaque/obfuscated or role not recognisable
+0x14339c380	SKIP	-	-	-	-	no grounded role: opaque/obfuscated or role not recognisable
+0x142addd80	NAME	game	Game_OptionList_BuildFromContextTags_142addd80	-	decomp:re/decomp/142addd80.c;pat:calls Game_Option_LoadContextTags x27;pat:calls Game_OptionList_AppendNewOption_142ae0280;pat:calls Gdb_FindMetadata	Builds an option list: repeatedly loads context tags (Game_Option_LoadContextTags x27), looks up Gdb metadata and appends new options via Game_OptionList_AppendNewOption.
+0x150ec1650	SKIP	-	-	-	-	no grounded role: opaque/obfuscated or role not recognisable
+0x156f3ed40	SKIP	-	-	-	-	no grounded role: opaque/obfuscated or role not recognisable
+0x14d1c5a80	SKIP	-	-	-	-	no grounded role: opaque/obfuscated or role not recognisable
+0x14b73ecb0	SKIP	-	-	-	-	no grounded role: opaque/obfuscated or role not recognisable
+0x14fecea10	SKIP	-	-	-	-	no grounded role: opaque/obfuscated or role not recognisable
+0x1415a2520	NAME	ui	Ui_F1WorldTile_UpdateObjectivesAndGoals_1415a2520	-	decomp:re/decomp/1415a2520.c;pat:calls Ui_F1WorldObjectives_FormatObjectiveText;pat:calls Ui_F1WorldGoal_FormatProgressText;pat:calls Ui_F1WorldObjectives_UpdateSlotsAndResult	Updates the F1 World tile view model: formats objective text and goal progress, shows upgrade effect entries, sets node strings/bools and updates objective slots/result; grounded by Ui_F1WorldObjectives_* and Game_F1WorldGoals_* callees.

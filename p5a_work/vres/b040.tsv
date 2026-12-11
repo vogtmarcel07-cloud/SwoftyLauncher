@@ -1,0 +1,4 @@
+0x144287410	agree	Iterates devices via Ui_InputCtx_Find_DeviceById, maps pointer coords to NDC (2x-1, 1-2y) with range check, stores per-device in hash map; fits pointer position update.
+0x14191a6d0	agree	Destructor: sets vtable, repeatedly unlinks intrusive node handle (prev/next/owner fix-up) and calls Vm_Release_Node on each of many handle fields; frees sub-object.
+0x142843bc0	agree	MSVC _Partition_by_median_guess pattern: median-of-3/ninther on 24-byte (3 qword) elements with compare callee and swaps; size threshold 0x3c0 bytes.
+0x1435dd5a0	agree	Stable sort of 8-byte elements: insertion sort in chunks of 32 then merge passes into buffer, comparing byte at offset 1 of each element.

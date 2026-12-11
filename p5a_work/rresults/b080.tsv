@@ -1,0 +1,4 @@
+0x1421f0040	SKIP	-	-	-	-	Builds candidate entrant/option list per slot with customisation lookups; role too composite and no string, name would be a guess
+0x1443e28b0	SKIP	-	-	-	-	Releases an entry from a 0x70-byte slot vector with index compaction and errno-trace; generic pool code, role unclear
+0x140277bc0	NAME	game	Game_GarageScene_Setup_140277bc0	void Game_GarageScene_Setup_140277bc0(longlong* scene)	decomp:re/decomp/140277bc0.c;pat:calls Game_CutSceneScript_ResetGarageSceneState;pat:calls Game_GarageCrew_ShowAll_Thunk;pat:calls Game_PitStopAction_ReplaceFrontWing;xref:0x15926de30	Garage scene setup: resets garage scene state, shows all garage crew, replaces front wing pit-stop action for matching entries, then triggers vtable slot 0x2f0 per slot with scene-context data.
+0x144cbf160	SKIP	-	-	-	-	Large float/SIMD-like numeric routine over many vector members; no strings or named callees, role not recognisable

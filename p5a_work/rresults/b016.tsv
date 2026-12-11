@@ -1,0 +1,8 @@
+0x143436780	SKIP	-	-	-	-	Float physics-like update allocating 0x950 byte nodes; no strings, role not grounded.
+0x14062ef80	NAME	core	Ne_Destruct_ObjWithStdStrings_14062ef80	-	decomp:re/decomp/14062ef80.c;pat:resets vtable and frees SSO-capacity (0xf) std::string members via allocator vcall;xref:0x15927d124	Destructor with deleting flag param_2 that releases several std::string members (capacity>0xf check, allocator free) and rewrites vtable pointers.
+0x1403e52c0	NAME	game	Game_Analytics_Serialize_Event_1403e52c0	-	decomp:re/decomp/1403e52c0.c;pat:calls Game_Analytics_WriteBaseCtx;pat:calls Ne_JsonWriter_BeginObject;pat:calls Game_Analytics_Json_WriteFloatField;xref:0x159274ae4	Writes an analytics event as a JSON object: base context object, then float, string and int64 fields via the Game_Analytics_Json_* and Ne_JsonWriter_* helpers.
+0x154a38270	SKIP	-	-	-	-	opaque/protection glue (LOCK/UNLOCK, indirect jump).
+0x14face250	SKIP	-	-	-	-	opaque/protection glue (LOCK/UNLOCK, indirect jump).
+0x14e8ea520	SKIP	-	-	-	-	opaque/protection glue (LOCK/UNLOCK, indirect jump).
+0x14e0e2ad0	SKIP	-	-	-	-	opaque/protection glue (LOCK/UNLOCK, indirect jump).
+0x142cbc3a0	NAME	core	Ne_Sort_Partition_Pivot_Elem56_142cbc3a0	-	decomp:re/decomp/142cbc3a0.c;imm:0x38;imm:0x8c0;pat:median-of-3 pivot selection (ninther above 40 elements) over 56 byte elements	MSVC-style std::sort partition step on 0x38-byte elements: median pivot (ninther when >40 elements via 0x8c0=40*0x38) then unguarded partition with vcall element destructors.

@@ -1,0 +1,4 @@
+0x145241540	agree	Highbd path: HighbdSubtractBlock_I16 then fwd transform then QuantizeFp/Fp32x32 per tx size (4/8/16/32), eob/ctx update; VP9 encode block fp quant.
+0x142de88c0	agree	std::__merge_adaptive-style: buffer param_6 copy, rotate/merge of pointer array (8-byte elems) with comparator lambda on node fields; pointer buffer merge.
+0x14481cd40	agree	Zstd fast block compressor: hash multipliers 0x9E3779B1 / prime5/6bytes, mls 4-6, repcode offset checks, hash table fill, windowLog/prefix limits.
+0x1452fc6f0	agree	Digest only: eBands short table * (1<<LM) per-band loop, Chkstk scratch bufs, 23 params, float 1.0 const; CELT quant_all_bands pattern (no strings).

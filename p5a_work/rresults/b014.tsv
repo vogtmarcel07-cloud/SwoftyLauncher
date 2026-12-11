@@ -1,0 +1,16 @@
+0x14516ec80	SKIP	-	-	-	-	Large body with no strings or KB-named callees giving a grounded role (generated/table-driven code or opaque logic).
+0x143d05ef0	SKIP	-	-	-	-	Large body with no strings or KB-named callees giving a grounded role (generated/table-driven code or opaque logic).
+0x1425676b0	SKIP	-	-	-	-	Large body with no strings or KB-named callees giving a grounded role (generated/table-driven code or opaque logic).
+0x143c1e910	SKIP	-	-	-	-	Large body with no strings or KB-named callees giving a grounded role (generated/table-driven code or opaque logic).
+0x14189dc60	SKIP	-	-	-	-	Large body with no strings or KB-named callees giving a grounded role (generated/table-driven code or opaque logic).
+0x145138120	SKIP	-	-	-	-	Large body with no strings or KB-named callees giving a grounded role (generated/table-driven code or opaque logic).
+0x141035430	SKIP	-	-	-	-	Large body with no strings or KB-named callees giving a grounded role (generated/table-driven code or opaque logic).
+0x143cba630	SKIP	-	-	-	-	Large body with no strings or KB-named callees giving a grounded role (generated/table-driven code or opaque logic).
+0x14002e04d	SKIP	-	-	-	-	Large body with no strings or KB-named callees giving a grounded role (generated/table-driven code or opaque logic).
+0x1429850c0	SKIP	-	-	-	-	Large body with no strings or KB-named callees giving a grounded role (generated/table-driven code or opaque logic).
+0x141032b50	NAME	session	Sess_Update_VehicleRaceRuleState_41032b50	void Sess_Update_VehicleRaceRuleState_41032b50(longlong sess)	decomp:re/decomp/141032b50.c;pat:calls Sess_SafetyCar_CanVehicleRejoin;pat:calls Sess_Rules_CanVehicleUnlap;pat:calls Game_PitLane_GetDistanceToBox;xref:0x15929cfcc	Per-frame session vehicle update combining safety car rejoin, unlap rules, out/critical damage check, pit box distance and bus messages; role from KB-named session callees.
+0x1532cf550	SKIP	-	-	-	-	Large body with no strings or KB-named callees giving a grounded role (generated/table-driven code or opaque logic).
+0x14fa69070	SKIP	-	-	-	-	Large body with no strings or KB-named callees giving a grounded role (generated/table-driven code or opaque logic).
+0x144415ed0	SKIP	-	-	-	-	Large body with no strings or KB-named callees giving a grounded role (generated/table-driven code or opaque logic).
+0x15438fad0	SKIP	-	-	-	-	Large body with no strings or KB-named callees giving a grounded role (generated/table-driven code or opaque logic).
+0x14f31dfc0	SKIP	-	-	-	-	Large body with no strings or KB-named callees giving a grounded role (generated/table-driven code or opaque logic).

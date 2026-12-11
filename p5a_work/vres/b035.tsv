@@ -1,0 +1,4 @@
+0x141ba9930	partial	Destructor: sets vtables, unlinks/releases many Vm_Release_Node members, ReleaseEntryVectorAndNodes, listener unregister; clearly a ViewModel dtor but 'HelperDerived' qualifier unprovable.
+0x141e69160	agree	Destructor-style body: repeatedly resets vtable member and unlinks/releases 35 Vm_Release_Node binding nodes; binding members teardown.
+0x140ed9ad0	agree	Same pattern as other RowFieldMap builders: clones template string map, Gdb_Get_FieldInt, Gdb_Find_RowByLabel, type switch creating typed values, Map_InsertUnique_StringKey.
+0x140ecee00	agree	Builds string-keyed field map from a row: Gdb_Get_FieldInt per template entry, type switch, Map_InsertUnique_StringKey, destroys temp subtree.

@@ -1,0 +1,4 @@
+0x14411e3c0	agree	Reads two strings via vtable calls, strtoull, then fills a record with values XORed against random words from the global g_Car_ObfRng (seeded from QPC); obfuscated-XOR record fill as named.
+0x14062ef80	agree	Sets vtable then destructor sequence freeing ~17 MSVC std::string members (SSO 0xf check, aligned-alloc header, allocator free); object with std strings destructor, optional delete flag.
+0x1403e52c0	agree	Digest: head uses Ne_JsonWriter_BeginObject/WriteInt64 and Game_Analytics_Json_Write*Field callees, XOR-decoded key strings; JSON analytics event serialization. Truncated; callees support it.
+0x142cbc3a0	agree	Median-of-3/ninther pivot selection (0x8c0 threshold, step /0x38) over 56-byte elements with float compare and element copy/dtor; partition pivot for 56-byte elems.

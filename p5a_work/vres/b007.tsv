@@ -1,0 +1,7 @@
+0x1445becc0	partial	Digest: waits compression (Game_Replaybuffer_EndCompression), Gdb_Write_ReflectedFieldA, Game_ReplayPagedBuffer_WriteReflectedFields, node buffer reserve; replay write supported, 'BufferFrame' unproven.
+0x141b0f4a0	agree	Digest: calls Ui_F1World_SidePanelVM_Ctor, Vm_EventInfoPanel_BindNodes, Ui_SafetyRatingPanel_BindFields, F1WorldObjectives lookups, Vm node setters; refreshes F1World side panel VM bindings.
+0x144a61230	agree	Digest: heavy string appends with va-list forward and Live_EadpSendGameInviteRequestPropertiesEntry/PinPropertiesEntry ctors; builds EADP game-invite request property dump. Truncated.
+0x1435ea8d0	agree	Digest: buffered stable merge sort over pointer elements (insertion chunks of 0x20, Memcpy, scratch buffer param_4) with comparator on field +0x50 lookup; pointer-element sort as named.
+0x142de7320	agree	Digest: same merge-sort shape over pointer array (insertion sort for n<=0x20, Memcpy, scratch buffer) with custom comparator on byte-indexed table; unchecked ptr-elem sort.
+0x144bfd3d0	agree	Digest: string appends/va-list forward and Live_EadpGpuHangReportContextDataEntry_Ctor; builds EADP GPU hang report context entries. Truncated; callee names support it.
+0x1449ee800	agree	Uses Snd_Singleton_GetOrCreate, Snd_StageHandles_FinishAndJoin, Snd_Job_AllocAndCreate and Snd_Job_ScheduleWithDependency; sound voice update plus job scheduling. 'Ne' prefix vs snd not provable but minor.

@@ -1,0 +1,6 @@
+0x1439083c0	SKIP	-	-	-	-	Refcount release of many fields (destructor-like); no string, owner type unknown
+0x148350690	SKIP	-	-	-	-	Opaque dispatcher junk: LOCK/UNLOCK then ~a & unaffected register; protection glue
+0x1477be170	SKIP	-	-	-	-	Indirect jump via constant to 0x14e221406 with magic 0xfeb307d5; protection stub
+0x15415f660	SKIP	-	-	-	-	Empty LOCK/UNLOCK pairs returning in_RAX; protection filler
+0x1405d27d0	SKIP	-	-	-	-	std::string-like copy plus long unknown body; no strings, role unclear
+0x142cc3300	SKIP	-	-	-	-	Large body with many stack pointer temporaries, no strings; role not recognisable

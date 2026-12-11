@@ -1,0 +1,16 @@
+0x1412ae0c0	agree	Sibling sort of 256-byte elements keyed by int at word offset 0x2c (byte +0xB0); same structure as A4 variant.
+0x140bd6480	agree	70 repeated Vm_Resolve_RegistryNode + Ne_BusMessage_SubscribeHandlerUnique + Vm_Release_Node; subscribing bus message handlers.
+0x140bda3a0	partial	Same 70x Vm_Resolve_RegistryNode / Release_Node pattern as bus subscribe sibling but no visible subscribe/setting-sync call in digest; SettingSync role unproven.
+0x143f6cd90	agree	Takes critical section, pops path requests from ring queue (Ne_RingQueue_PushPathRequest), path string replaceAll, error trace; async file request processing.
+0x143ab9240	agree	Static init: Ne_Input_InternActionName x602 plus atexit registrations; registers action names.
+0x1448aef90	agree	TrueType glyf outline loader: recursion depth limit 0x40 (composite), Gvar_UnpackPoints callee, point/contour handling.
+0x1448ca370	agree	HarfBuzz joining shaper: constants "isol","init","medi","fina" OT feature tags and loop over glyphs applying features.
+0x142b8a070	agree	Many Ne_Subscribe_BusMessage calls (x17) with FNV hash lookup via HashMap_FindByCStr; registers bus message subscriptions. Digest only.
+0x144863a50	agree	Float-to-integer pixel scanline conversion with clamp constants (0x4f7fffff, 0x477fe000 half-float range), FloatToInt32Checked; image scanline store. Digest only.
+0x14487a020	agree	CFF Type2 charstring interpreter: CallSubr, charset SID-to-GID callees, large stack frame, operator handling. Digest only.
+0x141b091f0	partial	UI panel rebuild: Ne_Make_StrFromCStr, Vm_NodeSet_Bool/String, Vm_Resolve_IconNodeByPath, vector of 112-byte entries; panels rebuild plausible but F1World home tab not provable from visible text.
+0x140083d0d	agree	SHA-1 compress using SHA-NI/AVX2 two lanes: round constants 0x5a827999, 0x6ed9eba1, 0x70e44324(F3?) multi-buffer loop; digest only.
+0x1448dff50	partial	Switch on charstring operator codes adjusting operand/stack counters (+= width>>1), Cff2Index_GetBytes; CFF charstring op handling plausible but PushOperand not proven.
+0x140091e0d	agree	SHA-256 compress using SHA-NI two lanes: K constants 0x428a2f98, 0x71374491 ... visible; digest only.
+0x143c25a30	agree	Decodes BC4 blocks (Render_TextureCompressor_DecodeBc4Block x4) and writes TGA32 files (Render_FileStream_WriteTga32 x4); dump BC textures to TGA.
+0x145252670	agree	VP9 encoder inter mode RD: BuildInterPredictorsPlanes thunk, ForEachBlockCb, CostScaleByLevel callees; handle inter mode in rate-distortion. Digest only.

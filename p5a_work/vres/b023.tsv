@@ -1,0 +1,3 @@
+0x14505c260	partial	Builds per-triangle 0x50 records (3 verts, normals, plane) and edge objects (0x60 allocs) from index/vertex arrays; uses Snd_PluginMem_Realloc so likely audio geometry, not generic Ne core.
+0x1447b0a60	agree	ZSTD_decompressStream state machine (stage switch, frame header via ReadFrameHeader, XXH64 checksum, in/out buffer pos/size checks, zstd error codes).
+0x142126a10	agree	Vector realloc-insert: new cap = size*1.5 (min size+1), allocator vtable alloc of cap*0xe0 (224B) elems, move-constructs 7 intrusive-handle members per element fixing back-pointers.

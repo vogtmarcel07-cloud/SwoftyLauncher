@@ -1,0 +1,4 @@
+0x140ec8730	SKIP	-	-	-	-	Gdb field-int reader switch over 7 value types building a map of typed objects; generic, no string giving specific role.
+0x144828880	SKIP	-	-	-	-	Hash-table/segment processing with golden-ratio hash and Zstd_Count2Segments; mixed, role of whole function not clear.
+0x144d3c0c0	SKIP	-	-	-	-	Snd/Ak-related node update with flag bits at +0x1a8; callee Snd_Unk and constants give no specific role.
+0x145158920	NAME	core	Ne_Ed25519_ScReduce_145158920	void Ne_Ed25519_ScReduce_145158920(uint8_t* s)	decomp:re/decomp/145158920.c;imm:0xa2c13;imm:0xf39ad;imm:0xa6f7d;imm:0x72d18;imm:0x215d1;imm:0x9fb67	Ed25519 sc_reduce (ref10 style): loads a 64-byte value in 21-bit limbs and reduces mod the group order using the constants 666643, 470296, 654183, 997805, 136657, 683901 with 0x100000 >> 21 carry rounding.

@@ -1,0 +1,3 @@
+0x143c147d0	agree	Loads instance blob: reads counts, hashes name strings (HashedName_FromString), 64-byte matrix records and 0x9c entry stride into vectors; name WOInstances plausible, no direct string.
+0x14489fe70	agree	HarfBuzz Indic vowel-sequence check: switches on script tags (Beng/Deva/Guru/Modi), compares code points, calls OutputDottedCircle on invalid sequences.
+0x14481fbc0	agree	ZSTD lazy2 block compressor: nested lookahead loops with highbit gain heuristic, searchMax variants selected by mls, ctz-based match length, literal copy.

@@ -1,0 +1,33 @@
+0x14bf32c00	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x14211b9f0	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x15003bda0	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x14289b240	NAME	game	Game_FrontendScene_ReadConfigRows_14289b240	-	decomp:re/decomp/14289b240.c;pat:calls Game_Read_FrontendSceneConfig;pat:calls Gdb_Get_RowByIndex;pat:calls Game_SurfaceResources_RegisterByName	Iterates table rows (Gdb_Init_TableCursor/Get_RowByIndex), reads frontend scene config, expands character package placeholders and registers surface resources.
+0x140086f4d	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x14b735880	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x1428fed10	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x14311b9f0	NAME	core	Ne_BitStream_ReadRangedFields_14311b9f0	-	decomp:re/decomp/14311b9f0.c;pat:calls Ne_BitStream_ReadRangedUInt	29 calls to Ne_BitStream_ReadRangedUInt plus inline bit-unpacking of bytes from a stream struct: deserialises a bit-packed message.
+0x14258eca0	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x150291a70	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x14b06ca60	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x140094fcd	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x1563cd300	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x14c788ce0	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x14b543ef0	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x1509e4710	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x14eb84f80	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x141f24e80	NAME	vm	Vm_TeamRow_BuildViewModel_141f24e80	-	decomp:re/decomp/141f24e80.c;pat:calls Vm_TeamRow_Ctor_PlayerTeamHighlight;pat:calls Vm_GetOrCreate_ListChild;pat:calls Vm_Set_Bool	Sibling of 141f22b30: list child nodes, Vm_Set_Bool/String, Vm_TeamRow_Ctor_PlayerTeamHighlight and Ne_Time_BreakDownMicroseconds; builds a team-row view-model.
+0x14c0e5c40	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x14d3b64c0	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x151e45130	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x14b157770	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x14a7413e0	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x14d988b70	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x142226e90	NAME	game	Game_RaceSetup_ReadOptions_142226e90	-	decomp:re/decomp/142226e90.c;pat:calls Game_OptionsStore_FindOption;pat:calls Game_RaceLength_ComputeLapCount;pat:calls Game_TrackData_GetTrack	Looks up 22 options by name (strcmp) in the options store, computes lap count via Game_RaceLength_ComputeLapCount and resolves the track via Game_TrackData_GetTrack: reads race setup options.
+0x14f590460	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x14f2116e0	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x1411375a0	NAME	game	Game_DriverStatistics_ReadSetupModeLists_1411375a0	-	decomp:re/decomp/1411375a0.c;pat:calls Game_Read_SetupModeLists;pat:calls Game_DriverStatistics_CopyDriverDataRow;pat:calls Game_DriverDataVec_PushBack	Reads setup-mode lists from property bags and copies driver statistics rows into driver data vectors.
+0x14e5c6a00	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x157c1cf70	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x142535330	NAME	game	Game_PlayerLifeData_ReadFromBag_142535330	-	decomp:re/decomp/142535330.c;pat:calls Game_Construct_PlayerLifeData;pat:calls Ne_BagCodec_ReadBase64Bag;pat:calls Game_Make_MaskedUserId_FromPlatformString	Reads a base64 bag, constructs PlayerLifeData and masked user id, compares user ids: loads player life data from a saved bag.
+0x1527526c0	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).
+0x144573700	SKIP	-	-	-	-	Large body, no strings, no named callees giving a role (opaque/obfuscated or unnamed-only callees).

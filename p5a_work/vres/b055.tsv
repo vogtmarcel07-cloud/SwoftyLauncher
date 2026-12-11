@@ -1,0 +1,4 @@
+0x140d07e90	partial	Calls Game_ChampComponentBase_Ctor, Game_Config_ReadSaveDataName and Gdb_FindMetadata, plus an XOR-decode loop of metadata bytes; Create plausible but visible part is mostly save-data/metadata handling.
+0x1411bd9a0	agree	Introsort over 16-byte records (0x210 threshold, heapsort fallback on depth, compares u32 pair at +8/+12 with validity byte at +0).
+0x144899f40	agree	HarfBuzz-style Indic shaper collect_features: pushes feature entries (tag, callback) incl. Ui_HbIndic_FindSyllables, InitialReordering, FinalReordering into 16-byte feature array.
+0x140f3a2b0	agree	Introsort over 8-byte elements with comparator context param_4 (threshold 0x108, heapsort fallback, median-of-3 helpers).

@@ -1,0 +1,4 @@
+0x140ee7250	agree	Builds a name-keyed map from a field list, switch on field type (0-6) reading values via Gdb_Get_FieldInt into typed boxed values (int/string/vector/bool/u64); gamedb row-field map plausible.
+0x1420e4410	agree	Long sequence of Vm_Set_String/Vm_Set_Bool/Vm_Set_NodeRef/Ui_Resolve_TokenNodeByName calls storing node refs into object member slots; view-model binding initialisation.
+0x14439e4c0	partial	Is a quicksort partition step (median-of-3/ninther pivot, 64-byte element swaps, key u32 at +0x34, returns range pair); no heap fallback or depth counter visible, so 'Introsort' is unproven.
+0x1424c1850	partial	Destructor: resets vtable, unlinks ~20 node-ref members via Vm_Release_Node, conditional delete when param_2!=0. Generic view-model/tile dtor; 'FeTile' class and 'TileBaseDerived' not provable.

@@ -1,0 +1,4 @@
+0x140ed3720	agree	Iterates a name->type schema tree, reads each column via Gdb_Get_FieldInt, switches on type 0-6 to build typed value objects into a string-keyed map, then calls Career_CheckType_Parse.
+0x140bec4b0	agree	Looks up named property bags in a bag list; 3 outer bags each with an inner list, reads typed fields into 0x1c-byte records; returns error codes 0x57/0x58 on missing/wrong type. Nested bag-list parse fits.
+0x1409e25d0	partial	Flat-hash lookup by option id, computes float min/max from entries, djb2-hashes a name string, appends to a vector and calls Game_OptionRestriction_Register; option-by-id update plausible but "OptionsStore" class not proven.
+0x1452c6200	agree	Ed25519 sc_reduce: 21-bit limb loads from 64 bytes, constants 666643/470296/654183/997805/136657/683901 present, packs 32-byte output.

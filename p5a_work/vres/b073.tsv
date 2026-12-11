@@ -1,0 +1,4 @@
+0x143b55d60	partial	FNV-style hash lookup in open-addressing map then insertion with growth in a vector of 0x30 entries and errno-trace on failure; keyed list/map insert plausible but UniqueId semantics not proven.
+0x1412a54e0	agree	Introsort over 64-byte elements compared by uint at +0x28: median-of-3, depth counter, heapsort fallback when depth<=0, threshold 0x840 bytes; matches name.
+0x143284590	partial	Bit-stream writer: many Ne_BitStream_WriteBits/WriteZeroBits calls serialising fields of a record, memcpy 0x244 block; network serialize role plausible but Badge/Emblem not evidenced by strings.
+0x14481ae50	agree	Zstd lazy block compressor pattern: rep-offset checks, 64-bit XOR+ctz match length, minMatch 4-6 chosen search (FUN_14482c5e0/330/090), 999999999 sentinel, 0xffff checks, window log from ctx.

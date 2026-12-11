@@ -1,0 +1,357 @@
+ADDR 0x1410c7010  CLAIMED NAME Ne_Sort_IntroSort_PtrRange_1410c7010  CLAIMED SUBSYSTEM core  CODE BYTES 9789
+REFS: DATA 0x15929f1c8
+*** DIGEST (body is 43436 chars / 1185 lines, too long to show): name only if strings/callees/head give a clear role, else SKIP ***
+--- HEAD (first 120 non-declaration lines) ---
+// FUN_1410c7010 @ 1410c7010 body 1 bytes
+void FUN_1410c7010(longlong *param_1,longlong *param_2,ulonglong param_3,longlong param_4)
+{
+  lStack_50 = param_4;
+  plVar10 = param_1;
+  plVar11 = plStack_48;
+joined_r0x0001410c7038:
+  plStack_48 = (longlong *)uVar15;
+  if ((longlong)uVar17 < 0x108) {
+    if ((plVar10 != param_2) && (plStack_58 = plVar10 + 1, plStack_58 != param_2)) {
+      plStack_68 = (longlong *)0x0;
+      plStack_70 = param_2;
+      plStack_60 = plVar10;
+--- STRING LITERALS (0 unique, first 100) ---
+
+--- KB-NAMED CALLEES (name xcount) ---
+Ne_Crt_InitThreadHeader x20, Ne_Crt_Atexit x20, Ne_Tls_GetValue x20, FUN_1410c9e40 x4, FUN_1410c7010 x3, FUN_1410c9650 x2, Ne_Crt_Memcpy x1
+--- CONSTANTS (first 60) ---
+0xfffffffffffffffe 0x146107838 0xfffffffffffffff8
+=====
+
+ADDR 0x143a98110  CLAIMED NAME Ne_Input_InternActionNames_StaticInit_143a98110  CLAIMED SUBSYSTEM core  CODE BYTES 9748
+REFS: DATA 0x1593141bc
+// FUN_143a98110 @ 143a98110 body 1 bytes
+
+int FUN_143a98110(void)
+
+{
+  longlong lVar1;
+  
+  Ne_Input_InternActionName(0x146290550,&UNK_1458a4dd5);
+  Ne_Input_InternActionName(0x146290558,&UNK_1458a4de2);
+  Ne_Input_InternActionName(0x146290560,&UNK_1458a4def);
+  Ne_Input_InternActionName(0x146290568,&UNK_1458a4dfc);
+  Ne_Input_InternActionName(0x146290570,&UNK_1458a4e09);
+  Ne_Input_InternActionName(0x146290578,&UNK_1458a4e16);
+  Ne_Input_InternActionName(0x146290580,&UNK_1458a4e23);
+  Ne_Input_InternActionName(0x146290588,&UNK_1458a4e30);
+  Ne_Input_InternActionName(0x146290590,&UNK_1458a4e3d);
+  Ne_Input_InternActionName(0x146290598,&UNK_1458459b8);
+  Ne_Input_InternActionName(0x1462905a0,&UNK_1458a4e4a);
+  Ne_Input_InternActionName(0x1462905a8,&UNK_1458a4e57);
+  Ne_Input_InternActionName(0x1462905b0,&UNK_1458a4e64);
+  Ne_Input_InternActionName(0x1462905b8,&UNK_1458a4e71);
+  Ne_Input_InternActionName(0x1462905c0,&UNK_1458a4e7e);
+  Ne_Input_InternActionName(0x1462905c8,&UNK_1458a4e8b);
+  Ne_Input_InternActionName(0x1462905d0,&UNK_1458a4e98);
+  Ne_Input_InternActionName(0x1462905d8,&UNK_1458a4ea5);
+  Ne_Input_InternActionName(0x1462905e0,&UNK_1458a4eb2);
+  Ne_Input_InternActionName(0x1462905e8,&UNK_1458a4ebf);
+  Ne_Input_InternActionName(0x1462905f0,&UNK_1458a4ecc);
+  Ne_Input_InternActionName(0x1462905f8,&UNK_1458a4ed9);
+  Ne_Input_InternActionName(0x146290600,&UNK_1458a4ee6);
+  Ne_Input_InternActionName(0x146290608,&UNK_1458a4ef3);
+  Ne_Input_InternActionName(0x146290610,&UNK_1458a4f00);
+  Ne_Input_InternActionName(0x146290618,&UNK_1458a4f0d);
+  Ne_Input_InternActionName(0x146290620,&UNK_1458a4f1a);
+  Ne_Input_InternActionName(0x146290628,&UNK_1458a4f27);
+  Ne_Input_InternActionName(0x146290630,&UNK_1458a4f34);
+  Ne_Input_InternActionName(0x146290638,&UNK_1458a4f41);
+  Ne_Input_InternActionName(0x146290640,&UNK_1458a4f4e);
+  Ne_Input_InternActionName(0x146290648,&UNK_1458a4f5b);
+  Ne_Input_InternActionName(0x146290650,&UNK_1458a4f68);
+  Ne_Input_InternActionName(0x146290658,&UNK_1458a4f75);
+  Ne_Input_InternActionName(0x146290660,&UNK_1458a4f82);
+  Ne_Input_InternActionName(0x146290668,&UNK_1458a4f8f);
+  Ne_Input_InternActionName(0x146290670,&UNK_1458a4f9c);
+  Ne_Input_InternActionName(0x146290678,&UNK_1458a4fa9);
+  Ne_Input_InternActionName(0x146290680,&UNK_1458a4fb6);
+  Ne_Input_InternActionName(0x146290688,&UNK_1458a4fc3);
+  Ne_Input_InternActionName(0x146290690,&UNK_1458a4fd0);
+  Ne_Input_InternActionName(0x146290698,&UNK_1458a4fdd);
+  Ne_Input_InternActionName(0x1462906a0,&UNK_1458a4fea);
+  Ne_Input_InternActionName(0x1462906a8,&UNK_1458a4ff7);
+  Ne_Input_InternActionName(0x1462906b0,&UNK_1458a5004);
+  Ne_Input_InternActionName(0x1462906b8,&UNK_1458a5011);
+  Ne_Input_InternActionName(0x1462906c0,&UNK_1458a501e);
+  Ne_Input_InternActionName(0x1462906c8,&UNK_1458a502b);
+  Ne_Input_InternActionName(0x1462906d0,&UNK_145752f57);
+  Ne_Input_InternActionName(0x1462906d8,&UNK_145752f64);
+  Ne_Input_InternActionName(0x1462906e0,&UNK_145752f71);
+  Ne_Input_InternActionName(0x1462906e8,&UNK_145752f7e);
+  Ne_Input_InternActionName(0x1462906f0,&UNK_145752f8b);
+  Ne_Input_InternActionName(0x1462906f8,&UNK_145752f98);
+  Ne_Input_InternActionName(0x146290700,&UNK_145752fa5);
+  Ne_Input_InternActionName(0x146290708,&UNK_145752fb2);
+  Ne_Input_InternActionName(0x146290710,&UNK_145752fbf);
+  Ne_Input_InternActionName(0x146290718,&UNK_145752fcc);
+  Ne_Input_InternActionName(0x146290720,&UNK_1458a5038);
+  Ne_Input_InternActionName(0x146290728,&UNK_1458a5045);
+  Ne_Input_InternActionName(0x146290730,&UNK_1458a5052);
+  Ne_Input_InternActionName(0x146290738,&UNK_1458a505f);
+  Ne_Input_InternActionName(0x146290740,&UNK_1458a506c);
+  Ne_Input_InternActionName(0x146290748,&UNK_1458a5079);
+  Ne_Input_InternActionName(0x146290750,&UNK_1458a5086);
+  Ne_Input_InternActionName(0x146290758,&UNK_1458a5093);
+  Ne_Input_InternActionName(0x146290760,&UNK_1458a50a0);
+  Ne_Input_InternActionName(0x146290768,&UNK_1458a50ad);
+  Ne_Input_InternActionName(0x146290770,&UNK_1458a50ba);
+  Ne_Input_InternActionName(0x146290778,&UNK_1458a50c7);
+  Ne_Input_InternActionName(0x146290780,&UNK_1458a50d4);
+  Ne_Input_InternActionName(0x146290788,&UNK_1458a50e1);
+  Ne_Input_InternActionName(0x146290790,&UNK_1458a50ee);
+  Ne_Input_InternActionName(0x146290798,&UNK_1458a50fb);
+  Ne_Input_InternActionName(0x1462907a0,&UNK_1458a5108);
+  Ne_Input_InternActionName(0x1462907a8,&UNK_1458a5115);
+  Ne_Input_InternActionName(0x1462907b0,&UNK_1458a5122);
+  Ne_Input_InternActionName(0x1462907b8,&UNK_1458a512f);
+  Ne_Input_InternActionName(0x1462907c0,&UNK_1458a513c);
+  Ne_Input_InternActionName(0x1462907c8,&UNK_1458a5149);
+  Ne_Input_InternActionName(0x1462907d0,&UNK_1458a5156);
+  Ne_Input_InternActionName(0x1462907d8,&UNK_1458a5163);
+  Ne_Input_InternActionName(0x1462907e0,&UNK_1458a5170);
+  Ne_Input_InternActionName(0x1462
+=====
+ADDR 0x142addd80  CLAIMED NAME Game_OptionList_BuildFromContextTags_142addd80  CLAIMED SUBSYSTEM game  CODE BYTES 9466
+REFS: DATA 0x1592e2c20
+*** DIGEST (body is 67381 chars / 1648 lines, too long to show): name only if strings/callees/head give a clear role, else SKIP ***
+--- HEAD (first 120 non-declaration lines) ---
+// FUN_142addd80 @ 142addd80 body 1 bytes
+undefined8 FUN_142addd80(longlong param_1,undefined8 param_2)
+{
+  if (uVar4 < 2) {
+    plVar6 = (longlong *)Gdb_FindMetadata(param_2);
+    lVar10 = *plVar6;
+    if (lVar10 == 0) {
+      lVar11 = 0x146cc42e8;
+    }
+    else {
+      lVar11 = lVar10 + 0x38;
+      if (((*(longlong *)(lVar10 + 0x40) != 1) && (lVar1 = *(longlong *)(lVar10 + 0x18), lVar1 != 0)
+          ) && (uVar8 = *(ulonglong *)(lVar10 + 0x10), uVar8 != 0)) {
+--- STRING LITERALS (0 unique, first 100) ---
+
+--- KB-NAMED CALLEES (name xcount) ---
+Game_Option_LoadContextTags x27, Gdb_FindMetadata x4, Game_OptionList_AppendNewOption_142ae0280 x2, FUN_142addd80 x1, Ne_Get_FeatureFlags x1, Game_OptionList_AppendNewOption_142ae05a0 x1, FUN_142ae041
+--- CONSTANTS (first 60) ---
+0x146cc42e8 0xfffffffffffffffe 0x709cab5 0x36321016 0x2c8cfc40 0x374ac381 0x2fa367db 0x264fc1d 0x2969f154 0x47b998da 0x7861f85e 0x560fd341 0x7b4bac38 0x6aec7aa 0x343a023d 0x52bdd730 0x3de01366 0xbcf43
+=====
+ADDR 0x1415a2520  CLAIMED NAME Ui_F1WorldTile_UpdateObjectivesAndGoals_1415a2520  CLAIMED SUBSYSTEM ui  CODE BYTES 9397
+REFS: DATA 0x1592ac35c
+*** DIGEST (body is 75349 chars / 1826 lines, too long to show): name only if strings/callees/head give a clear role, else SKIP ***
+--- HEAD (first 120 non-declaration lines) ---
+// FUN_1415a2520 @ 1415a2520 body 1 bytes
+undefined8 FUN_1415a2520(longlong param_1)
+{
+  auStack_58 = in_ZMM6._0_16_;
+  if (*(longlong *)(param_1 + 0xb38) != 0) {
+    plVar19 = *(longlong **)(param_1 + 0xb60);
+    lStack_4b0 = *(longlong *)(param_1 + 0xb68);
+    lVar16 = *(longlong *)(param_1 + 0xb40);
+    lVar14 = *(longlong *)(param_1 + 0xb48);
+    lVar12 = Ne_Get_FeatureFlags();
+    if ((*(byte *)(lVar12 + 2) & 0x80) != 0) {
+      plStack_3d8 = (longlong *)CONCAT71(plStack_3d8._1_7_,1);
+      plVar18 = *(longlong **)(param_1 + 0x2d8);
+--- STRING LITERALS (0 unique, first 100) ---
+
+--- KB-NAMED CALLEES (name xcount) ---
+Vm_NodeSet_Bool x8, Vm_NodeSet_String x7, Vm_Holder_SetCStr x5, Ui_F1WorldObjectives_FormatObjectiveText x4, Game_F1WorldTileVm_ShowUpgradeEffectEntryAtIndex x4, Ne_Get_FeatureFlags x3, Ne_Make_StrFro
+--- CONSTANTS (first 60) ---
+0x0001415a3f29 0x0001415a3f39 0x0001415a3f41 0x0001415a3f4d 0x0001415a3f57 0xffffffff00000000 0xffffff00 0x145612e 0x4d554e 0x8000000000000000 0xffffffff
+=====
+ADDR 0x143973bf0  CLAIMED NAME Ne_MemoryMap_ParseHeapConfig_143973bf0  CLAIMED SUBSYSTEM core  CODE BYTES 9275
+REFS: DATA 0x15931079c
+*** DIGEST (body is 104859 chars / 1916 lines, too long to show): name only if strings/callees/head give a clear role, else SKIP ***
+--- HEAD (first 120 non-declaration lines) ---
+// FUN_143973bf0 @ 143973bf0 body 1 bytes
+longlong *
+FUN_143973bf0(undefined8 param_1,longlong *param_2,longlong *param_3,undefined8 param_4,
+             longlong *param_5,undefined8 param_6,undefined8 *param_7,longlong param_8,
+             undefined8 *param_9)
+{
+  param_9[2] = param_7[2];
+  param_9[3] = uVar22;
+  *param_9 = uVar8;
+  param_9[1] = uVar9;
+  param_9[6] = uVar6;
+  param_9[7] = uVar7;
+  param_9[4] = uVar4;
+--- STRING LITERALS (0 unique, first 100) ---
+
+--- KB-NAMED CALLEES (name xcount) ---
+Ne_MemoryMap_ReadHeapCommon x2, Ne_Props_ParseSizeValueU64 x2, FUN_143973bf0 x1, Ne_MemoryMap_FindPlatformOverrideNode x1, Ne_MemoryMap_ReadSysRamBonusAmount x1, Ne_Crt_InitThreadHeader x1, Ne_Crt_Ate
+--- CONSTANTS (first 60) ---
+0xffffffff00000000 0xffffffff 0xfffffffffffffffe 0x146107838 0xfffffff4
+=====
+ADDR 0x1419569d0  CLAIMED NAME Vm_Release_AllNodes_1419569d0  CLAIMED SUBSYSTEM vm  CODE BYTES 9094
+REFS: DATA 0x1592b4918
+*** DIGEST (body is 52556 chars / 1913 lines, too long to show): name only if strings/callees/head give a clear role, else SKIP ***
+--- HEAD (first 120 non-declaration lines) ---
+// FUN_1419569d0 @ 1419569d0 body 1 bytes
+ulonglong FUN_1419569d0(undefined8 *param_1)
+{
+  *param_1 = &UNK_14571a470;
+  param_1[0x156] = &UNK_145612e48;
+  lVar4 = param_1[0x157];
+  if (lVar4 != 0) {
+    lVar5 = param_1[0x158];
+    lVar6 = param_1[0x159];
+    if (lVar6 != 0) {
+      *(longlong *)(lVar6 + 8) = lVar5;
+    }
+    puVar2 = param_1 + 0x157;
+--- STRING LITERALS (0 unique, first 100) ---
+
+--- KB-NAMED CALLEES (name xcount) ---
+Vm_Release_Node x85, FUN_1419569d0 x1, Vm_Node_Clear x1, Vm_NodeHandleEntryVector_DestroyElements x1
+--- CONSTANTS (first 60) ---
+=====
+ADDR 0x141f22b30  CLAIMED NAME Vm_TeamRow_BuildViewModel_141f22b30  CLAIMED SUBSYSTEM vm  CODE BYTES 9029
+REFS: DATA 0x1592c1914
+*** DIGEST (body is 44859 chars / 1372 lines, too long to show): name only if strings/callees/head give a clear role, else SKIP ***
+--- HEAD (first 120 non-declaration lines) ---
+// FUN_141f22b30 @ 141f22b30 body 1 bytes
+void FUN_141f22b30(longlong param_1,undefined1 *param_2,int param_3,float param_4,undefined1 param_5
+                  ,longlong param_6)
+{
+  uStack_649 = param_5;
+  pbVar13 = abStack_2a8;
+  puStack_648 = param_2;
+  iStack_61c = param_3;
+  Ne_Crt_Snprintf(pbVar13,0x20,&UNK_145719cf0,param_3);
+  puVar12 = (undefined *)(*(longlong *)(param_1 + 0x290) + 8);
+  plVar8 = (longlong *)&DAT_146ca0e90;
+  if (*(longlong *)(param_1 + 0x290) == 0) {
+    puVar12 = &DAT_146ca0e90;
+--- STRING LITERALS (0 unique, first 100) ---
+
+--- KB-NAMED CALLEES (name xcount) ---
+Vm_Release_Node x33, Vm_Set_Bool x10, Vm_Set_String x6, Vm_Link_RegistryNode x2, Vm_GetOrCreate_ListChild x2, Vm_NodeSet_Bool x2, FUN_141f22b30 x1, Ne_Crt_Snprintf x1, Vm_GetOrCreate_ChildNode x1, Ui_
+--- CONSTANTS (first 60) ---
+0xd7cdd760 0xffffffffffffff00 0xffffff00
+=====
+ADDR 0x142b08dd0  CLAIMED NAME Game_Option_LoadContextTagsBatch_142b08dd0  CLAIMED SUBSYSTEM game  CODE BYTES 8848
+REFS: DATA 0x1592e30f4
+*** DIGEST (body is 57476 chars / 1478 lines, too long to show): name only if strings/callees/head give a clear role, else SKIP ***
+--- HEAD (first 120 non-declaration lines) ---
+// FUN_142b08dd0 @ 142b08dd0 body 1 bytes
+undefined8 FUN_142b08dd0(longlong param_1,undefined8 param_2)
+{
+  plVar8 = (longlong *)Gdb_FindMetadata(param_2);
+  lVar1 = *plVar8;
+  if (lVar1 == 0) {
+    lVar9 = 0x146cc42e8;
+  }
+  else {
+    lVar9 = lVar1 + 0x38;
+    if (((*(longlong *)(lVar1 + 0x40) != 1) && (lVar2 = *(longlong *)(lVar1 + 0x18), lVar2 != 0)) &&
+       (uVar11 = *(ulonglong *)(lVar1 + 0x10), uVar11 != 0)) {
+      if (uVar18 == 0) {
+--- STRING LITERALS (0 unique, first 100) ---
+
+--- KB-NAMED CALLEES (name xcount) ---
+Game_Option_LoadContextTags x13, FUN_142b08dd0 x1, Gdb_FindMetadata x1, SteamInternal_ContextInit x1
+--- CONSTANTS (first 60) ---
+0x146cc42e8 0xfffffffffffffffe 0x3e8c26ba 0x59d0cf9b 0x6979dda9 0x66c80606 0x61b68bf4 0x145f93b10 0x4316e3a1 0x412fc185 0x19e04c4c 0x100007f 0x42f17d0 0xfd6a7fc 0x525f99a8 0x42d6752b 0x7dd0b460
+=====
+ADDR 0x142ae3f00  CLAIMED NAME Game_OptionList_BuildFromContextTags_142ae3f00  CLAIMED SUBSYSTEM game  CODE BYTES 8816
+REFS: DATA 0x1592e2cc8
+*** DIGEST (body is 62811 chars / 1588 lines, too long to show): name only if strings/callees/head give a clear role, else SKIP ***
+--- HEAD (first 120 non-declaration lines) ---
+// FUN_142ae3f00 @ 142ae3f00 body 1 bytes
+longlong FUN_142ae3f00(longlong param_1,undefined8 param_2)
+{
+  plVar7 = (longlong *)Gdb_FindMetadata(param_2);
+  lVar12 = *plVar7;
+  if (lVar12 == 0) {
+    lVar13 = 0x146cc42e8;
+  }
+  else {
+    lVar13 = lVar12 + 0x38;
+    if (((*(longlong *)(lVar12 + 0x40) != 1) && (lVar1 = *(longlong *)(lVar12 + 0x18), lVar1 != 0))
+       && (uVar9 = *(ulonglong *)(lVar12 + 0x10), uVar9 != 0)) {
+      if (uVar17 == 0) {
+--- STRING LITERALS (0 unique, first 100) ---
+
+--- KB-NAMED CALLEES (name xcount) ---
+Game_Option_LoadContextTags x26, Gdb_FindMetadata x3, Game_OptionList_AppendNewOption_142ae6170 x3, FUN_142ae3f00 x1
+--- CONSTANTS (first 60) ---
+0x146cc42e8 0xfffffffffffffffe 0x23d22502 0x717e1372 0x43755bbe 0x724cd9ae 0x1f3b7001 0x26da8744 0x3eb0cb3c 0x670619cf 0x5be2cc6a 0x47e959c4 0x3aeda563 0x3a40e543 0x6db7d3e 0xa5faf1b 0x8ad79ec 0x10572
+=====
+ADDR 0x14289b240  CLAIMED NAME Game_FrontendScene_ReadConfigRows_14289b240  CLAIMED SUBSYSTEM game  CODE BYTES 8685
+REFS: DATA 0x1592de0fc
+*** DIGEST (body is 47023 chars / 1256 lines, too long to show): name only if strings/callees/head give a clear role, else SKIP ***
+--- HEAD (first 120 non-declaration lines) ---
+// FUN_14289b240 @ 14289b240 body 1 bytes
+void FUN_14289b240(longlong param_1)
+{
+  if (puRam0000000146075bc0 == (undefined8 *)0x0) {
+    plVar25 = *(longlong **)(param_1 + 0x10);
+    puVar14 = (undefined8 *)(**(code **)(*plVar25 + 0x18))(plVar25,0x1f0,0x10);
+    if (puVar14 != (undefined8 *)0x0) {
+      *puVar14 = 0;
+      auVar34._0_12_ = ZEXT812(0);
+      auVar34._12_4_ = 0;
+      *(undefined1 (*) [16])(puVar14 + 2) = auVar34;
+      puVar14[4] = plVar25;
+      puVar14[5] = 0xc4ceb9fe1a85ec53;
+--- STRING LITERALS (0 unique, first 100) ---
+
+--- KB-NAMED CALLEES (name xcount) ---
+Ne_Crt_Strcmp x3, Game_Character_ExpandPackagePlaceholders x3, Gdb_Init_TableCursor x3, Gdb_Get_RowByIndex x3, Game_Read_FrontendSceneConfig x3, Gdb_FindMetadata x3, FUN_1429e1dd0 x3, Sess_Resolve_Dri
+--- CONSTANTS (first 60) ---
+0xc4ceb9fe1a85ec53 0x62fb7d2fe15581fe 0xfffffffffffffffe 0xcbf29ce484222325 0x100000001b3 0x5555555555555555 0xffffffffffffff00 0x28f5c28f5c28f5d 0x28f5c28f5c28f5c3 0x3ffffffffffffffc 0xc4ceb9fe1a85ec
+=====
+ADDR 0x14311b9f0  CLAIMED NAME Ne_BitStream_ReadRangedFields_14311b9f0  CLAIMED SUBSYSTEM core  CODE BYTES 8639
+REFS: DATA 0x1592f50e8
+*** DIGEST (body is 54291 chars / 1390 lines, too long to show): name only if strings/callees/head give a clear role, else SKIP ***
+--- HEAD (first 120 non-declaration lines) ---
+// FUN_14311b9f0 @ 14311b9f0 body 1 bytes
+void FUN_14311b9f0(longlong param_1,undefined8 param_2,longlong param_3)
+{
+  sbyte sVar3;
+  if (*(char *)(param_3 + 0x29) == '\0') {
+code_r0x00014311ba3d:
+    if ((*(char *)(param_3 + 0x28) == '\0') &&
+       (uVar5 = *(uint *)(param_3 + 0x24), uVar5 + 0x20 <= *(uint *)(param_3 + 0x20))) {
+      if (uVar5 >> 3 < *(uint *)(param_3 + 0x1c)) {
+        lVar12 = *(longlong *)(param_3 + 0x10);
+        sVar3 = (sbyte)(uVar5 & 7);
+        if ((uVar5 & 7) == 0) {
+        }
+--- STRING LITERALS (0 unique, first 100) ---
+
+--- KB-NAMED CALLEES (name xcount) ---
+Ne_BitStream_ReadRangedUInt x29, FUN_14311b9f0 x1
+--- CONSTANTS (first 60) ---
+=====
+ADDR 0x141f24e80  CLAIMED NAME Vm_TeamRow_BuildViewModel_141f24e80  CLAIMED SUBSYSTEM vm  CODE BYTES 8512
+REFS: DATA 0x1592c1920
+*** DIGEST (body is 41928 chars / 1334 lines, too long to show): name only if strings/callees/head give a clear role, else SKIP ***
+--- HEAD (first 120 non-declaration lines) ---
+// FUN_141f24e80 @ 141f24e80 body 1 bytes
+void FUN_141f24e80(longlong param_1,undefined4 param_2)
+{
+  pbVar9 = abStack_98;
+  uStack_35c = param_2;
+  Ne_Crt_Snprintf(pbVar9,0x20,&UNK_145719cf0,param_2);
+  puVar7 = (undefined *)(*(longlong *)(param_1 + 0x290) + 8);
+  plVar3 = (longlong *)&DAT_146ca0e90;
+  if (*(longlong *)(param_1 + 0x290) == 0) {
+    puVar7 = &DAT_146ca0e90;
+  }
+  while( true ) {
+    if ((uVar11 < 0x3b) && ((0x500000000000801U >> ((ulonglong)uVar11 & 0x3f) & 1) != 0))
+--- STRING LITERALS (0 unique, first 100) ---
+
+--- KB-NAMED CALLEES (name xcount) ---
+Vm_Release_Node x32, Vm_Set_Bool x9, Vm_Set_String x6, Ne_Make_StrFromCStr x3, Vm_GetOrCreate_ListChild x2, FUN_141f24e80 x1, Ne_Crt_Snprintf x1, Vm_GetOrCreate_ChildNode x1, Ui_Resolve_TokenNodeByNam
+--- CONSTANTS (first 60) ---
+0xffffffff 0xffffffffffffff00 0x146ca1a90 0x146ca1a98 0x146ca1ac0 0x146ca1ac8 0x146ca1ad0 0x146ca1ad8 0x146ca1ae0 0x146ca1ae8 0x146ca1aa0 0xd7cdd760 0xffffff00
+=====

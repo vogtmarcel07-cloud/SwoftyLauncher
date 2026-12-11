@@ -1,0 +1,2 @@
+0x144ef8740	agree	SILK decode core: LCG noise constants 0xBB38435 and 0x3619636B (RAND_MULT/INCR), excitation scaling <<14 with +-0x500 offset, LPC/LTP synthesis buffers from decoder state.
+0x141e38e40	agree	Vtable set to SettingsViewModel, references FillSettingRow, releases vm nodes/vectors/refcounted entries, then frees object only when param_2 != 0 (deleting-destructor pattern).

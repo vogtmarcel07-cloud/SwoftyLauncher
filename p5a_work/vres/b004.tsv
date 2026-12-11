@@ -1,0 +1,13 @@
+0x144d5aae0	agree	Ne_Hid_GetDeviceRegistryProperty x4, ScePad_RegisterDevice x3, Beginthreadex, ScePad_LockSecondary; enumerates HID pad devices.
+0x1448bb5b0	agree	Digest: Harfbuzz_GsubLookupAccelerator_Init, Hb_Serializer_PopPack/AddLink; builds GSUB lookup tables.
+0x1417b8a20	agree	Head: introsort with depth param, 0x41f threshold (~32-byte elems), heap fallback, shared-ptr refcount moves.
+0x141e7ee90	agree	Head: introsort, stride 0x88 (136 bytes), threshold 0x1187, strcmp comparisons x25, heap fallback.
+0x141756740	agree	Head: destructor setting vtable, Vm_Release_Node x55, unlinks intrusive list nodes; releases all VM node holders.
+0x141b97310	agree	Digest: introsort, 0x6db6db6db6db6db7 = div by 7 (112-byte elements via 14*8), FUN helpers; sort role clear.
+0x141446d40	agree	Head: FNV-1a 64 (0xcbf29ce484222325, 0x100000001b3) over 4 bytes of u32 key, erases from hash maps and RbTree by key.
+0x142ddc970	agree	Digest: only self-recursion x3 and memcpy, 8-byte element stride; introsort-shaped but only pointer element size visible.
+0x140455510	partial	Digest: va_list forwarding, analytics record header, ChosenLivery_GetOrCreateBakedLiveryData; analytics formatting plausible but 'Json' unproven.
+0x141898860	agree	Digest: Ui_RankedListEntry_CtorFromJson, Vm_Set_String x8, Format_ResourcePointsAmountText, Time breakdown; populates VM for ranked list entry.
+0x14008f9cd	agree	Digest: SHA-256 K constants 0x428a2f98, 0x71374491, 0xb5c0fbcf etc visible; block transform (AVX2 variant by address in asm stub).
+0x14416f0a0	partial	Digest: markdown heading prefix, TextStyleTags, split, OmniTable_ParseMarkup, near twin of Ui_Markdown_ParseLines; block parse plausible, Ne vs Ui unproven.
+0x142073250	agree	Digest: Game_BadgeEditor_RefreshLayerPanel x2, Ent_Get_Badge_Thunk, Vm_NodeSet_Bool x11, selectable texture tiles; updates layer panel.

@@ -1,0 +1,8 @@
+0x14524b0c0	SKIP	-	-	-	-	Large pixel/block routine with table-driven byte lookups; no string or KB-grounded role
+0x14002be0d	NAME	core	Ne_Sha512_ScheduleBlock_Avx_14002be0d	void Ne_Sha512_ScheduleBlock_Avx_14002be0d(void* state, const uint8_t* block)	decomp:re/decomp/14002be0d.c;pat:vpshufb byte-swap of 8x16 bytes (128-byte block) then vpaddq with constant table;imm:0x14002bd80;xref:0x15926a83c	AVX SHA-512 transform head: eight 16-byte loads byte-swapped via vpshufb then vpaddq of round constants and vpalignr 8 (message schedule); function body truncated by bad instruction data.
+0x14cd3d0a0	SKIP	-	-	-	-	Empty LOCK/UNLOCK stub body; protection filler, no role
+0x14f21c8d0	SKIP	-	-	-	-	Only LOCK/UNLOCK pairs after unreachable-block removal; protection glue
+0x1434b1910	SKIP	-	-	-	-	Vector of 0x30-byte elements growth with global state; no string, role not identifiable
+0x1448a8fb0	SKIP	-	-	-	-	Huge mixed body (pointer gesture, harfbuzz callees); no strings, no single role
+0x14215d6d0	SKIP	-	-	-	-	Huge body, no strings, only self-recursive callee and one 64-bit constant
+0x1437176b0	SKIP	-	-	-	-	Huge body, no strings; mixed callees (random id block, stat event), no clear role

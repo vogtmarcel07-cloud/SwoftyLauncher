@@ -1,0 +1,15 @@
+0x142226e90	agree	Digest: 22 Game_OptionsStore_FindOption calls, strcmp, ComputeLapCount, TrackData_GetTrack; reads race options into a setup struct.
+0x1411375a0	agree	Digest: calls Game_Read_SetupModeLists, PropList_GetBagAtIndex, DriverData/StatisticInfo vector ops; reads driver statistics lists from bag.
+0x142535330	agree	Digest: Ne_BagCodec_ReadBase64Bag, Construct_PlayerLifeData, MaskedUserId, UserId_Equals; reads player life data from bag.
+0x1406ce0d0	agree	Digest: heading-prefix parse, TextStyleTags_Process, SplitByDelimiter, trim whitespace, OmniTable_ParseMarkup; markdown line parsing in UI.
+0x1404e8960	agree	Digest: MpLaunchNumCrossPlatformFriendsEntry_Ctor, ProtoRecord_FormatTextBlock, analytics record header, text constants 'Friends'/'numCrossPlatform'.
+0x14533b970	agree	Digest: CRT BigInt_DivideReturnQuotient, memcpy_s, IEEE masks 0x7ff0.../0x7f800000; CRT float digit generation with big integers.
+0x140959c40	agree	Digest: Base64_Decode x2, Openssl_Ed25519_VerifySignature, ReadLengthPrefixedString, Time64; verifies signed base64 token.
+0x142bdef30	agree	Head: toggles flag at +0x28 then Ne_Subscribe_BusMessage x7 (subscribe/unsubscribe); name plausible though generic.
+0x145247210	agree	Digest: Codec_EvalModeCost2Pass, Vp9_SetupRefFramePredictor, BuildInterPlanes, EstimateRefFrameCosts; VP9 inter mode decision.
+0x145159790	agree	Digest: 21-bit limb masks 0x1fffff and constants 666643/470296/654183/997805/136657/683901 = ed25519 sc_muladd reduction.
+0x144589330	agree	Digest: Breakable_SpawnPieceRenderModel x3, PhysWorld_CommitBody, Car_RigidBody_IntegrateState, SetTransform; per-piece update of breakables.
+0x140f72df0	agree	Digest: Career_LeverageComponent_ClearEntryMap, EntryMap_Rehash, PropList_GetBagAtIndex, FlatHashMap find; loads entry map from props.
+0x144e17ff0	agree	Digest: PbStream_ParseLengthDelimited x20, Eadp StringValue/Int64Value message construct; protobuf field-by-field merge parse.
+0x144ec54c0	partial	Digest: Dwarf_ReadUleb128/Sleb128, Stream_ReadU8/U16/U32, no strings; DWARF-style parsing is clear but 'entries' specifically unproven.
+0x141e64420	agree	Head: insertion sort for 16-byte elements (threshold 0x210 = 33*16) of refcounted shared-ptr pairs with atomic inc/dec; sort role clear.

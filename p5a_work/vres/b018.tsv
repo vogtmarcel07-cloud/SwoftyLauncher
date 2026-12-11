@@ -1,0 +1,3 @@
+0x143a0b7e0	agree	MD5 init constants + Ne_Hash_Md5Transform/Finalize over built key blocks, then inserts 0x290-byte record into swiss-table hashmap (grow/rehash); matches MD5-keyed cache insert.
+0x14482a2a0	agree	Zstd lazy2 block compressor with extDict: Count2Segments, dispatch by hashLog/mls 4-6 to search fns, depth-2 lookahead gain heuristics; generic dispatch variant fits.
+0x140313ef0	agree	Allocates 0xc50 object via allocator vtable, sets vtables, many Game_Get_ModelNodeId(string) lookups, copies node ids/params from param_3, resolves handles; constructor of node-bound object.

@@ -1,0 +1,19 @@
+0x142c56310	SKIP	-	-	-	-	Component gather over entity set with refcounted weak refs; role not identifiable.
+0x158f237f0	SKIP	-	-	-	-	Opaque protection glue: LOCK/UNLOCK stubs or indirect-jump dispatcher with junk arithmetic, no role recognisable.
+0x144a59460	SKIP	-	-	-	-	Struct-to-text dump with indented fields via format callbacks; format strings not visible, role generic.
+0x14d8aefb0	SKIP	-	-	-	-	Opaque protection glue: LOCK/UNLOCK stubs or indirect-jump dispatcher with junk arithmetic, no role recognisable.
+0x140028fcd	NAME	core	Ne_Sha256_Transform_Avx2_140028fcd	-	decomp:re/decomp/140028fcd.c;imm:0x428a2f98;imm:0x71374491;imm:0x3956c25b;imm:0x12835b01	SHA-256 block compression using AVX2 message schedule (vpalignr/vpsrld) with round constants 0x428a2f98 0x71374491 0x3956c25b 0x59f111f1 etc. and rotate pattern 6/11/25 and 2/13/22.
+0x143c02650	SKIP	-	-	-	-	Constructor of an object with hash table (80 percent load factor) and 400-byte entries; role not identifiable.
+0x1483f4800	SKIP	-	-	-	-	Opaque protection glue: LOCK/UNLOCK stubs or indirect-jump dispatcher with junk arithmetic, no role recognisable.
+0x144cabeb0	SKIP	-	-	-	-	Float cubic-coefficient filter with 1e-25 denormal guard and mantissa tricks; role not identifiable.
+0x1428418a0	NAME	core	Ne_Sort_Introsort_Elem16Refcounted_1428418a0	-	decomp:re/decomp/1428418a0.c;pat:heap sort fallback when depth limit reached;pat:16-byte elements with atomic refcount release;imm:0x20f	Introsort (std::sort style) over 16-byte elements (ptr plus refcounted control block); switches to heap-sort (make/pop heap with FUN_142842cc0 sift) when depth budget param_3 exhausted; threshold 0x20f bytes.
+0x142b1cd50	NAME	core	Ne_Sort_PartitionMedian3_Elem88_142b1cd50	-	decomp:re/decomp/142b1cd50.c;imm:0x2e8ba2e8ba2e8ba3;pat:element stride 0x58;pat:compares first byte key	std::sort partition/median-of-3 step on 88-byte (0x58) elements keyed on first byte; division by 88 via 0x2e8ba2e8ba2e8ba3 multiplier, small-range cutoff 0xdc1 bytes.
+0x144be1c90	SKIP	-	-	-	-	Struct-to-text dump with indented fields via format callbacks; format strings not visible, role generic.
+0x141e16820	NAME	vm	Vm_Destroy_NodeHandleBlockArray_141e16820	-	decomp:re/decomp/141e16820.c;pat:calls Vm_NodeHandleBlock_DestroyMembers_WithRow9Vector;pat:calls Vm_Release_Node	Destructor: loops over array of 0x3f0-byte blocks calling Vm_NodeHandleBlock_DestroyMembers_WithRow9Vector, then unlinks node handles from intrusive lists and calls Vm_Release_Node for each.
+0x15051ce60	SKIP	-	-	-	-	Opaque protection glue: LOCK/UNLOCK stubs or indirect-jump dispatcher with junk arithmetic, no role recognisable.
+0x14f081ef0	SKIP	-	-	-	-	Opaque protection glue: LOCK/UNLOCK stubs or indirect-jump dispatcher with junk arithmetic, no role recognisable.
+0x1450d9c50	NAME	core	Ne_Fdct16x16_Sse2_Int16_1450d9c50	-	decomp:re/decomp/1450d9c50.c;pat:psllw by 2 on first pass and +1 rounding on second pass;pat:16 rows with stride param_3	16x16 forward DCT on int16 data using SSE2 (psllw 2 pre-scale in pass 0, +1 rounding in pass 1, stride in param_3), same structure as the libvpx fdct16x16 SSE2 routine; identification by structure only.
+0x14cebbfc0	SKIP	-	-	-	-	Opaque protection glue: LOCK/UNLOCK stubs or indirect-jump dispatcher with junk arithmetic, no role recognisable.
+0x14b877e00	SKIP	-	-	-	-	Opaque protection glue: LOCK/UNLOCK stubs or indirect-jump dispatcher with junk arithmetic, no role recognisable.
+0x14ef85c20	SKIP	-	-	-	-	Opaque protection glue: LOCK/UNLOCK stubs or indirect-jump dispatcher with junk arithmetic, no role recognisable.
+0x1587351f0	SKIP	-	-	-	-	Opaque protection glue: LOCK/UNLOCK stubs or indirect-jump dispatcher with junk arithmetic, no role recognisable.

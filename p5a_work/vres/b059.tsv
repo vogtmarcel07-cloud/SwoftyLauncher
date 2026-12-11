@@ -1,0 +1,4 @@
+0x1440f10b0	agree	GJK-style loop: support-function callbacks (param_4/param_13) on Minkowski difference, normalise direction (eps 1e-6), simplex arrays, iterative; name fits though GJK not stated.
+0x1452b1e80	agree	FFT pass dividing length by 5 (0xcccccccd), complex multiply by twiddles, 5-point butterflies with SIMD-style grouped floats.
+0x1451bc560	agree	Drives FFT stages: computes log2 of size, calls twiddle-rotate pass and butterfly pass 64, then loops further radix-2 butterfly stages with twiddle tables; digest only.
+0x14327f4a0	agree	Finds user in id RobinHood map, copies online data fields incl. base64-decoded blob, calls Game_SafetyRatingSystem_ReadOnlinePlayerData/FindOnlinePlayerData; update role supported.

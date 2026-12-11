@@ -1,0 +1,3 @@
+0x140f05bc0	agree	Iterates a field-definition map, reads each field from the record via Gdb_Get_FieldInt, switches on 7 field types (int/bool/string/list/64-bit), wraps values in refcounted objects and inserts into a string-keyed map. Matches record-to-field-value-map build.
+0x1412a8310	agree	Classic introsort on 256-byte elements (stride 0x40 u32): insertion sort below 33 elems, depth limit via param_3, partition call, heap-sort fallback; compares int at byte offset 0xA4 (u32 idx 0x29). Name consistent.
+0x1412ad500	agree	Same introsort template as sibling: 256-byte elements, insertion sort/partition/heap fallback with depth limit; comparison key is int at byte offset 0xB0 (u32 idx 0x2c). Name consistent.

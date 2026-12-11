@@ -1,0 +1,5 @@
+0x14294d290	agree	Reads PropList bags (Ne_PropList_GetBagAtIndex, StringPool lookups) and calls Game_PracticeErsLapResults_ReadTables, GetLocalPlayerEntry, RebuildMarkerRibbons; applies practice-event prop list entries.
+0x1433a07f0	partial	Digest: copies entries between global arrays indexed by param_1[4], Cosf, Memset; looks like per-particle/emitter state update but spawn role not shown. Truncated.
+0x14195a270	agree	Digest: sets vtable, unlinks intrusive node lists and releases ~50 nodes via Vm_Release_Node, Vm_Node_Clear, Vm_NodeHandleEntryVector_DestroyElements; VM node-handle release dtor.
+0x1433a6660	agree	Allocates and zeroes 0x750-byte blocks (Memset), initialises per-particle arrays, uses Ne_Crt_Rand with range-scaled randomisation of position/velocity and Logf; particle block spawn update.
+0x141958d60	agree	Digest: same shape as sibling dtor, vtable set, intrusive list unlink, ~50 Vm_Release_Node calls, Vm_NodeHandleEntryVector_DestroyElements; node-handle list release destructor.

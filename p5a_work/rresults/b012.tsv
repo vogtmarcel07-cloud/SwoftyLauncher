@@ -1,0 +1,24 @@
+0x1451805d0	SKIP	-	-	-	-	Large body with no strings or KB-named callees giving a grounded role (generated/table-driven code or opaque logic).
+0x144555360	SKIP	-	-	-	-	Large body with no strings or KB-named callees giving a grounded role (generated/table-driven code or opaque logic).
+0x1410e7c40	SKIP	-	-	-	-	Large body with no strings or KB-named callees giving a grounded role (generated/table-driven code or opaque logic).
+0x144f5f4b0	SKIP	-	-	-	-	Large body with no strings or KB-named callees giving a grounded role (generated/table-driven code or opaque logic).
+0x1403a9b20	NAME	core	Ne_Write_FlaggedStructToBitStream_403a9b20	void Ne_Write_FlaggedStructToBitStream_403a9b20(char* obj, longlong stream)	decomp:re/decomp/1403a9b20.c;pat:calls Ne_BitStream_WriteBits x23;imm:0x1000000;xref:0x15927446c	Serializer: tests presence flag bits (0x1000000..0x40000000) in obj+0x20 and writes bit/fields into a bit stream via 23 Ne_BitStream_WriteBits calls.
+0x140023bbd	SKIP	-	-	-	-	Large body with no strings or KB-named callees giving a grounded role (generated/table-driven code or opaque logic).
+0x143aa1ad0	SKIP	-	-	-	-	Large body with no strings or KB-named callees giving a grounded role (generated/table-driven code or opaque logic).
+0x14513e900	SKIP	-	-	-	-	Large body with no strings or KB-named callees giving a grounded role (generated/table-driven code or opaque logic).
+0x14ada9e20	SKIP	-	-	-	-	Large body with no strings or KB-named callees giving a grounded role (generated/table-driven code or opaque logic).
+0x14b5cc490	SKIP	-	-	-	-	Large body with no strings or KB-named callees giving a grounded role (generated/table-driven code or opaque logic).
+0x156a80330	SKIP	-	-	-	-	Large body with no strings or KB-named callees giving a grounded role (generated/table-driven code or opaque logic).
+0x1405d6ce0	SKIP	-	-	-	-	Large body with no strings or KB-named callees giving a grounded role (generated/table-driven code or opaque logic).
+0x1403f4500	SKIP	-	-	-	-	Large body with no strings or KB-named callees giving a grounded role (generated/table-driven code or opaque logic).
+0x1448ee210	SKIP	-	-	-	-	Large body with no strings or KB-named callees giving a grounded role (generated/table-driven code or opaque logic).
+0x153eaec20	SKIP	-	-	-	-	Large body with no strings or KB-named callees giving a grounded role (generated/table-driven code or opaque logic).
+0x142668a90	SKIP	-	-	-	-	Large body with no strings or KB-named callees giving a grounded role (generated/table-driven code or opaque logic).
+0x14f003ac0	SKIP	-	-	-	-	Large body with no strings or KB-named callees giving a grounded role (generated/table-driven code or opaque logic).
+0x142756c70	SKIP	-	-	-	-	Large body with no strings or KB-named callees giving a grounded role (generated/table-driven code or opaque logic).
+0x14d1137a0	SKIP	-	-	-	-	Large body with no strings or KB-named callees giving a grounded role (generated/table-driven code or opaque logic).
+0x144f62470	SKIP	-	-	-	-	Large body with no strings or KB-named callees giving a grounded role (generated/table-driven code or opaque logic).
+0x14a7810c0	SKIP	-	-	-	-	Large body with no strings or KB-named callees giving a grounded role (generated/table-driven code or opaque logic).
+0x1530c9880	SKIP	-	-	-	-	Large body with no strings or KB-named callees giving a grounded role (generated/table-driven code or opaque logic).
+0x150e99670	SKIP	-	-	-	-	Large body with no strings or KB-named callees giving a grounded role (generated/table-driven code or opaque logic).
+0x1564b5620	SKIP	-	-	-	-	Large body with no strings or KB-named callees giving a grounded role (generated/table-driven code or opaque logic).

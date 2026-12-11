@@ -1,0 +1,5 @@
+0x144821ec0	agree	Digest: zstd prime5/6bytes multiplicative hash constants (0xCF1BBCDC...), row tag hash with shift 0x38, rowLog/searchLog clamps 4..6, match-finder loop; lazy row-hash compress block consistent (digest only).
+0x1448a3aa0	agree	Digest: (base,count,elemSize,cmp callback) median-of-3/ninther pivot, byte-wise element swaps, recursion on itself (qsort-style quicksort with generic comparator); only head visible.
+0x14522fa30	agree	Digest: loads 8 rows above/below src at stride, 16-byte wide psubusb abs-diff thresholding with (blimit,limit,thresh) args: libvpx lpf_horizontal_16_dual SSE2 pattern; no strings.
+0x142ddb6d0	agree	Introsort on pointer array: depth param_3 falls back to heapsort, 0x107 (33 ptrs) insertion threshold, compare by byte at +0x18 via rank table then xor of u32 at +0x90/+0x98.
+0x142dde7a0	agree	Same introsort code shape as 142ddb6d0 (ptr array, rank-table lookup of kind byte +0x18, tie-break on xor of fields +0x90/+0x98, heapsort fallback); name supported.

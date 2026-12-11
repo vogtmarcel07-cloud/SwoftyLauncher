@@ -1,0 +1,34 @@
+0x140bda3a0	NAME	vm	Vm_Bind_SettingSyncCallbacks_140bda3a0	-	decomp:re/decomp/140bda3a0.c;pat:calls Vm_Resolve_RegistryNode x70;pat:Vm_Sync_SettingBoolToField2c9 callback;pat:Sess_WeatherComponent_ReadModeSetting;xref:0x159290198	Binds ~70 setting registry nodes to sync callbacks (Sess_WeatherComponent_ReadModeSetting, Vm_Sync_SettingBoolToField2c9) with node link/release boilerplate.
+0x143f6cd90	NAME	core	Ne_FileSystem_ProcessAsyncRequest_143f6cd90	-	decomp:re/decomp/143f6cd90.c;pat:EnterCriticalSection request queue;pat:calls Ne_FileSystem_AsyncRequest_Complete;pat:calls Ne_RingQueue_PopFront_ReleaseRefs;xref:0x15931ccf4	Worker step: pops a path request from the locked ring queue, switches on request type (copies 0x104 byte path, Game_String_ReplaceAll), runs it and completes via Ne_FileSystem_AsyncRequest_Complete.
+0x143ab9240	NAME	core	Ne_Input_RegisterActionNames_143ab9240	-	decomp:re/decomp/143ab9240.c;pat:calls Ne_Input_InternActionName x602;pat:calls Ne_Crt_Atexit x189;xref:0x159314750	Static registration of input action names: 602 calls to Ne_Input_InternActionName each with Ne_Crt_Atexit destructor registration.
+0x143a94160	SKIP	-	-	-	-	No grounded role: obfuscated/opaque dispatcher glue, or no strings/KB callees to identify it.
+0x1433b3b80	SKIP	-	-	-	-	No grounded role: obfuscated/opaque dispatcher glue, or no strings/KB callees to identify it.
+0x1448aef90	NAME	core	Ne_Font_Glyf_LoadGlyphOutline_1448aef90	-	decomp:re/decomp/1448aef90.c;pat:calls Ui_Hb_Gvar_UnpackPoints;pat:depth limit 0x40;xref:0x159335c18	TrueType glyph outline loader with recursion depth cap 0x40 (composite glyphs), parsing glyf headers and applying gvar point unpacking via Ui_Hb_Gvar_UnpackPoints.
+0x14aa3ce10	SKIP	-	-	-	-	No grounded role: obfuscated/opaque dispatcher glue, or no strings/KB callees to identify it.
+0x14853ffb0	SKIP	-	-	-	-	No grounded role: obfuscated/opaque dispatcher glue, or no strings/KB callees to identify it.
+0x1448ca370	NAME	core	Ne_Harfbuzz_OtShape_ApplyJoiningFeatures_1448ca370	-	decomp:re/decomp/1448ca370.c;imm:0x69736f6c;imm:0x696e6974;imm:0x6d656469;imm:0x66696e61;xref:0x159336170	Compares OpenType feature tags isol/init/medi/fina (Arabic joining forms) while walking glyph infos (0x14 byte stride); shaper joining feature application (inferred from tags).
+0x14116edf0	SKIP	-	-	-	-	No grounded role: obfuscated/opaque dispatcher glue, or no strings/KB callees to identify it.
+0x14e18dd40	SKIP	-	-	-	-	No grounded role: obfuscated/opaque dispatcher glue, or no strings/KB callees to identify it.
+0x14e4dd360	SKIP	-	-	-	-	No grounded role: obfuscated/opaque dispatcher glue, or no strings/KB callees to identify it.
+0x1483c1270	SKIP	-	-	-	-	No grounded role: obfuscated/opaque dispatcher glue, or no strings/KB callees to identify it.
+0x14c28fed0	SKIP	-	-	-	-	No grounded role: obfuscated/opaque dispatcher glue, or no strings/KB callees to identify it.
+0x142b8a070	NAME	core	Ne_Register_BusMessageSubscriptions_142b8a070	-	decomp:re/decomp/142b8a070.c;pat:calls Ne_Subscribe_BusMessage x17;pat:calls Ne_HashMap_FindByCStr_Elem16;imm:0xcbf29ce484222325;xref:0x1592e6454	Registers 17 bus message subscriptions via Ne_Subscribe_BusMessage with cstr hashmap lookups (FNV-1a) and errno trace on failure.
+0x14ee517c0	SKIP	-	-	-	-	No grounded role: obfuscated/opaque dispatcher glue, or no strings/KB callees to identify it.
+0x14f60d3a0	SKIP	-	-	-	-	No grounded role: obfuscated/opaque dispatcher glue, or no strings/KB callees to identify it.
+0x14e585f60	SKIP	-	-	-	-	No grounded role: obfuscated/opaque dispatcher glue, or no strings/KB callees to identify it.
+0x144863a50	NAME	core	Ne_Image_StoreScanline_FloatConvert_144863a50	-	decomp:re/decomp/144863a50.c;pat:calls Ne_Crt_FloatToInt32Checked;imm:0x477fe000;imm:0x437f0000;imm:0x4f7fffff;xref:0x1593352f4	Per-format conversion of float pixel scanlines with saturation constants (255.0, 65504 half max, 65535, uint32 max): texture/image store-scanline conversion.
+0x151940e50	SKIP	-	-	-	-	No grounded role: obfuscated/opaque dispatcher glue, or no strings/KB callees to identify it.
+0x150a46560	SKIP	-	-	-	-	No grounded role: obfuscated/opaque dispatcher glue, or no strings/KB callees to identify it.
+0x149cbb490	SKIP	-	-	-	-	No grounded role: obfuscated/opaque dispatcher glue, or no strings/KB callees to identify it.
+0x154409b00	SKIP	-	-	-	-	No grounded role: obfuscated/opaque dispatcher glue, or no strings/KB callees to identify it.
+0x14e1765d0	SKIP	-	-	-	-	No grounded role: obfuscated/opaque dispatcher glue, or no strings/KB callees to identify it.
+0x149c671f0	SKIP	-	-	-	-	No grounded role: obfuscated/opaque dispatcher glue, or no strings/KB callees to identify it.
+0x14487a020	NAME	core	Ne_Font_Cff_InterpretCharString_14487a020	-	decomp:re/decomp/14487a020.c;pat:calls Ne_Font_Cff_CallSubr;pat:calls Ne_Font_CffCharset_SidToGid;xref:0x159335648	CFF font charstring interpreter: handles subroutine calls via Ne_Font_Cff_CallSubr and charset SID to GID mapping.
+0x14b8eb490	SKIP	-	-	-	-	No grounded role: obfuscated/opaque dispatcher glue, or no strings/KB callees to identify it.
+0x14c08de50	SKIP	-	-	-	-	No grounded role: obfuscated/opaque dispatcher glue, or no strings/KB callees to identify it.
+0x14bcfa5b0	SKIP	-	-	-	-	No grounded role: obfuscated/opaque dispatcher glue, or no strings/KB callees to identify it.
+0x155565ca0	SKIP	-	-	-	-	No grounded role: obfuscated/opaque dispatcher glue, or no strings/KB callees to identify it.
+0x1433bedd0	SKIP	-	-	-	-	No grounded role: obfuscated/opaque dispatcher glue, or no strings/KB callees to identify it.
+0x14f324020	SKIP	-	-	-	-	No grounded role: obfuscated/opaque dispatcher glue, or no strings/KB callees to identify it.
+0x142cbf4c0	SKIP	-	-	-	-	No grounded role: obfuscated/opaque dispatcher glue, or no strings/KB callees to identify it.
+0x14c4235a0	SKIP	-	-	-	-	No grounded role: obfuscated/opaque dispatcher glue, or no strings/KB callees to identify it.
