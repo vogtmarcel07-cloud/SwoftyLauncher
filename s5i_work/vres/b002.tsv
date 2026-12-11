@@ -1,0 +1,42 @@
+0x144aa7160	partial	Continuation invoke body: copies state, move-constructs, dispatches pending and releases; role is invoking/finishing a continuation, 'Build' qualifier not shown.
+0x144aa7310	agree	Erases RbTree subtree, releases registered node (0x60) and drops a shared ptr refcount at +0x10.
+0x144aa7df0	agree	Deleting dtor: releases members at +0x48, base dtor, frees 0xe8 (232) when flag&1.
+0x144aa8470	agree	Deleting dtor: releases members at +0x70, base dtor, frees 0x110 (272) when flag&1.
+0x144aa84f0	partial	Continuation invoke body (twin of aa7160), moves state and dispatches pending; 'Build' qualifier not shown.
+0x144aa86a0	agree	Erases RbTree subtree, releases node, drops shared ptr at +0x10.
+0x144aa90d0	agree	Deleting dtor: drops two shared ptrs (+0x68,+0x58), destroys sub/string, frees 0x78 (120) when flag&1.
+0x144aa9f50	agree	Deleting dtor: calls member dtor FUN then frees 0x78 (120) when flag&1.
+0x144aab2b0	agree	Deleting dtor: drops two shared ptrs (+0x68,+0x58), destroys sub/string, frees 0x78 (120) when flag&1.
+0x144aab6d0	agree	Swaps two small-buffer std::function slots (param+0x38 impl pointer, inline vs heap clone/destroy).
+0x144aab8d0	agree	Swaps two small-buffer std::function slots (param+0x38 impl pointer, inline vs heap clone/destroy).
+0x144aabd70	agree	Swaps two small-buffer std::function slots (param+0x38 impl pointer, inline vs heap clone/destroy).
+0x144aabf70	agree	Swaps two small-buffer std::function slots (param+0x38 impl pointer, inline vs heap clone/destroy).
+0x144aac3a0	agree	Swaps two small-buffer std::function slots (param+0x38 impl pointer, inline vs heap clone/destroy).
+0x144aac5a0	agree	Swaps two small-buffer std::function slots (param+0x38 impl pointer, inline vs heap clone/destroy).
+0x144aac860	agree	Deleting dtor: calls Live_InvitesRpcJob_ReleaseCallbacks then frees 0xa0 (160) when flag&1.
+0x144aaca90	agree	Swaps two small-buffer std::function slots (param+0x38 impl pointer, inline vs heap clone/destroy).
+0x144aacc90	agree	Swaps two small-buffer std::function slots (param+0x38 impl pointer, inline vs heap clone/destroy).
+0x144aad1f0	agree	Swaps two small-buffer std::function slots (param+0x38 impl pointer, inline vs heap clone/destroy).
+0x144aad3f0	agree	Swaps two small-buffer std::function slots (param+0x38 impl pointer, inline vs heap clone/destroy).
+0x144aad910	agree	Swaps two small-buffer std::function slots (param+0x38 impl pointer, inline vs heap clone/destroy).
+0x144aadb10	agree	Swaps two small-buffer std::function slots (param+0x38 impl pointer, inline vs heap clone/destroy).
+0x144aae030	agree	Swaps two small-buffer std::function slots (param+0x38 impl pointer, inline vs heap clone/destroy).
+0x144aae230	agree	Swaps two small-buffer std::function slots (param+0x38 impl pointer, inline vs heap clone/destroy).
+0x144aae750	agree	Swaps two small-buffer std::function slots (param+0x38 impl pointer, inline vs heap clone/destroy).
+0x144aae950	agree	Swaps two small-buffer std::function slots (param+0x38 impl pointer, inline vs heap clone/destroy).
+0x144ab2350	agree	Deleting dtor: sets vtable, member dtors at +0x30, drops shared ptrs +0x28/+0x18, frees 0xd8 (216) when flag&1.
+0x144ab36f0	agree	Continuation invoke: copy/move async state, call handler, dispatch pending and release; matches name.
+0x144ab38a0	partial	Erases RbTree and drops shared ptr like a member-release dtor body, but does not delete the object itself; 'Deleting'/'_C' qualifier unprovable.
+0x144ab4ab0	agree	Continuation invoke: copy/move async state, call handler, dispatch pending and release; matches name.
+0x144ab4c60	partial	Erases RbTree and drops shared ptr like a member-release dtor body, but does not delete the object itself; 'Deleting'/'_B' qualifier unprovable.
+0x144ab80c0	agree	Continuation invoke: copy/move async state, call handler, dispatch pending and release; matches name.
+0x144ab8270	partial	Erases RbTree and drops shared ptr like a member-release dtor body, but does not delete the object itself; 'Deleting'/'_A' qualifier unprovable.
+0x144ab9440	partial	Continuation invoke body (moves state, WrapInManagedHolder, dispatch pending); role is invoke not 'build'.
+0x144aba7c0	partial	Continuation invoke body (moves state, WrapInManagedHolder, dispatch pending); role is invoke not 'build'.
+0x144abbb40	partial	Continuation invoke body (moves state, WrapInManagedHolder, dispatch pending); role is invoke not 'build'.
+0x144abbd60	agree	Weak-lock via CAS on use count at +8, then calls stored std::function at +0x48 with a built functor, then releases refs.
+0x144abbfb0	agree	Move constructor: moves ptr pair, nulls source, relocates SBO std::function at +0x48.
+0x144abc200	agree	Releases shared ref at +0x18 and weak/ctrl ref at +8 via atomic decrements.
+0x144abc2c0	agree	If pending flag set and not cancelled, moves state, LockAndDispatch, recurses, then releases std::function and ref.
+0x144abc460	agree	Heap-allocs 0xe8 and constructs Live_DeclineReceivedFriendInviteRpcJob into a shared pointer (make_shared style).
+0x144abc570	agree	Heap-allocs 0xf8, builds request object embedding cloned DeclineReceivedFriendInviteRpcJob, shared ptr output.

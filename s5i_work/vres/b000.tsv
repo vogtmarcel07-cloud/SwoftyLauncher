@@ -1,0 +1,91 @@
+0x144a82490	agree	Deleting dtor wrapper: destroys members/shared ptrs then releases object with size matching 88 bytes.
+0x144a828b0	agree	Deleting dtor wrapper: destroys members/shared ptrs then releases object with size matching 88 bytes.
+0x144a82cd0	agree	Deleting dtor wrapper: destroys members/shared ptrs then releases object with size matching 88 bytes.
+0x144a830f0	agree	Deleting dtor wrapper: destroys members/shared ptrs then releases object with size matching 88 bytes.
+0x144a83630	agree	Deleting dtor wrapper: destroys members/shared ptrs then releases object with size matching 200 bytes.
+0x144a83b10	agree	Deleting dtor wrapper: destroys members/shared ptrs then releases object with size matching 200 bytes.
+0x144a83ff0	agree	Deleting dtor wrapper: destroys members/shared ptrs then releases object with size matching 200 bytes.
+0x144a844d0	agree	Deleting dtor wrapper: destroys members/shared ptrs then releases object with size matching 200 bytes.
+0x144a847e0	agree	Deleting dtor wrapper: destroys members/shared ptrs then releases object with size matching 200 bytes.
+0x144a84cc0	agree	Deleting dtor wrapper: destroys members/shared ptrs then releases object with size matching 200 bytes.
+0x144a84fd0	agree	Deleting dtor wrapper: destroys members/shared ptrs then releases object with size matching 200 bytes.
+0x144a850c0	agree	Releases std::function target at +0x48, atomically derefs refcounted ptr at +8, scalar-delete size 0x50.
+0x144a85140	agree	Releases std::function target at +0x48, atomically derefs refcounted ptr at +8, scalar-delete size 0x50.
+0x144a851c0	agree	Releases std::function target at +0x48, atomically derefs refcounted ptr at +8, scalar-delete size 0x50.
+0x144a85240	agree	Releases std::function target at +0x48, atomically derefs refcounted ptr at +8, scalar-delete size 0x50.
+0x144a852c0	agree	Releases std::function target at +0x48, atomically derefs refcounted ptr at +8, scalar-delete size 0x50.
+0x144a85390	agree	Allocs 0x48 holder, sets vtable, clones target at +0x40 via vcall 0.
+0x144a85400	agree	Moves arg ptr, invokes target at +0x40 vcall 0x10, throws bad_function_call if empty.
+0x144a85470	agree	Destroys target at +0x40 (vcall 0x20), scalar-delete size 0x48.
+0x144a854d0	agree	Allocs 0x48 holder, sets vtable, clones target at +0x40 via vcall 0.
+0x144a85540	agree	Moves arg ptr, invokes target at +0x40 vcall 0x10, throws bad_function_call if empty.
+0x144a855b0	agree	Destroys target at +0x40 (vcall 0x20), scalar-delete size 0x48.
+0x144a85610	agree	Allocs 0x48 holder, sets vtable, clones target at +0x40 via vcall 0.
+0x144a85680	agree	Moves arg ptr, invokes target at +0x40 vcall 0x10, throws bad_function_call if empty.
+0x144a856f0	agree	Destroys target at +0x40 (vcall 0x20), scalar-delete size 0x48.
+0x144a85750	agree	Allocs 0x48 holder, sets vtable, clones target at +0x40 via vcall 0.
+0x144a85830	agree	Destroys target at +0x40 (vcall 0x20), scalar-delete size 0x48.
+0x144a85890	agree	Allocs 0x48 holder, sets vtable, clones target at +0x40 via vcall 0.
+0x144a85970	agree	Destroys target at +0x40 (vcall 0x20), scalar-delete size 0x48.
+0x144a859d0	partial	Move-constructs erased holder (aligned inline 0x50 buffer or heap alloc, sets manager fn); body shows no Eadp/Async-specific evidence for that qualifier.
+0x144a85a70	partial	Move-constructs erased holder (aligned inline 0x50 buffer or heap alloc, sets manager fn); body shows no Eadp/Async-specific evidence for that qualifier.
+0x144a85b10	partial	Move-constructs erased holder (aligned inline 0x50 buffer or heap alloc, sets manager fn); body shows no Eadp/Async-specific evidence for that qualifier.
+0x144a85bb0	partial	Move-constructs erased holder (aligned inline 0x50 buffer or heap alloc, sets manager fn); body shows no Eadp/Async-specific evidence for that qualifier.
+0x144a85c50	partial	Same body as erased-holder move-construct (0x50 object, manager ptr set); wrap role plausible but Eadp/Async qualifier not provable from body.
+0x144a85d20	agree	Same destroy of fn target +0x48 and refcounted ptr +8, then frees this via allocator-registry check.
+0x144a85dc0	agree	Same destroy of fn target +0x48 and refcounted ptr +8, then frees this via allocator-registry check.
+0x144a85e60	agree	Same destroy of fn target +0x48 and refcounted ptr +8, then frees this via allocator-registry check.
+0x144a85f00	agree	Same destroy of fn target +0x48 and refcounted ptr +8, then frees this via allocator-registry check.
+0x144a85fa0	agree	Same destroy of fn target +0x48 and refcounted ptr +8, then frees this via allocator-registry check.
+0x144a86010	agree	Stores 1-byte functor inline or heap-allocs 1 byte, sets manager fn pointers.
+0x144a86080	agree	Stores 1-byte functor inline or heap-allocs 1 byte, sets manager fn pointers.
+0x144a860f0	agree	Stores 1-byte functor inline or heap-allocs 1 byte, sets manager fn pointers.
+0x144a86160	agree	Stores 1-byte functor inline or heap-allocs 1 byte, sets manager fn pointers.
+0x144a861d0	agree	Stores 1-byte functor inline or heap-allocs 1 byte, sets manager fn pointers.
+0x144a863a0	agree	Manager op switch (copy/type/destroy), destroy calls ManagedHolder_Dtor.
+0x144a865a0	agree	Manager op switch (copy/type/destroy), destroy calls ManagedHolder_Dtor.
+0x144a867a0	agree	Manager op switch (copy/type/destroy), destroy calls ManagedHolder_Dtor.
+0x144a869a0	agree	Manager op switch (copy/type/destroy), destroy calls ManagedHolder_Dtor.
+0x144a86ba0	agree	Manager op switch (copy/type/destroy), destroy calls ManagedHolder_Dtor.
+0x144a86c40	agree	Aligns 0x50 buffer, calls LockAndDispatch callee, then manager op 3 on param_3; callee names carry Eadp qualifier.
+0x144a86dc0	agree	Aligns 0x50 buffer, calls LockAndDispatch callee, then manager op 3 on param_3; callee names carry Eadp qualifier.
+0x144a86f40	agree	Aligns 0x50 buffer, calls LockAndDispatch callee, then manager op 3 on param_3; callee names carry Eadp qualifier.
+0x144a870c0	agree	Aligns 0x50 buffer, calls LockAndDispatch callee, then manager op 3 on param_3; callee names carry Eadp qualifier.
+0x144a87240	agree	Aligns 0x50 buffer, calls LockAndDispatch callee, then manager op 3 on param_3; callee names carry Eadp qualifier.
+0x144a87310	agree	Aligns 0x50 buffer, calls LockAndDispatch callee, then manager op 3 on param_3; callee names carry Eadp qualifier.
+0x144a87550	agree	Manager op switch for byte functor: op0 calls InitByteFunctor, op2 sets type info.
+0x144a875d0	partial	Manager-op switch for 1-byte functor (copy/destroy ops, releases 1-byte object); role right, ManagedHolder class qualifier not provable from body.
+0x144a87670	agree	Manager op switch for byte functor: op0 calls InitByteFunctor, op2 sets type info.
+0x144a876f0	partial	Manager-op switch for 1-byte functor (copy/destroy ops, releases 1-byte object); role right, ManagedHolder class qualifier not provable from body.
+0x144a87790	agree	Manager op switch for byte functor: op0 calls InitByteFunctor, op2 sets type info.
+0x144a87810	partial	Manager-op switch for 1-byte functor (copy/destroy ops, releases 1-byte object); role right, ManagedHolder class qualifier not provable from body.
+0x144a878b0	agree	Manager op switch for byte functor: op0 calls InitByteFunctor, op2 sets type info.
+0x144a87930	partial	Manager-op switch for 1-byte functor (copy/destroy ops, releases 1-byte object); role right, ManagedHolder class qualifier not provable from body.
+0x144a879d0	agree	Manager op switch for byte functor: op0 calls InitByteFunctor, op2 sets type info.
+0x144a87a50	partial	Manager-op switch for 1-byte functor (copy/destroy ops, releases 1-byte object); role right, ManagedHolder class qualifier not provable from body.
+0x144a887a0	agree	Deleting dtor wrapper: destroys members/shared ptrs then releases object with size matching 112 bytes.
+0x144a88b10	agree	Deleting dtor wrapper: destroys members/shared ptrs then releases object with size matching 80 bytes.
+0x144a88e10	agree	Builds "{
+" string, appends formatted fields (members at +0x50.. ) and closing "}".
+0x144a88fa0	agree	Resets SSO strings at +0x70,+0x50,+8 (frees heap bufs) and destroys sub-object at +0x30.
+0x144a89060	agree	Deleting dtor wrapper: destroys members/shared ptrs then releases object with size matching 144 bytes.
+0x144a891f0	agree	Zeroes fields, derefs 5 shared ptrs, erases rb-tree at +0xa0 and resets header.
+0x144a8ae80	agree	Erases rb-tree at +0xa0, derefs 5 shared ptrs, destroys sub at +0x30 and string at +8.
+0x144a8afe0	agree	Deleting dtor wrapper: destroys members/shared ptrs then releases object with size matching 176 bytes.
+0x144a8b730	agree	Builds "{
+" string, appends formatted fields (members at +0x50.. ) and closing "}".
+0x144a8bbc0	agree	Releases shared-ptr range elements (16 byte each), frees buffer, zeroes begin/end/cap.
+0x144a8bf90	agree	Builds "{
+" string, appends formatted fields (members at +0x50.. ) and closing "}".
+0x144a8cbb0	agree	Deleting dtor wrapper: destroys members/shared ptrs then releases object with size matching 128 bytes.
+0x144a8ddf0	agree	Deleting dtor wrapper: destroys members/shared ptrs then releases object with size matching 96 bytes.
+0x144a8ed30	agree	Deleting dtor wrapper: destroys members/shared ptrs then releases object with size matching 104 bytes.
+0x144a8f020	agree	Deleting dtor wrapper: destroys members/shared ptrs then releases object with size matching 80 bytes.
+0x144a8f900	agree	Deleting dtor wrapper: destroys members/shared ptrs then releases object with size matching 112 bytes.
+0x144a8fc70	agree	Deleting dtor wrapper: destroys members/shared ptrs then releases object with size matching 80 bytes.
+0x144a90550	agree	Deleting dtor wrapper: destroys members/shared ptrs then releases object with size matching 112 bytes.
+0x144a908b0	agree	Deleting dtor wrapper: destroys members/shared ptrs then releases object with size matching 80 bytes.
+0x144a91eb0	agree	Deleting dtor wrapper: destroys members/shared ptrs then releases object with size matching 128 bytes.
+0x144a91fa0	agree	Releases shared-ptr range elements (16 byte each), frees buffer, zeroes begin/end/cap.
+0x144a92600	agree	Same as three-strings+sub destroy; offsets up to 0x88 fit 144-byte object.
+0x144a926c0	agree	Deleting dtor wrapper: destroys members/shared ptrs then releases object with size matching 144 bytes.

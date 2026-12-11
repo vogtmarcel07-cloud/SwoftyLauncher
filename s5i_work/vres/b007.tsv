@@ -1,0 +1,81 @@
+0x144adc860	agree	Aligns ptr to 8, null if <0x50 bytes, calls EadpAsync LockAndDispatch then invokes deleter slot with op 3 (destroy)
+0x144adc9e0	agree	Aligns ptr to 8, null if <0x50 bytes, calls EadpAsync LockAndDispatch then invokes deleter slot with op 3 (destroy)
+0x144adc930	agree	Calls EadpAsync LockAndDispatch on *param_1 then invokes deleter op 3 (destroy); unaligned variant
+0x144adcab0	agree	Calls EadpAsync LockAndDispatch on *param_1 then invokes deleter op 3 (destroy); unaligned variant
+0x144adced0	agree	std::function manager: op0 calls InitByteFunctor, op2 sets type/manager, other ops trivial; Byte supported by callee name
+0x144adcff0	agree	std::function manager: op0 calls InitByteFunctor, op2 sets type/manager, other ops trivial; Byte supported by callee name
+0x144add110	agree	std::function manager: op0 calls InitByteFunctor, op2 sets type/manager, other ops trivial; Byte supported by callee name
+0x144add230	agree	std::function manager: op0 calls InitByteFunctor, op2 sets type/manager, other ops trivial; Byte supported by callee name
+0x144add350	agree	std::function manager: op0 calls InitByteFunctor, op2 sets type/manager, other ops trivial; Byte supported by callee name
+0x144add470	agree	std::function manager: op0 calls InitByteFunctor, op2 sets type/manager, other ops trivial; Byte supported by callee name
+0x144add590	agree	std::function manager: op0 calls InitByteFunctor, op2 sets type/manager, other ops trivial; Byte supported by callee name
+0x144add6b0	agree	std::function manager: op0 calls InitByteFunctor, op2 sets type/manager, other ops trivial; Byte supported by callee name
+0x144add7d0	agree	std::function manager: op0 calls InitByteFunctor, op2 sets type/manager, other ops trivial; Byte supported by callee name
+0x144add8f0	agree	std::function manager: op0 calls InitByteFunctor, op2 sets type/manager, other ops trivial; Byte supported by callee name
+0x144adda10	agree	std::function manager: op0 calls InitByteFunctor, op2 sets type/manager, other ops trivial; Byte supported by callee name
+0x144adcf50	partial	Heap functor manager: op0 copies heap ptr, op2/3 releases object via Registry and resets to sibling manager; 'Byte' qualifier not provable from body
+0x144add070	partial	Heap functor manager: op0 copies heap ptr, op2/3 releases object via Registry and resets to sibling manager; 'Byte' qualifier not provable from body
+0x144add190	partial	Heap functor manager: op0 copies heap ptr, op2/3 releases object via Registry and resets to sibling manager; 'Byte' qualifier not provable from body
+0x144add2b0	partial	Heap functor manager: op0 copies heap ptr, op2/3 releases object via Registry and resets to sibling manager; 'Byte' qualifier not provable from body
+0x144add3d0	partial	Heap functor manager: op0 copies heap ptr, op2/3 releases object via Registry and resets to sibling manager; 'Byte' qualifier not provable from body
+0x144add4f0	partial	Heap functor manager: op0 copies heap ptr, op2/3 releases object via Registry and resets to sibling manager; 'Byte' qualifier not provable from body
+0x144add610	partial	Heap functor manager: op0 copies heap ptr, op2/3 releases object via Registry and resets to sibling manager; 'Byte' qualifier not provable from body
+0x144add730	partial	Heap functor manager: op0 copies heap ptr, op2/3 releases object via Registry and resets to sibling manager; 'Byte' qualifier not provable from body
+0x144add850	partial	Heap functor manager: op0 copies heap ptr, op2/3 releases object via Registry and resets to sibling manager; 'Byte' qualifier not provable from body
+0x144add970	partial	Heap functor manager: op0 copies heap ptr, op2/3 releases object via Registry and resets to sibling manager; 'Byte' qualifier not provable from body
+0x144adda90	partial	Heap functor manager: op0 copies heap ptr, op2/3 releases object via Registry and resets to sibling manager; 'Byte' qualifier not provable from body
+0x144ae2940	agree	Swaps two std::function-style SBO callables (self-pointer check, clone/move via vtable +8, destroy +0x20) at offset 0x38/index 7
+0x144ae2b40	agree	Swaps two std::function-style SBO callables (self-pointer check, clone/move via vtable +8, destroy +0x20) at offset 0x38/index 7
+0x144ae43f0	agree	Constructs SearchPlayersResponse, converts via EadpRpcResponse_ToString, then destroys vectors and string buffer
+0x144ae59f0	agree	Constructs SearchPlayersResponse, converts via EadpRpcResponse_ToString, then destroys vectors and string buffer
+0x144ae4b30	agree	Deleting dtor: releases PlayerSearchRpcJob callbacks at +0x70, base dtor, frees 0x110 (272) if flag bit set
+0x144ae4bb0	agree	Copies shared state, moves EadpAsync state through MoveState, wraps state as function (WrapStateAsFunction), releases refs; builds continuation function
+0x144ae54d0	agree	Allocates 0xe8, copy-constructs PlayerSearchRpcJob args and calls PlayerSearchRpcJob_Construct; make_shared-like New+Construct
+0x144ae63c0	agree	Deleting dtor: releases two shared ptrs, ReleaseCallbacks, sets vtable, frees 0xe8 (232) if flag set
+0x144ae64a0	agree	Moves EadpAsync state, stores into std::function (SBO if 0x50 fits else heap alloc 0x50 with ManagedHolder manager)
+0x144ae66c0	agree	vector<16-byte shared_ptr> insert with realloc: growth 1.5x, copies new elem with refcount inc, move ranges, free old block
+0x144ae6940	agree	Deleting dtor: sets vtable, frees 0x120 (288) if flag bit set
+0x144ae69a0	agree	Deleting dtor: sets vtable, frees 0x40 (64) if flag bit set
+0x144ae6a10	agree	Deleting dtor: sets vtable, frees 0x18 (24) if flag bit set
+0x144ae6a40	agree	Clone: allocs 0x58 (88), copies fields incl. shared ptr refcount inc, copy-constructs map member
+0x144ae6af0	agree	Deleting dtor: destroys member at +8, frees 0x58 (88) if flag set
+0x144ae6b80	agree	Deleting dtor: sets vtable, frees 0x28 (40) if flag set
+0x144ae6cc0	agree	Deleting dtor: calls EadpAsync_ReleaseRefs on +8, frees 0x28 (40) if flag set
+0x144ae6d00	agree	Clone: allocs 0xb8 (184), copies shared ptr with refcount inc, copy-constructs PlayerSearchRpcJob member
+0x144ae6f20	agree	Clone: allocs 200, sets vtable, copy-constructs member at +8
+0x144ae6fd0	agree	Deleting dtor: destroys member at +8, frees 200 if flag set
+0x144ae7010	agree	Moves 16-byte shared_ptr elements from range into uninitialized dest, nulling sources; trailing empty Release16 is no-op
+0x144ae7210	agree	Deleting dtor: destroys std::function at +0x10/+0x48, releases shared control block at +8, frees 0x50 (80)
+0x144ae72a0	agree	Heap clone of function holder: allocs 0x48, clones inner callable via vtable slot 0 into +8, stores ptr at +0x40
+0x144ae7380	agree	Deleting dtor: destroys std::function at +0x40 (SBO check vs +8), frees 0x48 (72) if flag set
+0x144ae73e0	partial	Moves a state object (shared ptr + std::function) into SBO/heap 0x50 storage with ManagedHolder manager; 'EadpAsync' qualifier not provable from body
+0x144ae74b0	agree	Destroys managed holder: releases std::function at +0x48, shared ctrl block at +8, then frees the object through the allocator
+0x144ae7520	agree	Initializes std::function storing empty 1-byte functor: SBO or Heap alloc(1), sets Empty manager pointers
+0x144ae76f0	agree	std::function manager for heap ManagedHolder: op0 copy ptr, op2/3 call ManagedHolder_Dtor, op2 restores type
+0x144ae7790	agree	Aligns ptr, null if <0x50, calls EadpAsync PostCallbackIfAlive then invokes deleter op 3 (release); inline variant
+0x144ae7860	agree	Calls EadpAsync PostCallbackIfAlive on *param_1 then invokes deleter op 3; heap variant
+0x144ae7960	agree	std::function manager: op0 calls InitEmptyFunctor, op2 sets type/manager; empty functor supported by callee name
+0x144ae7b40	agree	Releases shared-ptr 16-byte range, frees buffer with large-alloc header handling, zeroes begin/end/cap
+0x144ae82c0	agree	Deleting dtor: releases two shared ptrs (+0x68,+0x58), DestroySubThenString base, frees 0x70 (112)
+0x144ae9120	agree	Vector buffer release: releases range via SharedPtrRange_Release, frees block, zeroes pointers
+0x144aec450	agree	Copy-constructs vector of 16-byte shared_ptrs: allocs n*16, copies each with refcount increment
+0x144aec570	agree	Vector buffer release: releases pair range, frees block, zeroes begin/end/cap
+0x144aec600	agree	Releases several shared refs at +0xb0,+0xa0,+0x90,+0x80,+0x58, vector at +0x60, string at +8/+0x20
+0x144aec740	agree	Deleting dtor: calls ReleaseRefMembers, frees 0xb8 (184) if flag set
+0x144aedcf0	agree	Vector buffer release: releases pair range, frees block, zeroes begin/end/cap
+0x144aedd80	agree	Deleting dtor: frees vectors at +0xb0,+0x90,+0x68,+0x50, shared ptr +0x88, base dtor, frees 200 if flag set
+0x144aede90	agree	Protobuf packed repeated u32: reads length, loops varint reads, push_back u32 into vector (realloc insert), decrements remaining by consumed bytes
+0x144aee610	agree	Deleting dtor: releases two shared ptrs, DestroySubThenString, frees 0x70 (112)
+0x144aee810	agree	Zeros fields and releases shared ptrs at +0x58,+0x68,+0x90,+0xa0, clears two pair-vectors; clear of shared members only
+0x144af03c0	agree	Destructs refs: releases shared ptrs, vector blocks, and std::string buffer (+8/+0x20) reset to empty
+0x144af06f0	agree	Deleting dtor: DestructNetRefs then frees 0xc0 (192) if flag set
+0x144af0f10	agree	Deleting dtor: DestroySubThenString then frees 0x78 (120) if flag set
+0x144af1210	agree	Deleting dtor: DestroySubThenString then frees 0x58 (88) if flag set
+0x144af15f0	agree	Deleting dtor: DestroySubThenString then frees 0x60 (96) if flag set
+0x144af1a30	agree	Protobuf MergeFromStream: clears fields, loops tags 8,0x10,0x1a,0x22 reading varints and length-delimited submessages (profile/presence)
+0x144af21a0	agree	Deleting dtor: releases shared ptrs +0x70,+0x60, DestroySubThenString, frees 0x78 (120)
+0x144af2bb0	agree	Deleting dtor: releases shared ptrs +0x68,+0x58, DestroySubThenString, frees 0x70 (112)
+0x144af5700	agree	Zeros fields and releases shared ptrs +0x58,+0x80,+0x90, clears two pair-vectors; clear of shared members
+0x144af6c90	agree	Destructs refs: vector blocks, shared ptrs, std::string buffer reset to empty
+0x144af6d70	agree	Deleting dtor: DestructRefs then frees 0xb0 (176) if flag set
+0x144afc3f0	agree	Frees vector buffer at +0x18 and zeroes it, frees RB-tree nodes (critsec) and header node at +8

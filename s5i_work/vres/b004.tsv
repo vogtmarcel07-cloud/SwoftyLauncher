@@ -1,0 +1,41 @@
+0x144ac3b50	partial	Two-refcount release (strong/weak at +0x18, weak at +8, dispose+destroy); Generic async-state template; role matches but Eadp/Async qualifier not provable from body (no Eadp callees)
+0x144ac3c10	agree	Pending-flag check, move-constructs state, LockAndDispatch with functor, recursive release, frees callback and weak ref
+0x144ac3db0	agree	make_shared: allocs 0xe8, clones ListSentInvites holder, calls Live_ListSentInvitesRpcJob_Construct
+0x144ac3ec0	partial	make_shared of 0xf8 object (base vtable then derived) holding ListSentInvites job holder + callback; method supported by callee, Request/Wrap qualifier unprovable
+0x144ac40c0	agree	CreateOperation for ListSentInvites: allocs 0xe8 op with holder clone and callbacks when connection valid, else error via InvokeResponseCallback
+0x144ac49c0	partial	Releases 4 members (+0xb8 shared, +0xa0/+0x60 std::function, +0x18 weak); Generic async-state template; role matches but Eadp/Async qualifier not provable from body (no Eadp callees)
+0x144ac4a30	agree	Weak-to-strong lock via CAS loop, invokes stored std::function continuation (bad_function_call if empty), releases refs; async lock-and-dispatch
+0x144ac4c80	partial	Move-construct of 2 ptrs plus std::function with small-buffer handling; Generic async-state template; role matches but Eadp/Async qualifier not provable from body (no Eadp callees)
+0x144ac4ed0	partial	Two-refcount release (strong/weak at +0x18, weak at +8, dispose+destroy); Generic async-state template; role matches but Eadp/Async qualifier not provable from body (no Eadp callees)
+0x144ac4f90	agree	Pending-flag check, move-constructs state, LockAndDispatch with functor, recursive release, frees callback and weak ref
+0x144ac5130	agree	make_shared: allocs 0xe8, clones ListMutualFriends holder, calls Live_ListMutualFriendsRpcJob_Construct
+0x144ac5240	partial	make_shared of 0xf8 object (base vtable then derived) holding ListMutualFriends job holder + callback; method supported by callee, Request/Wrap qualifier unprovable
+0x144ac5440	agree	CreateOperation for ListMutualFriends: allocs 0xe8 op with holder clone and callbacks when connection valid, else error via InvokeResponseCallback
+0x144ac5d10	partial	Releases 4 members (+0xb8 shared, +0xa0/+0x60 std::function, +0x18 weak); Generic async-state template; role matches but Eadp/Async qualifier not provable from body (no Eadp callees)
+0x144ac5d80	agree	Weak-to-strong lock via CAS loop, invokes stored std::function continuation (bad_function_call if empty), releases refs; async lock-and-dispatch
+0x144ac5fd0	partial	Move-construct of 2 ptrs plus std::function with small-buffer handling; Generic async-state template; role matches but Eadp/Async qualifier not provable from body (no Eadp callees)
+0x144ac6220	partial	Two-refcount release (strong/weak at +0x18, weak at +8, dispose+destroy); Generic async-state template; role matches but Eadp/Async qualifier not provable from body (no Eadp callees)
+0x144ac62e0	agree	Pending-flag check, move-constructs state, LockAndDispatch with functor, recursive release, frees callback and weak ref
+0x144ac6480	agree	make_shared: allocs 0xe8, clones DeleteFriend holder, calls Live_DeleteFriendRpcJob_Construct
+0x144ac6590	partial	make_shared of 0xf8 object (base vtable then derived) holding DeleteFriend job holder + callback; method supported by callee, Request/Wrap qualifier unprovable
+0x144ac6790	agree	CreateOperation for DeleteFriend: allocs 0xe8 op with holder clone and callbacks when connection valid, else error via InvokeResponseCallback
+0x144ac7050	partial	Releases 4 members (+0xb8 shared, +0xa0/+0x60 std::function, +0x18 weak); Generic async-state template; role matches but Eadp/Async qualifier not provable from body (no Eadp callees)
+0x144ac70c0	agree	Weak-to-strong lock via CAS loop, invokes stored std::function continuation (bad_function_call if empty), releases refs; async lock-and-dispatch
+0x144ac7310	partial	Move-construct of 2 ptrs plus std::function with small-buffer handling; Generic async-state template; role matches but Eadp/Async qualifier not provable from body (no Eadp callees)
+0x144ac7560	partial	Two-refcount release (strong/weak at +0x18, weak at +8, dispose+destroy); Generic async-state template; role matches but Eadp/Async qualifier not provable from body (no Eadp callees)
+0x144ac7620	agree	Pending-flag check, move-constructs state, LockAndDispatch with functor, recursive release, frees callback and weak ref
+0x144ac77c0	agree	make_shared: allocs 0xe8, clones ListPlatformFriends holder, calls Live_ListPlatformFriendsRpcJob_Construct
+0x144ac78d0	partial	make_shared of 0xf8 object (base vtable then derived) holding ListPlatformFriends job holder + callback; method supported by callee, Request/Wrap qualifier unprovable
+0x144ac7ad0	agree	CreateOperation for ListPlatformFriends: allocs 0xe8 op with holder clone and callbacks when connection valid, else error via InvokeResponseCallback
+0x144ac83d0	partial	Releases 4 members (+0xb8 shared, +0xa0/+0x60 std::function, +0x18 weak); Generic async-state template; role matches but Eadp/Async qualifier not provable from body (no Eadp callees)
+0x144ac8440	agree	Weak-to-strong lock via CAS loop, invokes stored std::function continuation (bad_function_call if empty), releases refs; async lock-and-dispatch
+0x144ac8690	partial	Move-construct of 2 ptrs plus std::function with small-buffer handling; Generic async-state template; role matches but Eadp/Async qualifier not provable from body (no Eadp callees)
+0x144ac88e0	partial	Two-refcount release (strong/weak at +0x18, weak at +8, dispose+destroy); Generic async-state template; role matches but Eadp/Async qualifier not provable from body (no Eadp callees)
+0x144ac89a0	agree	Pending-flag check, move-constructs state, LockAndDispatch with functor, recursive release, frees callback and weak ref
+0x144ac8b40	agree	make_shared: allocs 0xe8, clones BatchVerify holder, calls Live_BatchVerifyFriendsRpcJob_Construct
+0x144ac8c50	partial	make_shared of 0xf8 object (base vtable then derived) holding BatchVerify job holder + callback; method supported by callee, Request/Wrap qualifier unprovable
+0x144ac8e50	agree	CreateOperation for BatchVerify: allocs 0xe8 op with holder clone and callbacks when connection valid, else error via InvokeResponseCallback
+0x144ac9720	partial	Releases 4 members (+0xb8 shared, +0xa0/+0x60 std::function, +0x18 weak); Generic async-state template; role matches but Eadp/Async qualifier not provable from body (no Eadp callees)
+0x144ac9790	agree	make_shared: allocs 0xe8, clones ListPlatformFriendsStreaming holder, calls Live_ListPlatformFriendsStreamingRpcJob_Construct
+0x144ac98a0	partial	make_shared of 0xf8 object (base vtable then derived) holding ListPlatformFriendsStreaming job holder + callback; method supported by callee, Request/Wrap qualifier unprovable
+0x144ac9aa0	agree	CreateOperation for ListPlatformFriendsStreaming: allocs 0xe8 op with holder clone and callbacks when connection valid, else error via InvokeResponseCallback

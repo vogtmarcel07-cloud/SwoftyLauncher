@@ -1,0 +1,44 @@
+0x144b2a860	agree	Protobuf-style merge: clears lazy sub-message ptr (+0x50/+0x58 shared), loops tag reads, on tag 10 lazily creates shared sub-message and calls ParseLengthDelimited; unknown tags skipped.
+0x144b2d600	agree	Swaps two std::function-style objects: SBO-aware move via vtable slots +0/+8/+0x20 on the callable at +0x38 (inline-vs-heap check), stack cookie check; body identical in shape to twins.
+0x144b2d800	agree	Swaps two std::function-style objects: SBO-aware move via vtable slots +0/+8/+0x20 on the callable at +0x38 (inline-vs-heap check), stack cookie check; body identical in shape to twins.
+0x144b2def0	agree	Swaps two std::function-style objects: SBO-aware move via vtable slots +0/+8/+0x20 on the callable at +0x38 (inline-vs-heap check), stack cookie check; body identical in shape to twins.
+0x144b2e0f0	agree	Swaps two std::function-style objects: SBO-aware move via vtable slots +0/+8/+0x20 on the callable at +0x38 (inline-vs-heap check), stack cookie check; body identical in shape to twins.
+0x144b2e910	agree	Swaps two std::function-style objects: SBO-aware move via vtable slots +0/+8/+0x20 on the callable at +0x38 (inline-vs-heap check), stack cookie check; body identical in shape to twins.
+0x144b2eb10	agree	Swaps two std::function-style objects: SBO-aware move via vtable slots +0/+8/+0x20 on the callable at +0x38 (inline-vs-heap check), stack cookie check; body identical in shape to twins.
+0x144b2f2f0	agree	Swaps two std::function-style objects: SBO-aware move via vtable slots +0/+8/+0x20 on the callable at +0x38 (inline-vs-heap check), stack cookie check; body identical in shape to twins.
+0x144b2f4f0	agree	Swaps two std::function-style objects: SBO-aware move via vtable slots +0/+8/+0x20 on the callable at +0x38 (inline-vs-heap check), stack cookie check; body identical in shape to twins.
+0x144b2fbe0	agree	Swaps two std::function-style objects: SBO-aware move via vtable slots +0/+8/+0x20 on the callable at +0x38 (inline-vs-heap check), stack cookie check; body identical in shape to twins.
+0x144b2fde0	agree	Swaps two std::function-style objects: SBO-aware move via vtable slots +0/+8/+0x20 on the callable at +0x38 (inline-vs-heap check), stack cookie check; body identical in shape to twins.
+0x144b303a0	agree	Moves the std::function-like callable at +0x38 from src to dst (SBO clone via vtable+8 and destroy via +0x20, else pointer steal), clears src.
+0x144b30410	agree	Swaps two std::function-style objects: SBO-aware move via vtable slots +0/+8/+0x20 on the callable at +0x38 (inline-vs-heap check), stack cookie check; body identical in shape to twins.
+0x144b30610	agree	Swaps two std::function-style objects: SBO-aware move via vtable slots +0/+8/+0x20 on the callable at +0x38 (inline-vs-heap check), stack cookie check; body identical in shape to twins.
+0x144b30bd0	agree	Moves the std::function-like callable at +0x38 from src to dst (SBO clone via vtable+8 and destroy via +0x20, else pointer steal), clears src.
+0x144b30c40	agree	Swaps two std::function-style objects: SBO-aware move via vtable slots +0/+8/+0x20 on the callable at +0x38 (inline-vs-heap check), stack cookie check; body identical in shape to twins.
+0x144b30e40	agree	Swaps two std::function-style objects: SBO-aware move via vtable slots +0/+8/+0x20 on the callable at +0x38 (inline-vs-heap check), stack cookie check; body identical in shape to twins.
+0x144b31660	agree	Swaps two std::function-style objects: SBO-aware move via vtable slots +0/+8/+0x20 on the callable at +0x38 (inline-vs-heap check), stack cookie check; body identical in shape to twins.
+0x144b31860	agree	Swaps two std::function-style objects: SBO-aware move via vtable slots +0/+8/+0x20 on the callable at +0x38 (inline-vs-heap check), stack cookie check; body identical in shape to twins.
+0x144b32080	agree	Swaps two std::function-style objects: SBO-aware move via vtable slots +0/+8/+0x20 on the callable at +0x38 (inline-vs-heap check), stack cookie check; body identical in shape to twins.
+0x144b32280	agree	Swaps two std::function-style objects: SBO-aware move via vtable slots +0/+8/+0x20 on the callable at +0x38 (inline-vs-heap check), stack cookie check; body identical in shape to twins.
+0x144b32aa0	agree	Swaps two std::function-style objects: SBO-aware move via vtable slots +0/+8/+0x20 on the callable at +0x38 (inline-vs-heap check), stack cookie check; body identical in shape to twins.
+0x144b32ca0	agree	Swaps two std::function-style objects: SBO-aware move via vtable slots +0/+8/+0x20 on the callable at +0x38 (inline-vs-heap check), stack cookie check; body identical in shape to twins.
+0x144b33480	agree	Swaps two std::function-style objects: SBO-aware move via vtable slots +0/+8/+0x20 on the callable at +0x38 (inline-vs-heap check), stack cookie check; body identical in shape to twins.
+0x144b33680	agree	Swaps two std::function-style objects: SBO-aware move via vtable slots +0/+8/+0x20 on the callable at +0x38 (inline-vs-heap check), stack cookie check; body identical in shape to twins.
+0x144b33ea0	agree	Swaps two std::function-style objects: SBO-aware move via vtable slots +0/+8/+0x20 on the callable at +0x38 (inline-vs-heap check), stack cookie check; body identical in shape to twins.
+0x144b340a0	agree	Swaps two std::function-style objects: SBO-aware move via vtable slots +0/+8/+0x20 on the callable at +0x38 (inline-vs-heap check), stack cookie check; body identical in shape to twins.
+0x144b343e0	agree	Calls member destructor helper then if (flags&1) releases object with size 0xa0; returns this: scalar deleting destructor shape.
+0x144b348c0	agree	Swaps two std::function-style objects: SBO-aware move via vtable slots +0/+8/+0x20 on the callable at +0x38 (inline-vs-heap check), stack cookie check; body identical in shape to twins.
+0x144b34ac0	agree	Swaps two std::function-style objects: SBO-aware move via vtable slots +0/+8/+0x20 on the callable at +0x38 (inline-vs-heap check), stack cookie check; body identical in shape to twins.
+0x144b352e0	agree	Swaps two std::function-style objects: SBO-aware move via vtable slots +0/+8/+0x20 on the callable at +0x38 (inline-vs-heap check), stack cookie check; body identical in shape to twins.
+0x144b354e0	agree	Swaps two std::function-style objects: SBO-aware move via vtable slots +0/+8/+0x20 on the callable at +0x38 (inline-vs-heap check), stack cookie check; body identical in shape to twins.
+0x144b35bd0	agree	Swaps two std::function-style objects: SBO-aware move via vtable slots +0/+8/+0x20 on the callable at +0x38 (inline-vs-heap check), stack cookie check; body identical in shape to twins.
+0x144b35dd0	agree	Swaps two std::function-style objects: SBO-aware move via vtable slots +0/+8/+0x20 on the callable at +0x38 (inline-vs-heap check), stack cookie check; body identical in shape to twins.
+0x144b3db40	agree	Copies shared ptr (ptr +8, ctrl +0x10 with atomic refcount inc), releases old ctrl, copies int at +0x18, swaps std::function SBO at +0x20 via SwapSbo callee; copy-assign semantics.
+0x144b3ddc0	agree	Zeroes dest, allocs 0x18 control block (vtable, use=1, weak=1, ptr), stores raw ptr + ctrl in dest and nulls source: shared_ptr adopt-from-raw.
+0x144b3de40	agree	Erases RB-tree subtree at +0x20, frees head node (0x60), then atomically decrements shared ctrl at +0x10 calling dispose/destroy: destroys tree + shared ptr members.
+0x144b3e230	agree	Frees vector buffer at +0x18..+0x28 (with big-alloc header check), frees map node chain at +8, then frees head node via allocator vtable: destroys map plus vector.
+0x144b3f5e0	agree	Zeroes dest, allocs 0x18 control block (vtable, use=1, weak=1, ptr), stores raw ptr + ctrl in dest and nulls source: shared_ptr adopt-from-raw.
+0x144b3f660	agree	Iterates [begin,end) calling virtual +0x28 (deleting dtor, arg 1) on each non-null element, frees buffer, zeroes begin/end/cap.
+0x144b40bb0	agree	Erases RB-tree subtree at +0x20, frees head node (0x60), then atomically decrements shared ctrl at +0x10 calling dispose/destroy: destroys tree + shared ptr members.
+0x144b40ec0	agree	Erases RB-tree subtree at +0x20, frees head node (0x60), then atomically decrements shared ctrl at +0x10 calling dispose/destroy: destroys tree + shared ptr members.
+0x144b411d0	agree	Erases RB-tree subtree at +0x20, frees head node (0x60), then atomically decrements shared ctrl at +0x10 calling dispose/destroy: destroys tree + shared ptr members.
+0x144b414e0	agree	Erases RB-tree subtree at +0x20, frees head node (0x60), then atomically decrements shared ctrl at +0x10 calling dispose/destroy: destroys tree + shared ptr members.

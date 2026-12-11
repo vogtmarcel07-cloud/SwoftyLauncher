@@ -1,0 +1,38 @@
+0x144b646a0	agree	Builds async op (0xe8) with Live_FriendsPresenceRpcRequest copy; fallback calls DeliverResponse_GetFriendsPresence. Supports GetFriendsPresence CreateOperation.
+0x144b65010	agree	Allocs 0xe8, copies Live_PlayerPresenceRpcRequest, calls Live_PlayerPresenceEx_Ctor, returns via out ptr: make_shared-style for PlayerPresence op.
+0x144b65120	agree	Allocs 0xf8, copies Live_PlayerPresenceRpcRequest, sets vtables, releases via Live_PlayerPresence_Release: make_shared 0xf8 request for PlayerPresence.
+0x144b65320	agree	Same CreateOperation pattern; copies PlayerPresenceRpcRequest; fallback calls Live_PresenceRpcJob_DeliverResponse_GetPlayerPresence.
+0x144b65c90	agree	Allocs 0xe8, Live_PresenceConnect_CopyConstruct then Live_PresenceConnectEx_Ctor: make_shared op for PresenceConnect.
+0x144b65da0	agree	Allocs 0xf8, Live_PresenceConnect_CopyConstruct, PresenceConnectEx_DestroyMembers: Request 0xf8 make_shared; Eadp prefix generic but consistent.
+0x144b65fa0	agree	CreateOperation pattern with Live_PresenceConnect_CopyConstruct; fallback Live_PresenceRpcJob_DeliverResponse. Generic Eadp name fits.
+0x144b66910	agree	Allocs 0xe8, Live_PresenceSessionUpd_CopyInit then Live_PresenceSessionUpdEx_Ctor: make_shared op.
+0x144b66a20	agree	Allocs 0xf8, PresenceSessionUpd copy, ReleaseMembers: make_shared Request 0xf8.
+0x144b66c20	agree	CreateOperation pattern with PresenceSessionUpd copy; fallback Live_EadpRpcResponse_InvokeCallback.
+0x144b67550	partial	Allocs 0xe8 and builds op via FUN_144b4f0e0 with generic Ne_Obj_CopyCtor; make_shared-op role clear, Eadp qualifier not provable from body (no Live_/Eadp callee).
+0x144b67660	partial	Allocs 0xf8 request with generic Ne_Obj_CopyCtor/DestroyTwoFunctionsAndRef; make_shared Request role clear, Eadp part not provable from body.
+0x144b67860	agree	CreateOperation pattern; fallback calls Live_EadpRpcResponse_InvokeCallback, supporting Eadp request operation.
+0x144b680a0	partial	Copy ctor: copies word, sub-object via Ne_Obj_CopyCtor, flag byte, shared_ptr at 0x16/0x17 with refcount++. Copy ctor role right; Eadp/Functor qualifier not provable.
+0x144b68190	partial	weak_ptr lock (CAS refcount), builds bound functor and invokes std::function at +0x48 (throws bad_function_call if empty). LockAndDispatch role right; Eadp qualifier not provable.
+0x144b683e0	partial	Move ctor of weak/shared pair + small-buffer std::function (move via vtbl+8). Role correct; Eadp qualifier not provable from body.
+0x144b68630	partial	Releases shared ref at +0x18 (dispose+destroy) and weak at +8. ReleaseRefs role right; Eadp qualifier not provable.
+0x144b686f0	partial	If flag bits set, moves state, calls LockAndDispatch, recursively destroys, frees functor and weak ref. Destroy role right; Eadp qualifier not provable.
+0x144b68890	agree	Allocs 0xe8, Live_PresenceDelete_CopyConstruct then Live_PresenceDeleteEx_Ctor: make_shared op.
+0x144b689a0	agree	Allocs 0xf8, PresenceDelete copy, ReleaseMembers: make_shared Request 0xf8.
+0x144b68ba0	agree	CreateOperation pattern with PresenceDelete copy; fallback Live_EadpRpcResponse_InvokeCallback.
+0x144b694d0	partial	weak_ptr lock + bound functor invoked via std::function at +0x48; LockAndDispatch role right, Eadp qualifier not provable.
+0x144b69720	partial	Move ctor of weak/shared pair + small-buffer std::function; role correct, Eadp qualifier not provable.
+0x144b69970	partial	Releases shared ref at +0x18 and weak at +8; ReleaseRefs role right, Eadp qualifier not provable.
+0x144b69a30	partial	Flag-guarded move, LockAndDispatch call, recursive destroy, frees functor/weak ref; Destroy role right, Eadp not provable.
+0x144b69bd0	agree	Allocs 0xe8, Live_PresenceCreate_CopyConstruct then Live_PresenceCreateEx_Ctor: make_shared op.
+0x144b69ce0	agree	Allocs 0xf8, PresenceCreate copy, ReleaseMembers: make_shared Request 0xf8.
+0x144b69ee0	agree	CreateOperation pattern with PresenceCreate copy; fallback Live_EadpRpcResponse_InvokeCallback.
+0x144b6a7d0	agree	Walks singly-linked list, destroys payload (node+2) and frees 0x40 nodes, then frees head through allocator: list destroy-all and free head.
+0x144b6ab70	agree	vector<u64>::assign(n, value): fills if capacity suffices else allocs n*8 (aligned for large), frees old, fills with param_3.
+0x144b6acb0	agree	Frees vector buffer at +0x18 then destroys list nodes (0x40 each) and head at +8: frees list+vector members.
+0x144b6add0	agree	FNV-1a hash of std::string key, find in bucket, if absent alloc 0x40 node with string copy + shared_ptr (refcount++), rehash check, link: unique insert string->shared_ptr.
+0x144b6b050	agree	FNV-1a string key, find, else alloc 0x70 node, copy key, init list head (0x40) + vector fill 0x10, swap/move members from param_4, rehash, link: emplace with move.
+0x144b6b680	partial	weak_ptr lock + bound functor via std::function at +0x48; LockAndDispatch role right, Eadp qualifier not provable.
+0x144b6b8d0	partial	Move ctor of weak/shared pair + small-buffer std::function; role correct, Eadp qualifier not provable.
+0x144b6bb20	partial	Releases shared ref at +0x18 and weak at +8; ReleaseRefs role right, Eadp qualifier not provable.
+0x144b6bbe0	partial	Flag-guarded move, LockAndDispatch call, recursive destroy, frees functor/weak ref; Destroy role right, Eadp not provable.
+0x144b6bd80	partial	weak_ptr lock + bound functor via std::function at +0x48; LockAndDispatch role right, Eadp qualifier not provable.

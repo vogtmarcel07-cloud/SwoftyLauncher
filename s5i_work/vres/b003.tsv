@@ -1,0 +1,39 @@
+0x144abc770	agree	CreateOperation: if owner valid builds 0xe8 op wrapping Live_DeclineReceivedFriendInviteRpcJob clone and dispatches via vtable, else invokes Live_EadpRpcJob_InvokeResponseCallback; matches.
+0x144abd0a0	partial	Weak-ptr lock loop (CAS on refcount +8), builds std::function-style functor, invokes stored callback param_1[9], releases refs. Role matches; no Eadp-specific callee/constant in body, so Eadp qualifier unprovable.
+0x144abd2f0	partial	std::function-style move ctor (moves ptr pair, SBO-aware move of callable at [9]). Role right; nothing Eadp-specific in body.
+0x144abd540	partial	Releases shared (+0x18 strong, +8 weak) control-block refs. Role right; nothing Eadp-specific in body.
+0x144abd600	partial	If pending flag bit0 set and bit1 clear: move-constructs, LockAndDispatch, recurses, then frees callable and weak ref. Role right; Eadp qualifier unprovable from body.
+0x144abd7a0	agree	MakeShared: Heap alloc 0xe8 then Live_AcceptReceivedFriendInviteRpcJob_Clone/Construct with weak/shared copies; matches RpcJob op make-shared for this invite RPC.
+0x144abd8b0	agree	MakeShared: Heap alloc 0xf8, request base vtable then derived, clones Live_AcceptReceivedFriendInviteRpcJob, copies callback refs, calls Live_InvitesRpcJob_ReleaseCallbacks_Accept; matches RPC request make-shared.
+0x144abdab0	agree	CreateOperation: if owner valid builds 0xe8 op wrapping Live_AcceptReceivedFriendInviteRpcJob clone and dispatches via vtable, else invokes Live_EadpRpcJob_InvokeResponseCallback; matches.
+0x144abe3e0	partial	Weak-ptr lock loop (CAS on refcount +8), builds std::function-style functor, invokes stored callback param_1[9], releases refs. Role matches; no Eadp-specific callee/constant in body, so Eadp qualifier unprovable.
+0x144abe630	partial	std::function-style move ctor (moves ptr pair, SBO-aware move of callable at [9]). Role right; nothing Eadp-specific in body.
+0x144abe880	partial	Releases shared (+0x18 strong, +8 weak) control-block refs. Role right; nothing Eadp-specific in body.
+0x144abe940	partial	If pending flag bit0 set and bit1 clear: move-constructs, LockAndDispatch, recurses, then frees callable and weak ref. Role right; Eadp qualifier unprovable from body.
+0x144abeae0	agree	MakeShared: Heap alloc 0xe8 then Live_CancelSentFriendInviteRpcJob_Clone/Construct with weak/shared copies; matches RpcJob op make-shared for this invite RPC.
+0x144abebf0	agree	MakeShared: Heap alloc 0xf8, request base vtable then derived, clones Live_CancelSentFriendInviteRpcJob, copies callback refs, ReleaseCallbacks_CancelSent; matches RPC request make-shared.
+0x144abedf0	agree	CreateOperation: if owner valid builds 0xe8 op wrapping Live_CancelSentFriendInviteRpcJob clone and dispatches via vtable, else invokes Live_EadpRpcJob_InvokeResponseCallback; matches.
+0x144abf720	partial	Weak-ptr lock loop (CAS on refcount +8), builds std::function-style functor, invokes stored callback param_1[9], releases refs. Role matches; no Eadp-specific callee/constant in body, so Eadp qualifier unprovable.
+0x144abf970	partial	std::function-style move ctor (moves ptr pair, SBO-aware move of callable at [9]). Role right; nothing Eadp-specific in body.
+0x144abfbc0	partial	Releases shared (+0x18 strong, +8 weak) control-block refs. Role right; nothing Eadp-specific in body.
+0x144abfc80	partial	If pending flag bit0 set and bit1 clear: move-constructs, LockAndDispatch, recurses, then frees callable and weak ref. Role right; Eadp qualifier unprovable from body.
+0x144abfe20	agree	MakeShared: Heap alloc 0xe8 then Live_BatchSendFriendInvitesRpcJob_Clone/Construct with weak/shared copies; matches RpcJob op make-shared for this invite RPC.
+0x144abff30	agree	MakeShared: Heap alloc 0xf8, request base vtable then derived, clones Live_BatchSendFriendInvitesRpcJob, copies callback refs, ReleaseCallbacks_BatchSend; matches RPC request make-shared.
+0x144ac0130	agree	CreateOperation: if owner valid builds 0xe8 op wrapping Live_BatchSendFriendInvitesRpcJob clone and dispatches via vtable, else invokes Live_EadpRpcJob_InvokeResponseCallback; matches.
+0x144ac0a90	agree	MakeShared: Heap alloc 0xe8 then Live_ListReceivedInvitesStreamRpcJob_Clone/Construct with weak/shared copies; matches RpcJob op make-shared for this invite RPC.
+0x144ac0ba0	agree	MakeShared: Heap alloc 0xf8, request base vtable then derived, clones Live_ListReceivedInvitesStreamRpcJob, copies callback refs, ReleaseCallbacks_ListReceivedStreaming; matches RPC request make-shared.
+0x144ac0da0	agree	CreateOperation: if owner valid builds 0xe8 op wrapping Live_ListReceivedInvitesStreamRpcJob clone and dispatches via vtable, else invokes Live_EadpRpcJob_InvokeResponseCallback; matches.
+0x144ac16e0	agree	MakeShared: Heap alloc 0xe8 then Live_ListSentInvitesStreamRpcJob_Clone/Construct with weak/shared copies; matches RpcJob op make-shared for this invite RPC.
+0x144ac17f0	agree	MakeShared: Heap alloc 0xf8, request base vtable then derived, clones Live_ListSentInvitesStreamRpcJob, copies callback refs, Live_InvitesRpcJob_ReleaseCallbacks; matches RPC request make-shared.
+0x144ac19f0	agree	CreateOperation: if owner valid builds 0xe8 op wrapping Live_ListSentInvitesStreamRpcJob clone and dispatches via vtable, else invokes Live_EadpRpcJob_InvokeResponseCallback; matches.
+0x144ac22c0	partial	Releases shared at +0xb8, two std::function callables at +0xa0/+0x60 and weak ref at +0x18. Role right; no Eadp-specific evidence in body.
+0x144ac2330	partial	Weak-ptr lock loop (CAS on refcount +8), builds std::function-style functor, invokes stored callback param_1[9], releases refs. Role matches; no Eadp-specific callee/constant in body, so Eadp qualifier unprovable.
+0x144ac2580	partial	std::function-style move ctor (moves ptr pair, SBO-aware move of callable at [9]). Role right; nothing Eadp-specific in body.
+0x144ac27d0	partial	Releases shared (+0x18 strong, +8 weak) control-block refs. Role right; nothing Eadp-specific in body.
+0x144ac2890	partial	If pending flag bit0 set and bit1 clear: move-constructs, LockAndDispatch, recurses, then frees callable and weak ref. Role right; Eadp qualifier unprovable from body.
+0x144ac2a30	agree	MakeShared: Heap alloc 0xe8 then Live_ListReceivedInvitesRpcJob_Clone/Construct with weak/shared copies; matches RpcJob op make-shared for this invite RPC.
+0x144ac2b40	agree	MakeShared: Heap alloc 0xf8, request base vtable then derived, clones Live_ListReceivedInvitesRpcJob, copies callback refs, Ne_EadpRpcOp_ReleaseCallbacks; matches RPC request make-shared.
+0x144ac2d40	agree	CreateOperation: if owner valid builds 0xe8 op wrapping Live_ListReceivedInvitesRpcJob clone and dispatches via vtable, else invokes Live_EadpRpcJob_InvokeResponseCallback; matches.
+0x144ac3640	partial	Releases shared at +0xb8, two std::function callables at +0xa0/+0x60 and weak ref at +0x18. Role right; no Eadp-specific evidence in body.
+0x144ac36b0	partial	Weak-ptr lock loop (CAS on refcount +8), builds std::function-style functor, invokes stored callback param_1[9], releases refs. Role matches; no Eadp-specific callee/constant in body, so Eadp qualifier unprovable.
+0x144ac3900	partial	std::function-style move ctor (moves ptr pair, SBO-aware move of callable at [9]). Role right; nothing Eadp-specific in body.

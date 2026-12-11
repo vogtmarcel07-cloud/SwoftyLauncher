@@ -1,0 +1,88 @@
+0x144b7fec0	agree	moves arg out, calls inner callable vtbl+0x10 at +0x40, else throws bad_function_call
+0x144b7ff30	agree	destroys inner callable at +0x40 (inline if ==this+8), then releases 0x48 object
+0x144b7ff90	agree	allocs 0x48 object, clones inner callable into +8 via vtbl[0], stores ptr at +0x40
+0x144b80000	agree	moves arg out, calls inner callable vtbl+0x10 at +0x40, else throws bad_function_call
+0x144b80070	agree	destroys inner callable at +0x40 (inline if ==this+8), then releases 0x48 object
+0x144b800d0	agree	allocs 0x48 object, clones inner callable into +8 via vtbl[0], stores ptr at +0x40
+0x144b80140	agree	moves arg out, calls inner callable vtbl+0x10 at +0x40, else throws bad_function_call
+0x144b801b0	agree	destroys inner callable at +0x40 (inline if ==this+8), then releases 0x48 object
+0x144b80210	agree	allocs 0x48 object, clones inner callable into +8 via vtbl[0], stores ptr at +0x40
+0x144b80280	agree	moves arg out, calls inner callable vtbl+0x10 at +0x40, else throws bad_function_call
+0x144b802f0	agree	destroys inner callable at +0x40 (inline if ==this+8), then releases 0x48 object
+0x144b80350	agree	allocs 0x48 object, clones inner callable into +8 via vtbl[0], stores ptr at +0x40
+0x144b803c0	agree	moves arg out, calls inner callable vtbl+0x10 at +0x40, else throws bad_function_call
+0x144b80430	agree	destroys inner callable at +0x40 (inline if ==this+8), then releases 0x48 object
+0x144b80490	agree	allocs 0x48 object, clones inner callable into +8 via vtbl[0], stores ptr at +0x40
+0x144b80500	agree	moves arg out, calls inner callable vtbl+0x10 at +0x40, else throws bad_function_call
+0x144b80570	agree	destroys inner callable at +0x40 (inline if ==this+8), then releases 0x48 object
+0x144b805d0	agree	allocs 0x48 object, clones inner callable into +8 via vtbl[0], stores ptr at +0x40
+0x144b80640	agree	moves arg out, calls inner callable vtbl+0x10 at +0x40, else throws bad_function_call
+0x144b806b0	agree	destroys inner callable at +0x40 (inline if ==this+8), then releases 0x48 object
+0x144b80710	agree	allocs 0x48 object, clones inner callable into +8 via vtbl[0], stores ptr at +0x40
+0x144b80780	agree	moves arg out, calls inner callable vtbl+0x10 at +0x40, else throws bad_function_call
+0x144b807f0	agree	destroys inner callable at +0x40 (inline if ==this+8), then releases 0x48 object
+0x144b80850	agree	allocs 0x48 object, clones inner callable into +8 via vtbl[0], stores ptr at +0x40
+0x144b808c0	agree	moves arg out, calls inner callable vtbl+0x10 at +0x40, else throws bad_function_call
+0x144b80930	agree	destroys inner callable at +0x40 (inline if ==this+8), then releases 0x48 object
+0x144b80990	agree	allocs 0x48 object, clones inner callable into +8 via vtbl[0], stores ptr at +0x40
+0x144b80a00	agree	moves arg out, calls inner callable vtbl+0x10 at +0x40, else throws bad_function_call
+0x144b80a70	partial	Same body as StdFunctionWrap Destroy/Clone (std::function holder at +0x40, size 0x48); role right but Impl vs Wrap qualifier not provable
+0x144b80ad0	partial	Same body as StdFunctionWrap Destroy/Clone (std::function holder at +0x40, size 0x48); role right but Impl vs Wrap qualifier not provable
+0x144b80bb0	partial	Same body as StdFunctionWrap Destroy/Clone (std::function holder at +0x40, size 0x48); role right but Impl vs Wrap qualifier not provable
+0x144b80c10	partial	Same body as StdFunctionWrap Destroy/Clone (std::function holder at +0x40, size 0x48); role right but Impl vs Wrap qualifier not provable
+0x144b80c80	agree	moves arg, invokes inner callable vtbl+0x10, throws bad_function_call if empty
+0x144b80cf0	agree	destroys inner std::function callable at +0x40 and releases 0x48 object
+0x144b80d50	partial	move-constructs 0x50 callable (inner std::function at +0x10) into aligned inline buffer or heap, sets manager fn; role right, Eadp/Async part not provable
+0x144b80df0	partial	move-constructs 0x50 callable (inner std::function at +0x10) into aligned inline buffer or heap, sets manager fn; role right, Eadp/Async part not provable
+0x144b80e90	partial	move-constructs 0x50 callable (inner std::function at +0x10) into aligned inline buffer or heap, sets manager fn; role right, Eadp/Async part not provable
+0x144b80f30	partial	move-constructs 0x50 callable (inner std::function at +0x10) into aligned inline buffer or heap, sets manager fn; role right, Eadp/Async part not provable
+0x144b80fd0	partial	move-constructs 0x50 callable (inner std::function at +0x10) into aligned inline buffer or heap, sets manager fn; role right, Eadp/Async part not provable
+0x144b81070	partial	move-constructs 0x50 functor into inline storage or heap and sets manager pointers; role right, EadpAsync qualifier not provable from body
+0x144b81110	partial	move-constructs 0x50 functor into inline storage or heap and sets manager pointers; role right, EadpAsync qualifier not provable from body
+0x144b811b0	partial	move-constructs 0x50 functor into inline storage or heap and sets manager pointers; role right, EadpAsync qualifier not provable from body
+0x144b81250	partial	move-constructs 0x50 functor into inline storage or heap and sets manager pointers; role right, EadpAsync qualifier not provable from body
+0x144b812f0	partial	move-constructs 0x50 functor into inline storage or heap and sets manager pointers; role right, EadpAsync qualifier not provable from body
+0x144b81390	partial	move-constructs 0x50 functor into inline storage or heap and sets manager pointers; role right, EadpAsync qualifier not provable from body
+0x144b81430	partial	move-constructs 0x50 functor into inline storage or heap and sets manager pointers; role right, EadpAsync qualifier not provable from body
+0x144b81500	partial	dtor: destroys std::function at +0x48, atomic-decrements refcount of ptr at +8, frees object via allocator vtbl; ManagedHolder qualifier not provable
+0x144b815a0	partial	dtor: destroys std::function at +0x48, atomic-decrements refcount of ptr at +8, frees object via allocator vtbl; ManagedHolder qualifier not provable
+0x144b81640	partial	dtor: destroys std::function at +0x48, atomic-decrements refcount of ptr at +8, frees object via allocator vtbl; ManagedHolder qualifier not provable
+0x144b816e0	partial	dtor: destroys std::function at +0x48, atomic-decrements refcount of ptr at +8, frees object via allocator vtbl; ManagedHolder qualifier not provable
+0x144b81780	partial	dtor: destroys std::function at +0x48, atomic-decrements refcount of ptr at +8, frees object via allocator vtbl; ManagedHolder qualifier not provable
+0x144b81820	partial	dtor: destroys std::function at +0x48, atomic-decrements refcount of ptr at +8, frees object via allocator vtbl; ManagedHolder qualifier not provable
+0x144b818c0	partial	dtor: destroys std::function at +0x48, atomic-decrements refcount of ptr at +8, frees object via allocator vtbl; ManagedHolder qualifier not provable
+0x144b81960	partial	dtor: destroys std::function at +0x48, atomic-decrements refcount of ptr at +8, frees object via allocator vtbl; ManagedHolder qualifier not provable
+0x144b81a00	partial	dtor: destroys std::function at +0x48, atomic-decrements refcount of ptr at +8, frees object via allocator vtbl; ManagedHolder qualifier not provable
+0x144b81aa0	partial	dtor: destroys std::function at +0x48, atomic-decrements refcount of ptr at +8, frees object via allocator vtbl; ManagedHolder qualifier not provable
+0x144b81b40	partial	dtor: destroys std::function at +0x48, atomic-decrements refcount of ptr at +8, frees object via allocator vtbl; ManagedHolder qualifier not provable
+0x144b81be0	partial	dtor: destroys std::function at +0x48, atomic-decrements refcount of ptr at +8, frees object via allocator vtbl; ManagedHolder qualifier not provable
+0x144b81c50	agree	stores 1-byte functor inline or heap(1 byte) and sets manager fn/type ptr (ByteFunctor/Registry manage)
+0x144b81cc0	agree	stores 1-byte functor inline or heap(1 byte) and sets manager fn/type ptr (ByteFunctor/Registry manage)
+0x144b81d30	agree	stores 1-byte functor inline or heap(1 byte) and sets manager fn/type ptr (ByteFunctor/Registry manage)
+0x144b81da0	agree	stores 1-byte functor inline or heap(1 byte) and sets manager fn/type ptr (ByteFunctor/Registry manage)
+0x144b81e10	agree	stores 1-byte functor inline or heap(1 byte) and sets manager fn/type ptr (ByteFunctor/Registry manage)
+0x144b81e80	agree	stores 1-byte functor inline or heap(1 byte) and sets manager fn/type ptr (ByteFunctor/Registry manage)
+0x144b81ef0	agree	stores 1-byte functor inline or heap(1 byte) and sets manager fn/type ptr (ByteFunctor/Registry manage)
+0x144b81f60	agree	stores 1-byte functor inline or heap(1 byte) and sets manager fn/type ptr (ByteFunctor/Registry manage)
+0x144b822f0	partial	std::function manager: op0 get ptr, op2/3 destroy via ManagedHolder_Dtor; role right, ManagedHolder qualifier only from callee name
+0x144b824f0	partial	std::function manager: op0 get ptr, op2/3 destroy via ManagedHolder_Dtor; role right, ManagedHolder qualifier only from callee name
+0x144b826f0	partial	std::function manager: op0 get ptr, op2/3 destroy via ManagedHolder_Dtor; role right, ManagedHolder qualifier only from callee name
+0x144b828f0	partial	std::function manager: op0 get ptr, op2/3 destroy via ManagedHolder_Dtor; role right, ManagedHolder qualifier only from callee name
+0x144b82af0	partial	std::function manager: op0 get ptr, op2/3 destroy via ManagedHolder_Dtor; role right, ManagedHolder qualifier only from callee name
+0x144b82cf0	partial	std::function manager: op0 get ptr, op2/3 destroy via ManagedHolder_Dtor; role right, ManagedHolder qualifier only from callee name
+0x144b82ef0	partial	std::function manager: op0 get ptr, op2/3 destroy via ManagedHolder_Dtor; role right, ManagedHolder qualifier only from callee name
+0x144b830f0	partial	std::function manager: op0 get ptr, op2/3 destroy via ManagedHolder_Dtor; role right, ManagedHolder qualifier only from callee name
+0x144b832f0	partial	std::function manager: op0 get ptr, op2/3 destroy via ManagedHolder_Dtor; role right, ManagedHolder qualifier only from callee name
+0x144b834f0	partial	std::function manager: op0 get ptr, op2/3 destroy via ManagedHolder_Dtor; role right, ManagedHolder qualifier only from callee name
+0x144b836f0	partial	std::function manager: op0 get ptr, op2/3 destroy via ManagedHolder_Dtor; role right, ManagedHolder qualifier only from callee name
+0x144b838f0	partial	std::function manager: op0 get ptr, op2/3 destroy via ManagedHolder_Dtor; role right, ManagedHolder qualifier only from callee name
+0x144b83990	partial	thunk: aligns 0x50 functor (inline) or loads heap ptr, calls LockAndDispatch callee, then manager op3 destroy; Eadp/Async only from callee name
+0x144b83a60	partial	thunk: aligns 0x50 functor (inline) or loads heap ptr, calls LockAndDispatch callee, then manager op3 destroy; Eadp/Async only from callee name
+0x144b83b10	partial	thunk: aligns 0x50 functor (inline) or loads heap ptr, calls LockAndDispatch callee, then manager op3 destroy; Eadp/Async only from callee name
+0x144b83be0	partial	thunk: aligns 0x50 functor (inline) or loads heap ptr, calls LockAndDispatch callee, then manager op3 destroy; Eadp/Async only from callee name
+0x144b83c90	partial	thunk: aligns 0x50 functor (inline) or loads heap ptr, calls LockAndDispatch callee, then manager op3 destroy; Eadp/Async only from callee name
+0x144b83d60	partial	thunk: aligns 0x50 functor (inline) or loads heap ptr, calls LockAndDispatch callee, then manager op3 destroy; Eadp/Async only from callee name
+0x144b83e10	partial	thunk: aligns 0x50 functor (inline) or loads heap ptr, calls LockAndDispatch callee, then manager op3 destroy; Eadp/Async only from callee name
+0x144b83ee0	partial	thunk: aligns 0x50 functor (inline) or loads heap ptr, calls LockAndDispatch callee, then manager op3 destroy; Eadp/Async only from callee name
+0x144b83f90	partial	thunk: aligns 0x50 functor (inline) or loads heap ptr, calls LockAndDispatch callee, then manager op3 destroy; Eadp/Async only from callee name
+0x144b84060	partial	thunk: aligns 0x50 functor (inline) or loads heap ptr, calls LockAndDispatch callee, then manager op3 destroy; Eadp/Async only from callee name

@@ -1,0 +1,47 @@
+0x144b0f630	partial	Releases two shared_ptr-style control blocks (+0x18 full release, +8 weak); Eadp qualifier not provable from body, only REFS
+0x144b0f890	agree	make_shared of 0xe8-byte object built via Live_PlayerCardGet_Create, copies string/shared args
+0x144b0f9a0	agree	allocs 0xf8 object, sets vtables, builds shared control block (0x1d/0x1e) with PlayerCardGet copy
+0x144b0fba0	agree	Creates 0xe8 operation object from request, else invokes Live_EadpRpcResponse_InvokeCallback; supports CreateOperation
+0x144b10490	agree	make_shared of 0xe8 object via Live_PlayerCardBatch_Build, same shape as other Op0xe8
+0x144b105a0	agree	allocs 0xf8 request object, vtable, shared control block, PlayerCardBatch copy/dispose
+0x144b107a0	agree	Creates 0xe8 operation object from request, else Live_EadpRpcResponse_InvokeCallback
+0x144b11e50	partial	Loop stride 0x10 releasing shared_ptr control block at +8 (one shared_ptr per element); 'Pair' qualifier not shown by body
+0x144b11ed0	partial	Identical stride-0x10 shared_ptr release loop; 'Pair' qualifier not shown by body
+0x144b11f50	agree	Range loop stride 0x10 releasing shared_ptr control blocks
+0x144b11fd0	agree	Range loop stride 0x10 (16-byte shared_ptr) releasing control blocks
+0x144b13430	partial	Walks singly linked list (not tree structure), per node DeleteCriticalSection(+0x48), buffer release, free 0x78 obj and 0x20 node; RbTree part not evident
+0x144b134b0	partial	Same list-walk free with DeleteCriticalSection and 0x78/0x20 frees; RbTree not evident from body
+0x144b13530	partial	Same list-walk free with DeleteCriticalSection and 0x78/0x20 frees; RbTree not evident from body
+0x144b135b0	partial	Same list-walk free with DeleteCriticalSection and 0x78/0x20 frees; RbTree not evident from body
+0x144b13a20	agree	Vector realloc-emplace of 16-byte shared_ptr: growth 1.5x, copy ptr+addref, move old elements, release old range
+0x144b13bf0	agree	Vector<u32> realloc insert: 4-byte elements, growth 1.5x, memcpy before/after, free old
+0x144b14130	agree	Vector realloc-emplace of 16-byte shared_ptr with addref, move+release old range
+0x144b14320	agree	FNV-1a hash of string key, find bucket, alloc 0x40 node with string copy and zeroed 16-byte value, rehash/link
+0x144b145f0	agree	FNV-1a string key try_emplace, 0x40 node, zero value, rehash and link
+0x144b148c0	agree	FNV-1a string key try_emplace, 0x40 node, zero value, rehash and link
+0x144b14b90	agree	FNV-1a string key try_emplace, 0x40 node, zero value, rehash and link
+0x144b15410	agree	Moves ptr arg, addrefs shared; if target alive (+0x18 use>0) and std::function at +0x60 set, invokes it else destroys arg; bad_function_call otherwise
+0x144b157a0	agree	Deleting dtor: Live_PlayerCardBatchObj_ReleaseMembers(+8), frees 0x58 (88) if flag
+0x144b15bf0	agree	Same guarded std::function invoke as _B: checks alive count and +0x60 function, else destroys arg
+0x144b162e0	agree	Deleting dtor: member dtor at +8, frees 200 bytes if flag set
+0x144b165f0	agree	Deleting dtor: member dtor at +8, frees 200 bytes if flag set
+0x144b17440	agree	Bucket lookup: mask hash, scan bucket range comparing size+memcmp of string keys, returns found/end
+0x144b17510	agree	Bucket lookup comparing string keys via length+memcmp
+0x144b175e0	agree	Bucket lookup comparing string keys via length+memcmp
+0x144b176b0	agree	Bucket lookup comparing string keys via length+memcmp
+0x144b17780	partial	Uninit move of 16-byte elements (nulling source) then empty-range release; elements are single shared_ptr-sized, 'Pair' not proven
+0x144b177f0	partial	Uninit move of 16-byte elements then empty-range release; 'Pair' qualifier not proven by body
+0x144b17860	agree	Uninit move of 16-byte shared_ptr elements, nulls source, then range release
+0x144b178d0	agree	Uninit move of 16-byte shared_ptr elements, nulls source, then range release
+0x144b17e20	agree	std::function manager (op 0..3), op2/3 call Live_EadpAsyncHolder_Dtor
+0x144b19c20	agree	Clears ptr pair and decrements/releases shared control block
+0x144b19c80	partial	Tagged value at +0x50: type1 frees string, 2/5/6 reset shared_ptr, tag=0 (variant clear right); Eadp qualifier not evident
+0x144b22740	agree	Deleting dtor: calls member dtor, frees 0x140 (320) bytes if flag bit0
+0x144b23660	agree	Protobuf merge loop: tag 10 -> lazy-create submessage via Live_PresenceNotification_NewLazyMessage, ParseLengthDelimited, unknown fields skipped
+0x144b23d40	agree	Protobuf merge loop: tag 10 lazy-creates submessage via Live_PresenceClientInfo_MakeShared and parses length-delimited
+0x144b24b40	agree	Protobuf merge loop: tag 10 lazy-creates submessage via Live_PresenceSessionToken_LazyCreateShared and parses it
+0x144b26be0	agree	Scalar deleting dtor: erases tree at +0x50, frees 0x50 head, destroys base, frees 0x60 if flag
+0x144b26d60	agree	Protobuf merge loop: tag 10 lazy-creates submessage via Live_PresenceNotification_NewLazyMessage
+0x144b27360	agree	Protobuf merge loop: tag 10 lazy-creates submessage via Live_PresenceNotification_NewLazyMessage
+0x144b27870	agree	Protobuf merge loop: tag 10 lazy-creates submessage via Live_PresenceSessionToken_LazyCreateShared
+0x144b28910	agree	Protobuf merge loop: tag 10 lazy-creates submessage via Live_PresenceSessionToken_LazyCreateShared

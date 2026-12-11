@@ -1,0 +1,86 @@
+0x144b73b70	agree	Move-constructs an EadpAsync task via MoveConstruct callee into SBO (0x50) or heap storage, sets manage/vtbl ptrs; template twin.
+0x144b73da0	agree	Move-constructs an EadpAsync task via MoveConstruct callee into SBO (0x50) or heap storage, sets manage/vtbl ptrs; template twin.
+0x144b73fd0	agree	Move-constructs an EadpAsync task via MoveConstruct callee into SBO (0x50) or heap storage, sets manage/vtbl ptrs; template twin.
+0x144b74200	agree	Move-constructs an EadpAsync task via MoveConstruct callee into SBO (0x50) or heap storage, sets manage/vtbl ptrs; template twin.
+0x144b74430	agree	Move-constructs an EadpAsync task via MoveConstruct callee into SBO (0x50) or heap storage, sets manage/vtbl ptrs; template twin.
+0x144b74660	agree	Move-constructs an EadpAsync task via MoveConstruct callee into SBO (0x50) or heap storage, sets manage/vtbl ptrs; template twin.
+0x144b74890	agree	Move-constructs an EadpAsync task via MoveConstruct callee into SBO (0x50) or heap storage, sets manage/vtbl ptrs; template twin.
+0x144b74ac0	agree	Move-constructs an EadpAsync task via MoveConstruct callee into SBO (0x50) or heap storage, sets manage/vtbl ptrs; template twin.
+0x144b74cf0	agree	Move-constructs an EadpAsync task via MoveConstruct callee into SBO (0x50) or heap storage, sets manage/vtbl ptrs; template twin.
+0x144b74f20	agree	Move-constructs an EadpAsync task via MoveConstruct callee into SBO (0x50) or heap storage, sets manage/vtbl ptrs; template twin.
+0x144b75140	agree	vector<u32> grow-and-insert: 1.5x growth, aligned alloc >=0x1000, memcpy halves, frees old.
+0x144b75460	agree	FNV-1a hash of std::string, find in bucket, else alloc 0x40 node, copy string, rehash/link; returns (node,inserted).
+0x144b75eb0	agree	Allocs 0xb8, sets vtbl, copies fields and copy-ctor sub-object; clone of impl.
+0x144b781a0	partial	Calls vtbl slot 0xC0 of object at param+8 with a rebuilt arg object and param+0x10; the Service qualifier and arg meaning are not provable from the body.
+0x144b78c70	agree	Allocs 0x58, sets vtbl, copies field, bumps shared refcount, copy-constructs map; heap clone of std::function target.
+0x144b78e90	agree	Allocs 0xa8, sets vtbl, copy-ctor sub-object; copy of impl.
+0x144b78f50	agree	Destroys two-functions-and-ref member at +8, releases 0xa8 if delete flag.
+0x144b79000	agree	Allocs 0x58, sets vtbl, copies field, bumps shared refcount, copy-constructs map; heap clone of std::function target.
+0x144b79180	agree	Destroys RbTree+SharedPtr members at +8, releases object size 0x58 if delete flag.
+0x144b792c0	agree	Allocs 0x58, sets vtbl, copies field, bumps shared refcount, copy-constructs map; heap clone of std::function target.
+0x144b79440	agree	Destroys RbTree+SharedPtr members at +8, releases object size 0x58 if delete flag.
+0x144b795d0	agree	Moves arg, checks functor at +0x60 and owner refcount at +0x18 nonzero, then calls functor vtbl+0x10, else deletes arg; releases shared ref.
+0x144b79760	agree	Moves arg, checks functor at +0x60 and owner refcount at +0x18 nonzero, then calls functor vtbl+0x10, else deletes arg; releases shared ref.
+0x144b799e0	agree	Sets vtbl, releases 0x18-byte object if delete flag; trivial deleting dtor.
+0x144b79a10	agree	Allocs 0x58, sets vtbl, copies field, bumps shared refcount, copy-constructs map; heap clone of std::function target.
+0x144b79ba0	agree	Destroys RbTree+SharedPtr members at +8, releases object size 0x58 if delete flag.
+0x144b79d20	agree	Sets vtbl, releases 0x18-byte object if delete flag; trivial deleting dtor.
+0x144b79d50	agree	Allocs 0x58, sets vtbl, copies field, bumps shared refcount, copy-constructs map; heap clone of std::function target.
+0x144b79ee0	agree	Destroys RbTree+SharedPtr members at +8, releases object size 0x58 if delete flag.
+0x144b7a060	agree	Sets vtbl, releases 0x18-byte object if delete flag; trivial deleting dtor.
+0x144b7a090	agree	Allocs 0x58, sets vtbl, copies field, bumps shared refcount, copy-constructs map; heap clone of std::function target.
+0x144b7a220	agree	Destroys RbTree+SharedPtr members at +8, releases object size 0x58 if delete flag.
+0x144b7a3b0	agree	Sets vtbl, releases 0x18-byte object if delete flag; trivial deleting dtor.
+0x144b7a3e0	agree	Allocs 0x58, sets vtbl, copies field, bumps shared refcount, copy-constructs map; heap clone of std::function target.
+0x144b7a570	agree	Destroys RbTree+SharedPtr members at +8, releases object size 0x58 if delete flag.
+0x144b7a670	agree	Destroys two-functions-and-ref member at +8, releases 0xa8 if delete flag.
+0x144b7a720	agree	Allocs 0x58, sets vtbl, copies field, bumps shared refcount, copy-constructs map; heap clone of std::function target.
+0x144b7a8b0	agree	Destroys RbTree+SharedPtr members at +8, releases object size 0x58 if delete flag.
+0x144b7aa60	agree	Allocs 0x58, sets vtbl, copies field, bumps shared refcount, copy-constructs map; heap clone of std::function target.
+0x144b7abf0	agree	Destroys RbTree+SharedPtr members at +8, releases object size 0x58 if delete flag.
+0x144b7af30	agree	DestroyMembers(RbTreeAndSharedPtr) at +8 then release size 0x58 if flag.
+0x144b7afc0	agree	Moves arg, checks functor at +0x60 and owner refcount at +0x18 nonzero, then calls functor vtbl+0x10, else deletes arg; releases shared ref.
+0x144b7b290	agree	DestroyMembers(RbTreeAndSharedPtr) at +8 then release size 0x58 if flag.
+0x144b7b600	agree	Calls member destructor at +8, releases 200-byte object if delete flag.
+0x144b7b910	agree	Calls member destructor at +8, releases 200-byte object if delete flag.
+0x144b7bc20	agree	Calls member destructor at +8, releases 200-byte object if delete flag.
+0x144b7bf30	agree	Calls member destructor at +8, releases 200-byte object if delete flag.
+0x144b7c240	agree	Calls member destructor at +8, releases 200-byte object if delete flag.
+0x144b7c550	agree	Calls member destructor at +8, releases 200-byte object if delete flag.
+0x144b7c860	agree	Calls member destructor at +8, releases 200-byte object if delete flag.
+0x144b7cb70	agree	Calls member destructor at +8, releases 200-byte object if delete flag.
+0x144b7d679	agree	Funclet: calls Live_PresenceSessionUpdEx_ReleaseMembers then shared-ptr release, then thread-local/heap tail.
+0x144b7dc90	agree	ReleaseRefs callee on +8 then release 0x28 object if delete flag.
+0x144b7e170	agree	ReleaseRefs callee on +8 then release 0x28 object if delete flag.
+0x144b7e510	agree	Sets vtbl only, releases 0x28 object if delete flag.
+0x144b7e650	agree	ReleaseRefs callee on +8 then release 0x28 object if delete flag.
+0x144b7e6e0	agree	Sets vtbl only, releases 0x28 object if delete flag.
+0x144b7e820	agree	ReleaseRefs callee on +8 then release 0x28 object if delete flag.
+0x144b7e8b0	agree	Sets vtbl only, releases 0x28 object if delete flag.
+0x144b7ea80	agree	Sets vtbl only, releases 0x28 object if delete flag.
+0x144b7ebc0	agree	ReleaseRefs callee on +8 then release 0x28 object if delete flag.
+0x144b7ec50	agree	Sets vtbl only, releases 0x28 object if delete flag.
+0x144b7ed90	agree	ReleaseRefs callee on +8 then release 0x28 object if delete flag.
+0x144b7ee20	agree	Sets vtbl only, releases 0x28 object if delete flag.
+0x144b7ef60	agree	ReleaseRefs callee on +8 then release 0x28 object if delete flag.
+0x144b7eff0	agree	Sets vtbl only, releases 0x28 object if delete flag.
+0x144b7f130	agree	ReleaseRefs callee on +8 then release 0x28 object if delete flag.
+0x144b7f1c0	agree	Sets vtbl only, releases 0x28 object if delete flag.
+0x144b7f300	agree	ReleaseRefs callee on +8 then release 0x28 object if delete flag.
+0x144b7f390	agree	Sets vtbl only, releases 0x28 object if delete flag.
+0x144b7f4d0	agree	ReleaseRefs callee on +8 then release 0x28 object if delete flag.
+0x144b7f560	agree	Sets vtbl only, releases 0x28 object if delete flag.
+0x144b7f6a0	agree	ReleaseRefs callee on +8 then release 0x28 object if delete flag.
+0x144b7f790	agree	Frees functor at +0x48 (SBO check vs +0x10), drops shared refcount at +8, releases 0x50 if flag.
+0x144b7f810	agree	Frees functor at +0x48 (SBO check vs +0x10), drops shared refcount at +8, releases 0x50 if flag.
+0x144b7f890	agree	Frees functor at +0x48 (SBO check vs +0x10), drops shared refcount at +8, releases 0x50 if flag.
+0x144b7f910	agree	Frees functor at +0x48 (SBO check vs +0x10), drops shared refcount at +8, releases 0x50 if flag.
+0x144b7f990	agree	Frees functor at +0x48 (SBO check vs +0x10), drops shared refcount at +8, releases 0x50 if flag.
+0x144b7fa10	agree	Frees functor at +0x48 (SBO check vs +0x10), drops shared refcount at +8, releases 0x50 if flag.
+0x144b7fa90	agree	Frees functor at +0x48 (SBO check vs +0x10), drops shared refcount at +8, releases 0x50 if flag.
+0x144b7fb10	agree	Frees functor at +0x48 (SBO check vs +0x10), drops shared refcount at +8, releases 0x50 if flag.
+0x144b7fb90	agree	Frees functor at +0x48 (SBO check vs +0x10), drops shared refcount at +8, releases 0x50 if flag.
+0x144b7fc10	agree	Frees functor at +0x48 (SBO check vs +0x10), drops shared refcount at +8, releases 0x50 if flag.
+0x144b7fc90	agree	Frees functor at +0x48 (SBO check vs +0x10), drops shared refcount at +8, releases 0x50 if flag.
+0x144b7fd10	agree	Frees functor at +0x48 (SBO check vs +0x10), drops shared refcount at +8, releases 0x50 if flag.
+0x144b7fe50	agree	Allocs 0x48, sets vtbl, clones inner functor via vtbl slot0 into SBO buffer +8, stores ptr at +0x40.

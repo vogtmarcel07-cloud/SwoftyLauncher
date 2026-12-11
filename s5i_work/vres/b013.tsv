@@ -1,0 +1,43 @@
+0x144b6bfd0	partial	Role right: move-ctor of 0x50 object (weak_ptr pair + std::function SBO at +0x10/+0x48, nulls source); Eadp qualifier unprovable from body
+0x144b6c220	partial	Role right: atomic-decrements shared/weak refcounts at +0x18 and +8, calls dispose/destroy; Eadp qualifier not provable from body
+0x144b6c2e0	partial	Role right: if flag bit0 set and bit1 clear, moves self, dispatches via LockAndDispatch, then frees std::function and weak ref; Eadp qualifier not provable
+0x144b6c480	partial	Role right: weak_ptr lock (CAS on use count), builds callback arg, invokes std::function at +0x48 (throws bad_function_call if empty), releases refs; Eadp qualifier unprovable
+0x144b6c6d0	partial	Role right: move-ctor of 0x50 object (weak_ptr pair + std::function SBO at +0x10/+0x48, nulls source); Eadp qualifier unprovable from body
+0x144b6c920	partial	Role right: atomic-decrements shared/weak refcounts at +0x18 and +8, calls dispose/destroy; Eadp qualifier not provable from body
+0x144b6c9e0	partial	Role right: if flag bit0 set and bit1 clear, moves self, dispatches via LockAndDispatch, then frees std::function and weak ref; Eadp qualifier not provable
+0x144b6cb80	partial	Role right: weak_ptr lock (CAS on use count), builds callback arg, invokes std::function at +0x48 (throws bad_function_call if empty), releases refs; Eadp qualifier unprovable
+0x144b6cdd0	partial	Role right: move-ctor of 0x50 object (weak_ptr pair + std::function SBO at +0x10/+0x48, nulls source); Eadp qualifier unprovable from body
+0x144b6d020	partial	Role right: atomic-decrements shared/weak refcounts at +0x18 and +8, calls dispose/destroy; Eadp qualifier not provable from body
+0x144b6d0e0	partial	Role right: if flag bit0 set and bit1 clear, moves self, dispatches via LockAndDispatch, then frees std::function and weak ref; Eadp qualifier not provable
+0x144b6d280	partial	Role right: weak_ptr lock (CAS on use count), builds callback arg, invokes std::function at +0x48 (throws bad_function_call if empty), releases refs; Eadp qualifier unprovable
+0x144b6d4d0	partial	Role right: move-ctor of 0x50 object (weak_ptr pair + std::function SBO at +0x10/+0x48, nulls source); Eadp qualifier unprovable from body
+0x144b6d720	partial	Role right: atomic-decrements shared/weak refcounts at +0x18 and +8, calls dispose/destroy; Eadp qualifier not provable from body
+0x144b6d7e0	partial	Role right: if flag bit0 set and bit1 clear, moves self, dispatches via LockAndDispatch, then frees std::function and weak ref; Eadp qualifier not provable
+0x144b6d980	partial	Role right: weak_ptr lock (CAS on use count), builds callback arg, invokes std::function at +0x48 (throws bad_function_call if empty), releases refs; Eadp qualifier unprovable
+0x144b6dbd0	partial	Role right: move-ctor of 0x50 object (weak_ptr pair + std::function SBO at +0x10/+0x48, nulls source); Eadp qualifier unprovable from body
+0x144b6de20	partial	Role right: atomic-decrements shared/weak refcounts at +0x18 and +8, calls dispose/destroy; Eadp qualifier not provable from body
+0x144b6dee0	partial	Role right: if flag bit0 set and bit1 clear, moves self, dispatches via LockAndDispatch, then frees std::function and weak ref; Eadp qualifier not provable
+0x144b6e080	partial	Role right: weak_ptr lock (CAS on use count), builds callback arg, invokes std::function at +0x48 (throws bad_function_call if empty), releases refs; Eadp qualifier unprovable
+0x144b6e2d0	partial	Role right: move-ctor of 0x50 object (weak_ptr pair + std::function SBO at +0x10/+0x48, nulls source); Eadp qualifier unprovable from body
+0x144b6e520	partial	Role right: atomic-decrements shared/weak refcounts at +0x18 and +8, calls dispose/destroy; Eadp qualifier not provable from body
+0x144b6e5e0	partial	Role right: if flag bit0 set and bit1 clear, moves self, dispatches via LockAndDispatch, then frees std::function and weak ref; Eadp qualifier not provable
+0x144b6e780	partial	Role right: weak_ptr lock (CAS on use count), builds callback arg, invokes std::function at +0x48 (throws bad_function_call if empty), releases refs; Eadp qualifier unprovable
+0x144b6e9d0	partial	Role right: move-ctor of 0x50 object (weak_ptr pair + std::function SBO at +0x10/+0x48, nulls source); Eadp qualifier unprovable from body
+0x144b6ec20	partial	Role right: atomic-decrements shared/weak refcounts at +0x18 and +8, calls dispose/destroy; Eadp qualifier not provable from body
+0x144b6ece0	partial	Role right: if flag bit0 set and bit1 clear, moves self, dispatches via LockAndDispatch, then frees std::function and weak ref; Eadp qualifier not provable
+0x144b6ee80	partial	Role right: weak_ptr lock (CAS on use count), builds callback arg, invokes std::function at +0x48 (throws bad_function_call if empty), releases refs; Eadp qualifier unprovable
+0x144b6f0d0	partial	Role right: move-ctor of 0x50 object (weak_ptr pair + std::function SBO at +0x10/+0x48, nulls source); Eadp qualifier unprovable from body
+0x144b6f320	partial	Role right: atomic-decrements shared/weak refcounts at +0x18 and +8, calls dispose/destroy; Eadp qualifier not provable from body
+0x144b6f3e0	partial	Role right: if flag bit0 set and bit1 clear, moves self, dispatches via LockAndDispatch, then frees std::function and weak ref; Eadp qualifier not provable
+0x144b6f580	partial	Role right: weak_ptr lock (CAS on use count), builds callback arg, invokes std::function at +0x48 (throws bad_function_call if empty), releases refs; Eadp qualifier unprovable
+0x144b6f7d0	partial	Role right: move-ctor of 0x50 object (weak_ptr pair + std::function SBO at +0x10/+0x48, nulls source); Eadp qualifier unprovable from body
+0x144b6fa20	partial	Role right: atomic-decrements shared/weak refcounts at +0x18 and +8, calls dispose/destroy; Eadp qualifier not provable from body
+0x144b6fae0	partial	Role right: if flag bit0 set and bit1 clear, moves self, dispatches via LockAndDispatch, then frees std::function and weak ref; Eadp qualifier not provable
+0x144b70980	agree	Deleting dtor: destroys member, releases two shared refs (+0xd0,+0xc0 ptrs), destroys sub-object, resets vtable, frees if flag&1
+0x144b723f0	agree	Deleting dtor: destroys member, releases two shared refs (+0xd0,+0xc0 ptrs), destroys sub-object, resets vtable, frees if flag&1
+0x144b72ea0	agree	Walks node list: frees std::function at +0x70 (SBO check), releases weak ref at +0x28, frees 0x78-byte node
+0x144b72fd0	agree	Walks node list: frees vec members at +0x30, std::string (SSO check, big alloc free) at +0x10, frees 0x70-byte node
+0x144b73570	partial	Role right: move-constructs EadpAsync obj and stores into std::function (SBO if fits 0x50 else heap alloc 0x50) with manage fn; Eadp part rests on callee name only
+0x144b737a0	partial	Role right: move-constructs EadpAsync obj and stores into std::function (SBO if fits 0x50 else heap alloc 0x50) with manage fn; Eadp part rests on callee name only
+0x144b739c0	agree	Masks hash to bucket, scans bucket nodes comparing std::string length then memcmp, returns iterator/found pair
+0x144b73a90	partial	Body identical to FindInBucket: bucket scan with caller-supplied hash and std::string memcmp; cannot distinguish Find from FindInBucket

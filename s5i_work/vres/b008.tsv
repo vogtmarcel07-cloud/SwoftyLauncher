@@ -1,0 +1,49 @@
+0x144afcb30	agree	Frees vector buffer at +0x18 (zeroes begin/end/cap) then frees rb-tree nodes at +8 under crit-sec and releases tree head
+0x144afd270	agree	Frees vector buffer at +0x18 (zeroes begin/end/cap) then frees rb-tree nodes at +8 under crit-sec and releases tree head
+0x144afd9b0	agree	Frees vector buffer at +0x18 (zeroes begin/end/cap) then frees rb-tree nodes at +8 under crit-sec and releases tree head
+0x144afde20	agree	EnterCriticalSection, string-key map TryEmplace, replaces shared_ptr (refcount inc/dec) at node+0x30, Leave
+0x144aff000	agree	EnterCriticalSection, string-key map TryEmplace, replaces shared_ptr (refcount inc/dec) at node+0x30, Leave
+0x144afded0	agree	Locked FNV-1a string hash, FindInBucket, returns found != end
+0x144aff0b0	agree	Locked FNV-1a string hash, FindInBucket, returns found != end
+0x144afe7a0	agree	Walks singly linked list, destroys element at +0x10, frees 0x40-byte nodes, then frees bucket array
+0x144aff980	agree	Walks singly linked list, destroys element at +0x10, frees 0x40-byte nodes, then frees bucket array
+0x144afeeb0	agree	Frees vector at +0x18 then walks/frees 0x40-byte list nodes at +8 and bucket array; clear of vec+hashlist
+0x144b00090	agree	Frees vector at +0x18 then walks/frees 0x40-byte list nodes at +8 and bucket array; clear of vec+hashlist
+0x144b001c0	agree	Moves args, calls std::function-like at +0x58 via vtable+0x10 if valid, throws bad_function_call if null, releases shared_ptr refs
+0x144b00530	agree	Moves SBO functor pointer at +0x38: if inline (==self) clones via vtable+8 and destroys source, else steals pointer
+0x144b02820	agree	Moves SBO functor pointer at +0x38: if inline (==self) clones via vtable+8 and destroys source, else steals pointer
+0x144b04390	agree	Moves SBO functor pointer at +0x38: if inline (==self) clones via vtable+8 and destroys source, else steals pointer
+0x144b065a0	agree	Moves SBO functor pointer at +0x38: if inline (==self) clones via vtable+8 and destroys source, else steals pointer
+0x144b088d0	agree	Moves SBO functor pointer at +0x38: if inline (==self) clones via vtable+8 and destroys source, else steals pointer
+0x144b0a1e0	agree	Moves SBO functor pointer at +0x38: if inline (==self) clones via vtable+8 and destroys source, else steals pointer
+0x144b005a0	agree	Swaps two small-buffer-optimised functors at +0x38 using stack temporaries and vtable clone(+8)/destroy(+0x20), with stack cookie
+0x144b007a0	agree	Swaps two small-buffer-optimised functors at +0x38 using stack temporaries and vtable clone(+8)/destroy(+0x20), with stack cookie
+0x144b02890	agree	Swaps two small-buffer-optimised functors at +0x38 using stack temporaries and vtable clone(+8)/destroy(+0x20), with stack cookie
+0x144b02a90	agree	Swaps two small-buffer-optimised functors at +0x38 using stack temporaries and vtable clone(+8)/destroy(+0x20), with stack cookie
+0x144b04400	agree	Swaps two small-buffer-optimised functors at +0x38 using stack temporaries and vtable clone(+8)/destroy(+0x20), with stack cookie
+0x144b04600	agree	Swaps two small-buffer-optimised functors at +0x38 using stack temporaries and vtable clone(+8)/destroy(+0x20), with stack cookie
+0x144b06610	agree	Swaps two small-buffer-optimised functors at +0x38 using stack temporaries and vtable clone(+8)/destroy(+0x20), with stack cookie
+0x144b06810	agree	Swaps two small-buffer-optimised functors at +0x38 using stack temporaries and vtable clone(+8)/destroy(+0x20), with stack cookie
+0x144b08940	agree	Swaps two small-buffer-optimised functors at +0x38 using stack temporaries and vtable clone(+8)/destroy(+0x20), with stack cookie
+0x144b08b40	agree	Swaps two small-buffer-optimised functors at +0x38 using stack temporaries and vtable clone(+8)/destroy(+0x20), with stack cookie
+0x144b0a250	agree	Swaps two small-buffer-optimised functors at +0x38 using stack temporaries and vtable clone(+8)/destroy(+0x20), with stack cookie
+0x144b03eb0	agree	Deleting dtor: releases members at +0x70 (PlayerCardGet), base dtor, frees 0x110 if flag&1
+0x144b06130	agree	Deleting dtor: releases members at +0x70 (PlayerCardBatchIds), base dtor, frees 0x110 if flag&1
+0x144b08320	agree	Deleting dtor: releases members at +0x70 (PlayerCardIds), base dtor, frees 0x110 if flag&1
+0x144b09f60	agree	Deleting dtor: releases members at +0x70 (PrivacyBatch), base dtor, frees 0x110 if flag&1
+0x144b0c090	agree	Deleting dtor: releases members at +0x70 (PlayerCardExternal), base dtor, frees 0x110 if flag&1
+0x144b0c0d0	partial	make_shared-like: allocs 0xe8, copy-constructs payload and calls Create; Eadp qualifier not visible in body, role right
+0x144b0ccd0	partial	make_shared-like: allocs 0xe8, copy-constructs payload and calls Create; Eadp qualifier not visible in body, role right
+0x144b0d8d0	partial	make_shared-like: allocs 0xe8, copy-constructs payload and calls Create; Eadp qualifier not visible in body, role right
+0x144b0e590	partial	make_shared-like: allocs 0xe8, copy-constructs payload and calls Create; Eadp qualifier not visible in body, role right
+0x144b0c1e0	partial	make_shared-like: allocs 0xf8, builds request object with vtable, payload copy, shared_ptr; Eadp qualifier not provable from body
+0x144b0cde0	partial	make_shared-like: allocs 0xf8, builds request object with vtable, payload copy, shared_ptr; Eadp qualifier not provable from body
+0x144b0d9e0	partial	make_shared-like: allocs 0xf8, builds request object with vtable, payload copy, shared_ptr; Eadp qualifier not provable from body
+0x144b0e6a0	partial	make_shared-like: allocs 0xf8, builds request object with vtable, payload copy, shared_ptr; Eadp qualifier not provable from body
+0x144b0c3e0	agree	Allocs 0xe8 operation object holding request payload/callback and registers it on the request; else falls to Live_EadpRpcResponse_InvokeCallback
+0x144b0cfe0	agree	Allocs 0xe8 operation object holding request payload/callback and registers it on the request; else falls to Live_EadpRpcResponse_InvokeCallback
+0x144b0dbe0	agree	Allocs 0xe8 operation object holding request payload/callback and registers it on the request; else falls to Live_EadpRpcResponse_InvokeCallback
+0x144b0e8a0	agree	Allocs 0xe8 operation object holding request payload/callback and registers it on the request; else falls to Live_EadpRpcResponse_InvokeCallback
+0x144b0f190	partial	Weak-ptr lock via CAS refcount, builds callback object, dispatches through std::function at +0x48 (throws bad_function_call if empty); Eadp part not provable
+0x144b0f3e0	partial	Move-constructs shared/weak pair (+0,+8) and SBO functor at +0x48/+0x10; role right, Eadp qualifier not provable
+0x144b06230	agree	Moves args, calls std::function-like at +0x58 via vtable+0x10 if valid, throws bad_function_call if null, releases shared_ptr refs

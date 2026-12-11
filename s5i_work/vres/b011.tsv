@@ -1,0 +1,47 @@
+0x144b41b00	agree	Erases rbtree at +0x20, frees its head node (0x60), releases atomic refcounted shared ptr at +0x10 (dispose then destroy).
+0x144b42b60	agree	Reads length prefix, loops classifying varints, appends each u32 to vector at param_2 (realloc-insert), subtracts consumed bytes until 0; packed varint field parse.
+0x144b4b8a0	agree	Critical section; FNV-1a hash of outer key; finds/creates inner hash map; inserts inner key and assigns shared_ptr value (refcount inc/dec); locked 2-level string map set.
+0x144b4bb10	agree	Critical section; FNV-1a on outer then inner key, two-level lookup, copies shared_ptr (refcount++) to out or zeroes it; leave lock.
+0x144b4c2d0	agree	Frees vector buffer at +0x18, frees node chain at +8 then releases head node through allocator vtable; destroys map-with-vector. Suffix A is arbitrary.
+0x144b4c350	partial	Lazily creates per-key struct (hashmap + critical section) when owned msg present, then calls std::function handler at +0x60 with msg and shared ptr, frees msg. Dispatch role seen; OwnedMsg/Channel qualifiers not provable.
+0x144b4d900	agree	Moves async state, builds continuation object, flips flag bits, stores as std::function via StoreAsStdFunction, destroys temp; callees carry EadpAsync names.
+0x144b4dab0	agree	Same body as rbtree erase + shared ptr release at +0x10; matches name.
+0x144b4eec0	agree	Twin of continuation builder: MoveConstruct, flag bit edit, StoreAsStdFunction, destroy; callees EadpAsync-named.
+0x144b4f070	agree	Erases rbtree at +0x20, frees head (0x60), releases shared ptr at +0x10.
+0x144b4fb40	agree	Destroys sub-object at +0x48 (two functions and ref), calls base dtor, frees 0xe8 when flag bit0 set; deleting destructor.
+0x144b50200	agree	Erases rbtree at +0x20, frees head, releases shared ptr at +0x10.
+0x144b51390	agree	Erases rbtree at +0x20, frees head, releases shared ptr at +0x10.
+0x144b55ff0	agree	Erases rbtree at +0x20, frees head, releases shared ptr at +0x10.
+0x144b57180	agree	Erases rbtree at +0x20, frees head, releases shared ptr at +0x10.
+0x144b58310	agree	Erases rbtree at +0x20, frees head, releases shared ptr at +0x10.
+0x144b597e0	agree	Erases rbtree at +0x20, frees head, releases shared ptr at +0x10.
+0x144b5a2b0	agree	Destroys sub-object at +0x48, base dtor, frees 0xe8 if flag bit0; deleting destructor.
+0x144b5a970	agree	Erases rbtree at +0x20, frees head, releases shared ptr at +0x10.
+0x144b5bb00	agree	Erases rbtree at +0x20, frees head, releases shared ptr at +0x10.
+0x144b5cca0	agree	Erases rbtree at +0x20, frees head, releases shared ptr at +0x10.
+0x144b5de60	agree	Erases rbtree at +0x20, frees head, releases shared ptr at +0x10.
+0x144b5e150	agree	Allocs 0xe8, copies GetDirectJoinTokensResponse and constructs Live_PresenceService_GetDirectJoinTokens_RpcJob into out shared ptr.
+0x144b5e260	agree	Allocs 0xf8, builds request/job object with GetDirectJoinTokensResponse copy, weak/shared refs, releases temporaries; make_shared style.
+0x144b5e460	agree	If rpc-job valid allocs 0xe8 op with GetDirectJoinTokensResponse copy and registers via vtable; else DeliverResponse_GetDirectJoinTokens. Creates operation.
+0x144b5edc0	agree	Allocs 0xe8, PresenceSubs copy, calls Live_PresenceSubsRequest_Build into out; make-shared for GetPresenceSubscriptions op.
+0x144b5eed0	agree	Allocs 0xf8, PresenceSubs copy init, base+derived vtable set, release via ClearSubscriptions; make-shared request.
+0x144b5f0d0	agree	Allocs 0xe8 op with PresenceSubs copy, registers via vtable; else DeliverResponse_GetPresenceSubscriptions.
+0x144b5fa10	agree	Allocs 0xe8, FriendsUnsubReq copy, Live_FriendsUnsubReqEx_Ctor; make-shared op.
+0x144b5fb20	agree	Allocs 0xf8, FriendsUnsubReq copy, vtables, ReleaseMembers; make-shared request.
+0x144b5fd20	agree	Allocs 0xe8 op with FriendsUnsubReq copy and registers; fallback delivers response via unnamed Live callee. Same shape as siblings.
+0x144b60650	agree	Allocs 0xe8, PlayersUnsubReq copy, Live_PlayersUnsubRequest_Build; make-shared op.
+0x144b60760	agree	Allocs 0xf8, PlayersUnsubReq copy, vtables, destroys temp; make-shared request.
+0x144b61290	agree	Allocs 0xe8, constructs Live_PresenceService_UnsubscribeFromPlayerPresence_RpcJob; make-shared op.
+0x144b613a0	agree	Allocs 0xf8, request object with copy and UnsubscribeFromPlayerPresence_RpcJobRelease; make-shared request.
+0x144b615a0	agree	Allocs 0xe8 op with request copy (vtable-named copy ctor) and registers; fallback Live_Unk deliver. Sibling pattern supports UnsubscribeFromPlayerPresence; qualifier mostly via siblings.
+0x144b61ed0	agree	Allocs 0xe8, FriendsSubReq copy, Live_FriendsSubReqEx_Ctor; make-shared op.
+0x144b61fe0	agree	Allocs 0xf8, FriendsSubReq copy, vtables, ReleaseMembers; make-shared request.
+0x144b621e0	agree	Allocs 0xe8 op with FriendsSubReq copy; fallback DeliverResponse_SubscribeToFriendsPresence.
+0x144b62b10	agree	Allocs 0xe8, PlayersSubReq copy, Live_PlayersSubReqEx_Ctor; make-shared op.
+0x144b62c20	agree	Allocs 0xf8, PlayersSubReq copy, vtables, ReleaseMembers; make-shared request.
+0x144b62e20	agree	Allocs 0xe8 op with PlayersSubReq copy; fallback DeliverResponse_SubscribeToPlayersPresence.
+0x144b63750	agree	Allocs 0xe8, SubscribeToPlayerPresenceResponse copy, Live_PresenceService_SubscribeToPlayerPresence_RpcJobCtor; make-shared op.
+0x144b63860	agree	Allocs 0xf8, response copy, vtables, RpcJobRelease; make-shared request.
+0x144b63a60	agree	Allocs 0xe8 op with response copy; fallback DeliverResponse_SubscribeToPlayerPresence.
+0x144b64390	agree	Allocs 0xe8, FriendsPresenceRpcRequest copy, Live_FriendsPresenceEx_Ctor; make-shared op.
+0x144b644a0	agree	Allocs 0xf8, FriendsPresenceRpcRequest copy, vtables, FriendsPresence_Release; make-shared request.

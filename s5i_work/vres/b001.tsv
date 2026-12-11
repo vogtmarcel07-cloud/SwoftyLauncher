@@ -1,0 +1,52 @@
+0x144a92860	agree	Zeroes six shared_ptr pairs (+0x48..+0xa8) releasing control blocks, then erases rb-tree at +0xb0 and resets header.
+0x144a94800	agree	Deleting dtor: calls member destroy, frees object via registry release with size matching the claimed Sz when bit0 set.
+0x144a962f0	agree	Deleting dtor: calls member destroy, frees object via registry release with size matching the claimed Sz when bit0 set.
+0x144a96bc0	agree	Deleting dtor: destroys vector at +0x50, sub/string dtor, releases object size 0x68=104 when bit0 set.
+0x144a97490	agree	Deleting dtor: destroys vector at +0x50, sub/string dtor, releases object size 0x68=104 when bit0 set.
+0x144a97920	agree	Formats '{' newline, calls vfunc on sub-object at +0x50, loops child vector (+0x60..0x68, 16-byte stride) calling vfunc, closes with '}'; braced dump.
+0x144a97db0	agree	Releases range of 16-byte shared_ptr elements, frees buffer, zeroes begin/end/cap; vector destroy and free.
+0x144a98530	agree	Formats '{' newline, calls vfunc on sub-object at +0x50, loops child vector (+0x60..0x68, 16-byte stride) calling vfunc, closes with '}'; braced dump.
+0x144a989c0	agree	Releases range of 16-byte shared_ptr elements, frees buffer, zeroes begin/end/cap; vector destroy and free.
+0x144a98ac0	agree	Deleting dtor: calls unnamed member destroy then releases object with size 0x78=120.
+0x144a98f50	agree	Formats '{' newline, calls vfunc on sub-object at +0x50, loops child vector (+0x60..0x68, 16-byte stride) calling vfunc, closes with '}'; braced dump.
+0x144a99db0	agree	Deleting dtor: destroys vector at +0x50, sub/string dtor, releases object size 0x68=104 when bit0 set.
+0x144a9a150	agree	Swaps std::function-style SBO callables (param+0x38 ptr, in-place buffer compare, vtable clone/destroy slots) between two objects.
+0x144a9a350	agree	Swaps std::function-style SBO callables (param+0x38 ptr, in-place buffer compare, vtable clone/destroy slots) between two objects.
+0x144a9a780	agree	Swaps std::function-style SBO callables (param+0x38 ptr, in-place buffer compare, vtable clone/destroy slots) between two objects.
+0x144a9a980	agree	Swaps std::function-style SBO callables (param+0x38 ptr, in-place buffer compare, vtable clone/destroy slots) between two objects.
+0x144a9ab10	partial	Releases two std::function-style callbacks (+0x98,+0x58, SBO check) and a shared_ptr control block at +0x10; 'EadpRpcOp' qualifier not provable from body.
+0x144a9ac40	agree	Deleting dtor: calls member release then releases object size 0xa0=160 when bit0 set.
+0x144a9ae70	agree	Swaps std::function-style SBO callables (param+0x38 ptr, in-place buffer compare, vtable clone/destroy slots) between two objects.
+0x144a9b070	agree	Swaps std::function-style SBO callables (param+0x38 ptr, in-place buffer compare, vtable clone/destroy slots) between two objects.
+0x144a9b200	partial	Releases two std::function-style callbacks (+0x98,+0x58, SBO check) and a shared_ptr control block at +0x10; 'EadpRpcOp' qualifier not provable from body.
+0x144a9b330	agree	Deleting dtor: calls member release then releases object size 0xa0=160 when bit0 set.
+0x144a9b5d0	agree	Swaps std::function-style SBO callables (param+0x38 ptr, in-place buffer compare, vtable clone/destroy slots) between two objects.
+0x144a9b7d0	agree	Swaps std::function-style SBO callables (param+0x38 ptr, in-place buffer compare, vtable clone/destroy slots) between two objects.
+0x144a9ba90	agree	Deleting dtor: calls member release then releases object size 0xa0=160 when bit0 set.
+0x144a9bd30	agree	Swaps std::function-style SBO callables (param+0x38 ptr, in-place buffer compare, vtable clone/destroy slots) between two objects.
+0x144a9bf30	agree	Swaps std::function-style SBO callables (param+0x38 ptr, in-place buffer compare, vtable clone/destroy slots) between two objects.
+0x144a9c1f0	agree	Deleting dtor: calls member release then releases object size 0xa0=160 when bit0 set.
+0x144a9c490	agree	Swaps std::function-style SBO callables (param+0x38 ptr, in-place buffer compare, vtable clone/destroy slots) between two objects.
+0x144a9c690	agree	Swaps std::function-style SBO callables (param+0x38 ptr, in-place buffer compare, vtable clone/destroy slots) between two objects.
+0x144a9c820	partial	Releases two std::function-style callbacks (+0x98,+0x58, SBO check) and a shared_ptr control block at +0x10; 'EadpRpcOp' qualifier not provable from body.
+0x144a9cbb0	agree	Swaps std::function-style SBO callables (param+0x38 ptr, in-place buffer compare, vtable clone/destroy slots) between two objects.
+0x144a9cdb0	agree	Swaps std::function-style SBO callables (param+0x38 ptr, in-place buffer compare, vtable clone/destroy slots) between two objects.
+0x144a9d070	agree	Deleting dtor: calls member release then releases object size 0xa0=160 when bit0 set.
+0x144aa0d30	agree	Deleting dtor: releases members at +0x48, base dtor, frees object size 0xe8=232 when bit0 set.
+0x144aa13b0	agree	Deleting dtor: releases members at +0x70, base dtor, frees object size 0x110=272 when bit0 set.
+0x144aa1430	agree	Copies shared state and callable, move-constructs state, wraps as function, dispatches pending and releases; builds continuation function. Eadp qualifier only from callee names.
+0x144aa15e0	agree	Erases rb-tree at +0x20, releases node (0x60), then releases shared_ptr control block at +0x10.
+0x144aa20c0	agree	Deleting dtor: releases members at +0x48, base dtor, frees object size 0xe8=232 when bit0 set.
+0x144aa2740	agree	Deleting dtor: releases members at +0x70, base dtor, frees object size 0x110=272 when bit0 set.
+0x144aa31f0	agree	Deleting dtor: releases members at +0x48, base dtor, frees object size 0xe8=232 when bit0 set.
+0x144aa3870	agree	Deleting dtor: releases members at +0x70, base dtor, frees object size 0x110=272 when bit0 set.
+0x144aa4320	agree	Deleting dtor: releases members at +0x48, base dtor, frees object size 0xe8=232 when bit0 set.
+0x144aa49a0	agree	Deleting dtor: releases members at +0x70, base dtor, frees object size 0x110=272 when bit0 set.
+0x144aa4a20	agree	Copies shared state and callable, move-constructs state, wraps as function, dispatches pending and releases; builds continuation function. Eadp qualifier only from callee names.
+0x144aa4bd0	agree	Erases rb-tree at +0x20, releases node (0x60), then releases shared_ptr control block at +0x10.
+0x144aa56e0	agree	Deleting dtor: releases members at +0x48, base dtor, frees object size 0xe8=232 when bit0 set.
+0x144aa5d60	agree	Deleting dtor: releases members at +0x70, base dtor, frees object size 0x110=272 when bit0 set.
+0x144aa5de0	agree	Copies shared state and callable, move-constructs state, wraps as function, dispatches pending and releases; builds continuation function. Eadp qualifier only from callee names.
+0x144aa5f90	agree	Erases rb-tree at +0x20, releases node (0x60), then releases shared_ptr control block at +0x10.
+0x144aa6a60	agree	Deleting dtor: releases members at +0x48, base dtor, frees object size 0xe8=232 when bit0 set.
+0x144aa70e0	agree	Deleting dtor: releases members at +0x70, base dtor, frees object size 0x110=272 when bit0 set.

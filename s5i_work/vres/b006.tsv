@@ -1,0 +1,102 @@
+0x144ad5c40	agree	Calls EadpAsync release callee at this+8 then registry release of object if flag set; matches deleting dtor.
+0x144ad5c80	partial	Allocs 0xb8, copies refcounted ptr pair and copy-constructs member (Live_Friends* callee); clone role right, Eadp/Async qualifier not shown (callee is Live Friends).
+0x144ad5ea0	partial	Allocs 200 bytes, sets vtable, calls unnamed copy-ctor on this+8; create/clone role fine, EadpAsync qualifier unprovable.
+0x144ad5f50	agree	Calls EadpAsync release callee at this+8 then registry release of object if flag set; matches deleting dtor.
+0x144ad5f90	partial	Allocs 0xb8, copies refcounted ptr pair and copy-constructs member (Live_Friends* callee); clone role right, Eadp/Async qualifier not shown (callee is Live Friends).
+0x144ad61b0	partial	Allocs object, sets vtable, copy-constructs member from src+8 (unnamed or Live_Friends callee); clone role right, Eadp/Rpc qualifier not provable from body.
+0x144ad6260	agree	Calls ReleaseMembers callee at this+8 then registry release size 200 if flag; scalar deleting dtor.
+0x144ad62a0	partial	Allocs object, sets vtable, copy-constructs member from src+8 (unnamed or Live_Friends callee); clone role right, Eadp/Rpc qualifier not provable from body.
+0x144ad64c0	partial	Allocs object, sets vtable, copy-constructs member from src+8 (unnamed or Live_Friends callee); clone role right, Eadp/Rpc qualifier not provable from body.
+0x144ad6570	agree	Calls ReleaseMembers callee at this+8 then registry release size 200 if flag; scalar deleting dtor.
+0x144ad6600	agree	Sets vtable, registry release of 0x28-byte object when flag bit0 set; deleting dtor of 40-byte object.
+0x144ad6740	agree	Calls EadpAsync release callee at this+8 then registry release of object if flag set; matches deleting dtor.
+0x144ad6780	partial	Allocs object, sets vtable, copy-constructs member from src+8 (unnamed or Live_Friends callee); clone role right, Eadp/Rpc qualifier not provable from body.
+0x144ad69a0	partial	Allocs object, sets vtable, copy-constructs member from src+8 (unnamed or Live_Friends callee); clone role right, Eadp/Rpc qualifier not provable from body.
+0x144ad6a50	partial	Calls unnamed member dtor at this+8, then registry release size 200 if flag; scalar dtor role right, Eadp/Rpc not provable.
+0x144ad6b00	agree	Moves 16-byte (shared_ptr-like pair) elements src->dst zeroing source, then calls Release16 range callee.
+0x144ad6b70	agree	Moves 16-byte (shared_ptr-like pair) elements src->dst zeroing source, then calls Release16 range callee.
+0x144ad6be0	partial	Moves 16-byte pairs (zeroing source) then calls a Release range callee; also releases, so MoveConstruct-only name incomplete.
+0x144ad7e60	agree	Destroys functor via vtable+0x20 at +0x48, atomic-decrements refcount ptr at +8 (dispose vcall), registry release 0x50 if flag.
+0x144ad7ee0	agree	Destroys functor via vtable+0x20 at +0x48, atomic-decrements refcount ptr at +8 (dispose vcall), registry release 0x50 if flag.
+0x144ad7f60	agree	Destroys functor via vtable+0x20 at +0x48, atomic-decrements refcount ptr at +8 (dispose vcall), registry release 0x50 if flag.
+0x144ad7fe0	agree	Destroys functor via vtable+0x20 at +0x48, atomic-decrements refcount ptr at +8 (dispose vcall), registry release 0x50 if flag.
+0x144ad8060	agree	Destroys functor via vtable+0x20 at +0x48, atomic-decrements refcount ptr at +8 (dispose vcall), registry release 0x50 if flag.
+0x144ad80e0	agree	Destroys functor via vtable+0x20 at +0x48, atomic-decrements refcount ptr at +8 (dispose vcall), registry release 0x50 if flag.
+0x144ad8160	agree	Destroys functor via vtable+0x20 at +0x48, atomic-decrements refcount ptr at +8 (dispose vcall), registry release 0x50 if flag.
+0x144ad81e0	agree	Destroys functor via vtable+0x20 at +0x48, atomic-decrements refcount ptr at +8 (dispose vcall), registry release 0x50 if flag.
+0x144ad8260	agree	Destroys functor via vtable+0x20 at +0x48, atomic-decrements refcount ptr at +8 (dispose vcall), registry release 0x50 if flag.
+0x144ad82e0	agree	Destroys functor via vtable+0x20 at +0x48, atomic-decrements refcount ptr at +8 (dispose vcall), registry release 0x50 if flag.
+0x144ad8360	agree	Destroys functor via vtable+0x20 at +0x48, atomic-decrements refcount ptr at +8 (dispose vcall), registry release 0x50 if flag.
+0x144ad8490	agree	Allocs 0x48, sets vtable, clones inner std::function-style functor at +0x40 into inline buf via vcall; Async qualifier only by context.
+0x144ad8570	agree	Destroys functor at +0x40 via vtable+0x20, nulls it, registry release 0x48 if flag.
+0x144ad85d0	agree	Allocs 0x48, sets vtable, clones inner std::function-style functor at +0x40 into inline buf via vcall; Async qualifier only by context.
+0x144ad86b0	agree	Destroys functor at +0x40 via vtable+0x20, nulls it, registry release 0x48 if flag.
+0x144ad8710	agree	Allocs 0x48, sets vtable, clones inner std::function-style functor at +0x40 into inline buf via vcall; Async qualifier only by context.
+0x144ad87f0	agree	Destroys functor at +0x40 via vtable+0x20, nulls it, registry release 0x48 if flag.
+0x144ad8850	agree	Allocs 0x48, sets vtable, clones inner std::function-style functor at +0x40 into inline buf via vcall; Async qualifier only by context.
+0x144ad8930	agree	Destroys functor at +0x40 via vtable+0x20, nulls it, registry release 0x48 if flag.
+0x144ad8990	agree	Allocs 0x48, sets vtable, clones inner std::function-style functor at +0x40 into inline buf via vcall; Async qualifier only by context.
+0x144ad8a70	agree	Destroys functor at +0x40 via vtable+0x20, nulls it, registry release 0x48 if flag.
+0x144ad8ad0	agree	Allocs 0x48, sets vtable, clones inner std::function-style functor at +0x40 into inline buf via vcall; Async qualifier only by context.
+0x144ad8bb0	agree	Destroys functor at +0x40 via vtable+0x20, nulls it, registry release 0x48 if flag.
+0x144ad8c10	agree	Allocs 0x48, sets vtable, clones inner std::function-style functor at +0x40 into inline buf via vcall; Async qualifier only by context.
+0x144ad8c80	agree	Moves arg ptr to local, invokes functor at +0x40 via vtable+0x10, destroys leftover via vcall; throws bad_function_call if empty.
+0x144ad8cf0	agree	Destroys functor at +0x40 via vtable+0x20, nulls it, registry release 0x48 if flag.
+0x144ad8d50	agree	Allocs 0x48, sets vtable, clones inner std::function-style functor at +0x40 into inline buf via vcall; Async qualifier only by context.
+0x144ad8dc0	agree	Moves arg ptr to local, invokes functor at +0x40 via vtable+0x10, destroys leftover via vcall; throws bad_function_call if empty.
+0x144ad8e30	agree	Destroys functor at +0x40 via vtable+0x20, nulls it, registry release 0x48 if flag.
+0x144ad8e90	agree	Allocs 0x48, sets vtable, clones inner std::function-style functor at +0x40 into inline buf via vcall; Async qualifier only by context.
+0x144ad8f00	agree	Moves arg ptr to local, invokes functor at +0x40 via vtable+0x10, destroys leftover via vcall; throws bad_function_call if empty.
+0x144ad8f70	agree	Destroys functor at +0x40 via vtable+0x20, nulls it, registry release 0x48 if flag.
+0x144ad8fd0	agree	Allocs 0x48, sets vtable, clones inner std::function-style functor at +0x40 into inline buf via vcall; Async qualifier only by context.
+0x144ad9040	agree	Moves arg ptr to local, invokes functor at +0x40 via vtable+0x10, destroys leftover via vcall; throws bad_function_call if empty.
+0x144ad90b0	agree	Destroys functor at +0x40 via vtable+0x20, nulls it, registry release 0x48 if flag.
+0x144ad9110	agree	Allocs 0x48, sets vtable, clones inner std::function-style functor at +0x40 into inline buf via vcall; Async qualifier only by context.
+0x144ad9180	agree	Moves arg ptr to local, invokes functor at +0x40 via vtable+0x10, destroys leftover via vcall; throws bad_function_call if empty.
+0x144ad91f0	agree	Destroys functor at +0x40 via vtable+0x20, nulls it, registry release 0x48 if flag.
+0x144ad9250	agree	Uses local aligned storage or allocs 0x50, sets manager fn ptrs, move-constructs 0x50-byte holder (ptr pair, nested functor at +0x48) into it.
+0x144ad92f0	agree	Uses local aligned storage or allocs 0x50, sets manager fn ptrs, move-constructs 0x50-byte holder (ptr pair, nested functor at +0x48) into it.
+0x144ad9390	agree	Uses local aligned storage or allocs 0x50, sets manager fn ptrs, move-constructs 0x50-byte holder (ptr pair, nested functor at +0x48) into it.
+0x144ad9430	agree	Uses local aligned storage or allocs 0x50, sets manager fn ptrs, move-constructs 0x50-byte holder (ptr pair, nested functor at +0x48) into it.
+0x144ad94d0	agree	Uses local aligned storage or allocs 0x50, sets manager fn ptrs, move-constructs 0x50-byte holder (ptr pair, nested functor at +0x48) into it.
+0x144ad9570	agree	Uses local aligned storage or allocs 0x50, sets manager fn ptrs, move-constructs 0x50-byte holder (ptr pair, nested functor at +0x48) into it.
+0x144ad9610	agree	Uses local aligned storage or allocs 0x50, sets manager fn ptrs, move-constructs 0x50-byte holder (ptr pair, nested functor at +0x48) into it.
+0x144ad96b0	agree	Uses local aligned storage or allocs 0x50, sets manager fn ptrs, move-constructs 0x50-byte holder (ptr pair, nested functor at +0x48) into it.
+0x144ad9750	agree	Uses local aligned storage or allocs 0x50, sets manager fn ptrs, move-constructs 0x50-byte holder (ptr pair, nested functor at +0x48) into it.
+0x144ad97f0	agree	Uses local aligned storage or allocs 0x50, sets manager fn ptrs, move-constructs 0x50-byte holder (ptr pair, nested functor at +0x48) into it.
+0x144ad9890	agree	Uses local aligned storage or allocs 0x50, sets manager fn ptrs, move-constructs 0x50-byte holder (ptr pair, nested functor at +0x48) into it.
+0x144ad9960	agree	Destroys functor at +0x48, releases refcount at +8, then frees the 0x50 object through allocator singleton vtable (+0xe0 check, +0x38 free).
+0x144ad9a00	agree	Destroys functor at +0x48, releases refcount at +8, then frees the 0x50 object through allocator singleton vtable (+0xe0 check, +0x38 free).
+0x144ad9aa0	agree	Destroys functor at +0x48, releases refcount at +8, then frees the 0x50 object through allocator singleton vtable (+0xe0 check, +0x38 free).
+0x144ad9b40	agree	Destroys functor at +0x48, releases refcount at +8, then frees the 0x50 object through allocator singleton vtable (+0xe0 check, +0x38 free).
+0x144ad9be0	agree	Destroys functor at +0x48, releases refcount at +8, then frees the 0x50 object through allocator singleton vtable (+0xe0 check, +0x38 free).
+0x144ad9c80	agree	Destroys functor at +0x48, releases refcount at +8, then frees the 0x50 object through allocator singleton vtable (+0xe0 check, +0x38 free).
+0x144ad9d20	agree	Destroys functor at +0x48, releases refcount at +8, then frees the 0x50 object through allocator singleton vtable (+0xe0 check, +0x38 free).
+0x144ad9dc0	agree	Destroys functor at +0x48, releases refcount at +8, then frees the 0x50 object through allocator singleton vtable (+0xe0 check, +0x38 free).
+0x144ad9e60	agree	Destroys functor at +0x48, releases refcount at +8, then frees the 0x50 object through allocator singleton vtable (+0xe0 check, +0x38 free).
+0x144ad9f00	agree	Destroys functor at +0x48, releases refcount at +8, then frees the 0x50 object through allocator singleton vtable (+0xe0 check, +0x38 free).
+0x144ad9fa0	agree	Destroys functor at +0x48, releases refcount at +8, then frees the 0x50 object through allocator singleton vtable (+0xe0 check, +0x38 free).
+0x144ada010	agree	Std function init: if no local storage allocs 1 byte, sets manager fn/typeinfo, copies one byte functor state.
+0x144ada080	agree	Std function init: if no local storage allocs 1 byte, sets manager fn/typeinfo, copies one byte functor state.
+0x144ada0f0	agree	Std function init: if no local storage allocs 1 byte, sets manager fn/typeinfo, copies one byte functor state.
+0x144ada160	agree	Std function init: if no local storage allocs 1 byte, sets manager fn/typeinfo, copies one byte functor state.
+0x144ada1d0	agree	Std function init: if no local storage allocs 1 byte, sets manager fn/typeinfo, copies one byte functor state.
+0x144ada240	agree	Std function init: if no local storage allocs 1 byte, sets manager fn/typeinfo, copies one byte functor state.
+0x144ada2b0	agree	Std function init: if no local storage allocs 1 byte, sets manager fn/typeinfo, copies one byte functor state.
+0x144ada320	agree	Std function init: if no local storage allocs 1 byte, sets manager fn/typeinfo, copies one byte functor state.
+0x144ada390	agree	Std function init: if no local storage allocs 1 byte, sets manager fn/typeinfo, copies one byte functor state.
+0x144ada400	agree	Std function init: if no local storage allocs 1 byte, sets manager fn/typeinfo, copies one byte functor state.
+0x144ada470	agree	Std function init: if no local storage allocs 1 byte, sets manager fn/typeinfo, copies one byte functor state.
+0x144ada640	agree	Functor manager: op0 copies ptr/sets manager, op2/3 call holder Dtor, op2 also resets target manager to base; std::function manage op.
+0x144ada840	agree	Functor manager: op0 copies heap ptr, op2/3 call Ne_ManagedHolder_Dtor on heap object, op2 resets manager; manages heap functor dtor.
+0x144adaa40	agree	Functor manager: op0 copies heap ptr, op2/3 call Ne_ManagedHolder_Dtor on heap object, op2 resets manager; manages heap functor dtor.
+0x144adac40	agree	Functor manager: op0 copies heap ptr, op2/3 call Ne_ManagedHolder_Dtor on heap object, op2 resets manager; manages heap functor dtor.
+0x144adae40	agree	Functor manager: op0 copies heap ptr, op2/3 call Ne_ManagedHolder_Dtor on heap object, op2 resets manager; manages heap functor dtor.
+0x144adb040	agree	Functor manager: op0 copies heap ptr, op2/3 call Ne_ManagedHolder_Dtor on heap object, op2 resets manager; manages heap functor dtor.
+0x144adb240	agree	Functor manager: op0 copies heap ptr, op2/3 call Ne_ManagedHolder_Dtor on heap object, op2 resets manager; manages heap functor dtor.
+0x144adb440	agree	Functor manager: op0 copies heap ptr, op2/3 call Ne_ManagedHolder_Dtor on heap object, op2 resets manager; manages heap functor dtor.
+0x144adb640	agree	Functor manager: op0 copies heap ptr, op2/3 call Ne_ManagedHolder_Dtor on heap object, op2 resets manager; manages heap functor dtor.
+0x144adb840	agree	Functor manager: op0 copies heap ptr, op2/3 call Ne_ManagedHolder_Dtor on heap object, op2 resets manager; manages heap functor dtor.
+0x144adc630	agree	Calls EadpAsync_LockAndDispatch on stored ptr then vcall op 3 (destroy) on param_3+8.
+0x144adc6e0	agree	Calls EadpAsync_LockAndDispatch on stored ptr then vcall op 3 (destroy) on param_3+8 after aligning storage ptr (size>=0x50 check).
+0x144adc7b0	agree	Calls EadpAsync_LockAndDispatch on stored ptr then vcall op 3 (destroy) on param_3+8.

@@ -1,0 +1,78 @@
+0x144aca370	partial	Releases shared refs and std::function-like members at +0xb8/+0xa0/+0x60/+0x18; release role fits but 'EadpAsync' qualifier not provable from body
+0x144aca3e0	agree	Allocs 0xe8, builds args, calls Live_ListFriendsStreamingRpcJob_Construct (make_shared)
+0x144aca4f0	agree	Allocs 0xf8 request wrapper with ListFriendsStreaming ref holder clone, make_shared style
+0x144aca6f0	agree	Allocs 0xe8 op with ListFriendsStreaming holder; else InvokeResponseCallback fallback
+0x144acafc0	partial	Same member-release body as 144aca370; role fits, EadpAsync qualifier not provable
+0x144acb030	agree	Locks weak ref (CAS inc), invokes std::function at +0x48; throws bad_function_call if empty
+0x144acb280	agree	Move constructor: moves two ptrs and relocates std::function (SBO-aware) at +0x48
+0x144acb4d0	agree	Releases two shared/weak refs at +0x18 and +8
+0x144acb590	agree	Move-constructs async state, dispatches via LockAndDispatch, recursive release; releases members
+0x144acb730	agree	Allocs 0xe8, calls Live_ListFriendsRpcJob_Construct
+0x144acb840	agree	Allocs 0xf8 request wrapper with ListFriends copy-construct, make_shared style
+0x144acba40	agree	Allocs 0xe8 op with ListFriends copy; else InvokeResponseCallback fallback
+0x144acc3b0	agree	Loop stride 0x10 releasing shared_ptr control block at +8 over [begin,end)
+0x144acc430	agree	Loop stride 0x10 releasing shared_ptr control block at +8 over [begin,end)
+0x144acc4b0	agree	Loop stride 0x10 releasing shared_ptr control block at +8
+0x144acc5b0	partial	Loop stride 0x10 releasing ctrl block at +8 only; 'Pair' part not provable (identical to Release16)
+0x144acd120	agree	Deleting dtor: releases refs at 0x18/0x1a/0x1b, calls Live_FriendsBatchVerify_ReleaseMembers, resets vtable, registry release 0xe8 if flag
+0x144acd410	agree	Deleting dtor: releases refs at 0x18/0x1a/0x1b, calls Live_FriendsListPlatform_ReleaseMembers, resets vtable, registry release 0xe8 if flag
+0x144acd700	agree	Deleting dtor: releases refs at 0x18/0x1a/0x1b, calls Ne_EadpRpcOp_ReleaseCallbacks_144a9c820, resets vtable, registry release 0xe8 if flag
+0x144acd9f0	agree	Deleting dtor: releases refs at 0x18/0x1a/0x1b, calls Live_FriendsListMutual_ReleaseMembers, resets vtable, registry release 0xe8 if flag
+0x144acdce0	agree	Deleting dtor: releases refs at 0x18/0x1a/0x1b, calls Ne_EadpRpcOp_ReleaseCallbacks_A1b940, resets vtable, registry release 0xe8 if flag
+0x144acdfd0	agree	Deleting dtor: releases refs at 0x18/0x1a/0x1b, calls Ne_EadpRpcOp_ReleaseCallbacks_144a1b9c0, resets vtable, registry release 0xe8 if flag
+0x144ace2c0	agree	Deleting dtor: releases refs at 0x18/0x1a/0x1b, calls Live_InvitesRpcJob_ReleaseCallbacks, resets vtable, registry release 0xe8 if flag
+0x144ace5b0	agree	Deleting dtor: releases refs at 0x18/0x1a/0x1b, calls Live_InvitesRpcJob_ReleaseCallbacks_ListReceivedStreaming, resets vtable, registry release 0xe8 if flag
+0x144ace8a0	agree	Deleting dtor: releases refs at 0x18/0x1a/0x1b, calls Live_InvitesRpcJob_ReleaseCallbacks_BatchSend, resets vtable, registry release 0xe8 if flag
+0x144aceb90	agree	Deleting dtor: releases refs at 0x18/0x1a/0x1b, calls Live_InvitesRpcJob_ReleaseCallbacks_CancelSent, resets vtable, registry release 0xe8 if flag
+0x144acee80	agree	Deleting dtor: releases refs at 0x18/0x1a/0x1b, calls Live_InvitesRpcJob_ReleaseCallbacks_Accept, resets vtable, registry release 0xe8 if flag
+0x144acf170	agree	Deleting dtor: releases refs at 0x18/0x1a/0x1b, calls Live_InvitesRpcJob_ReleaseCallbacks_144aaeae0, resets vtable, registry release 0xe8 if flag
+0x144acf250	agree	Moves async state, wraps into heap/in-place 0x50 holder with manager fn set (std::function construct)
+0x144acf480	agree	Moves async state, wraps into heap/in-place 0x50 holder with manager fn set (std::function construct)
+0x144acf6b0	agree	Moves async state, wraps into heap/in-place 0x50 holder with manager fn set (std::function construct)
+0x144ad0600	agree	Moves Eadp async state into std::function-style holder (0x50 alloc or in-place, manager fn set)
+0x144ad0830	agree	Moves Eadp async state into std::function-style holder (0x50 alloc or in-place, manager fn set)
+0x144ad1880	agree	Clone: allocs 0x58 (88), sets vtable, copies field +8, shared ref +0x10/0x18 with inc, map copy at +0x20
+0x144ad19e0	agree	Clone: allocs 0x58 (88), sets vtable, copies field +8, shared ref +0x10/0x18 with inc, map copy at +0x20
+0x144ad1b40	agree	Clone: allocs 0x58 (88), sets vtable, copies field +8, shared ref +0x10/0x18 with inc, map copy at +0x20
+0x144ad1ca0	agree	Clone: allocs 0x58 (88), sets vtable, copies field +8, shared ref +0x10/0x18 with inc, map copy at +0x20
+0x144ad1e00	agree	Clone: allocs 0x58 (88), sets vtable, copies field +8, shared ref +0x10/0x18 with inc, map copy at +0x20
+0x144ad1fc0	agree	Clone: allocs 0x58 (88), sets vtable, copies field +8, shared ref +0x10/0x18 with inc, map copy at +0x20
+0x144ad2120	agree	Clone: allocs 0x58 (88), sets vtable, copies field +8, shared ref +0x10/0x18 with inc, map copy at +0x20
+0x144ad2280	agree	Clone: allocs 0x58 (88), sets vtable, copies field +8, shared ref +0x10/0x18 with inc, map copy at +0x20
+0x144ad23e0	agree	Clone: allocs 0x58 (88), sets vtable, copies field +8, shared ref +0x10/0x18 with inc, map copy at +0x20
+0x144ad2540	agree	Clone: allocs 0x58 (88), sets vtable, copies field +8, shared ref +0x10/0x18 with inc, map copy at +0x20
+0x144ad26a0	agree	Clone: allocs 0x58 (88), sets vtable, copies field +8, shared ref +0x10/0x18 with inc, map copy at +0x20
+0x144ad1930	agree	Deleting dtor: calls AsyncResponse_ReleaseMembers_A15e0 on obj+8, registry release size 0x58 if flag
+0x144ad1a90	agree	Deleting dtor: calls AsyncResponse_ReleaseMembers_A4bd0 on obj+8, registry release size 0x58 if flag
+0x144ad1bf0	agree	Deleting dtor: calls DtorBody_F on obj+8, registry release size 0x58 if flag
+0x144ad1d50	agree	Deleting dtor: calls DtorBody_E on obj+8, registry release size 0x58 if flag
+0x144ad1eb0	agree	Deleting dtor: calls DtorBody_D on obj+8, registry release size 0x58 if flag
+0x144ad2070	agree	Deleting dtor: calls DtorBody_C on obj+8, registry release size 0x58 if flag
+0x144ad21d0	agree	Deleting dtor: calls DtorBody_B on obj+8, registry release size 0x58 if flag
+0x144ad2330	agree	Deleting dtor: calls DtorBody_A on obj+8, registry release size 0x58 if flag
+0x144ad2a40	agree	Deleting dtor: EadpAsync_ReleaseRefs on obj+8, registry release size 0x28 if flag
+0x144ad2f20	agree	Deleting dtor: EadpAsync_ReleaseRefs on obj+8, registry release size 0x28 if flag
+0x144ad3400	agree	Deleting dtor: EadpAsync_ReleaseRefs on obj+8, registry release size 0x28 if flag
+0x144ad38e0	agree	Deleting dtor: EadpAsync_ReleaseRefs on obj+8, registry release size 0x28 if flag
+0x144ad43e0	agree	Deleting dtor: EadpAsync_ReleaseRefs on obj+8, registry release size 0x28 if flag
+0x144ad48c0	agree	Deleting dtor: EadpAsync_ReleaseRefs on obj+8, registry release size 0x28 if flag
+0x144ad4da0	agree	Deleting dtor: EadpAsync_ReleaseRefs on obj+8, registry release size 0x28 if flag
+0x144ad5280	agree	Deleting dtor: EadpAsync_ReleaseRefs on obj+8, registry release size 0x28 if flag
+0x144ad5760	agree	Deleting dtor: EadpAsync_ReleaseRefs on obj+8, registry release size 0x28 if flag
+0x144ad4210	agree	Deleting dtor: EadpAsync_ReleaseMembers on obj+8, registry release size 200 if flag
+0x144ad46f0	agree	Deleting dtor: EadpAsync_ReleaseMembers on obj+8, registry release size 200 if flag
+0x144ad4bd0	agree	Deleting dtor: EadpAsync_ReleaseMembers on obj+8, registry release size 200 if flag
+0x144ad50b0	agree	Deleting dtor: EadpAsync_ReleaseMembers on obj+8, registry release size 200 if flag
+0x144ad5590	agree	Deleting dtor: EadpAsync_ReleaseMembers on obj+8, registry release size 200 if flag
+0x144ad5a70	agree	Deleting dtor: EadpAsync_ReleaseMembers on obj+8, registry release size 200 if flag
+0x144ad4420	agree	Clone: allocs 0xb8, sets vtable, copies shared ref, calls Live Rpc clone/copy for ListReceivedInvites
+0x144ad4900	agree	Clone: allocs 0xb8, sets vtable, copies shared ref, calls Live Rpc clone/copy for ListSentInvites
+0x144ad4de0	agree	Clone: allocs 0xb8, sets vtable, copies shared ref, calls Live Rpc clone/copy for ListMutualFriends
+0x144ad52c0	agree	Clone: allocs 0xb8, sets vtable, copies shared ref, calls Live Rpc clone/copy for DeleteFriend
+0x144ad57a0	agree	Clone: allocs 0xb8, sets vtable, copies shared ref, calls Live Rpc clone/copy for ListPlatformFriends
+0x144ad4640	agree	Allocs 200 bytes, sets vtable, copy-constructs payload from src+8 (create/clone object)
+0x144ad4b20	agree	Allocs 200 bytes, sets vtable, copy-constructs payload from src+8 (create/clone object)
+0x144ad5000	agree	Allocs 200 bytes, sets vtable, copy-constructs payload from src+8 (create/clone object)
+0x144ad54e0	agree	Allocs 200 bytes, sets vtable, copy-constructs payload from src+8 (create/clone object)
+0x144ad59c0	agree	Allocs 200 bytes, sets vtable, copy-constructs payload from src+8 (create/clone object)
+0x144ad5b00	agree	Deleting dtor: sets vtable, registry release size 0x28 if flag; no members
