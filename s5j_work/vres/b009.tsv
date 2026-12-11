@@ -1,0 +1,50 @@
+0x144c294b0	agree	Allocs 0xf8, builds request object with vtable, copies HangReport RpcJob into +0x48, shared_ptr refcount handling; generic MakeShared request 0xf8.
+0x144c296b0	agree	CreateOperation: checks member at +0xe8, allocs 0xe8 op object, copies job (+0x48) and shared ptrs, vtable call to enqueue; else dispatches result callback.
+0x144c298c0	agree	Constructs SubmitHangReportResponse (Ctor) then Game_EadpRpcResponse_ToString, frees string temp; matches ResponseToString.
+0x144c29fe0	agree	Allocs 0xe8, copies PartialDesyncReport job, calls SubmitPartialDesyncReport RpcJobCtor, stores result; generic MakeShared Op0xe8.
+0x144c2a0f0	agree	Same 0xf8 request MakeShared pattern with PartialDesyncReport job copy/release; generic name fits.
+0x144c2a2f0	agree	CreateOperation pattern copying PartialDesyncReport RpcJob into op object at +0x18 area; name PartialDesyncReport supported by callee.
+0x144c2a500	agree	Ctor of SubmitPartialDesyncReportResponse then Game_EadpRpcResponse_ToString; matches.
+0x144c2ac20	agree	Allocs 0xe8, DisconnectionReport job copy, calls SubmitDisconnectionReport RpcJob ctor; matches.
+0x144c2ad30	agree	0xf8 request MakeShared with DisconnectionReport job copy/release.
+0x144c2af30	agree	CreateOperation pattern with DisconnectionReport RpcJob copy.
+0x144c2b140	agree	Ctor of SubmitDisconnectionReportResponse then Game_EadpRpcResponse_ToString.
+0x144c2b860	agree	Allocs 0xe8, SubmitConnectionFailureReport job copy and RpcJobCtor; matches.
+0x144c2b970	agree	0xf8 request MakeShared with SubmitConnectionFailureReport job copy; release via unnamed callee but same job type.
+0x144c2bb70	agree	CreateOperation pattern with SubmitConnectionFailureReport RpcJob copy.
+0x144c2c4a0	agree	Allocs 0xe8, SubmitAssertReport job copy and RpcJobCtor; matches.
+0x144c2c5b0	agree	0xf8 request MakeShared with SubmitAssertReport job copy/Dtor.
+0x144c2c7b0	agree	CreateOperation pattern with SubmitAssertReport RpcJob copy.
+0x144c2d0e0	agree	Allocs 0xe8, SubmitCrashReport job copy and RpcJobCtor; matches.
+0x144c2d1f0	agree	0xf8 request MakeShared with SubmitCrashReport job copy/Release.
+0x144c2d3f0	agree	CreateOperation pattern with SubmitCrashReport RpcJob copy.
+0x144c2d600	agree	Ctor of SubmitCrashReportResponse then Game_EadpRpcResponse_ToString.
+0x144c2dd20	agree	Allocs 0xe8, SubmitServerSession job copy and RpcJobCtor; matches.
+0x144c2de30	agree	0xf8 request MakeShared with SubmitServerSession job copy/Release.
+0x144c2e030	agree	CreateOperation pattern with SubmitServerSession RpcJob copy (tail callee unnamed FUN_ but same pattern).
+0x144c2e960	agree	Allocs 0xe8, SubmitGameSession job copy and RpcJobCtor; matches.
+0x144c2ea70	agree	0xf8 request MakeShared with SubmitGameSession job copy/Release.
+0x144c2ec70	agree	CreateOperation pattern with SubmitGameSession RpcJob copy.
+0x144c2ee80	agree	Ctor of SubmitGameSessionResponse then Game_EadpRpcResponse_ToString.
+0x144c2f6b0	agree	Allocs 0xf8, same request-object construction pattern; job type via unnamed callee, generic name Request0xf8 is accurate.
+0x144c2f8b0	agree	Generic CreateOperation pattern (alloc 0xe8 op, copy job, vtable enqueue, else dispatch callback); callees unnamed but name generic.
+0x144c301e0	agree	Loop over 16-byte elements releasing atomic-refcounted ptr at +8 (dispose via vtable[0], weak dec then vtable[1]); shared_ptr pair range release.
+0x144c30260	agree	Identical loop: stride 0x10, release shared_ptr control block at +8; matches.
+0x144c302e0	agree	Allocs 0xe8, RpcJob copy ctor, calls Live_AttachmentsCollectorService_UploadRpcJob_Ctor; matches AttachmentsUploadRpcJob Op0xe8.
+0x144c303f0	agree	0xf8 request MakeShared copying a generic Live RpcJob (CopyCtor); name RpcJobRequest fits.
+0x144c305f0	agree	CreateOperation pattern with generic Live_RpcJob_CopyCtor and Live_EadpRpcOperation_DispatchResponse fallback; matches.
+0x144c31720	agree	Deleting dtor size 0xe8: releases two shared ptrs (+0xc0,+0xd0), SubmitGameSession RpcJob release at +0x18, resets vtable, frees if flag&1.
+0x144c31a10	agree	Deleting dtor size 0xe8 with SubmitServerSession RpcJobRelease; same structure.
+0x144c31d00	agree	Deleting dtor size 0xe8 with SubmitCrashReport RpcJobRelease.
+0x144c31ff0	agree	Deleting dtor size 0xe8 with SubmitAssertReport RpcJobDtor.
+0x144c322e0	agree	Deleting dtor size 0xe8; job release via unnamed callee that is the same one used for ConnectionFailure request; structure matches.
+0x144c325d0	agree	Deleting dtor size 0xe8 with SubmitDisconnectionReport RpcJobRelease.
+0x144c33db0	agree	Sets vtable only, frees with size 0xe0 if flag&1; matches VtableOnly Size0xe0.
+0x144c33e10	agree	Sets vtable only, frees size 0x70 if flag&1.
+0x144c33e70	agree	Sets vtable only, frees size 0x70 if flag&1.
+0x144c33ed0	agree	Sets vtable only, frees size 0x70 if flag&1.
+0x144c33f30	agree	Sets vtable only, frees size 0xa0 if flag&1.
+0x144c33f90	agree	Sets vtable only, frees size 0x70 if flag&1.
+0x144c33ff0	agree	Sets vtable only, frees size 0x70 if flag&1.
+0x144c34050	agree	Sets vtable only, frees size 0x70 if flag&1.
+0x144c340b0	agree	Sets vtable only, frees size 0xb0 if flag&1.

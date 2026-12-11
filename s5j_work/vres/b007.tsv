@@ -1,0 +1,30 @@
+0x144c054e0	agree	Writes fields 1..0x13 (strings, sub-messages, repeated, map entries via EadpOomReportContextDataEntry) to output cursor param_2; protobuf serialize
+0x144c08050	agree	Destroys all fields: three vectors at 0x1b0/0x1c8/0x1e0, shared_ptr refs, strings, rbtree map at 0x160; layout size 0x1f8 confirmed by deleting dtor
+0x144c08480	agree	Calls DestroyFields then frees 0x1f8 bytes if flag&1
+0x144c08a40	agree	Builds '{
+' + per-field text lines + '}' with indentation; debug-text formatter for fields at 0x50 and nested message at 0x70
+0x144c08e90	agree	Builds string 'eadp.errors.v1.SubmitOomReportResponse' from immediates, base ctor, sets vtable
+0x144c09140	agree	Deleting dtor: calls sub-destroy then string cleanup helper, frees 0x50 bytes if flag&1
+0x144c0d5e0	agree	Builds string 'eadp.errors.v1.SubmitPartialDesyncReportResponse' from immediates, base ctor, sets vtable
+0x144c0d880	agree	Deleting dtor: calls sub-destroy then string cleanup helper, frees 0x50 bytes if flag&1
+0x144c0db80	agree	Builds '{
+', appends two string fields (0x50, 0x70) with format strings, then '}'; protobuf DebugString-style
+0x144c0f680	agree	Same text-formatting pattern: '{
+', fields, nested messages via vtable+0x20 with extra two-space indent, repeated map entries (EadpServerSessionContextDataEntry), '}'; Eadp qualifier supported only by callee
+0x144c10c40	agree	Deleting dtor: calls FUN_144c107e0 then frees 0x1d0 bytes if flag&1
+0x144c11900	agree	Deleting dtor: calls sub-destroy then string cleanup helper, frees 0x50 bytes if flag&1
+0x144c14fd0	agree	std::function small-buffer swap: clones/moves target at +0x38 via vtable, handles inline (self-pointer) vs heap cases
+0x144c151d0	agree	std::function small-buffer swap: clones/moves target at +0x38 via vtable, handles inline (self-pointer) vs heap cases
+0x144c16530	partial	Callback dispatch: if owner state valid, moves args and invokes std::function at +0x98 or +0x58 (throws bad_function_call if empty), then releases refcounts; 'Async'/Eadp qualifier not provable from body
+0x144c16720	agree	std::function small-buffer swap: clones/moves target at +0x38 via vtable, handles inline (self-pointer) vs heap cases
+0x144c16920	agree	std::function small-buffer swap: clones/moves target at +0x38 via vtable, handles inline (self-pointer) vs heap cases
+0x144c17510	agree	Constructs EadpSubmitGameSessionResponse on stack, calls Game_EadpRpcResponse_ToString, destroys temp; log-to-string wrapper
+0x144c17e70	agree	std::function small-buffer swap: clones/moves target at +0x38 via vtable, handles inline (self-pointer) vs heap cases
+0x144c18070	agree	std::function small-buffer swap: clones/moves target at +0x38 via vtable, handles inline (self-pointer) vs heap cases
+0x144c193d0	partial	Callback dispatch: if owner state valid, moves args and invokes std::function at +0x98 or +0x58 (throws bad_function_call if empty), then releases refcounts; 'Async'/Eadp qualifier not provable from body
+0x144c195c0	agree	std::function small-buffer swap: clones/moves target at +0x38 via vtable, handles inline (self-pointer) vs heap cases
+0x144c197c0	agree	std::function small-buffer swap: clones/moves target at +0x38 via vtable, handles inline (self-pointer) vs heap cases
+0x144c1a3b0	agree	Constructs EadpSubmitCrashReportResponse on stack, calls Game_EadpRpcResponse_ToString, destroys temp; log-to-string wrapper
+0x144c1ab20	partial	Callback dispatch: if owner state valid, moves args and invokes std::function at +0x98 or +0x58 (throws bad_function_call if empty), then releases refcounts; 'Async'/Eadp qualifier not provable from body
+0x144c1ad80	agree	std::function small-buffer swap: clones/moves target at +0x38 via vtable, handles inline (self-pointer) vs heap cases
+0x144c1af80	agree	std::function small-buffer swap: clones/moves target at +0x38 via vtable, handles inline (self-pointer) vs heap cases

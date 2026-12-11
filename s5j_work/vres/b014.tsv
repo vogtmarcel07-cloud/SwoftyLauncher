@@ -1,0 +1,25 @@
+0x144c682c0	agree	SSL-object variant (ctx==0): BIO_read_filename, read trusted PEM cert, use_certificate, ctrl 0x58 clear chain, loop reading extra certs with ctrl 0x59 add chain
+0x144c682e0	agree	Checks key non-null, looks up cert slot by key type, X509_check_private_key vs existing cert, frees old pkey, stores key in ctx cert array (+0x150); this is ctx private key setter
+0x144c68340	agree	Security check of cert, gets pubkey, looks up slot, checks pkey type, copies params/checks existing private key, frees old x509 and stores cert in ctx cert array
+0x144c68420	agree	Tail of use_certificate: takes cert array and X509, pubkey lookup, key-type check, private key match check, replaces stored cert in slot (ssl_set_cert)
+0x144c685f0	agree	Looks up slot by key type, X509_check_private_key vs stored cert, frees old pkey, stores new pkey in cert slot (ssl_set_pkey)
+0x144c686d0	agree	Generic ctx/ssl use_certificate_chain_file: BIO_read_filename, read cert, SSL_CTX_use_certificate or SSL_use_certificate, then loop reading PEM certs adding as chain certs (ctrl 0x59)
+0x144c68a00	agree	Parses TLV list (2-byte type, 2-byte len, bounds checked), compares type to param_2, returns data pointer and length on match; extension finder
+0x144c68b80	agree	Parses serverinfo buffer (version 1/2, optional 4-byte context, 2-byte type, 2-byte len) and registers each as custom extension via add helpers
+0x144c68d10	partial	Tiny wrapper calling the PEM key reader with fixed args 0x87, 0, 0; wrapper role clear but callee is stale-named PemBio_Create, so qualifier not provable from body
+0x144c68d40	agree	Tiny wrapper forwarding two stack args plus constant 0x87 into the PEM key reader (same callee as the fixed variant); forward-args role supported
+0x144c68d80	agree	OSSL_DECODER_CTX_new_for_pkey, sets PEM password callback, decodes from BIO in retry loop, validates key, stores into *param_2; key decoder path
+0x144c68fb0	agree	PEM_bytes_read_bio then strcmp on name for PRIVATE KEY / ENCRYPTED PRIVATE KEY, d2i, PKCS8-to-pkey legacy conversion, ASN1 find by pem str; legacy key read
+0x144c693c0	agree	Calls decoder-based reader first, on failure resets BIO position (ctrl 0x80) and calls legacy reader, with password cb setup and cleanup; try decoder then legacy
+0x144c695d0	agree	State machine setup with server flag constant 1 (stored to field 0xe), SSL_clear, read/write state machines loop; server accept entry
+0x144c695f0	agree	Same state machine body as accept but server flag constant 0; client connect entry
+0x144c69870	agree	Sets rwstate field(+0x28)=2, BIO_ctrl(wbio +0x18, 0xb flush), on success sets field=1 and returns 1; matches statem_flush
+0x144c698c0	agree	Generic state_machine(s, server) with server flag as param_2: clear, loop read/write state machines, buffer init, handshake callbacks
+0x144c69c40	agree	Read-state loop: reads handshake message header, calls read_transition, process_message/post_process via client or server function pointers, DTLS timeout reset
+0x144c6a000	agree	Write-state loop: write_transition, pre_work, construct_message, WPACKET init/finish, write handshake, post_work via client/server function pointers
+0x144c6a460	agree	Copy ctor: sets base exception vtable, zeroes fields, copies std exception via StdExceptionCopy(param_2+8), sets derived vtable 1453d3258
+0x144c6a4a0	agree	Scalar deleting dtor of vtable 14539dab8 (size 0x18 free, base std exception layout, same vtable the exception copy ctors use); resets field at +8 then frees if flag&1
+0x144c6a510	agree	Copy ctor: base exception copy of +8, sets vtable 14560fd40, copies two extra qwords at +0x18/+0x20; matches name
+0x144c6aa30	agree	Sets vtable 1453d3378, frees object of size 0x80 if flag&1; scalar deleting dtor
+0x144c6aa90	agree	Sets vtable 1453d33a0, frees object of size 0xb0 if flag&1; scalar deleting dtor
+0x144c6aac0	agree	Resets three std::string-like SSO fields (cap 0xf) and erases a red-black tree (EraseSubtree loop, frees nodes of 0x60 and head); matches name

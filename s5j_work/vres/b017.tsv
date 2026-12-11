@@ -1,0 +1,26 @@
+0x144c85e60	agree	Parses cipher rule string: -,+,!,@ prefixes, STRENGTH and SECLEVEL=n keywords, calls strength_sort and apply_rule, error codes via ERR; matches ssl_cipher_process_rulestr.
+0x144c86310	agree	Copies name (<0x50) into local buffer, NUL-terminates, looks up cipher table by name and pushes to stack from callback arg; error on push fail.
+0x144c863e0	agree	Creates new stack, parses colon-separated list (0x3a) with ciphersuite_cb, replaces ctx stack on success, frees on error.
+0x144c864b0	agree	Dups stack, drops leading TLS1.3 (0x304) ciphers, re-adds allowed ciphers from source stack filtered by disabled masks, dups and sorts, replaces both output stacks.
+0x144c865f0	agree	If the crypto free hook is the default it calls HeapFree on the pointer (sets errno on failure), otherwise tail-jumps to the hook pointer; CRT-style free with hook jump.
+0x144c86640	agree	Writes type byte via WPACKET_put_bytes unless type==0x101, then starts 3-byte length sub-packet; matches ssl3_set_handshake_header.
+0x144c866a0	agree	Calls ssl3_write_bytes with type 0x16 (handshake), updates handshake MAC via finish_mac, advances write offsets, fires msg_callback; matches ssl3_do_write.
+0x144c866c0	partial	Sorts three static 0x50-stride tables (two qsort calls on 5 and 0xa7 entries plus inlined sort of a 2-entry table); sorting static tables is clear, the BaseInit qualifier is not provable from body.
+0x144c86730	agree	Optionally writes 4-byte time, fills rest with RAND bytes, then writes the DOWNGRD sentinel (0x444f574e47524401 / ...00) into last 8 bytes; matches downgrade sentinel fill.
+0x144c86830	agree	Builds PSK-style premaster (2-byte len, secret/zeros, 2-byte len, psk) when key-exchange flags 0x1c8 set, calls method generate_master_secret, clear-frees buffers; matches ssl_generate_master_secret.
+0x144c86a40	agree	Creates pkey ctx, keygen init, EVP keygen, frees ctx and returns generated pkey (frees pkey on failure).
+0x144c86ad0	agree	For TLS1.3 generates handshake secret if needed then calls tls13 key share secret; otherwise (inlined pre-1.3 path) builds PSK premaster and calls method generate_master_secret; matches ssl_generate_master_secret.
+0x144c86bc0	agree	Creates ctx, derive init, set peer, EVP_PKEY_derive twice (size then data), optional DH pad for TLS1.3, then stores as premaster or calls generate_master_secret; matches ssl_derive.
+0x144c86df0	agree	KEM ctx init, EVP_PKEY_decapsulate sizing then real call, stores secret or calls generate_master_secret; error paths with Statem_Fatal; matches ssl_decapsulate.
+0x144c86fd0	agree	KEM init, EVP_PKEY_encapsulate sizing then real call producing ciphertext and secret, stores secret or generate_master_secret, returns ciphertext/len via out params; matches ssl_encapsulate.
+0x144c87210	partial	Binary-searches an entry by id in three static tables (5, 0xa7, 2 entries); same tables as cipher table lookups, but the Obj/generic name does not show they are cipher tables (void return lost in decompile).
+0x144c87280	agree	Iterates three static tables (5, 0xa7, 2 entries of 0x50 bytes) comparing name string at +0x10 with strcmp; returns entry or 0.
+0x144c87350	agree	Builds id = (b0|0x30000)<<8 | b1 from two bytes and bsearches the three cipher tables; matches ssl3_get_cipher_by_char.
+0x144c873d0	agree	If cipher id top byte is 0x03 writes low 16 bits as 2 bytes via WPACKET_put_bytes and sets len 2, else len 0; matches ssl3_put_cipher_by_char.
+0x144c87440	agree	Builds certificate_types list: uses user list if set, else puts types (0x16,0x43,0x44,0xee,0xef,5,6,1,2,0x40) per version/mask via WPACKET_put_bytes; matches ssl3_get_req_cert_type.
+0x144c87760	agree	Iterates server/client cipher stacks, checks version range, masks, security callback, ChaCha preference reordering, TLS1.3 handling, returns chosen cipher; matches ssl3_choose_cipher.
+0x144c87b50	agree	Calls ssl_srp_ctx_init_intern then method ssl_clear (+0x18) on the object, returns success; matches ssl3_new init-SRP-and-clear pattern.
+0x144c87b90	agree	Frees key block, pkeys, evp cipher/md, cert name stacks, buffers, hash ctx, SRP ctx, then memsets the s3 area (0x410); matches ssl3_free.
+0x144c87dc0	agree	Sets shutdown flags, sends close_notify alert (1,0), checks received shutdown, calls method shutdown/read paths; returns 1 when both done; matches ssl3_shutdown.
+0x144c87eb0	agree	Cleans key block, frees many buffers/pkeys/hash ctx, memsets s3 area, resets version to 0x300; matches ssl3_clear.
+0x144c88010	agree	Big switch on ctrl cmd (tmp DH, ECDH groups, sigalgs, chain cert, cert store, etc.) with matching ssl3_ctrl semantics.

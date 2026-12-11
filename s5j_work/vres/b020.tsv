@@ -1,0 +1,35 @@
+0x144c8e790	agree	Validates op/keytype/optype, then frees and strdup/memdup's cached string+data into ctx fields (pmeth_lib store_cached_data); error lines 0x5b4-0x5e4.
+0x144c8eb70	agree	Callback: if *param_2 is 0, sets it to Evp_PkeyFromName(name); lazy resolve of pkey id for keymgmt names_do_all.
+0x144c8eba0	agree	Resolves pkey id/engine/method, Zallocs 0xb0 ctx, fills fields, calls method init; matches int_ctx_new.
+0x144c8f020	agree	Checks optype, builds utf8 md-name OSSL_PARAM (or legacy ctrl path) and calls SetGetParamsToCtrl; evp_pkey_ctx_set_md.
+0x144c8f170	agree	Checks optype, legacy ctrl path or builds octet-string OSSL_PARAM (len<0 rejected) and sends via SetGetParamsToCtrl; set1_octet_string.
+0x144c8f2e0	agree	Validates ctx/optype, legacy pmeth->ctrl call or ctrl_to_param translation depending on provider/legacy mode; generic ctrl internal.
+0x144c8f4a0	agree	ctrl_str: legacy ctrl_str callback, special-cases digest name -> digest lookup + ctrl 0x7f0, else CtrlParamsTranslate.
+0x144c8f7d0	agree	Write-locks, walks global lhash with PileFree callback, frees lhash, nulls pointer, unlocks (engine table cleanup).
+0x144c8fb40	agree	Sets flag bit 2, frees name/stacks/locks and per-entry arrays then store itself; store free.
+0x144c8fc60	agree	Zallocs 0x50 store, creates obj set, two locks, stack; frees everything on failure; store constructor (header shows alt name ProviderCore_Create).
+0x144c8fe00	agree	Mallocs 0x28 child-cb record, under write lock calls global props cb, iterates providers calling create cb, pushes record; rollback on failure.
+0x144c8ffb0	agree	Under store write lock scans child-cb stack for entry whose first field equals provider, removes and frees it.
+0x144c90080	agree	Fills OSSL_PARAMs: name, version, module filename via DSO, plus extra parameter name/value pairs; provider get_params.
+0x144c90190	agree	Gets thread-local block, mallocs 0x20 node with 3 args, pushes onto list head; stop handler registration.
+0x144c901d0	partial	Frees and replaces file/line/func strings in per-thread err state slot; role=ERR_set_debug, but the _B suffix cannot be proven from body.
+0x144c90200	partial	Formats message with vsnprintf into err-state buffer and sets error code/lib bits; role=ERR_vset_error, InlineCopy qualifier not provable from body.
+0x144c90330	agree	param_2==0: atomic refcount increment (+ parent upref if flag); else Provider_Activate then reset lib-ctx props; up_ref/activate.
+0x144c904c0	agree	Converts three OID texts to NIDs, returns 1 if sigid already present else OBJ_add_sigid; add sigid from text.
+0x144c90560	agree	If txt2nid(param_2)==0 calls OBJ_create, else returns 1; create-if-missing.
+0x144c905d0	agree	Gets store, builds zeroed temp provider with name, takes write lock, sk_find in provider stack, upref result; ossl_provider_find (init crypto if default ctx).
+0x144c906c0	agree	Looks up builtin provider table by name then store provider_info list for init/params, calls provider_new, sets libctx and next error library; ossl_provider_new.
+0x144c909a0	agree	Frees old module path at +0x30 and strdup's new path with alloc-failure error; set_module_path.
+0x144c90a50	agree	Zallocs 0x10 pair, lazily creates stack at +0x48, strdup name and value, pushes, cleans up on failure; add parameter to list slot 0x48.
+0x144c90ab0	agree	Read-locks store, iterates child-callback stack calling cb at +0x18 with (param_2, cbdata); default props update notify.
+0x144c90b50	agree	Under store write lock clears flag bit 0 (fallback loading) and returns 1; disable_fallback_loading.
+0x144c90ba0	agree	Early-out if not child with flag; Provider_Activate, then if store not shutting down resets 4 libctx prop caches; ossl_provider_activate.
+0x144c90cb0	agree	Adjusts provider refcount (RefAdjust) and when it reaches 0 calls RemoveStoreMethods; deactivate semantics, direction of adjust not visible in body.
+0x144c90d10	agree	Write-locks store, sk_find by name, pushes if absent and runs child callbacks, returns existing otherwise, upref out param, handles refcount rollback; add_to_store.
+0x144c91240	agree	Write-locks, grows bitmap by realloc+memset if needed, sets bit (param_2>>3, 1<<(p&7)); set_operation_bit.
+0x144c91370	agree	Rejects NULL out, read-locks, tests bit in bitmap if in range, writes 0/1 to out; test_operation_bit.
+0x144c91450	agree	Frees two strings and a stack of parameter pairs (elements via pair-free, array, stack); info_clear.
+0x144c914b0	agree	Validates name/store, write-locks, grows 0x28-stride array (10 at a time), copies info struct in, count++; info_add_to_store.
+0x144c916a0	agree	Zallocs 0x10 pair, lazily creates stack at +0x18, strdup name and value, push; add parameter to list slot 0x18 (same code as slot 0x48 variant).
+0x144c916c0	agree	Zallocs 0xe0 provider, refcount=1, two locks, strdup name, sk_deep_copy of params, sets init fn; provider_new constructor.
+0x144c917e0	agree	strcmp-style (word-optimized) comparison of the name strings at +0x28 of the two pointed-to providers; compare by name.

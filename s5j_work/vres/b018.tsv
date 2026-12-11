@@ -1,0 +1,28 @@
+0x144c888f0	agree	Big switch on ctrl cmd (DH set0_tmp_dh_pkey, groups set, chain/extra-chain certs, sigalgs, cert store get/set, srp strdup, etc.) on ctx object = ssl3_ctx_ctrl
+0x144c89260	agree	Looks up group, EVP_PKEY_CTX_new_from_name, keygen_init, set_group_name, EVP_PKEY_keygen; Statem_Fatal on errors (ssl_lib/s3_lib line 0x125a)
+0x144c89430	agree	Same as pkey_group but PkeyCtx paramgen_init, set_group_name, EVP_PKEY_paramgen; returns generated params key
+0x144c895a0	agree	strdup of C string stored at param_1+0xc30 (strlen loop, malloc len+1, strcpy); used as a callback pointer in ctrl case 0x51
+0x144c895d0	agree	Frees blob at +0x188, zeroes ptr/len, memdups new blob if len<0x100 and stores ptr/len (+0x190); replace-with-copy semantics
+0x144c89780	agree	If error-string table lookup by key 0xa000123 (SSL lib code<<23|reason) is empty, loads string table (InitThenApply) and returns 1 = ERR_load_SSL_strings
+0x144c89870	agree	If allocator hook == self, HeapFree and set errno on failure; else tail-calls the free hook = CRYPTO_free
+0x144c89990	agree	Malloc (hook or HeapAlloc path) then memset 0 over size = CRYPTO_zalloc
+0x144c89a90	agree	realloc with zeroing: shrink clears tail, grow mallocs+memcpy+clear_free old, free on new_size 0, malloc on NULL ptr = CRYPTO_clear_realloc
+0x144c8a0f0	agree	Run-once init, allocs 0x18 entry (name,type&0x8000 alias flag,data), lhash insert under write lock, calls free_func on replaced entry = OBJ_NAME_add
+0x144c8a270	agree	If name table exists: DoAllNodes free-entries cb, and when arg<0 frees lhash, name_funcs stack pop_free, lock; else restores = OBJ_NAME_cleanup(type)
+0x144c8a330	agree	Wraps lhash doall_arg over name table with callback FUN_144c8a4f0 and packed (type,fn,arg) on stack = OBJ_NAME_do_all
+0x144c8a370	agree	Hash: per-type custom hash from name_funcs stack else case-insensitive string hash, XORed with type = obj_name_hash
+0x144c8a3d0	agree	Compare: if types equal use per-type custom cmp from name_funcs else Strcasecmp (caseless) = obj_name_cmp; decompile shows void return, tail calls
+0x144c8a450	agree	Creates thread lock and lhash with ObjName_Hash and NameCmpCaseless callbacks, sets init flag = o_names_init
+0x144c8a620	agree	Body is plain free (hook check/HeapFree, same as Crypto_Free); matches use as pop_free callback on name_funcs stack in ObjNameCleanup
+0x144c8a9a0	agree	OBJ_txt2obj: tries sn2nid then ln2nid, else (if dotted/digit) a2d_ASN1_OBJECT + d2i_ASN1_OBJECT; NID lookup in built-in table or added lhash; error line 0xe3/0xf6
+0x144c8b110	agree	txt2obj then Obj2Nid then ASN1_OBJECT_free, returns nid = OBJ_txt2nid
+0x144c8b150	agree	InitCrypto, lhash retrieve with type 2 (ADDED_LNAME) else bsearch of 0x4d7-entry ln table, returns nid; called after sn lookup in txt2obj = OBJ_ln2nid
+0x144c8b210	agree	Same shape with lhash type 1 (ADDED_SNAME) and bsearch of other 0x4d7-entry table; called first in txt2obj = OBJ_sn2nid
+0x144c8b300	agree	Lazily creates added-objects lhash, OBJ_dup, allocs 4 ADDED_OBJ (types 0 data,1 sn,2 ln,3 nid) and inserts each, clears flags = OBJ_add_object
+0x144c8b5b0	agree	Checks sn/ln not already present (error 0x66), txt2obj(oid), obj2nid==0 required, assigns next new nid, sets sn/ln, OBJ_add_object = OBJ_create
+0x144c8b700	agree	If added-object lhash exists: three DoAllNodes passes (last = ObjDat_Release), free lhash, null it = OBJ_cleanup of added objects table
+0x144c8bb60	agree	Decrements refcount of obj at node+8 (+0x10), frees ASN1_OBJECT at zero, then frees the node via inlined free = cleanup3 doall release
+0x144c8bc80	agree	Fills 5-word OSSL_PARAM: key, data_type=1 (integer), data ptr, size 4, return_size=-1 = OSSL_PARAM_construct_int
+0x144c8bce0	agree	Fills OSSL_PARAM: data_type=2 (unsigned integer), size 4, return_size -1 = construct_uint (uint32)
+0x144c8bd40	partial	OSSL_PARAM data_type=2, size 8; role right but body identical to the twin at 0x144c8bda0 and to construct_size_t/ulong-long, so uint64 vs size_t is not provable
+0x144c8bda0	partial	OSSL_PARAM data_type=2 (unsigned), size 8; role right but identical to twin 0x144c8bd40 (size_t/uint64 indistinguishable), duplicate name differs only by underscore

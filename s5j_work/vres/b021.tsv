@@ -1,0 +1,39 @@
+0x144c91810	agree	Checks activated flag then RefAdjust (deactivate) and RemoveStoreMethods; atomically drops refcount at +0x10 and on zero frees module/err strings/DSO/lock and the struct.
+0x144c918e0	agree	Zallocs 0x10-byte pair and strdups both strings (copy); frees on failure.
+0x144c91a00	agree	Iterates child-callback stack, calls callback at +8 with (provider, arg) and ANDs the results.
+0x144c91a80	agree	Zallocs 16-byte pair, strdups name/value, pushes onto lazily created stack; error path on failure.
+0x144c91bc0	agree	Loads provider DSO (ModulePath/env), binds init symbol, calls it, reads dispatch table (0x400-0x407 slots), registers error strings, sets initialized flag.
+0x144c92070	agree	Locks store+provider, decrements activatecnt (+0x20), clears activated flag, runs child remove callbacks (+0x10) when param_3, unlocks; params upcalls/removechildren.
+0x144c921b0	agree	Loads module if not loaded, up-refs parent, locks, sets activated flag, increments activatecnt, runs child-create callbacks on first activation.
+0x144c922c0	agree	Gets provider store, takes locks, frees provider method cache/ptr, then runs four store-removal helpers (LibCtx data/method store) and requires all 4 to succeed.
+0x144c928b0	agree	Gets libctx store data, write-locks, ForEach over sparse array with free-all callback, resets count at +0x20, unlocks; returns 1/0 (cache flush).
+0x144c928f0	agree	Gets libctx via provider, store data, write-locks, SparseArray doall with callback taking the provider, unlocks (remove all methods of that provider).
+0x144c92940	agree	Parses query string, if libctx has default props parses+merges them (PropertyList_Alloc with existing) else sets directly via set_parsed_default_properties.
+0x144c92ab0	agree	Parses propq via parse_query (error 0xd2 on failure) then calls set_parsed_default_properties, frees on failure; matches set_default_properties_int.
+0x144c92b60	agree	Gets default props, PropertyList_ToString twice (size then fill) into malloc'd buffer with error raising; returns string. Inlined strdup('') fallback.
+0x144c92d60	agree	Fills fetch-data struct from provider libctx, args (operation id, name, props, constructors) and calls InnerGenericFetch with prov, then frees temp method store.
+0x144c92fe0	agree	Lazily creates property store in field [4] via PropertyStore_New(libctx) if null; tmp store ensure. Suffix _B not provable but role right.
+0x144c93010	agree	Gets libctx data (index 0) if param null, acquires SRW exclusive lock of data+0x18 and sets write flag; returns 1.
+0x144c93050	agree	Gets libctx data (index 0), releases the lock at data+0x18 (exclusive if flag set else shared); returns 1.
+0x144c932c0	agree	Gets namemap from libctx, adds colon-separated names (0x3a) , calls method_from_algorithm callback at +0x30, sets error flag on NULL; construct method.
+0x144c93360	agree	Inner generic fetch: namemap/name2num, method-store cache get/set, builds method-construct data with callbacks, Method_Construct, error 'unsupported/fetch failed' with name and props.
+0x144c936e0	agree	Validates libctx data, notifies providers of default props update via ToString, replaces stored props, resets default-props cache; parsed default properties setter.
+0x144c938e0	partial	Calls function slot at +0xd0 with (arg2,arg3) when +0x70 non-null, else raises GetErr (cannot-get-parameters); slot call role right but 'Cipher' qualifier not provable from body.
+0x144c93930	partial	Calls function slot at +0xd8 when +0x70 non-null, else raises SetErr (cannot-set-parameters); setter-slot role right but 'Cipher' qualifier not provable from body.
+0x144c939d0	agree	ERR_new, set debug line 0x41, raises lib 6 (EVP) reason 0xc5 (cannot get parameters) via VsetError.
+0x144c93a10	agree	ERR_new, set debug line 0x46, raises lib 6 (EVP) reason 0xc6 (cannot set parameters) via VsetError.
+0x144c93c00	agree	Mallocs 3*len, writes two hex digits plus ':' per byte, replaces last separator with NUL; error on alloc/overflow; empty-input inline zalloc(1).
+0x144c93d50	agree	Parses hex string with separator char to bytes: skips sep, two hex nibbles via helper, errors for odd length/non-hex/overflow, returns count.
+0x144c93d70	partial	Allocating hex-to-buffer with hardcoded ':' (0x3a) separator and strlen/2 sizing calling hexstr2buf_sep; role right (OPENSSL_hexstr2buf-like) but no sep parameter exists so '_sep' variant naming not provable.
+0x144c94070	agree	Loop comparing tolower-like helper of both chars up to n or NUL, returns difference; strncasecmp.
+0x144c942c0	agree	Mallocs 3*len or 2*len+1 depending on sep char, calls Buf2HexStrSep_144c94550 to hex-encode buffer with separator; empty input returns zalloc(1).
+0x144c943d0	agree	Hex string to byte buffer with separator char param: skip sep, two hex nibbles, bounds check with error, outputs count.
+0x144c94550	agree	Hex-encodes bytes into out buffer with optional separator; computes needed size (3*n or 2*n+1), buffer-too-small error, NUL terminate (replaces last sep).
+0x144c94680	agree	Thunk to shared item-d2i with template &UNK_145478a00: embed d2i, free item on failure; PASSED_NULL error path. Template address is visible in body.
+0x144c946a0	agree	Thunk to shared item i2d with template &UNK_145478a00: sizing pass, malloc, encode pass; matches i2d for template at 145478a00.
+0x144c946c0	agree	Same shared item i2d body with template &UNK_145478a50 (visible in code).
+0x144c946e0	partial	Calls Asn1_ItemEmbedNew with template &UNK_145478830 and returns object on success (item new); 'Type' qualifier cannot be proven from the body.
+0x144c94720	agree	Thunk to shared item-d2i with template &UNK_145478830 (embed d2i, free on failure).
+0x144c94770	agree	Zallocs 0x18-byte ASN1_STRING-like object and sets type field (+4) to 3 (BIT_STRING); alloc error path.
+0x144c94800	agree	Thunk to shared item-d2i with template &UNK_145478560 (embed d2i, free on failure).
+0x144c94820	agree	Shared item i2d body with template &UNK_145478560 (visible in code).

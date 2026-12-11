@@ -1,0 +1,22 @@
+0x144bf8b30	agree	Builds "{\n" prefix text, formats string field at +0x50 and a sub-message at +0x70 via vtable+0x20 call, closes with "}"; debug-text formatter.
+0x144bf8f80	agree	Builds string "eadp.errors.v1.SubmitGameSessionResponse" (decoded from immediates), passes to base ctor, sets vtable; ctor.
+0x144bf9220	agree	Calls base destroy then frees 0x50 bytes when (flags&1): deleting dtor size 0x50.
+0x144bf95b0	agree	Formats "{\n", three string fields at +0x50/+0x70/+0x90 via format strings, then "}"; debug-string formatter (same role as FormatDebugText).
+0x144bf9780	agree	Clears three std::string members (+0x50,+0x70,+0x90), base destroy, frees 0xb0 when (flags&1): deleting dtor size 0xb0.
+0x144bf9970	agree	Parse loop: tag 10 -> length-delimited string at +0x50, tag 0x12 -> repeated strings vector at +0x70, tag 0x18 -> varint32 stored at +0x88; protobuf MergeFromStream.
+0x144bf9db0	agree	Frees string vector at +0x70, clears string at +0x50, base destroy, frees 0x90 when (flags&1): deleting dtor size 0x90.
+0x144bfa2b0	agree	Formats "{\n", string at +0x50, repeated sub-message vector at +0x70 (each via vtable+0x20), then "}"; debug-string formatter.
+0x144bfa6b0	agree	If begin!=0: releases shared-ptr pair range (16-byte elems) then frees buffer and zeroes begin/end/cap; vector destroy+free.
+0x144bfa740	agree	Destroys vector at +0x70, clears string at +0x50, base destroy, frees 0x88 when (flags&1): deleting dtor size 0x88.
+0x144bfe930	agree	Large field teardown: vectors, shared_ptr releases, many std::string clears, rb-tree erase at +0x160, base members; destroys fields of a 0x228-byte message (offsets up to 0x210).
+0x144bfedf0	agree	Calls DestroyFields_Size228 then frees 0x228 when (flags&1): deleting dtor size 0x228.
+0x144bff3b0	agree	Formats "{\n", string at +0x50, one sub-message at +0x70 via vtable+0x20, then "}"; debug-text formatter.
+0x144bff800	agree	Builds string "eadp.errors.v1.SubmitGpuHangReportResponse" (decoded from immediates), base ctor, sets vtable; ctor.
+0x144bffab0	agree	Calls base destroy then frees 0x50 bytes when (flags&1): deleting dtor size 0x50.
+0x144c00b30	agree	Writes fields 1..0x12 in field-number order (strings, message fields, int, bool, map-like rbtree entries as field 0xd, repeated messages 0x11/0x12) advancing output pointer; protobuf serialize to array.
+0x144c01f20	agree	Large debug-string formatter: "{\n", strings, sub-messages via vtable+0x20, bool, rb-tree map entries, repeated messages 0x1b0/0x1c8, closing "}".
+0x144c03320	agree	Releases vectors at +0x1c8/+0x1b0, shared_ptrs, strings, rb-tree erase at +0x160 etc.; field teardown for a message with fields up to 0x1c8 (size 0x1e0 plausible from sibling dtor).
+0x144c03750	agree	Calls DestroyFields_Size1e0 then frees 0x1e0 when (flags&1): deleting dtor size 0x1e0.
+0x144c03d10	agree	Formats "{\n", string at +0x50, one sub-message at +0x70 via vtable+0x20, then "}"; debug-text formatter.
+0x144c04160	agree	Builds string "eadp.errors.v1.SubmitHangReportResponse" (decoded from immediates), base ctor, sets vtable; ctor.
+0x144c04410	agree	Calls base destroy then frees 0x50 bytes when (flags&1): deleting dtor size 0x50.

@@ -1,0 +1,40 @@
+0x144bd7080	agree	Deleting dtor: frees two std::string members (+0x58 and +0x78), calls base DestroySubThenString, frees 0xa0 (160) if flag bit0. Protobuf qualifier inferred from neighbours, role and size match.
+0x144bd7260	agree	Protobuf wire parser: tags 8(varint64),0x12(string),0x1a(repeated msg alloc'd with type string eadp.errors.v1.Thread.Frame),0x20(varint32),0x2a(submessage Duration). Matches Eadp errors Thread message.
+0x144bd7870	agree	Builds debug text: indent + "{\n", per-field format calls, repeated child items via vtable+0x20 call, optional submessage, closing "}". Generic protobuf DebugString shape.
+0x144bd7e70	agree	If buffer non-null: releases shared_ptr pair range [begin,end), frees buffer (aligned-alloc header check), zeroes begin/end/cap. Vector destroy+free.
+0x144bd8230	agree	Sets vtable to base and, if flag bit0, frees object with size 0x20 (32).
+0x144bd83e0	agree	Identical body: sets vtable, frees 0x20 (32) if flag bit0.
+0x144bd9230	agree	Parser: tag10 string(+0x50), 0x10 u32(+0x70), 0x18 varint64(+0x78), 0x20 varint64(+0x80), 0x28 varint64(+0x88), 0x30 varint32(+0x90). Matches Str,U32,U64,U64,U64,U32.
+0x144bd94f0	agree	Debug string writer: string at +0x50, int at +0x70, nonzero u64s at +0x78,+0x80,+0x88, int at +0x90, wrapped in braces; matches the six-field layout.
+0x144bd9740	agree	Frees string at +0x50, base DestroySubThenString, frees 0x98 (152) if flag bit0; decimal size matches.
+0x144bd9e20	agree	Debug string writer with string fields at +0x50,+0x70,+0x90,+0xb8,+0xd8 and int fields +0xb0,+0xb4,+0xf8 in braces.
+0x144bda0d0	agree	Destroys std::strings at +0xd8,+0xb8,+0x90,+0x70,+0x50 and +8 (heap free with alignment check), calls sub-destroy at +0x30. Matches DestroyStrings.
+0x144bda2a0	agree	Calls DestroyStrings, then frees 0x100 (256) if flag bit0; size matches.
+0x144bda340	agree	Parser: tag10 string(+0x50), 0x10 u32(+0x70), 0x18 u32(+0x74). Matches Str,U32,U32.
+0x144bda4d0	agree	Debug writer: string +0x50, ints +0x70,+0x74 between braces; matches the three-field layout.
+0x144bda6a0	agree	Frees string at +0x50, base DestroySubThenString, frees 0x78 (120) if flag bit0; decimal size matches.
+0x144bda7c0	agree	Parser: tags 10,0x12,0x1a,0x22 each read a length-delimited string into +0x50,+0x70,+0x90,+0xb0. Matches StrStrStrStr.
+0x144bda9f0	agree	Debug writer: four string fields at +0x50,+0x70,+0x90,+0xb0 inside braces.
+0x144bdabf0	agree	Destroys std::strings at +0xb0,+0x90,+0x70,+0x50 and +8, sub-destroy at +0x30. Matches DestroyStrings.
+0x144bdad70	agree	Calls DestroyStrings, then frees 0xd0 if flag bit0; name SizeD0 is hex and matches.
+0x144bdae00	agree	Parser: tag 8 varint64 into +0x50, tag 0x10 varint64 into +0x58; two-varint message.
+0x144bdaf30	agree	Debug writer: two nonzero u64 fields at +0x50,+0x58 between braces.
+0x144bdb0c0	partial	Calls DestroySubThenString and frees 0x60 if flag bit0. Role fine, but Size60 is hex (96 dec), inconsistent with decimal names like Size160/Size152; ambiguous.
+0x144bdb150	agree	Parser: tag 8 varint64 +0x50, tag 0x10 varint64 +0x58.
+0x144bdb280	agree	Debug writer: two nonzero u64 fields at +0x50,+0x58 in braces.
+0x144bdb410	partial	Calls DestroySubThenString, frees 0x60 if flag bit0. Role right; Size60 is hex (96 dec), notation ambiguous versus decimal Size160 names.
+0x144bdb4a0	agree	Parser: tag 8 varint64 +0x50, tag 0x10 varint64 +0x58.
+0x144bdb5d0	agree	Debug writer: two nonzero u64 fields at +0x50,+0x58 in braces.
+0x144bdb760	partial	Calls DestroySubThenString, frees 0x60 if flag bit0. Role right; Size60 is hex (96 dec), notation ambiguous.
+0x144bdb7f0	agree	Parser: tag10 string(+0x50), tag 0x12 string(+0x70). Matches StrStr.
+0x144bdb940	agree	Debug writer: string fields at +0x50 and +0x70 between braces.
+0x144bdbad0	partial	Frees strings at +0x70 and +0x50, base DestroySubThenString, frees 0x90 (144 dec). Role right; Size90 is hex, ambiguous versus decimal naming elsewhere.
+0x144bdbc10	agree	Parser: tag 8 varint64 +0x50, tag 0x10 varint64 +0x58.
+0x144bdbd40	agree	Debug writer: two nonzero u64 fields at +0x50,+0x58 in braces.
+0x144bdbed0	partial	Calls DestroySubThenString, frees 0x60 if flag bit0. Role right; Size60 is hex (96 dec), notation ambiguous.
+0x144bdbf60	agree	Parser: tag 8 varint64 +0x50, tag 0x10 varint64 +0x58.
+0x144bdc090	agree	Debug writer: two nonzero u64 fields at +0x50,+0x58 in braces.
+0x144bdc220	partial	Calls DestroySubThenString, frees 0x60 if flag bit0. Role right; Size60 is hex (96 dec), notation ambiguous.
+0x144bdc2b0	agree	Parser: tag 8 varint64 +0x50, tag 0x10 varint64 +0x58.
+0x144bdc3e0	agree	Debug writer: two nonzero u64 fields at +0x50,+0x58 in braces.
+0x144bdc570	partial	Calls DestroySubThenString, frees 0x60 if flag bit0. Role right; Size60 is hex (96 dec), notation ambiguous.

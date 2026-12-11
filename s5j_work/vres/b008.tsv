@@ -1,0 +1,37 @@
+0x144c1c3a0	agree	Invokes stored std::function-style callbacks (+0x58 or +0x98) with moved result args, then releases shared/owned args; generic async dispatch
+0x144c1c590	agree	Swaps SBO std::function targets (clone to local buffer, destroy, swap via vtable +8/+0x20)
+0x144c1c790	agree	Same SBO std::function swap logic via vtable clone/destroy slots
+0x144c1d430	agree	Deleting dtor: releases member at +0x48, base dtor, frees 0xe8 if flag bit0
+0x144c1dab0	agree	Deleting dtor: releases member at +0x70, base dtor, frees 0x110 if flag bit0
+0x144c1daf0	agree	Same callback dispatch body: calls function at +0x58 or +0x98, releases moved args
+0x144c1dce0	agree	SBO std::function swap
+0x144c1dee0	agree	SBO std::function swap
+0x144c1f240	partial	Callback dispatch role right (std::function at +0x58/+0x98); Eadp/Request qualifier not provable from body, only DATA ref
+0x144c1f430	agree	SBO std::function swap
+0x144c1f630	agree	SBO std::function swap
+0x144c20220	agree	Constructs PartialDesyncReportResponse, calls Game_EadpRpcResponse_ToString, frees string; log-to-string supported by callees
+0x144c202d0	agree	Deleting dtor calling PartialDesyncReport RpcJobRelease at +0x48, base dtor, free 0xe8
+0x144c20950	agree	Deleting dtor calling PartialDesyncReport RpcJobRelease at +0x70, base dtor, free 0x110
+0x144c20990	partial	Callback dispatch role right; Eadp/Request qualifier not provable from body
+0x144c20b80	agree	SBO std::function swap
+0x144c20d80	agree	SBO std::function swap
+0x144c21970	agree	Constructs HangReportResponse, calls Game_EadpRpcResponse_ToString, frees string
+0x144c220e0	partial	Callback dispatch role right; Eadp/Request qualifier not provable from body
+0x144c222d0	agree	SBO std::function swap
+0x144c224d0	agree	SBO std::function swap
+0x144c23830	partial	Callback dispatch role right; Eadp/Request qualifier not provable from body (caller 27e30 is GpuHang request creator)
+0x144c23a20	agree	SBO std::function swap
+0x144c23c20	agree	SBO std::function swap
+0x144c24810	agree	Constructs GpuHangReportResponse, calls Game_EadpRpcResponse_ToString, frees string
+0x144c248c0	agree	Deleting dtor calling GpuHangReport RpcJobRelease at +0x48, base dtor, free 0xe8
+0x144c24f40	agree	Deleting dtor calling GpuHangReport RpcJobRelease at +0x70, base dtor, free 0x110
+0x144c24f80	agree	EnumProcessModules-style loop, GetModuleFileName, module version string, builds shared module info objects into vector
+0x144c27b20	agree	Allocs 0xe8, copies GpuHangReport job and calls SubmitGpuHangReport RpcJob ctor; make_shared of op
+0x144c27c30	agree	Allocs 0xf8, builds base request then GpuHangReport job copy at +0x48, shared ptr at +0xe8; make_shared of request
+0x144c27e30	agree	Builds 0xe8 operation wrapping GpuHangReport job copy and callback, else dispatches via result callback; creates operation
+0x144c28040	agree	Constructs GpuHangReportResponse, Game_EadpRpcResponse_ToString, frees string
+0x144c28760	agree	Allocs 0xe8, OomReport job copy, SubmitOomReport RpcJob ctor; make_shared of op
+0x144c28870	agree	Allocs 0xf8 request with OomReport job copy at +0x48; make_shared of request
+0x144c28a70	agree	Builds 0xe8 operation with OomReport job copy and callback, else dispatches via result callback
+0x144c28c80	agree	Constructs OomReportResponse, Game_EadpRpcResponse_ToString, frees string
+0x144c293a0	agree	Allocs 0xe8, HangReport job copy, SubmitHangReport RpcJob ctor; make_shared of op

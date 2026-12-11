@@ -1,0 +1,28 @@
+0x144ca01d0	agree	Registers digest methods via Ne_OsslObj_RegisterDigestNames and extra Ne_ObjNames_Add alias entries (type 0x8001); a digest-table init. Decompile also spills into the following function body.
+0x144ca0380	agree	Adds short name and long name of cipher nid (param_1[0]) to obj-names table with type 2, then inserts into locked lhash; cipher name registration.
+0x144ca03e0	agree	Adds Nid2Sn and Nid2Ln names with type 1 (digest) and pkey-type alias entries with 0x8001, then lhash insert under write lock; digest name registration.
+0x144ca0540	agree	InitCrypto(8), ObjName_Get(name,1) with fallback to namemap Name2Num + ForEachSnapshot MdLazyGet; returns digest or 0.
+0x144ca05f0	agree	Calls ObjNameCleanup for types 6,2,1,-1, frees global sk tables and an EVP pmeth ctx list; bulk cleanup/release. Body merges in following helper code.
+0x144ca0640	agree	InitCrypto(4), ObjName_Get(name,2) then namemap lookup + ForEachSnapshot with ObjNameCipher_LazyGet; takes a ctx param (param_1) for the namemap.
+0x144ca06e0	agree	InitCrypto(8), ObjName_Get(name,1) then Ne_Ossl_Namemap_Stored(ctx) + Name2Num + ForEachSnapshot with MdLazyGet; digest lookup with ctx param.
+0x144ca0780	agree	If *param_2 is 0 then *param_2 = ObjName_Get(param_1, 2); lazy cipher getter callback.
+0x144ca07b0	agree	If *param_2 is 0 then *param_2 = ObjName_Get(param_1, 1); lazy digest (md) getter callback.
+0x144ca07e0	agree	Returns 1 if done-flag set; else calls Ne_OpensslConf_LoadDefault with args (or 0,0,0x32 defaults) and sets flag; once-only default conf load.
+0x144ca0850	agree	Resolves conf filename (env var or default dir + file via printf), NCONF_new_ex/load, reads section, iterates modules via ConfModuleLoadDso with flag handling; generic conf load.
+0x144ca0ba0	agree	Same conf load logic as the previous function but with libctx 0 passed to NCONF_new_ex(0,0); consistent with a file load with NULL libctx. Decompile prologue is overlapping/odd.
+0x144ca0bd0	agree	Thin wrapper: Ne_Ossl_Conf_ModuleAddInternal(0, p1, p2, p3) != 0; CONF_module_add-style.
+0x144ca0d60	agree	Calls conf_modules_finish_int, then under write lock frees each dso/name/entry of module list and sks, frees lock; module list free.
+0x144ca0e80	agree	Looks up module by name prefix in list; else loads DSO (Dso_Load), binds two funcs and ModuleAddInternal, errors on failure; then calls module_init. Load via DSO.
+0x144ca12e0	agree	Allocs 0x28 module struct, strdups name/value, calls method init callback (+0x10), pushes onto initialized-module list under lock, calls finish (+0x18) on failure.
+0x144ca1500	agree	Under write lock pops each initialized module, calls its finish callback (+0x18), decrements refcount, frees strings and struct, frees sk.
+0x144ca1630	agree	Creates a thread lock (lock_new) stored in global; on failure raises error 0xc0100 and sets ok flag 0 else 1; once-init for module list lock.
+0x144ca16a0	agree	Calls Ne_Openssl_ConfModules_Add and ENGINE_load_builtin_engines, sets a done flag; conf+engines once-init.
+0x144ca1d90	agree	Creates two TLS slot keys (0x145fba4c0 and 0x145fba4c4), cleans up first on failure; matches async ctx/pool TLS keys used by other async funcs.
+0x144ca1de0	agree	Cleans up local TLS key at 4c0 and calls TlsFree on key at 4c4; frees the two async TLS keys.
+0x144ca1e10	agree	Fiber entry loop: gets async job from TLS, calls job func (+0x10) with arg (+0x18), stores result and status 3, SwitchToFiber back; async start func.
+0x144ca1ea0	agree	Saves GetLastError, TlsGetValue(key 4c0), restores last error, returns value; async ctx getter (same key used by async_start_func).
+0x144ca1ec0	agree	Frees pooled jobs (free buffer, DeleteFiber, free job), frees pool sk and struct, clears TLS 4c4, converts fiber to thread and frees ctx at 4c0; thread async state cleanup.
+0x144ca20c0	agree	If pool non-null, pops each job from list: frees job buffer, DeleteFiber on its fiber, frees job; fiber pool free. Does not free the pool struct itself.
+0x144ca2330	agree	Strncmp name against tokens and ORs flags (ALL=0xffff, 1,2,4,8,0x40,0x80,0x200,0x400,0x600,0x800) matching ENGINE_METHOD_* constants; parses default-algorithm token to flags.
+0x144ca26c0	agree	Frees EVP lib ctx global and two cipher ctx globals (FreeIfState2), nulls them, returns 1; EVP cleanup.
+0x144ca2720	agree	Engine-style cipher selector: nid 5 returns cached cipher method A, nid 0x61 returns cached method B, else null; with null cipher output builds the nid list from both.

@@ -1,0 +1,14 @@
+0x144beebe0	agree	Builds "{\n" ... "}" text, per-field indent and VaListForward formatting of strings/submessages/ints/bool, repeated vectors and an rb-tree of context entries; protobuf-style DebugString.
+0x144beffe0	agree	Destroys fields: frees two 16-byte-elem vectors, releases shared_ptrs (atomic dec), resets std::strings, erases rb-tree; object size 0x1e0 matches field offsets (up to 0x1e0) and sibling deleting dtor.
+0x144bf0410	agree	Calls DestroyFields_Size1e0 then, if flag&1, releases object with size 0x1e0; standard deleting dtor.
+0x144bf09d0	agree	Writes "{\n", one string field at +0x50, one submessage via vcall +0x20 with indent, then "}"; same debug-text pattern.
+0x144bf0e20	agree	Builds std::string from immediates decoding to "eadp.errors.v1.SubmitCrashReportResponse", passes to base ctor, sets vtable; name fully supported by the string.
+0x144bf10c0	agree	Calls Obj_DestroySubThenString then, if flag&1, releases with size 0x50; deleting dtor of 0x50-byte object.
+0x144bf18e0	agree	Clears message: zeroes string lengths/first byte, resets shared_ptrs (atomic release), erases rb-tree and resets sentinel links, clears strings, no buffer frees; matches Clear of strings, shared ptrs, rbtree.
+0x144bf32a0	agree	Same debug-text pattern as sibling; per-entry loop calls Live_EadpDisconnectionReportContextDataEntry_Ctor, supporting the Eadp DisconnectionReport qualifier.
+0x144bf4950	partial	Deleting dtor: calls unnamed FUN_144bf4490 then releases object size 0x1f0 if flag&1; dtor role and size fine, but the Protobuf_Message qualifier cannot be proven from this body (callee unnamed).
+0x144bf4ac0	agree	strlen of param_2 C string, constructs std::string, move-assigns into field at param_1+0x50 (freeing old heap buffer); matches AssignCStrToField50.
+0x144bf4f20	agree	Writes "{\n", string field at +0x50, one submessage via vcall +0x20 with indent, then "}"; debug-text formatter.
+0x144bf5370	agree	Builds std::string from immediates decoding to "eadp.errors.v1.SubmitDisconnectionReportResponse", passes to base ctor, sets vtable; name fully supported.
+0x144bf5610	agree	Calls Obj_DestroySubThenString then, if flag&1, releases with size 0x50; deleting dtor.
+0x144bf8570	partial	Deleting dtor: calls unnamed FUN_144bf81d0 then releases object size 400 (0x190) if flag&1; dtor and size fine, Protobuf_Message qualifier not provable from the body.

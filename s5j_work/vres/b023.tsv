@@ -1,0 +1,20 @@
+0x144c97460	agree	Large switch over ctrl command codes building OSSL_PARAMs (uint64/uint32/octet) and dispatching to provider ctx ctrl; error raises on null ctx/missing ctrl; matches EVP_CIPHER_CTX_ctrl.
+0x144c97c30	agree	Starts with flag&0x200 check, else gets keylen and RAND_priv_bytes_ex into buffer; custom-cipher path falls into ctrl switch with cmd 6 (RAND_KEY). Decompile merges the ctrl body after; visible head matches rand_key.
+0x144c97d70	agree	If cipher non-null and fn ptr at +0xe8 non-null, calls it with (NULL, provider ctx); returns 0 otherwise; matches EVP_CIPHER_gettable_ctx_params.
+0x144c97e00	agree	Zalloc 0xf8 bytes, creates thread lock at +0x80, refcount=1 at +0x78, frees on lock failure; matches evp_cipher_new.
+0x144c97e70	agree	Frees name (+0x60), provider (+0x70), lock (+0x80) then the struct itself; no refcount touched; matches evp_cipher_free_int.
+0x144c98c50	agree	OBJ_NAME_get then nid getter; if *legacy_nid==-1 return, mismatch sets -1 else stores nid; matches set_legacy_nid; Cipher part supported by sole use as namemap callback in evp_cipher_from_algorithm in this pack.
+0x144c98ca0	agree	Zalloc 0xf8 cipher, namemap DoAllNames with legacy-nid callback, copies name/description, switch over dispatch ids 1-14 storing fn pointers, validates counts, ParseParams; matches evp_cipher_from_algorithm.
+0x144c99170	agree	Null check, origin field at +0x14 ==0 (dynamic), atomic refcount decrement, on last ref frees name/provider/lock/struct; matches EVP_CIPHER_free.
+0x144c991f0	agree	Allocates pkey ctx, sets operation=4 (keygen), inits keymgmt gen (selection 3) or legacy keygen_init, sets priv params, calls EVP_PKEY_generate, frees ctx and returns key; one-shot keygen supported.
+0x144c99370	agree	Requires ctx non-null with keymgmt at +0x20? , frees opdata, sets operation=8 (FROMDATA); error on failure; matches EVP_PKEY_fromdata_init.
+0x144c993f0	agree	Checks ctx->operation&8, creates EVP_PKEY if *ppkey null, calls keymgmt assign-from-data, frees new key on failure; matches EVP_PKEY_fromdata.
+0x144c99510	agree	Sets operation=2 (PARAMGEN), keymgmt gen_init with selection 0x84 (params) or legacy pmeth paramgen_init at +0x20; matches EVP_PKEY_paramgen_init.
+0x144c99630	agree	Checks operation==2 with error 0x106, then continues into the generate body (op&6 check, keymgmt gen/export, assign pkey) as inlined EVP_PKEY_generate; matches EVP_PKEY_paramgen.
+0x144c99690	agree	Sets operation=4 (KEYGEN), keymgmt gen_init selection 3 or legacy pmeth keygen_init at +0x30; matches EVP_PKEY_keygen_init.
+0x144c997b0	agree	Checks operation==4 with error 0x10f, then same generate body (keymgmt gen or pmeth keygen at +0x38, assign pkey); matches EVP_PKEY_keygen.
+0x144c99810	agree	Null checks, requires operation&6, creates EVP_PKEY, keymgmt gen path with callback translate to ReadParams, or legacy paramgen/keygen by operation 2/4; matches EVP_PKEY_generate.
+0x144c99a60	agree	Sets gencb type=2, stores arg, sets fixed static callback FUN_144c99b40; matches BN_GENCB_set with the translate callback.
+0x144c99a80	agree	Locates two OSSL_PARAMs, reads two ints into locals, stores into ctx keygen_info (+0x68), calls ctx->pkey_gencb (+0x60); returns 1 if no cb; matches ossl_callback_to_pkey_gencb.
+0x144c99bd0	agree	MD5 update: 64-bit bit count with carry, partial buffer fill at +0x58, block transform on 64-byte chunks, leftover copy; matches MD5_Update.
+0x144c99d10	agree	MD5 final: appends 0x80, pads to 56 bytes, writes length, last block transform, zeroes buffer, outputs 4 state words little-endian; matches MD5_Final.

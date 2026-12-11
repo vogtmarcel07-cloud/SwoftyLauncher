@@ -1,0 +1,70 @@
+0x144b84110	agree	Aligned thunk: aligns ptr (8-byte, size>=0x50 check), calls target 144b6cb80, then invokes functor manager op 3 (destroy) on param_3; suffix matches callee
+0x144b841e0	agree	Thunk: calls 144b6cb80 with *param_1, then manager op 3 destroy on param_3; suffix matches callee
+0x144b84290	agree	Aligned thunk: align fixup, calls 144b6d280, then destroy via manager op 3; suffix matches callee
+0x144b84360	agree	Thunk: calls 144b6d280 with *param_1, then destroy op 3; suffix matches callee
+0x144b84410	agree	Aligned thunk: align fixup, calls 144b6d980, then destroy via manager op 3; suffix matches callee
+0x144b844e0	agree	Thunk: calls 144b6d980 with *param_1, then destroy op 3; suffix matches callee
+0x144b84590	agree	Aligned thunk: align fixup, calls 144b6e080, then destroy via manager op 3; suffix matches callee
+0x144b84660	agree	Thunk: calls 144b6e080 with *param_1, then destroy op 3; suffix matches callee
+0x144b84710	agree	Aligned thunk: align fixup, calls 144b6e780, then destroy via manager op 3; suffix matches callee
+0x144b847e0	agree	Thunk: calls 144b6e780 with *param_1, then destroy op 3; suffix matches callee
+0x144b84890	agree	Aligned thunk: align fixup, calls 144b6ee80, then destroy via manager op 3; suffix matches callee
+0x144b84960	agree	Thunk: calls 144b6ee80 with *param_1, then destroy op 3; suffix matches callee
+0x144b84a10	agree	Aligned thunk: align fixup, calls 144b6f580, then destroy via manager op 3; suffix matches callee
+0x144b84ae0	agree	Thunk: calls 144b6f580 with *param_1, then destroy op 3; suffix matches callee
+0x144b84f50	agree	Functor manager (op 0 -> StdFunction_InitByteFunctor_144b81c50, op 2 resets holder vtable/base); init of byte functor in a holder; ManagedHolder qualifier only inferred from sibling
+0x144b84fd0	agree	Manager: op0 copies handle and installs own vtable, op 2/3 call Registry_ReleaseObjectIfRegistered(*obj), op 2 restores base vtable
+0x144b85070	agree	Functor manager (op 0 -> StdFunction_InitByteFunctor_144b81cc0, op 2 resets holder vtable/base); ManagedHolder qualifier inferred from sibling
+0x144b850f0	agree	Manager: op0 copy + own vtable, op 2/3 Registry_ReleaseObjectIfRegistered, op 2 restore base vtable
+0x144b85190	agree	Functor manager (op 0 -> StdFunction_InitByteFunctor_144b81d30, op 2 resets holder vtable/base); ManagedHolder qualifier inferred from sibling
+0x144b85210	agree	Manager: op0 copy + own vtable, op 2/3 Registry_ReleaseObjectIfRegistered, op 2 restore base vtable
+0x144b852b0	agree	Functor manager (op 0 -> StdFunction_InitByteFunctor_144b81da0, op 2 resets holder vtable/base); ManagedHolder qualifier inferred from sibling
+0x144b85330	agree	Manager: op0 copy + own vtable, op 2/3 Registry_ReleaseObjectIfRegistered, op 2 restore base vtable
+0x144b853d0	agree	Functor manager (op 0 -> StdFunction_InitByteFunctor_144b81e10, op 2 resets holder vtable/base); ManagedHolder qualifier inferred from sibling
+0x144b85450	agree	Manager: op0 copy + own vtable, op 2/3 Registry_ReleaseObjectIfRegistered, op 2 restore base vtable
+0x144b854f0	agree	Functor manager (op 0 -> StdFunction_InitByteFunctor_144b81e80, op 2 resets holder vtable/base); ManagedHolder qualifier inferred from sibling
+0x144b85570	agree	Manager: op0 copy + own vtable, op 2/3 Registry_ReleaseObjectIfRegistered, op 2 restore base vtable
+0x144b85610	agree	Functor manager (op 0 -> StdFunction_InitByteFunctor_144b81ef0, op 2 resets holder vtable/base); ManagedHolder qualifier inferred from sibling
+0x144b85690	agree	Manager: op0 copy + own vtable, op 2/3 Registry_ReleaseObjectIfRegistered, op 2 restore base vtable
+0x144b85730	agree	Functor manager (op 0 -> StdFunction_InitByteFunctor_144b81f60, op 2 resets holder vtable/base); ManagedHolder qualifier inferred from sibling
+0x144b857b0	agree	Manager: op0 copy + own vtable, op 2/3 Registry_ReleaseObjectIfRegistered, op 2 restore base vtable
+0x144b859f0	agree	Manager: op0 copy + own vtable, op 2/3 Registry_ReleaseObjectIfRegistered, op 2 restore base vtable
+0x144b85b10	agree	Manager: op0 copy + own vtable, op 2/3 Registry_ReleaseObjectIfRegistered, op 2 restore base vtable
+0x144b85c30	agree	Manager: op0 copy + own vtable, op 2/3 Registry_ReleaseObjectIfRegistered, op 2 restore base vtable
+0x144b86c90	partial	Calls ExceptionHandler_Construct(p,1) then sets vtable to 1453bd640 (same vtable Construct sets); it is a ctor wrapper, Win32 qualifier not provable from body
+0x144b86cc0	agree	Large ctor: sets vtable, allocator, inits members, strings, optional process directory, creates ExceptionHandlerWin32 member at +0x40 and sets allocators
+0x144b87040	agree	Stores allocator at +0x1040, vcalls allocator setters on sub-objects, SetAllocator on embedded members
+0x144b872c0	agree	Utf8->char16 Strlcpy into +0x1e70 (256), appends backslash if missing; report dir setter
+0x144b87300	agree	Copies wide string (256) into +0x1e70 via helper, ensures trailing backslash; same dir setter pattern
+0x144b87330	agree	Utf32ToUtf16 into +0x1e70, ensures trailing backslash
+0x144b87370	agree	Converts string via helper func_0x144d64e90 into +0x1e70 (256), ensures trailing backslash; source encoding not visible
+0x144b882b0	agree	Resets SSO string then calls vsprintf-like FUN_144b880d0 with stacked varargs; string format-append
+0x144b88450	agree	If file handle at [0x437] is 0, vcall builds path (0x104) and fopen-like call stores handle
+0x144b885a0	agree	If enabled flag, builds report path, writes header/callstack, opens file, then writes sections by flag bits (build info, sections, registers, modules, open files, process list, extra)
+0x144b88b70	agree	Takes lock, copies listener vector (selected by event type), releases lock, calls vtable slot +8 on each listener; dispatch
+0x144b88c90	agree	Calls IsDebuggerPresent and returns result != 0
+0x144b88cb0	partial	If flag set and none exists, constructs Win32 handler and calls vslot 0x178(2); if flag clear tears it down (critical section delete, frees); creates and destroys so Allocate only half the role
+0x144b891d0	partial	Writes begin tag, several vcall sink writes (ctx, 0x200 bytes, 0x100 around ptr), end tag; tag strings not visible so Sections meaning unproven
+0x144b89320	partial	Begin tag, one vcall slot 0x118, end tag; no args, ThreadList meaning not provable from body (only ordering after Sections)
+0x144b89370	partial	Begin tag, one vcall slot 0x120, end tag; ProcessList not provable from body (flag 0x80)
+0x144b893c0	agree	Begin tag, passes thread context (+0x1048 +0x290) to vcall 0x148, end tag; consistent with writing registers
+0x144b89420	partial	Begin tag, one vcall slot 0x140, end tag; Modules not provable from body (flag 8)
+0x144b89470	partial	Same as Registers but vcall slot 0x150 with context; register-memory meaning only by flag 0x20 and sibling
+0x144b894d0	agree	Begin tag, runs handler vslot 0x178 events 4 and 5 (listener extras), writes fallback text if sink position unchanged, end tag
+0x144b895b0	partial	Begin tag, one vcall slot 0x110, end tag; OpenFiles not provable from body (flag 0x40)
+0x144b89600	agree	Copy-constructs vector of 16-byte elements: allocates (end-begin), memcpy
+0x144b896b0	agree	Calls dtor FUN_144b86f20 and, if flag&1, frees object size 0x2300 align 0x40; deleting dtor
+0x144b89810	agree	Inits CRITICAL_SECTION with spin count, zeroes fields, sets singleton global (asserts if already set), allocates 0x40000 buffer; Win32 handler construct
+0x144b89de0	agree	If exception code severity >= 0x80000000, locks, RecordCrash (or via stack-overflow path), TerminateProcess, unlocks; fatal exception handling
+0x144b89ef0	agree	Locks, captures current thread context and callstack, fills time/fields, formats message, runs handler vslot events 0 then 1, then breakpoint; simulates crash without real exception
+0x144b8a150	agree	Maps exception code (switch of 0xc0000005 etc.) to name string, falls back to FormatMessageA; formats message into +0x760 string
+0x144b8ab10	agree	LoadLibraryW + GetProcAddress (MiniDumpWriteDump pattern), CreateFileW on report path, writes dump with thread/exception info, flush/close
+0x144b8adb0	agree	Copies EXCEPTION_POINTERS context (0x4d0), captures time and callstack, ExceptionCodeToName, runs handler events, writes minidump if flag
+0x144b8b020	agree	Builds fake context/callstack, code 0x8000dead, calls HandleFatalException on global handler; raises an intentional (dead code) exception
+0x144b8b170	agree	Erase one 16-byte element: memcpy tail down, end -= 0x10
+0x144b8ba30	agree	std::string insert range with SSO (0x17), reallocation, memmove of tail and insertion; handles aliasing source
+0x144b8bf00	agree	Vector of 16-byte elements insert one at position: shift or realloc grow (x2), copy-in, return element pointer
+0x144b8c070	agree	Builds 256-byte lookup from char set, scans string from pos for first char in set (decompile drops return value)
+0x144b8c160	agree	Builds 256-byte lookup from char set, scans backward from min(pos,len-1) for last char in set (decompile drops return value)
+0x144b8c7d0	agree	If ptr non-null: frees string heap buffer if cap>15, resets length/cap, then deletes the string object via allocator; unique_ptr<string> delete
+0x144b8cdc0	agree	Releases 16-byte shared-ptr range (SharedPtrRange_Release16), frees buffer with size/trap check, zeroes begin/end/cap

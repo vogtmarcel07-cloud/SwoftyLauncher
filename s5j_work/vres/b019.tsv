@@ -1,0 +1,41 @@
+0x144c8be00	agree	Fills 5-word param record: key, type=1 (signed int), data ptr, size 8, return_size=-1; matches construct int64.
+0x144c8be60	agree	Same record builder with type=2 (unsigned integer) and caller-supplied size; unsigned arbitrary-size buffer fits BN construct.
+0x144c8bf40	agree	Record builder with type=6 (UTF8_PTR), data ptr and size, return_size -1.
+0x144c8bfe0	agree	Record builder with type=7 (OCTET_PTR), data ptr and size, return_size -1.
+0x144c8c0b0	agree	Reads param (type 1/2/3 int/uint/real) into int32 with range checks (<0x80000000, double range); falls back to size-based copy.
+0x144c8c1d0	agree	Reads param into uint32: type 2 direct, type 1 requires non-negative, type 3 double range 0..2^32-1 and integral, else by-size copy.
+0x144c8c2c0	agree	Reads param into int64: sign-extends 4-byte, copies 8-byte, uint range check <2^63, double integral check; else by-size copy.
+0x144c8c3d0	agree	Reads param into uint64 with non-negative checks for signed source, double range to 2^64 and integral check.
+0x144c8c5d0	agree	Writes int32 into param: type1 signed 4/8 bytes, type2 rejects negative, type3 stores as double; sets return_size; falls to SetSignedBySize.
+0x144c8c6a0	agree	Writes uint32 into param: type2 4/8 bytes, type1 rejects >0x7fffffff for 4 bytes, type3 double; falls to SetUnsignedBySize.
+0x144c8c790	agree	Writes int64: type1 8 bytes direct or range-checked 4 bytes, type2 requires non-negative, type3 limits to 2^53 as double.
+0x144c8c8e0	agree	Writes uint64: type2 direct 8 bytes or 4-byte range check, type1 limited to 2^63-1, type3 limited to 2^53 as double.
+0x144c8cac0	agree	Type-2 param only; computes byte size from BN num bits, converts BN to padded big-endian bin into data buffer, sets return_size.
+0x144c8cb80	agree	Type 4 (UTF8_STRING) only; allocates if *dest null, memcpy, NUL-terminates, checks embedded-length/size; get utf8 string.
+0x144c8ccf0	agree	Type 5 (OCTET_STRING) only; optional malloc of size (min 1), memcpy to dest, returns size via out ptr.
+0x144c8ce40	agree	Sets return_size=strlen(value), requires type 6 (UTF8_PTR) and stores the string pointer into *data.
+0x144c8d000	agree	Copies signed buffer into signed dest: sign-extend fill if dest larger, check redundant high bytes equal sign and sign preserved, memcpy.
+0x144c8d0a0	agree	Unsigned source to signed dest: zero-fill or check high bytes zero, fail if top bit set (would become negative), memcpy.
+0x144c8d140	agree	Signed source to unsigned dest: fail if source negative, zero-fill or check high bytes zero, memcpy.
+0x144c8d1e0	agree	Unsigned to unsigned copy: zero-fill or verify high bytes zero, memcpy.
+0x144c8d280	agree	Gets integer from param (type1 signed->signed, type2 unsigned->signed) into native buffer of given size; inlined copy logic.
+0x144c8d2e0	agree	Sets return_size; if data ptr null returns 1; type1 uses signed-to-signed copy, type2 signed-to-unsigned copy; updates return_size on success.
+0x144c8d360	agree	Gets unsigned integer by size: type1 requires non-negative sign byte, type2 direct; zero-fill/verify high bytes, memcpy (inlined copies).
+0x144c8d3c0	agree	Sets return_size; type1 unsigned-to-signed copy, type2 unsigned-to-unsigned copy into param data buffer.
+0x144c8d440	agree	Checks ctx op type, legacy path does ctrl(0x1f0 sig ops, cmd 0xd get md); provider path builds utf8 string param, get_ctx_params, looks up md by name into *md.
+0x144c8d680	agree	Thin wrapper calling evp_pkey_ctx_set1_octet_string with constant 6 plus pass-through args; role matches wrapper name.
+0x144c8d6d0	agree	If ptr nonnull and flag bit0 at +4 set, calls Crypto_Free (frees dynamic pmeth).
+0x144c8d700	agree	Calls int_ctx_new(NULL libctx, pkey=param1, engine=param2, NULL name) with id -1: EVP_PKEY_CTX_new(pkey,e).
+0x144c8d740	agree	Calls int_ctx_new(NULL,NULL,engine=param2,NULL) with id=param1: EVP_PKEY_CTX_new_id(id,e).
+0x144c8d770	agree	Calls int_ctx_new(libctx=param1, NULL pkey, NULL engine, name=param2) propq=param3, id -1: new_from_name.
+0x144c8d7a0	agree	Calls int_ctx_new(libctx=param1, pkey=param2, NULL, NULL) propq=param3, id -1: new_from_pkey.
+0x144c8d7d0	agree	Full body visible: Zalloc 0xb0, copies fields, strdup propquery, per-operation-type dup of op ctx via vtable, keymgmt export, on failure frees ctx.
+0x144c8dbb0	agree	Frees op data, cached data buffers, keymgmt, propquery, two pkeys, engine, BN, then the ctx itself.
+0x144c8dc90	agree	If no keymgmt compares pmeth id to PkeyFromName(name), else MdNidEquals on keymgmt name; is-a/keytype check on ctx.
+0x144c8dde0	partial	Dispatches on ctx state: legacy path inlines params->ctrl translation (lookup_translation, ctrl), provider path calls op set_ctx_params vtable; name only covers ctrl translation half and mentions Get.
+0x144c8e0a0	agree	Null ctx error, bumps ctx counter, store_cached_data then evp_pkey_ctx_ctrl_int; matches EVP_PKEY_CTX_ctrl.
+0x144c8e1b0	agree	Looks up digest by name, then EVP_PKEY_CTX_ctrl(ctx,-1,optype,cmd,0,md ptr); error on null name/md: EVP_PKEY_CTX_md.
+0x144c8e270	agree	Global stack pop-free over entries using pmeth free (flag-checked free) then frees array and stack: app pkey methods cleanup (global identity inferred from usage).
+0x144c8e2a0	agree	If keymgmt present checks every param key is located in settable params (else -2), then calls the set-params translation/dispatch function; set_params with strict check.
+0x144c8e510	agree	If cached-data flag set: applies cached ctrl (key null -> ctrl_int), else legacy: digest string -> ctrl md, other keys via ctrl_str vtable; provider path translates params; use cached data.
+0x144c8e620	agree	Dispatches by op type (sign/exchange/KEM/asym cipher/keyexch) calling op ctx free vtable and freeing op object, zeroes pointers.

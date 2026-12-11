@@ -1,0 +1,30 @@
+0x144bce270	agree	Insertion sort over 56-byte (0x38) records: key u32 at +0x10, comparator call, string at +0x18 moved via String_MoveAssign, shifts elements.
+0x144bce4c0	agree	Heap build over 0x38-byte records: (end-begin)/0x38, sift-down with comparator and u32 key at +0x10, string move-assign, sift-up phase.
+0x144bce7d0	agree	Quicksort partition over 0x38-byte records: median-of-3 (Records56) pivot selection, unguarded two-sided scan, element swaps, returns two pointers via param_1.
+0x144bcfc70	agree	Heap sift-down/adjust over 0x20-byte std::string elements compared by memcmp+length, with push-heap sift-up of held value param_4.
+0x144bcfee0	agree	Heap adjust (sift-down then sift-up) over 0x38-byte records: comparator + u32 at +0x10, string move-assign, held value param_4 placed at end.
+0x144bd00d0	agree	Swaps two 56-byte records: u64 + 2 u32 head and 32-byte SSO string at +0x18 swapped through stack temp with string free handling.
+0x144bd0280	agree	Median-of-3 over 32-byte std::string elements (SSO check 0xf, memcmp, length) with conditional swaps of three elements.
+0x144bd03d0	agree	Median-of-3 over 56-byte records: comparator + u32 at +0x10, three conditional Record56_Swap calls.
+0x144bd0900	agree	Deleting dtor: frees SSO string at +0x50, calls sub-dtor, frees object with size 0x70 when flag bit0 set.
+0x144bd0f50	agree	Protobuf SerializeToArray: fields 1..10 written by field helpers if non-empty, trailing varint field tag 0x58 (field 11) from u64 at +0x148.
+0x144bd1e00	agree	Dtor body: resets/frees several std::strings (0x128,0x108,0xe8,0xc0,0xa0,0x50,0x8) and releases three shared_ptr control blocks (atomic dec) at 0x98,0x88,0x78.
+0x144bd20f0	agree	Calls the dtor body and frees object with size 0x150 (336) when flag bit0 set; deleting dtor.
+0x144bd2250	agree	Resets variant at +0x70 (index 2 or 3 via Reset helpers), copies shared_ptr (addref) into +0x78/+0x80, sets index 2, releases source temp.
+0x144bd2300	agree	Same as Kind2 but sets variant index 3 at +0x70 after shared_ptr copy into +0x78/+0x80.
+0x144bd23b0	agree	Protobuf SerializeToArray: string field 1 at +0x50; variant==2 writes message field 2; variant==3 writes tag 0x1a, length via vtable, serializes via vtable.
+0x144bd2bf0	agree	shared_ptr reset: nulls ptr/ctrl, atomic decrement of use count, calls dispose and then weak decrement/destroy via vtable.
+0x144bd2c50	agree	Identical shared_ptr reset logic (null, atomic use-count dec, vtable dispose, weak dec, vtable destroy); twin of 2bf0.
+0x144bd2cb0	agree	Deleting dtor: sets vtable, resets variant at +0x70 shared_ptr (index 2/3), frees string at +0x50, base destroy, frees size 0x88 when flag set.
+0x144bd2ea0	agree	Protobuf ParseFromStream: clears +0x48/+0x50, loops tags, tag 8 (field 1 varint) read into +0x50, unknown fields skipped.
+0x144bd3140	agree	Calls Obj_DestroySubThenString then frees object with size 0x58 (88) if flag bit0 set; deleting dtor.
+0x144bd39d0	agree	Calls a dtor helper then frees object with size 0x68 (104) if flag bit0 set; deleting dtor (header shows old name Sz68, 0x68=104 so claim is consistent).
+0x144bd3d10	agree	std::function-style swap with small-buffer: impl ptr at +0x38 compared to inline buffer (this), vtable clone(+8)/destroy(+0x20) calls, stack temp buffers.
+0x144bd3f10	agree	Same std::function SBO swap logic as 3d10 (impl at +0x38, inline-buffer check, vtable clone/destroy); twin body.
+0x144bd56a0	agree	strlen of C string, constructs std::string from ptr/len, move-assigns into string at +0x98 (cap at +0xb0), frees temp.
+0x144bd5920	agree	Protobuf SerializeToArray: varint field 1 at +0x50, string fields 2,3,4,5,7,8,9 (tag n*8|2, length, bytes at +0x58/+0x78/...), message field 6; decompile partly garbled but consistent.
+0x144bd5fe0	agree	Protobuf DebugString/text format: prefix + "{\n", per-field formatted append for set fields (ints/strings, nested message via vtable +0x20), closing "}".
+0x144bd6750	agree	Protobuf ParseFromStream: tag 10 string -> +0x50, 0x12 string -> +0x70, 0x18 varint u64 -> +0x90, 0x20 varint u64 -> +0x98; matches Str,Str,U64,U64.
+0x144bd6950	agree	Protobuf DebugString: indent + "{\n", formatted appends for fields at +0x50 (str), +0x70 (str), +0x90, +0x98, closing "}".
+0x144bd6b30	agree	Deleting dtor: frees strings at +0x70 and +0x50, base destroy, frees object size 0xa0 (160) when flag set; two strings confirmed.
+0x144bd6ea0	agree	Protobuf DebugString: indent + "{\n", formatted appends for fields at +0x50, +0x58 (str), +0x78 (str), int at +0x98, closing "}".

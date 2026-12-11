@@ -1,0 +1,26 @@
+0x144c66200	agree	Looks up certs by subject (type 1) under store write lock, builds a new stack and adds each with up-ref'd add_cert: X509_STORE_CTX_get1_certs.
+0x144c66400	agree	Looks up CRLs by subject (type 2), copies each into a new stack with up-ref and push, frees on error: X509_STORE_CTX_get1_crls.
+0x144c665d0	agree	GetBySubject type 1, then check_issued callback (param_2[9]) and CheckCertTime, falls back to scanning store objects; returns issuer in *param_1: get1_issuer.
+0x144c66880	agree	Scans lookups stack for matching method, else zallocs 0x20 struct, calls method init, sets store, pushes onto store lookups (+0x10): X509_STORE_add_lookup.
+0x144c66a10	partial	Thin wrapper over x509 store add-object with error line 399; body identical to add_crl twin, cert-vs-crl flag is an unseen register arg so cert qualifier unprovable from body.
+0x144c66a70	partial	Thin wrapper over x509 store add-object with error line 0x198; identical to add_cert twin except line number, crl qualifier not provable from body itself.
+0x144c66ad0	agree	Under store lock searches cached objects by type/name, then iterates lookups and calls method get_by_subject (+0x30/+0x50); copies type+ptr to out object: X509_STORE_CTX_get_by_subject.
+0x144c66c90	agree	Gets lookup method at +8, returns -1 if null, calls ctrl_ex (+0x58) if present else ctrl (+0x28), else returns 1: X509_LOOKUP_ctrl_ex.
+0x144c66de0	agree	Creates X509_OBJECT, type from flag, ref-checks, write lock, sk_find, compares name/cert/CRL for duplicate, pushes else frees: x509_store_add_object.
+0x144c670b0	agree	Switch on ASN1 op (1 new post, 3/4 free, 0xf/0x10/0x11 libctx/propq set/get), zeroes/frees X509 aux fields and ex_data: X509 asn1 callback.
+0x144c673c0	partial	Decompile shows i2d then d2i-intern into a fresh object then frees the buffer (ASN1_item_dup pattern) but the template pointer is a garbled constant string, so the FixedTemplate qualifier is not provable.
+0x144c67400	agree	Uses ptmpval if out ptr null, clears asn1 ctx, calls embed d2i with tag -1 and X509 template (1453d2ec0, same as X509 new/free), frees on failure, PASSED_NULL error: d2i_X509 (ASN1_item_d2i).
+0x144c67420	agree	Classic ASN1_item_i2d shape: if out null or *out set direct ex_i2d, else size query, malloc, encode, set *out; uses X509 template 1453d2ec0: i2d_X509.
+0x144c67450	agree	Allocates X509 via item_new with libctx/propq, stores libctx at +0x160 and strdup of propq at +0x168, frees on dup failure: X509_new_ex.
+0x144c67530	agree	Takes obj+0xc0 (ex_data), bounds-checks index vs stack size and returns element: sk value at index (X509_get_ex_data), name generic but accurate.
+0x144c67550	agree	d2i of X509 core then second d2i of aux data at +0x140 with remaining length, frees newly created object on aux failure: d2i_X509_AUX.
+0x144c67610	agree	Sets int flag at +0x7c to 1 then standard i2d (size, malloc, encode, set *out) with template 1453d2e00; flag-then-i2d role matches name.
+0x144c67660	agree	Reads object at +0x80, returns its nid (+0x10) if set, else short-name/OID lookup via lhash and bsearch in static OBJ table: OBJ_obj2nid on a field.
+0x144c67680	agree	Stores libctx at +0x160, frees and strdups propq at +0x168, returns success: ossl_x509_set0_libctx.
+0x144c67720	agree	NULL key error line 0x8f, ssl_cert lookup by key type, checks existing cert vs key, replaces pkey in cert slot (cert at +0x890 = SSL object), sets current: SSL_use_PrivateKey via ssl_set_pkey inline.
+0x144c67780	agree	NULL cert error line 0x20, security check, then inlined ssl_set_cert (pubkey, key-type lookup, copy params, check private key, replace cert); cert via +0x890; called from chain-file SSL branch: SSL_use_certificate.
+0x144c67860	agree	version 1 prefixed with 0xd0010000 header then recurses as v2; v2 parses exts, reallocs and memcpys serverinfo into cert pkey slot (+0x150), parse-and-add ext callbacks: SSL_CTX_use_serverinfo_ex.
+0x144c67b10	agree	Opens BIO file, reads PEM blocks, strncmp with "SERVERINFO FOR " (15) and "SERVERINFOV2 FOR " (17), validates length, assembles buffer then calls use_serverinfo_ex(ctx,2): SSL_CTX_use_serverinfo_file.
+0x144c67f50	agree	File BIO, format 1 (PEM) or 2 (ASN1) private key load, then ssl_set_pkey on SSL cert (+0x890, default passwd cb at +0x9a0); SSL object variant.
+0x144c68100	agree	Same file-BIO PEM/ASN1 private key load, then ssl_set_pkey on cert at param_1[0x2a] (+0x150, CTX layout, passwd cb at 0x16/0x17): SSL_CTX_use_PrivateKey_file.
+0x144c682a0	agree	Reads PEM leaf cert, SSL_CTX_use_certificate (ssl branch constant null), ctrl 0x58 clear extra chain, then loops reading further certs and ctrl 0x59 add chain cert until PEM no-start-line: use_certificate_chain_file (CTX).

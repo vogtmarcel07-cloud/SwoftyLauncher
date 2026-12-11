@@ -1,0 +1,20 @@
+0x144c9e010	partial	Inits a thread-local key and OSSL lib-ctx at fixed globals, sets success flag 0/1; init-callback shape fits, but the 'Once' part is not visible in the body (RunOnce wrapper is elsewhere).
+0x144c9e060	agree	Gets ex-data holder, calls method vfunc, takes write lock, calls CryptoSetExData, unlocks; set under lock.
+0x144c9e120	agree	Zallocs 0x50 struct, inits crypto, new lock, two thread-local keys (+0x1c,+0x18), frees all on failure; returns new rand ctx container.
+0x144c9e1e0	agree	Frees lock, two thread-local keys, two EVP_RAND_CTX, six strings (config fields) and the struct itself; matches freeing rand lib ctx data.
+0x144c9e2d0	agree	Run-once global locks, write lock, lazily takes default RAND engine/method into globals, unlocks, returns method pointer; get-method role (decompile header shows old name).
+0x144c9e530	agree	Rand bytes with NULL libctx, rejects negative len, uses custom method vfunc if set else private thread DRBG (+0x1c) via Generate with strength 0.
+0x144c9e6c0	agree	Same as RAND_priv_bytes_ex: libctx param, custom method path, private thread DRBG slot (+0x1c), strength param passed to Generate.
+0x144c9e840	agree	Same flow with public thread DRBG slot (+0x18) and strength param; bytes_ex with ctx (error line 0x16c differs from priv version).
+0x144c9e9c0	agree	Gets rand libctx data, read-lock check of primary (puVar5[2]), else write lock, fetches EVP_RAND, creates seed source and DRBG, enables locking, returns primary DRBG.
+0x144c9ec20	agree	Returns thread-local DRBG from slot +0x18, else creates via primary DRBG and sets TLS key +0x18; public DRBG consistent with RandBytesEx using +0x18.
+0x144c9ecf0	agree	Same as public variant but uses slot +0x1c (the one used by priv_bytes); creates/stores private thread DRBG.
+0x144c9edc0	agree	If initialized: calls method cleanup vfunc, replaces engine slot, frees both global locks and zeroes them, clears init flag; rand cleanup.
+0x144c9ee40	agree	Registers conf module via Conf_ModuleAddInternal with name string and Ne_OpensslRand_ConfInit callback; returns success bool.
+0x144c9ee70	agree	Creates two global thread locks, calls another init, sets init flag; on failure frees both locks and flag=0.
+0x144c9ef10	agree	Run-once locks, write lock, finishes old engine, stores new method/engine into the two globals, unlocks; replaces the global rand engine slot.
+0x144c9efb0	agree	Gets libctx data, takes thread-local DRBG at +0x18 and +0x1c, clears keys, frees each EVP_RAND_CTX; frees per-thread rand ctxs.
+0x144c9f030	agree	Fetches EVP_RAND (default name), creates ctx with parent, builds OSSL_PARAM list (cipher, digest, mac, properties, strength, reseed params), instantiates via GenerateLocked; creates new DRBG.
+0x144c9f340	agree	Strdups string (NULL allowed) with OOM error, frees old *param_1, stores new; setter for config string.
+0x144c9f3f0	agree	Looks up conf section, iterates name/value, strcasecmp against 5 keys mapped to libctx data offsets 0x20..0x48 and calls set_string; unknown name raises error; rand conf init.
+0x144c9f5f0	agree	Long sequence of Register-cipher-names calls plus ObjNames_Add aliases (type 0x8002), ending with obj-name insert into lhash; registers EVP cipher names. Body fully visible.

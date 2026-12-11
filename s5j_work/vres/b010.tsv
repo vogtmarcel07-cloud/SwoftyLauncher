@@ -1,0 +1,40 @@
+0x144c34160	agree	Moves three out-args and a shared ref, releases old ref at +0x10 (atomic dec, vcall dtor/free), then calls a DispatchResultCallback callee with arg block at +0x18; Eadp part only via callee name.
+0x144c34470	agree	Moves three out-args and a shared ref, releases old ref at +0x10 (atomic dec, vcall dtor/free), then calls a DispatchResultCallback callee with arg block at +0x18; Eadp part only via callee name.
+0x144c34780	agree	Moves three out-args and a shared ref, releases old ref at +0x10 (atomic dec, vcall dtor/free), then calls a DispatchResultCallback callee with arg block at +0x18; Eadp part only via callee name.
+0x144c34a90	agree	Moves three out-args and a shared ref, releases old ref at +0x10 (atomic dec, vcall dtor/free), then calls a DispatchResultCallback callee with arg block at +0x18; Eadp part only via callee name.
+0x144c34da0	agree	Moves three out-args and a shared ref, releases old ref at +0x10 (atomic dec, vcall dtor/free), then calls a DispatchResultCallback callee with arg block at +0x18; Eadp part only via callee name.
+0x144c350b0	agree	Moves three out-args and a shared ref, releases old ref at +0x10 (atomic dec, vcall dtor/free), then calls a DispatchResultCallback callee with arg block at +0x18; Eadp part only via callee name.
+0x144c353c0	agree	Moves three out-args and a shared ref, releases old ref at +0x10 (atomic dec, vcall dtor/free), then calls a DispatchResultCallback callee with arg block at +0x18; Eadp part only via callee name.
+0x144c356d0	agree	Moves three out-args and a shared ref, releases old ref at +0x10 (atomic dec, vcall dtor/free), then calls a DispatchResultCallback callee with arg block at +0x18; Eadp part only via callee name.
+0x144c35cf0	agree	Moves three out-args and a shared ref, releases old ref at +0x10 (atomic dec, vcall dtor/free), then calls a DispatchResultCallback callee with arg block at +0x18; Eadp part only via callee name.
+0x144c343b0	agree	Calls member destructor on this+8 then releases 200-byte registry object if delete flag set; deleting dtor of size 200.
+0x144c346c0	agree	Calls member destructor on this+8 then releases 200-byte registry object if delete flag set; deleting dtor of size 200.
+0x144c349d0	agree	Calls member destructor on this+8 then releases 200-byte registry object if delete flag set; deleting dtor of size 200.
+0x144c34ce0	agree	Calls member destructor on this+8 then releases 200-byte registry object if delete flag set; deleting dtor of size 200.
+0x144c34ff0	agree	Calls member destructor on this+8 then releases 200-byte registry object if delete flag set; deleting dtor of size 200.
+0x144c35300	agree	Calls member destructor on this+8 then releases 200-byte registry object if delete flag set; deleting dtor of size 200.
+0x144c35610	agree	Calls member destructor on this+8 then releases 200-byte registry object if delete flag set; deleting dtor of size 200.
+0x144c35920	agree	Calls member destructor on this+8 then releases 200-byte registry object if delete flag set; deleting dtor of size 200.
+0x144c35c30	agree	Calls member destructor on this+8 then releases 200-byte registry object if delete flag set; deleting dtor of size 200.
+0x144c35f40	agree	Calls member destructor on this+8 then releases 200-byte registry object if delete flag set; deleting dtor of size 200.
+0x144c36250	agree	Calls member destructor on this+8 then releases 200-byte registry object if delete flag set; deleting dtor of size 200.
+0x144c36640	agree	Calls member destructor on this+8 then releases 200-byte registry object if delete flag set; deleting dtor of size 200.
+0x144c35f80	agree	Allocs 0xb8 object, sets vtable, copies shared ctrl-block ptr at +0x10 with atomic refcount inc, copies +8, copy-constructs sub-object at +0x18; clone of shared-ref holder.
+0x144c361a0	agree	Allocs 200 bytes, sets vtable, copy-constructs member at +8 from source+8; clone of size-200 object with member at +8.
+0x144c56f60	agree	out[i]=(float)in_int[i]*(1/sqrt(param_4))*param_5 over param_3 elements; sqrt of double.
+0x144c59d60	agree	Matches OpenSSL X509_verify_cert: ctx/cert null checks, error codes, adds cert to chain, check key bits, dane verify or verify chain.
+0x144c59f40	agree	Zalloc 0x110 ctx, stores libctx at +0x100, strdups propq at +0x108; matches X509_STORE_CTX_new_ex.
+0x144c5a060	agree	If ctx non-null: cleanup, free propq (+0x108), free ctx; matches X509_STORE_CTX_free.
+0x144c5a0b0	agree	Matches X509_STORE_CTX_init: cleanup, copies store callbacks with defaults, creates verify param, inherits, ex_data new.
+0x144c5a4a0	agree	Calls cleanup cb, frees verify param, policy tree, chain stack, ex_data; matches X509_STORE_CTX_cleanup.
+0x144c5a5a0	agree	Dups ctx chain stack (+0x98) and up-refs each cert, frees on failure; matches X509_STORE_CTX_get1_chain.
+0x144c5a600	partial	Looks up verify param by name then merges it into param at ctx+0x20 (inherit logic inlined); role is X509_STORE_CTX_set_default, 'X509Store' qualifier not provable from body.
+0x144c5a690	agree	Gets pubkey, caches v3 extensions, checks self-issued flag, compares sig algs, verifies self signature; matches X509_self_signed.
+0x144c5a760	agree	Validates ASN1 time string format (UTCTime/GeneralizedTime, ends with Z), compares to now/given time, returns -1/0/1; matches X509_cmp_time.
+0x144c5a860	agree	Gets time64 now and calls ASN1_TIME_adj/set-from-time with offset; matches X509_gmtime_adj.
+0x144c5a900	agree	Checks missing EVP_PKEY params, searches chain certs for pubkey with params, copies params; matches X509_get_pubkey_parameters.
+0x144c5aa30	agree	Checks notBefore/notAfter against check_time, sets error codes 9/10/13/14 and calls verify_cb; matches check_cert_time.
+0x144c5ac10	agree	Large chain builder: sk of untrusted certs, DANE/trust handling, find issuer, self-signed checks, errors 0x14/0x16/2; matches OpenSSL build_chain.
+0x144c5b520	agree	Sequentially calls build_chain, check_trust, security level, check_id, pubkey params, check_revocation, SuiteB, internal verify, name constraints, ASID, addr, policy; matches verify_chain.
+0x144c5b690	agree	DANE verify: resets dane state, dane_i2d on leaf, falls back to verify chain, SuiteB checks, check_id, calls verify cb; matches dane_verify.
+0x144c5b840	agree	Calls X509_check_issued(param_3) and returns result==0; matches check_issued callback wrapper.

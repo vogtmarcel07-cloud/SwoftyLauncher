@@ -1,0 +1,18 @@
+0x144bde500	agree	Builds a debug string: copies prefix, appends open brace+newline, formats each present field (ints, strings, sub-message virtual calls) with indent, appends closing brace.
+0x144bdf5b0	partial	Deleting dtor: calls inner dtor FUN_144bdf2a0, frees 0x150 bytes if flag&1; size and role right, but Protobuf qualifier not provable from body.
+0x144bdf760	agree	Clears two std::string fields (+0x50,+0x70) then reads tag 10 and 0x12 length-delimited strings via Ne_Pb_ReadLengthDelimitedString; parse loop with unknown-field skip.
+0x144be0650	agree	Writes fields 1..0x18 conditionally (strings, sub-messages via WriteMessageField, int, bool, map entries field 0xd, repeated 0x11/0x12) to output pointer.
+0x144be31b0	agree	Destroys/resets members up to +0x260: std::strings, shared_ptr releases (atomic dec), vectors, rbtree erase; matches size 0x268 object field teardown.
+0x144be3740	agree	Deleting dtor: calls DestroyFields_Size268, frees 0x268 bytes when flag&1; callee name supports protobuf message.
+0x144be3780	agree	RB-tree insert-unique for string key (memcmp compare), node 0x60 with key string at +0x20 and value string at +0x40, returns pair(iterator,bool); max-size check.
+0x144be43a0	agree	Clears all fields to defaults: zero strings, release shared_ptrs, erase rbtree, reset ints/bool; same layout as the Serialize/DestroyFields message.
+0x144be6b30	partial	Deleting dtor: calls FUN_144be6790, frees 400 (0x190) bytes if flag&1; size correct, Protobuf qualifier not provable from body.
+0x144be6c80	agree	Field 1 string via helper, then field 2 (tag 0x12) sub-message: virtual call for size, varint length, virtual serialize call; string + sub-message serialize.
+0x144be7630	partial	Deleting dtor: calls Ne_Obj_DestroySubThenString, frees 0x50 bytes if flag&1; Protobuf qualifier not provable from body.
+0x144be7940	agree	Identical shape: field 1 string, field 2 (tag 0x12) sub-message with virtual size/serialize and varint length prefix.
+0x144be84a0	partial	Resets both string fields first then reads tags 10 and 0x12 strings: Clear+parse semantics (ParseFrom), not pure Merge; two-string layout is right.
+0x144bebaa0	partial	Deleting dtor: calls FUN_144beb5e0, frees 0x1f8 bytes if flag&1; Protobuf qualifier not provable from body.
+0x144bebc00	agree	strlen of C string, constructs temp std::string, move-assigns into string at param_1+0x50 (frees old heap buffer), cleans temp.
+0x144bec760	partial	Deleting dtor: calls Ne_Obj_DestroySubThenString, frees 0x50 bytes if flag&1; Protobuf qualifier not provable from body.
+0x144becf70	agree	Clears fields: zeroes strings, releases shared_ptrs, erases rbtree at +0x160, resets and releases shared-ptr vector ranges at +0x1b0/+0x1c8.
+0x144bed7f0	agree	Writes fields 1..0x12 (strings, sub-messages, int, bool, map entries 0xd, repeated 0x11/0x12) to output pointer; serialize-to-array pattern.

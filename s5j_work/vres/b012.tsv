@@ -1,0 +1,48 @@
+0x144c61860	agree	Lazily builds peer SCT list from TLS ext, OCSP response and cert ext (0x3b7/0x3ba) via ct_move_scts; caches flag at +0xb78, returns list.
+0x144c61d30	agree	Thin thunk (chkstk) that tail-calls Ne_Ossl_ObjBsearch; wrapper role matches.
+0x144c61d80	agree	Parses cipher-list bytes (2 or 3 byte entries by flag), validates length multiple, stores/dups into ssl fields +0x350/+0x358; error paths via Statem_Fatal.
+0x144c62060	agree	Loops over 2/3-byte cipher IDs from packet, looks each up, pushes into two stacks (ciphers and SCSV), length-check errors; outputs stacks.
+0x144c623c0	agree	Session cache update: conditionally session cache add, calls new_session_cb, and flushes sessions via time when counter hits mask.
+0x144c62560	agree	Only raises error (code 0xc0101 unsupported, line 0xf81) and returns 0.
+0x144c625e0	agree	Computes cert/algorithm masks from cert slots, version 0x303 checks, key usage; writes mask fields param_1[0xf7]/[0xf8].
+0x144c628e0	agree	If wbio buffer absent: BIO_new buffer type, BIO_ctrl(0x75,1), push onto wbio (+0x18) and store at +0x20; error otherwise.
+0x144c629a0	agree	If buffer bio at +0x20 set: pops it from chain at +0x18, frees it, clears; returns 1. Generic name fits.
+0x144c629f0	agree	If cert flag set checks X509 key usage bit7 (digitalSignature); else error code 0x13e and return 0.
+0x144c62a60	agree	Builds CT policy eval ctx with cert/issuer/time, gets peer SCTs, verifies SCT list, calls user ct callback, sets error on failure.
+0x144c62cb0	agree	Frees ctx at *param_1, allocs new EVP MD ctx, DigestInit_ex with md if given; frees on failure.
+0x144c62d30	agree	Gets digest size, copies handshake hash ctx, DigestFinal_ex to out buffer, returns length; error paths with Statem_Fatal.
+0x144c62e40	partial	Checks len>=8 then calls nss_keylog_int with a label string (not visible, likely RSA) and first bytes; role fits but RSA label unproven from body.
+0x144c62ec0	agree	Forwards label/secret to nss_keylog_int using client random at +0x160 len 0x20.
+0x144c62fb0	agree	Null-check, then if helper returns nonzero calls EvpCipher free impl; free-if-owned semantics.
+0x144c62fe0	agree	Tries engine digest by NID, else Nid2Sn and EvpMd fetch with error mark pop.
+0x144c630c0	partial	Frees field +8, EVP pkey at +0x18 and the struct itself; free role right but cert/pair qualifier not provable from body.
+0x144c634a0	agree	Returns 0 with error if TLS1.3+ non-DTLS or a no-renegotiation flag bit30 is set; else 1.
+0x144c635c0	partial	Compares int field, 8-byte length at +0x250 and memcmp of bytes at +600 (session id style); generic record compare, class not provable from name.
+0x144c63650	agree	Allocs stack if needed, loops moving SCTs from source list into dest with source filter, returns count or -1.
+0x144c63740	agree	Builds hex string label+client random+secret and calls keylog callback at ctx+0x3b8; frees securely.
+0x144c63a00	agree	BIO mem write: read-only check, null check, grows BUF_MEM and memcpy, updates read buffer view.
+0x144c63b30	agree	BIO mem read: clamps length to available, memcpy out, advances pointers; EOF retry handling.
+0x144c63bf0	agree	Computes strlen of param_2 then appends to mem buffer (same flow as write); puts semantic.
+0x144c63d00	agree	Reads up to newline or len-1, copies to buffer, NUL-terminates; gets semantic.
+0x144c640f0	agree	Allocs mem BIO data and BUF_MEM with flag 0, copies view, sets bio fields +0x40/0x2c/0x28/0x38; plain variant.
+0x144c64110	agree	Same init as plain but BUF_MEM flag 1 (secure); secure variant.
+0x144c64130	agree	Frees BUF_MEM if owned, clears data if readonly flag, frees view and mem struct; returns 1.
+0x144c64340	agree	Mem BIO init with caller-supplied flags passed to BUF_MEM new; sets bio fields and returns 1.
+0x144c64440	agree	Calls PEM_ASN1_read_bio with d2i_X509 and name string; PEM read certificate semantic.
+0x144c64480	agree	Calls PEM_write_bio asn1 writer with i2d wrapper (X509) and name; zeroed extra args.
+0x144c64890	agree	Calls Bio_ReadIntern and returns result > 0.
+0x144c648b0	agree	BIO_gets: null/method checks, callbacks before/after, calls method gets (+0x38), error codes.
+0x144c64b90	agree	Calls Bio_WriteIntern; returns 0 if result<1 and (bio null or flag) else 1.
+0x144c65320	agree	BIO_callback_ctrl: validates method callback_ctrl (+0x58) and cmd 0xe, wraps with bio callback before/after.
+0x144c654b0	agree	Thin wrapper passing extra int arg then calling BIO_Ctrl.
+0x144c65700	agree	Walks bio chain via +0x48 matching method type exact or by class mask; returns match or 0; null error.
+0x144c657c0	agree	Calls Winsock_Cleanup and frees two global thread locks, nulling them.
+0x144c65cc0	agree	Calls a find helper, returns stack element at found index if in range else 0.
+0x144c65d00	agree	Zallocs 0x10 bytes (X509_OBJECT size), sets type 0, error 0xb on alloc fail.
+0x144c65d70	agree	Frees contained X509 (type 1) or CRL (type 2) then frees the object itself (inlined heap free tail).
+0x144c65dd0	agree	Up-refs X509 via helper, frees previous contents by type, sets type 1 and pointer.
+0x144c65e60	agree	Same as set1_X509 but CRL helper and type 2.
+0x144c65ef0	agree	Zallocs 0xa0 store, creates objs stack, lookup stack, verify param, ex data, lock; cleans up on failure.
+0x144c66070	agree	Atomic refcount dec, on zero frees objs entries, lookups, ex data, verify param, lock and store.
+0x144c66190	agree	AcquireSRWLockExclusive on store lock (+0x98), sets flag, returns 1.
+0x144c661b0	agree	Releases SRW lock exclusive or shared depending on flag; returns 1.

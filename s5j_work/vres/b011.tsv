@@ -1,0 +1,35 @@
+0x144c5b870	agree	Loops candidate issuers, check_issued callback, prefers cert valid now / latest notBefore; returns best issuer (find_issuer).
+0x144c5c5a0	agree	Checks host names, email, IP via check_host/check_email/check_ip against verify param; reports error codes 0x3e/0x3f/0x40 through callback (check_id).
+0x144c5c770	agree	Walks chain calling CheckTrust per cert, handles DANE/partial chain, trusted-store lookup, error 0x1c callback; returns trust result (check_trust).
+0x144c5ccd0	agree	Calls X509 policy check on chain, maps results -1/-2/0/1 to error codes 0x11/0x2a/0x2b, critical-policy handling (check_policy).
+0x144c5cf70	agree	Gets pubkey, security level param, compares security bits of key against level table; true if sufficient (check_key_level).
+0x144c5d180	agree	Scans CRL stack matching issuer name, AKID, NID attrs, then time validity; sets score flag and returns selected CRL via out param (get_crl_sk).
+0x144c5d360	agree	Finds CRL issuer cert: compares subject name with CRL issuer and AKID check in chain after current depth, then untrusted list; sets score flags.
+0x144c5d7d0	agree	Iterates chain from root down: self-issued handling, issuer checks, self-signature verify, cert time check, verify callback per depth (internal_verify).
+0x144c5da40	agree	Loops chain checking pubkey security bits and signature level per cert, errors 0x43/0x44 via callback (check_key_level + check_sig_level over chain).
+0x144c5ddd0	partial	Compares one NID-selected entry in two objects (unique index, then value compare); logic clear but Attrs vs Extensions qualifier only from callee names.
+0x144c5e3b0	agree	TLSA record matching: selector (cert/SPKI) i2d, optional digest, memcmp against record data, records match in DANE ctx (dane_match).
+0x144c5e700	agree	Calls ChainCheckSuiteB; on nonzero sets error depth 0 / current cert and invokes verify callback with the error; returns true if ok.
+0x144c5ec50	agree	Stub: raises error (lib 0x14, reason 0xc0101 should-not-have-been-called) line 0xf7b and returns 0 (ssl_undefined_function).
+0x144c5eca0	agree	Identical stub: raises error lib 0x14 reason 0xc0101 at line 0xf7b, returns 0.
+0x144c5ecf0	agree	Identical stub: raises error lib 0x14 reason 0xc0101 at line 0xf7b, returns 0.
+0x144c5ed40	agree	Identical stub: raises error lib 0x14 reason 0xc0101 at line 0xf7b, returns 0.
+0x144c5ed90	agree	Identical stub: raises error lib 0x14 reason 0xc0101 at line 0xf7b, returns 0.
+0x144c5ede0	agree	Identical stub: raises error lib 0x14 reason 0xc0101 at line 0xf7b, returns 0.
+0x144c5ee30	agree	Identical stub: raises error lib 0x14 reason 0xc0101 at line 0xf7b, returns 0.
+0x144c5ee80	agree	Same undefined-function stub; SSL_new compares method slot against this function to detect unsupported method op, confirming role.
+0x144c5eef0	agree	Security-callback check (op 0x40007 tmp DH) with key bits, error on fail, frees old and stores pkey in cert->dh_tmp slot of SSL (SSL_set0_tmp_dh_pkey).
+0x144c5efa0	agree	Same as SSL variant but on SSL_CTX: SecurityCb invoke op 0x40007, frees old dh_tmp pkey, stores new one (SSL_CTX_set0_tmp_dh_pkey).
+0x144c5f9d0	agree	SSL_clear: errors if no method, frees session/handshake state, resets fields, calls method clear/ssl_clear, resets DTLS record layer.
+0x144c5fbf0	agree	Pops old wbio from chain, frees, sets ssl->wbio=param, pushes onto bio chain if bbio present (SSL_set0_wbio).
+0x144c5fc60	agree	Sets rbio/wbio with equality shortcuts and ref/free handling, then calls SSL_set0_wbio (SSL_set_bio).
+0x144c5fd90	agree	Builds cipher list from ctx cipher string, stores it, requires at least one cipher with min version <= TLS1.2 else error 0xb9 (SSL_set_cipher_list).
+0x144c5ff60	agree	Allocates 0x1ca8 SSL object, copies ctx fields, dups cipher stack and cert, verify param, ex_data, calls method new and SSL_clear (SSL_new).
+0x144c609b0	agree	Big switch on ctrl command (0x21 mode, 0x28 read-ahead, 0x34 max send fragment etc.) with default falling to method ctrl slot (SSL_ctrl dispatcher).
+0x144c61350	agree	Loops ciphers of ssl/ctx, builds new stack of those for which CipherAllowed (op 0x10001) returns 0; returns stack or 0.
+0x144c61540	agree	If can_renegotiate: sets renegotiate=1, new_session=1, tail-calls method handshake slot (SSL_renegotiate).
+0x144c61590	agree	Same as renegotiate but new_session=0 (abbreviated); tail-calls method handshake slot.
+0x144c615e0	agree	server=0, clears flag, SSL clear-cipher helper, handshake_func from method slot 0x30 (connect); decompile merges tail with ciphers-ctx cleanup.
+0x144c61620	agree	server=1, handshake_func from method slot 0x28 (accept), same cleanup tail as connect_state.
+0x144c616b0	partial	Copies up to 0x200 bytes into struct+0x50 and stores length at +8; role clear, but TLS-specific meaning of the blob not provable from body.
+0x144c61780	agree	If callback set: rejects if ctx has client custom ext 0x12 (SCT), calls ctrl 0x41, then stores callback and arg (SSL_set_ct_validation_callback).

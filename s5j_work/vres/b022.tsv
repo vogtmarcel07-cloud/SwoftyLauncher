@@ -1,0 +1,29 @@
+0x144c94870	agree	Fixed template 145478590, null-arg err, calls ItemEmbedD2i, frees on failure: ASN1 item d2i with template
+0x144c948a0	agree	Zalloc 0x18, sets type field=4 (OCTET STRING); returns new string
+0x144c948e0	agree	Same d2i-embed body as sibling with template 145478530; name carries template-less addr only
+0x144c94930	agree	Zalloc 0x18, type=0xc (UTF8String)
+0x144c94980	agree	Calls Asn1_ItemEmbedNew with fixed template 1454787d0, returns ptr on success
+0x144c949f0	agree	Zalloc 0x18, type=0x16 (IA5String)
+0x144c94a40	agree	Zalloc 0x18, type=0x18 (GeneralizedTime)
+0x144c94af0	agree	Frees old value unless type 1/5, sets type, boolean (-1/0) for type 1 else pointer: ASN1_TYPE_set
+0x144c94c30	agree	ASN1_item_pack then wraps in ASN1_TYPE with type 0x10 (SEQUENCE): ASN1_TYPE_pack_sequence
+0x144c94d00	agree	Checks type==0x10, d2i of the sequence bytes via item template param: ASN1_TYPE_unpack_sequence
+0x144c94d40	agree	Zalloc ASN1_OBJECT, sets flags=1 (dynamic), alloc-error path
+0x144c94db0	agree	Frees sn/ln, data, and object itself depending on dynamic flag bits: ASN1_OBJECT_free
+0x144c94e60	agree	get_object, requires tag 6 (OBJECT), calls c2i_ASN1_OBJECT, advances pointer: d2i_ASN1_OBJECT
+0x144c950d0	agree	Body is OBJ_obj2txt: nid name lookup via table, else base-128 arc decode with BN, prints arcs; 'Entry' qualifier vague
+0x144c950f0	agree	Parses dotted text to base-128 OID bytes with BN for large arcs, first arc*40 rule: a2d_ASN1_OBJECT
+0x144c955c0	agree	Validates OID content bytes, nid lookup shortcut, else allocates ASN1_OBJECT and copies content: c2i_ASN1_OBJECT
+0x144c95890	agree	New octet string, set data, ASN1_TYPE set type 4: ASN1_TYPE_set_octetstring
+0x144c95910	agree	Requires type 4, copies up to param_3 bytes, returns length else error: get_octetstring
+0x144c959d0	agree	Builds small struct {int,len/data} and packs with template 145478d30 (matches int-first getter at 144c95a30)
+0x144c95a30	agree	Requires SEQUENCE type, unpack with template 145478d30, returns int and octet data copy: get_int_octetstring
+0x144c95b30	agree	Same pack body as sibling but template 145478da0 (octet-first, matches getter 144c95b90)
+0x144c95b90	agree	Unpack with template 145478da0, octet at +0 and int at +8, copies data: get_octetstring_int
+0x144c95d70	agree	Copies 0xb8-byte ctx, dupctx via cipher vtable +0xc0, refcount inc; also inlined reset of dest: EVP_CIPHER_CTX_copy
+0x144c96600	agree	Block-cipher decrypt update with padding hold-back of last block, provider path calls cipher update; error codes
+0x144c96a10	agree	Final decrypt: checks padding bytes (pad length, repeated byte), provider final fn at +0xa8
+0x144c96dc0	agree	Thin wrapper forwarding args to EvpCipherInitInternal with a zero arg; generic role matches
+0x144c97030	agree	Branches on ctx encrypt flag: encrypt-final (pad fill) path else decrypt-final inline: EVP_CipherFinal_ex
+0x144c971b0	agree	Compares Cipher_GetKeylen, sets ctx key_len or ctrl/param 'keylen' via provider: EVP_CIPHER_CTX_set_key_length
+0x144c97360	agree	Sets/clears no-padding flag 0x100, provider param uint32 dispatch: EVP_CIPHER_CTX_set_padding

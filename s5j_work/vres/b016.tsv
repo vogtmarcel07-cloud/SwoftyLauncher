@@ -1,0 +1,41 @@
+0x144c7d760	agree	Drains per-track frame map (rb-tree), writes each frame via helper, then seeks back via writer vtable (+0x18/+0x10/+0x8) to patch size and sets finalized flag at +4; matches cluster finalize with frame flush
+0x144c7db40	agree	Allocs 0x38 bytes, sets first three pointers to self and 0x101 at +0x18: MSVC rb-tree sentinel head (isnil/color bytes)
+0x144c7dba0	agree	Allocs 0x38 bytes and sets first three pointers to *param_1 (head); tree node link init
+0x144c7e390	agree	Erases full range [begin,end) of the tree then frees the head node
+0x144c7e470	partial	Validates entry (non-null, field range 1..126 at +0x40/+8 style checks), adds to u64-keyed map of lists and flushes in order; generic add-by-key is right but 'ObjCache' qualifier is not provable (looks like muxer frame queue)
+0x144c7eb40	agree	Allocs 0x30 bytes, self-linked first three pointers, 0x101 at +0x18: rb-tree sentinel head
+0x144c7eba0	agree	Allocs 0x30 bytes and sets first three pointers to *param_1; map node alloc 48 bytes
+0x144c7f140	agree	Recursive post-order free of rb-tree nodes, stops at nil flag byte +0x19
+0x144c7ff10	agree	Builds 0x28-byte cue record (time/timescale, track, cluster pos) from last cluster and pushes to cues vector at +8, clears flag; AddCuePoint on segment
+0x144c81340	agree	Grow-by-doubling pointer array at +0x130/+0x138/+0x13c and append; MakeNewCluster reads frame timestamp (+0x48) from that array so frame queue push is supported
+0x144c81ba0	agree	Grows cluster array (+0x108/+0x110/+0x114), finalizes previous cluster, rotates file, computes timestamp, constructs new cluster object via ctor and stores it
+0x144c81e90	agree	Allocs 0x18-byte list node, links next/prev, self-links when null args
+0x144c81ef0	agree	std allocator deallocate for 8-byte elements: big-block (>0xfff) alignment/header checks then free via heap vtable
+0x144c81f60	agree	Allocates n*8 bytes, with 32-byte aligned big-block path (+0x27 header) for >0xfff; throws bad_alloc on overflow
+0x144c81fe0	agree	If begin non-null deallocates by capacity (elem size 8) and zeroes the three vector pointers
+0x144c82020	agree	Allocates new qword array, uninit-copies old range, frees old, resets begin/end/cap pointers
+0x144c820d0	agree	Lower-bound search on u64 key; if absent creates node via NewNode (value zeroed) and inserts, returns iterator+inserted flag
+0x144c82220	agree	u64-key tree search; if not found allocs node and emplaces with hint, returns pair(iterator,bool)
+0x144c822f0	agree	Find-or-insert on u64 key; new node via helper that creates empty list value; returns pair(iterator,bool)
+0x144c82400	agree	Allocs 48-byte node, color 0, key copied from **param_3, value 0
+0x144c82450	partial	Hinted rb-tree insert position logic on u64 key (same as EmplaceHint); hint-insert role right, 'ZeroValueMap' qualifier not provable from body
+0x144c82730	agree	Hinted insert for u64-key rb-tree: checks begin/end/neighbor ordering, falls back to InsertUniqueAt, else rebalance insert
+0x144c829a0	agree	Allocs node via clone helper, color 0, key set, value = fresh empty list head from StdList_NewNode
+0x144c82a20	agree	Copies qword range [p1,p2) to dest, returns end pointer
+0x144c82d10	agree	Descends tree comparing u64 keys, inserts via rebalance helper if unique else frees node; returns pair(iter,inserted)
+0x144c82e70	agree	Links new node, red-black recolor/rotations up the tree, size increment with max-size check (throws)
+0x144c83170	agree	Unique u64-key insert at position: descend, predecessor check, rebalance insert or free node and return existing
+0x144c83700	agree	Calls TlsFree on the index in *param_1, returns nonzero success; CRYPTO_THREAD_cleanup_local
+0x144c839a0	agree	Thin wrapper calling Ne_Ossl_Err_VsetError (varargs ERR_set_error); callers pass lib/reason codes e.g. (0x14,0xc0100,0)
+0x144c83be0	agree	Sets ciphersuites then rebuilds filtered cipher stack at +0x10/+0x18 for SSL object
+0x144c83c30	agree	Sets ciphersuites at ctx+0x530, dups default stack into +0x520 if empty, rebuilds filtered cipher list; ctx variant
+0x144c83cd0	agree	Runs once-init then returns the global value at 0x145fba130
+0x144c84aa0	agree	Looks up cipher enc algorithm (+0x24) in 24-entry table; index 5 fetches by name, else up-refs cached method from ctx array; matches ssl_cipher_get_evp_cipher
+0x144c84f20	agree	Loops 24 ciphers and 14 digests fetching by NID, sets disabled masks, probes signature/kx and ASN1 pkey names; ssl_load_ciphers
+0x144c85440	agree	Linear scan of stack items returning element whose first int equals param_2 else null
+0x144c854d0	agree	Gets algorithm2 byte (<14) and returns md table entry at ctx+0x528; handshake MAC md lookup
+0x144c85510	agree	Takes (value>>8)&0xff, if <14 returns md table entry at +0x528; name describes exactly the code (PRF md style lookup)
+0x144c85550	agree	Swaps global stack ptr to null, calls free callback per non-null element, frees array and stack with line numbers (sk_pop_free)
+0x144c85650	agree	Iterates ciphers via getter, filters by mask fields, appends to co_list with links; ssl_cipher_collect_ciphers
+0x144c85960	agree	Cipher rule apply: matches by alg masks, ops 1 ADD,2 KILL,3 DEL,4 ORD,6 BUMP relinking doubly-linked list head/tail
+0x144c85cc0	agree	Finds max strength_bits, counts per value, moves active ciphers to tail in descending strength order, allocates/frees counter array

@@ -1,0 +1,87 @@
+0x144b8ce50	agree	Releases 16-byte shared-ptr range then frees buffer via aligned-free pattern, zeroes begin/end/cap
+0x144b8d890	agree	Frees heap buffer of std::string at +0x18 (size 0x28, cap 0x30) if cap>15, resets to empty SSO
+0x144b8fe50	agree	Frees string at +0xb0, DeleteCriticalSection(+0x80), dtor at +0x58, releases shared ptrs at +0x50/+0x40/+0x30 and weak at +0x20
+0x144b91360	agree	std::deque map grow with 8-byte pointer slots: doubling size, memcpy rotate, memset, free old map
+0x144b95430	agree	Logs and calls Live_EadpErrors_CollectProcessThreadCallstacks with shared-ptr copy of logger ctx; logs count of collected entries
+0x144b9b550	agree	unique_ptr dtor: frees two std::strings at +0x80 and +0x60, base dtor FUN_144b8c880, then frees object via allocator
+0x144b9ef70	agree	Ctor: vtable, shared-ptr members, closure copy, constructs PartialDesyncReport and two SubmitPartialDesyncReportRequest objects
+0x144ba2640	agree	Identical body to unique_ptr dtor: two strings at +0x80/+0x60, base dtor, free object
+0x144ba4e00	agree	Identical body to unique_ptr dtor: two strings at +0x80/+0x60, base dtor, free object
+0x144bb3630	agree	Deleting dtor: calls dtor FUN_144bb1a80, frees object with size 0x1b0 if flag bit0
+0x144bb9500	agree	Lazily formats hex id string at +0x1e0 if empty (size at +0x1f0==0), returns copy of that string
+0x144bbc220	agree	Deleting dtor: calls FUN_144bb4f30, frees with size 0x238 if flag bit0
+0x144bbe420	agree	Deleting dtor: calls FUN_144bbc870, frees with size 0x1b0 if flag bit0
+0x144bc0740	agree	Deleting dtor: std::function at +0x58 (SBO +0x20) destroyed, weak/shared ref at +0x10 released, free size 0x60
+0x144bc4ab0	agree	Loop over 16-byte elements, atomic dec shared-ptr control block, dispose and weak release
+0x144bc4b30	agree	Loop over 16-byte elements, atomic dec shared-ptr control block, dispose and weak release
+0x144bc4c30	agree	Clears std::string at +0x10 of param_2 (frees heap if cap>15) then frees the object itself via allocator
+0x144bc9b70	agree	vector<16-byte shared ptr> insert with realloc: 1.5x growth, copy-in with refcount inc, move halves, release old, free
+0x144bc9d40	agree	vector<16-byte shared ptr> insert with realloc: 1.5x growth, copy-in with refcount inc, move halves, release old, free
+0x144bca270	agree	Clone: allocs 0x80 bytes, sets vtable, copies closure at +8 and tail fields, shared-ptr copy with refcount inc
+0x144bca350	agree	Deleting dtor: destroys closure member at +8, frees object with size 0x80 if flag set
+0x144bca390	agree	Clone: allocs 0x78 bytes, sets vtable, copies closure at +8 and tail fields, shared-ptr copy with refcount inc
+0x144bca460	agree	Deleting dtor: destroys closure member at +8, frees object with size 0x78 if flag set
+0x144bca4a0	agree	Clone: allocs 0x78 bytes, sets vtable, copies closure at +8 and tail fields, shared-ptr copy with refcount inc
+0x144bca570	agree	Deleting dtor: destroys closure member at +8, frees object with size 0x78 if flag set
+0x144bca5b0	agree	Clone: allocs 0x78 bytes, sets vtable, copies closure at +8 and tail fields, shared-ptr copy with refcount inc
+0x144bca680	agree	Deleting dtor: destroys closure member at +8, frees object with size 0x78 if flag set
+0x144bca6c0	agree	Clone: allocs 0x78 bytes, sets vtable, copies closure at +8 and tail fields, shared-ptr copy with refcount inc
+0x144bca790	agree	Deleting dtor: destroys closure member at +8, frees object with size 0x78 if flag set
+0x144bca7d0	agree	Clone: allocs 0x78 bytes, sets vtable, copies closure at +8 and tail fields, shared-ptr copy with refcount inc
+0x144bca8a0	agree	Deleting dtor: destroys closure member at +8, frees object with size 0x78 if flag set
+0x144bca8e0	agree	Clone: allocs 0x78 bytes, sets vtable, copies closure at +8 and tail fields, shared-ptr copy with refcount inc
+0x144bca9b0	agree	Deleting dtor: destroys closure member at +8, frees object with size 0x78 if flag set
+0x144bca9f0	agree	Clone: allocs 0x80 bytes, sets vtable, copies closure at +8 and tail fields, shared-ptr copy with refcount inc
+0x144bcaad0	agree	Deleting dtor: destroys closure member at +8, frees object with size 0x80 if flag set
+0x144bcab10	agree	Clone: allocs 0x78 bytes, sets vtable, copies closure at +8 and tail fields, shared-ptr copy with refcount inc
+0x144bcabe0	agree	Deleting dtor: destroys closure member at +8, frees object with size 0x78 if flag set
+0x144bcac20	agree	Clone: allocs 0x78 bytes, sets vtable, copies closure at +8 and tail fields, shared-ptr copy with refcount inc
+0x144bcacf0	agree	Deleting dtor: destroys closure member at +8, frees object with size 0x78 if flag set
+0x144bcad30	agree	Clone: allocs 0x80 bytes, sets vtable, copies closure at +8 and tail fields, shared-ptr copy with refcount inc
+0x144bcae10	agree	Deleting dtor: destroys closure member at +8, frees object with size 0x80 if flag set
+0x144bcae50	agree	Clone: allocs 0x80 bytes, sets vtable, copies closure at +8 and tail fields, shared-ptr copy with refcount inc
+0x144bcaf30	agree	Deleting dtor: destroys closure member at +8, frees object with size 0x80 if flag set
+0x144bcafd0	agree	Clone: allocs 0x68, vtable, Live_ErrorsDataService_RpcResponse_CopyCtor at +8
+0x144bcb020	agree	Checks shared/weak guard at +0x18 alive and function at +0x60, invokes it with bool (*param_3==0)
+0x144bcb090	agree	Deleting dtor: std::function at +0x60 (SBO +0x28) destroyed, weak ref at +0x18 released, free size 0x68
+0x144bcb5c0	agree	Introsort on 0x38-byte records (string at +0x18): insertion sort below 0x738, heapsort fallback, partition recursion
+0x144bcbe40	agree	Moves 16-byte shared-ptr elements to dest (null source), then empty-range Release16 guard cleanup (144bc4ab0)
+0x144bcbeb0	agree	Moves 16-byte shared-ptr elements to dest (null source), then empty-range Release16 guard cleanup (144bc4b30)
+0x144bcbf20	agree	Moves 16-byte shared-ptr elements to dest (null source), then empty-range Release16 guard cleanup (144bc4bb0)
+0x144bcbf90	agree	Moves 16-byte shared-ptr elements to dest (null source), then empty-range Release16 guard cleanup (144bc48c0)
+0x144bcc030	agree	Deleting dtor: only sets vtable pointer, frees object with size 0x1a0 if flag bit0
+0x144bcc150	agree	Deleting dtor: only sets vtable pointer, frees object with size 0x208 if flag bit0
+0x144bcc270	agree	Deleting dtor: only sets vtable pointer, frees object with size 0x1f0 if flag bit0
+0x144bcc390	agree	Deleting dtor: only sets vtable pointer, frees object with size 0x200 if flag bit0
+0x144bcc4b0	agree	Deleting dtor: only sets vtable pointer, frees object with size 0x200 if flag bit0
+0x144bcc5d0	agree	Deleting dtor: only sets vtable pointer, frees object with size 0x1e0 if flag bit0
+0x144bcc6f0	agree	Deleting dtor: only sets vtable pointer, frees object with size 0x1a0 if flag bit0
+0x144bcc810	agree	Deleting dtor: only sets vtable pointer, frees object with size 0x278 if flag bit0
+0x144bcc930	agree	Deleting dtor: only sets vtable pointer, frees object with size 0x1f0 if flag bit0
+0x144bcca50	agree	Deleting dtor: only sets vtable pointer, frees object with size 0x208 if flag bit0
+0x144bccb70	agree	Deleting dtor: only sets vtable pointer, frees object with size 0x238 if flag bit0
+0x144bccc60	agree	Clone: allocs 0x68, vtable, Live_ErrorsDataService_RpcResponse_CopyCtor at +8
+0x144bcccb0	partial	Same guarded invoke as InvokeBoolIsNull: calls std::function with bool (*param_3==0); param_3 is a qword tested for zero, 'NotFlag' not provable
+0x144bccd20	agree	Dtor with delete flag: std::function at +0x60 (SBO +0x28), weak ref at +0x18, free 0x68
+0x144bccda0	agree	Clone: allocs 0x68, vtable, Live_ErrorsDataService_RpcResponse_CopyCtor at +8
+0x144bccdf0	agree	Guarded invoke of std::function at +0x60 with bool arg (*param_3==0) if guard at +0x18 alive
+0x144bcce60	agree	Dtor with delete flag: std::function at +0x60 (SBO +0x28), weak ref at +0x18, free 0x68
+0x144bccee0	agree	Clone: allocs 0x68, vtable, Live_ErrorsDataService_RpcResponse_CopyCtor at +8
+0x144bccf30	agree	Guarded invoke of std::function at +0x60 with bool arg (*param_3==0) if guard at +0x18 alive
+0x144bccfa0	agree	Dtor with delete flag: std::function at +0x60 (SBO +0x28), weak ref at +0x18, free 0x68
+0x144bcd070	agree	Guarded invoke of std::function at +0x60 with bool arg (*param_3==0) if guard at +0x18 alive
+0x144bcd0e0	agree	Dtor with delete flag: std::function at +0x60 (SBO +0x28), weak ref at +0x18, free 0x68
+0x144bcd1b0	agree	Guarded invoke of std::function at +0x60 with bool arg (*param_3==0) if guard at +0x18 alive
+0x144bcd220	agree	Dtor with delete flag: std::function at +0x60 (SBO +0x28), weak ref at +0x18, free 0x68
+0x144bcd2f0	agree	Guarded invoke of std::function at +0x60 with bool arg (*param_3==0) if guard at +0x18 alive
+0x144bcd360	agree	Dtor with delete flag: std::function at +0x60 (SBO +0x28), weak ref at +0x18, free 0x68
+0x144bcd430	agree	Guarded invoke of std::function at +0x60 with bool arg (*param_3==0) if guard at +0x18 alive
+0x144bcd4a0	agree	Dtor with delete flag: std::function at +0x60 (SBO +0x28), weak ref at +0x18, free 0x68
+0x144bcd570	agree	Guarded invoke of std::function at +0x60 with bool arg (*param_3==0) if guard at +0x18 alive
+0x144bcd5e0	agree	Deleting dtor: std::function at +0x60 (SBO +0x28), weak ref at +0x18 released, free size 0x68
+0x144bcd6b0	agree	Guarded invoke of std::function at +0x60 with bool arg (*param_3==0) if guard at +0x18 alive
+0x144bcd720	agree	Deleting dtor: std::function at +0x60 (SBO +0x28), weak ref at +0x18 released, free size 0x68
+0x144bcd7f0	agree	Guarded invoke of std::function at +0x60 with bool arg (*param_3==0) if guard at +0x18 alive
+0x144bcd860	agree	Deleting dtor: std::function at +0x60 (SBO +0x28), weak ref at +0x18 released, free size 0x68
+0x144bcd930	agree	Guarded invoke of std::function at +0x60 with bool arg (*param_3==0) if guard at +0x18 alive
+0x144bcd9a0	agree	Deleting dtor: std::function at +0x60 (SBO +0x28), weak ref at +0x18 released, free size 0x68

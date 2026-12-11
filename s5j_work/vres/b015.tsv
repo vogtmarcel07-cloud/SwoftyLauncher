@@ -1,0 +1,53 @@
+0x144c6ac30	agree	Destructor: five std::string SSO members (offsets 0,0x20,0x40,0x60,0x80; cap>0xf frees heap, resets len/cap/NUL).
+0x144c6aee0	agree	Pops oldest entry from 16-slot thread error ring (idx 0x340/0x344), returns code and fills file/line/data/flags out-params; OpenSSL ERR_get_error_all style.
+0x144c6b640	agree	Calls ERR string init, then ORs (lib&0xff)<<23 into each 16-byte entry code until 0, then loads the strings.
+0x144c6bae0	agree	Cleanup: thread-local cleanup if inited, frees global lock and lhash and nulls them.
+0x144c6c2d0	agree	Init: OPENSSL_init_crypto-like call, creates global lock and lhash (new with 2 callbacks), sets init flag; frees lock on lhash failure.
+0x144c6c360	agree	Gets thread-local error state, clears TLS slot, loops 16 slots freeing data/file strings and zeroing flags, then frees the state block.
+0x144c6c3e0	agree	Gets error state, resets/releases current top slot (idx 0x340), frees old owned data if flag&1, stores data ptr, second ptr and flags in the slot.
+0x144c6c49c	agree	Condition-variable timed wait: SleepConditionVariableSRW with ms from xtime (or infinite if null), owner thread id/recursion count bookkeeping.
+0x144c76310	agree	Control handler: allocs ROI map from struct (rows, cols, four 0x20-byte delta arrays, map ptr) on encoder ctx; returns 8 on failure/null. Matches SET_ROI_MAP.
+0x144c763f0	agree	Control handler: reads two u32 (h/v scaling mode) and calls SetFrameLayout on encoder ctx; matches SET_SCALEMODE.
+0x144c76b80	agree	Config-set: checks size change ratio (2x down/16x up), lag_in_frames not increased (0x2c), validates, copies 3x0x80 cfg, applies. Matches encoder_set_config.
+0x144c76db0	agree	Copies extra-cfg struct at ctx+0x258, overwrites dword idx0 (cpu_used slot in libvpx extra_cfg order) and applies; table slot first of consecutive ctrl entries. Field name rests on layout order.
+0x144c76e40	agree	Overwrites extra-cfg dword idx1 (0x25c) then ApplyConfig; matches enable_auto_alt_ref position after cpu_used in extra_cfg order.
+0x144c76ed0	agree	Overwrites extra-cfg dword idx2 (0x260) then ApplyConfig; matches noise_sensitivity position in extra_cfg order.
+0x144c76f60	agree	Overwrites extra-cfg dword idx3 (0x264) then ApplyConfig; matches sharpness position in extra_cfg order.
+0x144c76ff0	agree	Overwrites extra-cfg dword idx4 (0x268) then ApplyConfig; matches static_thresh position in extra_cfg order.
+0x144c77080	agree	Overwrites extra-cfg dword idx5 (0x26c) then ApplyConfig; matches tile_columns position in extra_cfg order.
+0x144c77110	agree	Overwrites low dword of qword at ctx+0x270 (offset 0x270) in extra-cfg copy, then ApplyConfig.
+0x144c771a0	agree	Overwrites high dword of qword at 0x270 (offset 0x274) in extra-cfg copy, then ApplyConfig.
+0x144c77230	agree	Overwrites low dword of qword at 0x278 (offset 0x278) in extra-cfg copy, then ApplyConfig.
+0x144c772c0	agree	Overwrites high dword of qword at 0x278 (offset 0x27c) in extra-cfg copy, then ApplyConfig.
+0x144c77360	agree	Overwrites low dword of qword at 0x288 (offset 0x288), then ApplyConfig.
+0x144c773f0	agree	Overwrites high dword of qword at 0x288 (offset 0x28c), then ApplyConfig.
+0x144c77480	agree	Overwrites low dword of qword at 0x290 (offset 0x290), then ApplyConfig.
+0x144c77510	agree	Overwrites high dword of qword at 0x290 (offset 0x294), then ApplyConfig.
+0x144c775a0	agree	Overwrites low dword of qword at 0x298 (offset 0x298), then ApplyConfig.
+0x144c77630	agree	Overwrites high dword of qword at 0x298 (offset 0x29c), then ApplyConfig.
+0x144c776c0	agree	Overwrites high dword of qword at 0x2a0 (offset 0x2a4), then ApplyConfig.
+0x144c77750	agree	Overwrites low dword of qword at 0x2a8 (offset 0x2a8), then ApplyConfig.
+0x144c777e0	agree	Overwrites high dword of qword at 0x2a8 (offset 0x2ac), then ApplyConfig.
+0x144c77870	agree	Overwrites low dword of qword at 0x280 (offset 0x280), then ApplyConfig.
+0x144c77900	agree	Overwrites high dword of qword at 0x280 (offset 0x284), then ApplyConfig.
+0x144c77990	agree	Overwrites low dword of qword at 0x2b0 (offset 0x2b0), then ApplyConfig.
+0x144c77a20	agree	Overwrites low dword of qword at 0x2a0 (offset 0x2a0), then ApplyConfig.
+0x144c77ab0	agree	Overwrites high dword of qword at 0x2c8 (offset 0x2cc), then ApplyConfig.
+0x144c77b40	agree	Overwrites dword at 0x2d0 (last extra-cfg field) with *param_2, then ApplyConfig.
+0x144c77c00	agree	Callocs 0x8e38 instance (+0xa48 sub-alloc), copies 3x0x80 cfg, copies default extra-cfg from global, one-time init spin, validates, allocates contexts; returns 2 on OOM.
+0x144c78110	agree	Large validator of cfg (param_2: w/h 1..65535, timebase, profile<=3, thread/lag/rc ranges, layering, pass stats) and extra cfg (param_3 ranges); sets error string ptr. Fully visible.
+0x144c790b0	agree	Validates new extra cfg against cfg, copies 0x7c-byte struct into ctx+0x258, rebuilds derived cfg and calls ApplyConfigInternal on encoder.
+0x144c79b10	agree	Heap alloc of N bytes: 0 -> null; >=4096 over-allocates +0x27, aligns to 32 and stores raw ptr at -8; fatal trap on failure.
+0x144c79b80	agree	assign(src,pos,len): throws if pos>size, clamps len, self-assign case truncates/erases, else grows and memcpy from src+pos, NUL-terminates.
+0x144c79de0	agree	erase(pos,count): throws if pos>size; if count<remaining memmove tail down and shrink, else truncate at pos; NUL-terminate.
+0x144c79eb0	agree	String grow-realloc: new cap = max(req|0xf, 1.5x old), allocates (32-aligned big block), copies old content, frees old (with guard checks), sets ptr/size/cap.
+0x144c7a3c0	agree	Allocates N bytes, releases previous buffer at +8, stores ptr/len/tag, memcpy copy of source; returns success flag.
+0x144c7a6d0	agree	Vector push_back of pointer: grows cap (2 then doubling) with 8-byte elems, copies, releases old, sets elem->flag(+0x20) = vector flag (param_1[4]), appends.
+0x144c7b050	agree	Frees sub-block at obj+0x68: releases its four pointer members (sizes 8), then frees block via allocator vtable. Name matches role; size 68 refers to offset 0x68.
+0x144c7b650	agree	Dtor: sets vtable, releases buffers at [1],[2],[3],[5], and array [0xd] of count [0xe] of 0x38-byte records (each with owned buffer at +8), then the array.
+0x144c7b6f0	agree	Allocates new ptr array of count+1, allocs and inits a 0x38 record (fields 5,0,0,1,1,1,0), copies old pointers, releases old array, appends record, increments count at +0x70.
+0x144c7bea0	agree	Deleting dtor: calls base dtor then, if flag&1, frees the object with size 0x78.
+0x144c7bfc0	agree	Derived dtor: sets derived vtable, frees sub-block at [0x1d] (size 0x70) and sub-object at [0x1e] (size 0x20), then runs inlined base dtor releasing record array. Two sub-objects match.
+0x144c7c4b0	agree	Deleting dtor: calls derived dtor, if flag&1 frees object with size 0xf8.
+0x144c7c730	agree	Deleting dtor: sets a different vtable (145455228), calls base dtor, if flag&1 frees size 0x90.
+0x144c7d580	partial	Constructor initializing fields and two red-black tree heads (sentinel 0x38 and 0x30 nodes); role is a ctor with two maps, but 'WebmMux Cluster' cannot be proven from the body.

@@ -1,0 +1,40 @@
+0x144c99e70	agree	MD5 block transform: 4 state words, MD5 K constants (0xd76aa478 etc.), 64 steps per 16-word block, loops over blocks.
+0x144c99ee0	agree	SHA-1 update: bit count at +0x14/+0x18, 64-byte buffer at +0x1c, fill count at +0x5c, block fn called per 64 bytes, memcpy tail.
+0x144c9a020	agree	SHA-1 final: 0x80 pad, length bytes swapped, last block, then writes 5 state words big-endian = 20-byte digest.
+0x144c9a1c0	agree	Inner/outer hash with 0x36 and 0x5c pads of 0x28 bytes over a 0x30 byte secret, SHA1 IV reinit between, 0x14 digest = SSL3 SHA1 MAC pattern; decompile fragmentary but consistent.
+0x144c9a3a0	agree	SHA-256 update: bit count at +0x20/+0x24, buffer +0x28, fill count +0x68, 64-byte blocks via block fn.
+0x144c9a560	agree	Same SHA-256 update layout (count +0x20, buffer +0x28, num +0x68, 64-byte block fn); twin of the other SHA256 update.
+0x144c9a6a0	agree	SHA-256 final: pad to 0x38, big-endian length, final block, outputs words big-endian by md_len at +0x6c (0x1c or 0x20 or generic).
+0x144c9aa70	agree	SHA-512 update: 128-bit bit count at +0x40/+0x48, buffer +0x50, fill +0xd0, 0x80 block size, block fn per 128 bytes; twin of next.
+0x144c9ac30	agree	SHA-512 update, same body as the _B twin: 0x80-byte blocks, count at +0x40/+0x48, buffer +0x50.
+0x144c9ad40	agree	SHA-512 final: pad to 0x70, 128-bit length, final block, outputs 64-bit words big-endian for md_len 0x1c/0x20/0x30/0x40.
+0x144c9b680	agree	Memset of ctx (size arg not shown) then zeroes +0xd8 (buffered byte count) - clears Keccak sponge state/position.
+0x144c9b6b0	agree	Keccak init: block size=(800-bits)>>2 must be < 0xa9, memset state, md_size=bits>>3 at +0xd0, pos 0 at +0xd8, block size +0xc8, pad byte +0x188.
+0x144c9b750	agree	Like InitCommon but md_size=(bits>>3)*2 (XOF-style); sets block size at +0xc8, pad byte +0x188, memset state; fails if block size >= 0xa9.
+0x144c9b7f0	agree	Buffered update: partial buffer at +0xe0 with fill at +0xd8, block size at +0xc8, absorbs full blocks via callee, copies tail back.
+0x144c9b900	agree	Final: zero-fills buffer remainder, writes pad byte (+0x188) at start, ORs 0x80 into last block byte, absorbs block, then squeezes md_size (+0xd0).
+0x144c9b9b0	agree	If secure-mem used counter (_DAT_145fba1a0) is 0: teardown secure heap, clear init flag, free lock, return 1 - matches CRYPTO_secure_malloc_done.
+0x144c9ba00	agree	If secure heap initialised: write-lock, sh_malloc, add actual size to used counter, unlock; else falls to inlined default malloc via HeapAlloc - CRYPTO_secure_malloc.
+0x144c9bb00	agree	Free: if pointer outside secure heap range -> normal free; else lock, get actual size, cleanse, subtract used, sh_free, unlock - CRYPTO_secure_free.
+0x144c9c320	agree	Frees freelist/bittable/bitmalloc arrays (3 Crypto_Free with line nos), VirtualFree of arena, zeroes all secure-heap globals - sh_done.
+0x144c9c4a0	agree	Computes list index from offset/minsize, walks up while bit not set, asserts low bit even, returns decremented index - sh_getlist.
+0x144c9c540	agree	Range-checks list index, alignment, computes bit index, asserts, returns bit value from table - sh_testbit.
+0x144c9c640	agree	Same checks as testbit, asserts bit currently set, clears the bit - sh_clearbit.
+0x144c9c770	agree	Same checks, asserts bit currently clear, sets the bit - sh_setbit.
+0x144c9c8a0	agree	Asserts list and block ranges, links block at list head (next/prev pointers, fixes old head's prev) - sh_add_to_list.
+0x144c9c9a0	agree	Unlinks node: next->prev = prev, *prev = next, validates, on failure fatal/raise - sh_remove_from_list.
+0x144c9caa0	agree	Gets thread-local handler list, clears TLS, under global lock runs each handler callback and frees entries, then frees list - OPENSSL_thread_stop.
+0x144c9cd80	agree	Calls thread-local key init for key 0x145f77488 with a cleanup handler (RunAndFree), returns success - CRYPTO_THREAD_init_local with cleanup.
+0x144c9cdb0	agree	Takes global handler struct, loops over stack of per-thread lists freeing every entry, frees lock, stack and struct, then cleans local key - global handler list teardown.
+0x144c9cee0	agree	Gets thread-local list, under lock runs and removes only entries whose ctx (+8) matches param or all if param NULL, frees them - ossl_ctx_thread_stop.
+0x144c9cff0	agree	Zallocs 0x10 global struct, creates stack and lock, sets init flag 1, on failure frees and sets 0 - init for global thread-handler registry.
+0x144c9d0b0	agree	Under global write lock scans stack for entry equal to param_1 and removes it (TryGet/delete at index) - deregisters a thread entry.
+0x144c9d160	agree	Runs and frees handler entries of the given list under lock, deregisters list from global stack, then frees the list (HeapFree/free hook).
+0x144c9d4f0	agree	Parses wide-char string: leading 0 -> base 8, 0x -> base 16, else 10; accumulates digits until digit >= base; returns value.
+0x144c9d5b0	agree	Zallocs 0x1c8 lib ctx, ContextInit, Bio init, provider init as child, sets flag bit 1 (child), frees on failure - OSSL_LIB_CTX_new_child.
+0x144c9d680	agree	NULL check, resolves default ctx and returns if param is default, if child flag set calls free slot, deinit, then Crypto_Free - OSSL_LIB_CTX_free.
+0x144c9da80	agree	Default-ctx deinit: run thread cleanups, free handler list, free ex_data, free store array, free 19+ locks, TlsFree on ctx key.
+0x144c9dd00	agree	Resolves ctx (NULL -> default via TLS/global), acquires its SRW lock exclusive and sets owner flag +8=1 - write lock on default libctx.
+0x144c9dd60	agree	Resolves ctx (NULL -> default via TLS/global), AcquireSRWLockShared on its lock - read lock on default libctx.
+0x144c9ddc0	agree	Resolves ctx (NULL -> default), if exclusive flag set clear and ReleaseSRWLockExclusive else ReleaseSRWLockShared - unlock.
+0x144c9de20	agree	Creates main lock, +0x198 lock and 19 (0x13) per-slot locks with indices -1, init store lock, ex_data, property parse; frees all and memsets 0x1c8 on failure - lib ctx init.
