@@ -1,0 +1,18 @@
+0x14302bf10	agree	Locks bus, allocs 0xa0 node, copies 160 bytes from param_2 into it, appends to tail list, signals event; ENOMEM/EINVAL errno path.
+0x14302c320	partial	Same enqueue-copy-160 body as the twin (only a node vtable constant differs); errno trace is present in both, so the WithErrnoTrace qualifier does not distinguish it.
+0x14302cae0	agree	Resizes pooled list: allocs 0x28 block with count*0x18 node array, links free nodes, trims/extends, recursion, errno trace on failure; capacity at +0x38/0x40.
+0x14302d3f0	agree	Frees a pooled block chain: calls allocator vtable +0x38 on buffers, recurses on next chain, then frees the block itself.
+0x14302d450	agree	Inserts u32 value before node: grows capacity via Set_Capacity_Node24 (1.5x, limited by max) when full, takes node from free list, links, count++; ENOMEM errno trace.
+0x14303ff60	agree	Scans pointer vector for first equal value, memcpy-removes it and returns; if not found sets errno 2 and logs caller into errno trace ring.
+0x14308d740	agree	Same remove-first-matching-pointer from vector at +0xb8/+0xc0; if absent sets errno 2 and records caller via RtlCaptureStackBackTrace into trace ring.
+0x1430cba50	agree	Dtor: sets vtables, removes this from vector, removes callback entry Game_Network_UnmutingPlayerAfterUnblocking from a callback list, frees owned context buffers, releases refcount.
+0x1430d0880	agree	Destroys many members (hash tables, lists, owned objects, node lists, network state) then resets vtable to base (*param_1 = UNK_145be6000) and frees base object.
+0x1430d1130	agree	If object non-null calls Vm_NodeLists_Release on it then frees via allocator vtable +0x38 (scoped-ptr style destroy+free); A/B tag is arbitrary.
+0x1430d1170	agree	If object non-null calls Game_NetworkState_ClearAllMembers then frees via allocator vtable +0x38 (scoped-ptr destroy+free); A/B tag is arbitrary.
+0x1430fc2d0	agree	Extends chunk list (0x708-byte payload chunks, 0x710 allocs, zeroed) to fit new size, then calls stream vtable +0x30 to transfer bytes into chunks across boundaries.
+0x1431068f0	agree	Writes 7 values each rotated (v<<14|v>>16) as 16 bits, two bytes (+0x38,+0x39) at 8 bits, then a 32-bit value; matches name pattern. Not truncated.
+0x143120d40	partial	Writes bits from +0xc, then a flag: 0 = fixed 1024-byte blob (0x2000 bits), 1 = 10-bit length + bytes. Blob writer is right but it is size-flagged, not clearly 'optional'.
+0x143120fa0	partial	Mirror reader: ranged uint at +0xc, flag bit, then 10-bit length + bytes or default 0x2000 bits (size set to 0x400 on default/fail); 'Optional' is not strictly shown.
+0x1431225b0	agree	Hash lookup keyed by user id (hash from xor of id halves, compare incl. Ne_UserId_Equals), returns bool found (node != end/null).
+0x143148ba0	agree	Lists files, matches name suffix, opens each, reads bag via Ne_BagCodec_ReadBag into ring of 5 entries (0x250 each, index wraps), gets journal guid, formats timestamp.
+0x14314bf20	agree	snprintf header line from fields, then iterates a hash set and snprintf-appends each item's string (+0x38) after it; returns buffer.

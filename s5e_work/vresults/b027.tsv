@@ -1,0 +1,60 @@
+0x143960970	agree	Zeroes old block (memset using inner size via vt+0x88), updates stats, forwards to inner vt+0x30 realloc slot
+0x143960ad0	agree	Zeroes block via Ne_Crt_Memset after size lookup, adjusts counters, tail-forwards to inner vt+0x38 free
+0x143960ba0	agree	Sets TLS errno chain to 1, records in errno trace ring, returns 1; no other work
+0x143960d50	agree	min(this vt+0x68(), inner vt+0x80(ptr)) returned: capped block size
+0x143960f00	agree	Ring-buffer allocator with alignment param_3: wrap handling, commit ranges, atomic stats, optional memset; cyclic pointers 0x15/0x16
+0x1439610c0	partial	Body equals the non-wrapping commit/stat tail of the cyclic aligned allocator (no wrap check, no error path); name CommitAllocate not proven beyond that
+0x143961360	agree	Sets TLS errno chain to 1, trace ring record, returns 1
+0x143961a40	agree	returns vt+0x60() - vt+0x70()
+0x143961e60	agree	vsnprintf into stack buffer (<=1023) then Ne_ReportMemoryError with flags from param_1+0x80; returns code
+0x143962000	agree	Lazy-init under critsec, small-block allocator (param_1[0x26] vt+0x18) attempt, else AllocateNonsmall; optional memset; critical section locking
+0x143962100	agree	Best-fit search in free tree, splits block, commits range, writes guard headers, memset flag; error report on exhaustion
+0x143963630	agree	Lazy-init + lock; free-tree search; block carved from tail of free node (aligned end), commit, guard fill, memset
+0x1439648d0	agree	Walks free tree under lock computing max usable size after alignment/overhead; returns largest free block
+0x143964b20	agree	Walks free tree and block list validating ranges, links, sizes and guard bytes (memcmp); reports errors via vt+0x118
+0x1439657d0	agree	vsnprintf into stack buffer then Ne_ReportMemoryError with flags from param_1+0x80
+0x1439658f0	partial	Under critsec calls vt slots 0x80,0x68,0x60,0xa0 with results discarded then leaves lock; Reset/Smallblocks role not provable from body
+0x1439659a0	agree	Locked; updates field 0x130 from lookup when thresholds reached, calls Ne_Log_VirtualHeapBudget_A
+0x143965d30	agree	Constructor: allocates two arrays of param_4 pointers via system allocator, creates region objects (VirtualRegion_InitReserve or fake) per entry
+0x14396a850	agree	Gets global allocator, if vt+0xe0 (owns ptr) true then frees via vt+0x38
+0x14396a9a0	agree	Sets TLS errno chain to 1, trace ring record, returns 1
+0x14396ac80	partial	Identical vsnprintf+Ne_ReportMemoryError wrapper; role right, TempPool class qualifier not evident from body
+0x14396b160	agree	Smallblock free: range check, magic check on page, flips bitmap bit, relinks page in free list or releases empty page via DeallocateNonSmall
+0x14396b2f0	agree	Zeroes atomic stat counters and clears array of list heads (0xa8..0x248) and 0x258
+0x14396b530	partial	Identical vsnprintf+Ne_ReportMemoryError wrapper; TempPool class qualifier not evident from body
+0x14396c2e0	agree	Lockfree small-block free: range check, locate page header, atomically sets bitmap bit, CAS to push empty page onto tagged free list
+0x14396c490	agree	Computes percent from field 0xa0 and 0xc0 and passes to Ne_Log_VirtualHeapBudget_B
+0x14396cb00	agree	returns this[0x1a] - vt+0x70()
+0x14396cb30	agree	returns field 0x12 or 0x1b depending on vt+0x110() nonzero
+0x14396cc30	partial	Identical vsnprintf+Ne_ReportMemoryError wrapper; TempPool class qualifier not evident from body
+0x14396dec0	partial	Returns constant 0x146129ba8 (type record); class qualifier cannot be proven from body, no refs
+0x14396df90	partial	Returns constant 0x14612a340 (type record); class qualifier cannot be proven from body, no refs
+0x14396dff0	partial	Returns constant 0x14612a360 (type record); class qualifier not provable, no refs
+0x14396e000	partial	Scalar deleting dtor shape: sets base vtable, if flag then frees via global allocator; class name not provable from body
+0x14396e0c0	partial	Returns constant 0x14612a380 (type record); class qualifier cannot be proven, no refs
+0x14396e1d0	agree	Dtor: sets vtable, releases block range, DeleteCriticalSection(0x15), base vtable, conditional free via global allocator; fields match MemoryHeap
+0x14396e6a0	partial	Scalar deleting dtor shape (base vtable, conditional free); Redirect class qualifier not provable from body
+0x14396e750	partial	Returns constant 0x14612a4f8 (type record); class qualifier cannot be proven, no refs
+0x14396e760	partial	Scalar deleting dtor shape (base vtable, conditional free); Smallblock class qualifier not provable from body
+0x14396e870	partial	Returns constant 0x14612a5a0 (type record); class qualifier cannot be proven, no refs
+0x14396e880	agree	Dtor: sets vtable, releases range via fields 0x11/0x19/0x1b, DeleteCriticalSection(0x74), base vtable, conditional free; fields match lockfree allocator
+0x1439710c0	agree	If param_2 nonzero and global allocator owns param_1 (vt+0xe0) frees it via vt+0x38; returns param_1
+0x143971170	agree	Heap dtor: sets vtable, releases block range, DeleteCriticalSection(0x15), conditional free
+0x143971280	agree	Locked heap dtor: DeleteCriticalSection(0x27) then heap dtor steps (0x15), base vtable, conditional free
+0x1439713b0	agree	Enters lock 0x138, calls Ne_MemoryHeap_AllocLocked(param_4,param_5), leaves lock; 5-arg signature, first args ignored
+0x143971400	agree	Enters lock, calls AllocLocked(size,align), leaves lock
+0x143971450	agree	Lock; size <=0x10000 uses AllocLocked else AllocateAlignedFromTail; 5-arg form
+0x1439714b0	agree	Lock; size <=0x10000 uses AllocLocked else AllocateAlignedFromTail
+0x143971510	agree	Lock, calls func at 143963b50 with 4 args, unlock
+0x143971560	agree	Lock, calls Ne_Heap_Free, unlock
+0x1439715a0	agree	Under both locks compares param_2 with vt+0x80 size; returns 0, 0x23 or 0xc (errno) when it does not fit
+0x143971640	agree	Takes both critical sections and calls vt+0x130 (lazy init slot), returns its result
+0x1439716a0	agree	Under lock returns field 0x98 (region base, used for range checks elsewhere)
+0x1439716e0	agree	Lock; lazy init via vt+0x130 if flag 0x25 unset; returns field 0x1b
+0x143971750	agree	Lock; returns field 0xf0 minus field 0x110
+0x143971790	agree	Lock; returns field 0x22 plus vt+0x108()
+0x1439717e0	agree	Lock; forwards to Ne_MemoryHeap_GetLargestFreeBlock
+0x143971820	agree	Lock; tries small-block allocator vt+0x88, else if in region reads size header at ptr-field0x108-4
+0x1439718a0	agree	Lock; forwards to Ne_MemoryHeap_CheckIntegrity
+0x1439718e0	agree	Lock; copies 13 stat fields (0x8..0x38) into output struct atomically
+0x1439719c0	agree	vsnprintf into stack buffer then calls Ne_TempPool_ReportError_1439657d0 (formatted error report)

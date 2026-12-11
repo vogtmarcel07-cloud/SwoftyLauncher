@@ -1,0 +1,32 @@
+0x143918240	agree	Calls vsnprintf wrapper with options|1 from CRT options ptr, passes buf/size/fmt/va_list, maps negative result to -1: snprintf wrapper.
+0x143919120	agree	Copies C string into local std::string, parses via Ne_Parse_Long base 10, throws invalid_argument/out_of_range on no-conv/ERANGE(0x22), stores consumed idx: std::stol.
+0x143919440	agree	Same std::string copy + strtod-like float parse (callee returns value in XMM), throws on no-conversion/ERANGE, writes idx out param: std::stof.
+0x14391ac40	partial	Calls an unseen callee for an error code and, if nonzero, writes it into every TLS errno-context node; callee being GetLastError-like is not provable from the body.
+0x14391b8d0	partial	Copies name string into buffer at +0x11 and calls vtable[0x18](buf, const str) then vtable[0x30]; log write/flush shape visible, 'Open' semantics not provable (string consts not shown).
+0x14391b9a0	partial	Calls vtable[0x18](obj+0x11, const str) and vtable[0x30], clears name byte at +0x11; close semantics only inferred from pairing with the open function.
+0x14391ba20	agree	If enabled flag, QueryPerformanceCounter delta vs stored start converted to ms via QPF/1000, snprintf(sec, ms) into 16-byte local buffer: timestamp format with ms.
+0x14391def0	agree	Worker loop: waits on sync object, locks CS, grabs callback+arg at +0x80/+0x88 when state 1/2, calls it, stores result, sets completion event, loops until state 3.
+0x143920350	agree	Calls Ne_Thread_Destroy then, if delete flag set, frees the object through the global allocator vtable (deleting destructor pattern).
+0x1439214b0	partial	Sets a 16-bit-limb array from int32 (zero-fill, store abs value into limbs 0/1, recalc bit length, negate length field if negative); behaves as signed bigint, so 'BitSet16' class part is doubtful.
+0x143921690	partial	Scans 16-bit limbs from top for highest set bit and stores total bit length at +0x18; bit-length role right, class 'BitSet16' really looks like a bigint with 16-bit limbs.
+0x143921990	partial	Reads u32 byte count (optional byte swap), checks against capacity (errno 0x54), reads limbs, swaps 16-bit limbs, reads sign byte, recalcs length, negates if sign==0: signed stream read; bigint not bitset.
+0x143921b90	partial	Byte-swaps header fields +0x10/+0x14/+0x18, checks limbCount == (bits+15)>>4 else errno 0x56, byte-swaps each 16-bit limb in place; role matches, class qualifier doubtful (bigint limbs).
+0x143921d40	partial	Schoolbook multiply of 16-bit limb arrays with carry into result (zero-filled, recalc bit length); role clear, 'BitSet16' class name not supported (bigint).
+0x143922100	partial	Knuth-style long division on 16-bit limbs (normalize shift, quotient digit estimate, subtract/add-back) with remainder output, single-limb fast path; role right, class name doubtful (bigint).
+0x143923ae0	agree	Reads u32 length (byte swap if mode!=1), reads that many bytes onto stack, NUL-terminates, copies truncated into a destination fixed buffer (cap at param_2+8, ptr +0x10).
+0x143923bb0	agree	Reads u32 length (endian-swapped if needed), reads bytes to stack buf, NUL-terminates, reserves dest string if too small and copies: length-prefixed string read.
+0x143923da0	agree	Gets strlen of C string (errno 0x22 if >32-bit), writes u32 length (swapped if needed) then the bytes via stream vtable[0x48]: length-prefixed C string write.
+0x143923f80	agree	Pushes errno ctx, writes four consecutive u32 values from param_2[0..3], each byte-swapped if stream mode!=1, via stream vtable[0x48].
+0x143927010	agree	Packed-table fetch: checks type byte (idx>>24) against count, inline short string (len byte) path or dispatches via type handler vtable[0x38], type-id mismatch -> errno 0xE; 'Pkg' module part inferred.
+0x143927c10	agree	Looks up int key in 12-byte entry table (or via Vm_Find_PkgObjectKey_Thunk), then performs the typed value fetch (inlined Ne_Pkg_FetchTypedValue) into output visitor; returns 3 if key missing.
+0x143927d30	agree	Reads string value of entry at hint index via Ne_Pkg_FetchTypedValue and compares with Ne_Compare_StringNoCase to key string; returns index value on match, else falls back to key lookup.
+0x14392aa20	agree	Byte-wise UTF-8 validator over C string: handles 0xED surrogate range, 0xEF BF BE/BF noncharacters, lead/continuation bytes, NUL terminator returns ok; param_2 = stop on first error.
+0x14392e9f0	agree	Walks linked list from param_1+8, Ne_Crt_Strcmp(node->key, param_2), returns node->value (+0x10) on match, else 0.
+0x14392f500	agree	Vector push_back of a 16-byte element (two qwords): size=(end-begin)>>4, grows 1.5x via allocator vtable, memcpy, stores pair, updates begin/end/cap; 'Pair16' = two 8-byte fields.
+0x143930b00	agree	Sets all TLS errno-context nodes to 0x4C, records caller address in errno trace ring if trace on and same thread, returns 0x4C.
+0x143930c60	agree	Sets all TLS errno-context nodes to 0x4C, records caller address in errno trace ring, returns 0x4C.
+0x143930dc0	agree	Sets all TLS errno-context nodes to 0x4C, records caller address in errno trace ring, returns 0x4C.
+0x143930f30	agree	Sets all TLS errno-context nodes to 0x4C, records caller address in errno trace ring, returns 0x4C.
+0x143931090	agree	Sets all TLS errno-context nodes to 0x4C, records caller address in errno trace ring, returns 0x4C.
+0x1439311f0	agree	Sets all TLS errno-context nodes to 0x4C, records caller address in errno trace ring, returns 0x4C.
+0x1439323e0	partial	Finds object by C string in string pool, checks its type id equals a global blob type, returns (ptr,size=end-begin); errno 0x57 not found / 0x58 wrong type. Blob-by-name right, 'SaveNode' qualifier not provable.

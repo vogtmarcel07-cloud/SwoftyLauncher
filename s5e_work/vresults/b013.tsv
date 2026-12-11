@@ -1,0 +1,9 @@
+0x1436b7690	agree	Introsort on 40-byte elems (depth param, insertion sort for small ranges, heap fallback via AdjustHeap); compares char flag, then float key or 56-byte-sub-element vector length depending on param_4; moves vector via MoveAssign_Elem56
+0x1436bd320	agree	Static init: fills SIMD constant masks, hash-string tables with atexit, critical sections, Wwise IDs from strings incl. vehicle_bus_mute/unmute; matches SimdConsts+HashTables+WwiseVehicleBus
+0x14370d1d0	agree	Calls vtable+0x28 on param_2 with global id, stores result at +0x60; if null sets errno EINVAL(0x16) and returns it, else 0; service lookup role fits
+0x14370d3b0	agree	If pending flag at +0x95 set, clears it, builds callback object and submits request fields (+0x60..+0x8c) to a submit function
+0x14370d9c0	agree	Takes handle at +0x78, clears it, calls OSOperationHandle_UnregisterSelf then frees via allocator vtable+0x38
+0x14370daa0	agree	Clears flag +0x90 and releases two handles (+0x78 and +0x88) each via UnregisterSelf and allocator free; pair release confirmed
+0x143715930	agree	Allocates two 16-byte handler objects holding param_1 and calls Ne_Subscribe_BusMessage twice, then emplaces entry into owner hash map (Str64Key->ptr) and propagates flags; errno 0x58/0xc on failure
+0x1437162a0	agree	Iterates entries, merges provider entry lists (Game_StatEvent_AppendProviderEntry for missing), then allocates queue node under critical section and sets event to notify; StatEvent merge+queue notify fits
+0x143751450	agree	Linear search for pointer value in vector (+8..+0x10), memcpy-shifts tail and shrinks, returns 0; else sets errno 2 (ENOENT) and returns 2

@@ -1,0 +1,1 @@
+0x1439159d0	agree	Full zlib inflate state machine: gzip/zlib header parsing, stored/fixed/dynamic Huffman blocks, calls InflateTable, Adler32/Crc32, UpdateWindow, returns Z_STREAM_ERROR(-2)/Z_MEM_ERROR(-4)/Z_BUF_ERROR(-5).

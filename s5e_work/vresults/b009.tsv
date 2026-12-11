@@ -1,0 +1,12 @@
+0x143623eb0	agree	Looks up 4 service keys in a robin-hood map into param_1 fields, then registers a handler via vtable+8 with id 0x9f (ctor 143624460/dtor 143624410); EINVAL 0x16 fallback otherwise.
+0x143624410	agree	Allocates 0x20-byte object via allocator vtable+0x18, sets vtable and id fields 0x9f/0x9f; handler-object factory for id 0x9F.
+0x143649d10	agree	Iterates 0x24-byte pending entries, resolves car by index, compares threshold at +4 with car value, queues infringement event via Sess_Rules_QueueInfringementEvent and marks entry fired.
+0x143662f70	agree	Locks table at +0xb0, gets 128-bit key from subobject (param_1+0x40 vtable+0x38), calls NameTable_FindByKey128_Fnv1a, unlocks.
+0x143662fe0	agree	Loops scene list, adds dt*rate*scale to playhead and calls Game_AnimatedScene_UpdatePlayheadAndFireEvents for each active entry.
+0x1436630e0	agree	Standard vector<u32> single-element insert with growth (1.5x), memmove/copy of tail and writes element; returns iterator.
+0x143663640	agree	Parses sequence node: key entries (time,weight,flags,model node id) inserted sorted into 0x18-byte key array, plus weight-curve entries and loop params; vector shrink-to-fit at end.
+0x143664780	agree	Reads key/value tokens and matches against a field table (type switch: u32, hex, u64, float, double, bool, string, char buf) writing to targets; error code 0x57/5 on failure.
+0x143665220	agree	Evaluates packet at time: loop fmod, binary-search key, computes local time, calls listener vtable+0x10 per key, then interpolates weight curve and calls listener vtable+0x28.
+0x1436665c0	agree	Fires all keys in time range (prev time at +0x10 to current) forward/backward via listener vtable+0xb0, stores new time, then applies interpolated weight via vtable+0xd8.
+0x143666a80	partial	Allocates 0x18-byte object with a vtable and parent pointer (factory); role right but the AudioStatePacket qualifier is supported only by vtable/REFS, not body.
+0x143666b00	partial	Parses key list (time, two model node ids) into sorted 8-byte entry array; role ParseKeys fine but AudioState qualifier not provable from body (truncation not an issue).

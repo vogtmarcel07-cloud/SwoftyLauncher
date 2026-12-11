@@ -1,0 +1,18 @@
+0x14390fae0	agree	Builds 'profile name: tag-or-hex: msg' string, flags colorspace invalid bit, calls ChunkBenignError (png_icc_profile_error).
+0x14390ff50	agree	Checks profile length >0x83 and against max length at +0x448, else calls IccProfileBenignError; returns 0/1.
+0x14390ffa0	agree	Validates ICC header: length, 'acsp' magic, colour space RGB/GRAY, class, PCS Lab/XYZ, version; errors via IccProfileBenignError.
+0x143910220	agree	Loops over tag table entries (count at +0x80, 12 bytes each), checks offset/size within profile length and alignment, errors via IccProfileBenignError.
+0x143910300	agree	Compares profile header words to known sRGB table (adler32, crc32), on match sets sRGB colorspace chromaticities/gamma 45455 (png_icc_set_sRGB); in-body name text is CheckSrgbProfile.
+0x143910460	agree	Normalises three chromaticity-derived Y values to sum 32768 and stores as rgb-to-gray coefficients at +0x3f2/+0x3f4; aborts on invalid.
+0x1439108d0	agree	State machine over chars (+-.0-9eE) validating a floating-point string (png_check_fp_number); returns state bit 3.
+0x143910cc0	agree	Warns/frees existing gamma tables if present, then builds 8-bit/16-bit gamma tables with pow (png_build_gamma_table); name Rebuild fits free-then-build.
+0x143911870	agree	Allocates array of 2^(8-shift) row pointers, each 256 ushort entries filled with pow(i/max, gamma)*65535 (png_build_16bit_table).
+0x143911f60	agree	Frees old eXIf buffer at +0xf0, allocates and copies param_3 bytes, sets valid bit (png_set_eXIf_1); alloc failure warns.
+0x143912070	agree	Checks palette size, frees old hIST, allocates 0x200 bytes at +0x100, copies num_palette ushorts, sets valid bit 0x40 (png_set_hIST).
+0x143912260	agree	Validates pCAL equation type <4, params count <0x100, each param via CheckFpNumber, copies purpose, units, params strings into info (png_set_pCAL).
+0x143912690	agree	Validates unit 1..2 and width/height strings with CheckFpNumber (not negative), copies both strings into info at +0x150/+0x158 (png_set_sCAL_s).
+0x143912920	agree	Validates palette count vs bit depth (<=256), frees old, allocates 0x300 bytes, memcpy num*3 entries, sets PLTE valid bits (png_set_PLTE).
+0x143912f10	agree	Allocates 256-byte trans_alpha, copies param_4 entries, stores trans colour (RGB/gray) with range warning, sets tRNS valid bits (png_set_tRNS).
+0x143913060	agree	Grows sPLT entries array (0x20 each), copies name and palette entries (10 bytes each), increments count, errors on too many chunks (png_set_sPLT).
+0x143913390	agree	Grows unknown-chunk array (0x20 each), copies name, data, location flag selection; errors on OOM (png_set_unknown_chunks).
+0x1439142f0	agree	fwrite-like call writing param_3 bytes to FILE at +0x140, raises write error if short count (png_default_write_data); in-body name OnWriteError.

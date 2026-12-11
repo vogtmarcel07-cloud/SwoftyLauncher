@@ -1,0 +1,35 @@
+0x1439338e0	agree	Sets up scratch buffer, inits crypto provider ctx, recurses UpdateTypeNodeList then HashFinalize32 into param_1+8, destroys hash; digest computation.
+0x143933d00	agree	Iterates node list, dispatches on child type id: recurses, Sha256_Update on blob bytes, or SerializeObjectToBuffer; feeds hash ctx param_3 (self-recursive).
+0x143935c80	agree	Looks up entry by id via registry vtable+8, on hit calls SaveObject_ReserveChildSlot then returns result object+status; on miss sets errno 0xc with trace.
+0x143938e20	partial	Finds type by id in global registry list, creates item via vtable+8, reads it via vtable+0x70, appends to growable list; role is read list item but Bag/Codec and the _B variant are not provable.
+0x143939440	agree	Compares type ids of two objects then element-wise compares their child lists via vtable+0x18 equality, writes bool to param_4; errno 1 on type mismatch.
+0x1439396b0	agree	Only sets TLS errno chain to 0x4c, captures backtrace into errno trace ring, returns 0x4c.
+0x143939810	agree	Only sets TLS errno chain to 0x4c, captures backtrace into errno trace ring, returns 0x4c.
+0x143939970	agree	Only sets TLS errno chain to 0x4c, captures backtrace into errno trace ring, returns 0x4c.
+0x143939ae0	agree	Only sets TLS errno chain to 0x4c, captures backtrace into errno trace ring, returns 0x4c.
+0x143939f00	agree	Grows dest child array, clones each source child via vtable (type vtable+8 create, +0x10 copy), validates type registered, ReserveChildSlot; frees on failure.
+0x14393a1f0	agree	Allocates 0x28 blob object, sizes from stream vtable+0xa8, grows byte buffer, reads bytes via vtable+0x28, checks full length, then ReserveChildSlot; errno 5/0xc on failure.
+0x14393b020	agree	Appends object to typed list: validates type registered in global registry (EINVAL otherwise), optionally clones it (param_3), grows array and stores pointer.
+0x14393b530	partial	Type-id match then compares single byte values; 8-bit equality proven but signed vs unsigned not distinguishable (identical to U8).
+0x14393b840	partial	Type-id match then compares single byte values; 8-bit equality proven but signedness not distinguishable (identical to I8).
+0x14393bb70	partial	Type-id match then compares two 16-bit values; width proven, signedness not distinguishable (identical to U16).
+0x14393bea0	partial	Type-id match then compares two 16-bit values; width proven, signedness not distinguishable (identical to I16).
+0x14393c1d0	partial	Type-id match then compares two 32-bit ints; width proven, signedness not distinguishable (identical to U32).
+0x14393c830	partial	Type-id match then compares two 64-bit values; width proven, signedness not distinguishable (identical to U64).
+0x14393cb60	partial	Type-id match then compares two 64-bit values; width proven, signedness not distinguishable (identical to I64).
+0x14393d4f0	agree	Type-id match then compares two doubles with ==; result bool to param_4.
+0x14393d840	partial	Type-id match then compares two 32-bit ints; width proven, signedness not distinguishable (identical to I32).
+0x14393db50	agree	Type-id match then vcmpps EQ on 16-byte loads with movmsk mask &3, i.e. compares 2 floats.
+0x14393de70	agree	Type-id match then vcmpps EQ with movmsk mask &7, i.e. compares 3 floats.
+0x14393e190	agree	Type-id match then vcmpps NEQ over 4 lanes, true if no lane differs: 4-float equality; _B suffix only a disambiguator (twin of _A).
+0x14393e4f0	agree	Type-id match then 4x vcmpps NEQ on four 16-byte rows ORed together: 4x4 float matrix equality.
+0x14393e840	agree	Type-id match then vcmpps NEQ over 4 lanes, true if no lane differs: 4-float equality; _A suffix only a disambiguator (twin of _B).
+0x14393eb90	agree	Type-id match then compares two consecutive 64-bit words of both values (16 bytes) for equality.
+0x14393f7d0	agree	Type-id match then Crt_Strcmp on the char* at value+0x10 of both objects, bool = (==0).
+0x14393fd30	partial	Type-id match then strcmp of the char* at value+0x10; string equality proven but value is a string object with buffer ptr at +0x10, so CStringPtr wording not proven.
+0x143940070	partial	Type-id match then compares single 64-bit values; width proven, signedness not distinguishable; _B suffix is a twin disambiguator.
+0x1439403b0	agree	Type-id match then compares two consecutive 64-bit words (16 bytes) for equality.
+0x143940740	partial	Type-id match then strcmp of the char* at value+0x10; string equality proven but CStringPtr wording not proven (value looks like a string object with buffer at +0x10).
+0x143940a90	agree	Type-id match then compares 16 bytes one by one for equality; 128-bit equality.
+0x143940e20	agree	Gets source string via vtable+0x30, reserves capacity if needed, copies chars bounded by capacity until NUL, terminates; assign from source string.
+0x143940ea0	agree	Initializes string object in place (inline buffer, vtable), reserves to source capacity, copies chars, NUL terminates, sets final vtable; construct from source.

@@ -1,0 +1,73 @@
+0x1438cecc0	agree	Deleting dtor, this-0x48 adjust: resets vtable, releases buffer at -0x18 via allocator slot 0x38, frees self if flag.
+0x1438cfdc0	agree	Deleting dtor, this-0x50: atomic refcount dec on ref at -8 (release if 0), buffer at -0x20 freed via allocator, then free self.
+0x1438d0b10	agree	Deleting dtor calling Ne_Listener_DetachFromOwner, then free self if flag.
+0x1438d1160	partial	Returns constant 0x146105ad8 (type record pointer); class name BroadcastVisibilitySystem not provable from body.
+0x1438d1170	partial	Generic deleting dtor deleting owned object at +8 via allocator at +0x10; class name not provable from body.
+0x1438d1860	partial	Returns constant 0x146105c20; TextValidationSystem name not provable from body.
+0x1438d1870	partial	Generic deleting dtor identical to sibling systems; class name not provable from body.
+0x1438d1ac0	partial	Returns constant 0x1461069c8; UItoRenderTargetSystem name not provable from body.
+0x1438d1ad0	partial	Deleting dtor: resets vector at +0x40..0x50 and owned object; class name not provable from body.
+0x1438d1c90	agree	Deleting dtor calling Ne_IAllocPool_Ctor_14388e800 (base) then free self if flag.
+0x1438d1d50	agree	Deleting dtor with this-8 adjust calling base 14388e800 then free self if flag.
+0x1438d1e20	agree	Sets vtable, calls Ne_Listener_DetachFromOwner(param_1+8 qwords = +0x40), free self if flag.
+0x1438d42b0	partial	Returns constant 0x146105fb0; VirtualPerformanceResource name not provable from body.
+0x1438d4370	partial	Only frees self via global allocator if flag set (empty-body scalar deleting dtor); class name not provable.
+0x1438d8340	agree	Pooled list SetCapacity: node pool alloc (0x18 stride nodes), shrink/grow, uses MoveAssign and InsertBefore; U64 element plausible (8-byte payload).
+0x1438d8730	agree	Move-assign of pooled list: self-check, capacity set, steals node chain/pool pointers, falls back to element-wise InsertBefore.
+0x1438d8c90	agree	Inserts node before iterator in pooled list from free node list, grows capacity if full, copies 8-byte value.
+0x1438d9120	partial	Frees self via global allocator if flag; Tls prefix not supported by body (allocator is a function-static singleton).
+0x1438d9d00	partial	Frees self via global allocator if flag; Tls pool qualifier not supported by body.
+0x1438da410	agree	Recursive tree erase (recurse, free node via allocator slot 0x38, iterate); sentinel flag at +0x19.
+0x1438da9a0	agree	Deleting dtor calling DeleteCriticalSection on member at +8, free self if flag.
+0x1438daa60	partial	Frees self via global allocator if flag; Tls pool qualifier and suffix letter not supported by body.
+0x1438dab20	partial	Frees self via global allocator if flag; Tls pool qualifier and suffix letter not supported by body.
+0x1438dabe0	partial	Frees self via global allocator if flag; Tls pool qualifier and suffix letter not supported by body.
+0x1438daca0	partial	Frees self via global allocator if flag; Tls pool qualifier and suffix letter not supported by body.
+0x1438dad60	partial	Frees self via global allocator if flag; Tls pool qualifier and suffix letter not supported by body.
+0x1438dae90	partial	Frees self via global allocator if flag; Tls pool qualifier and suffix letter not supported by body.
+0x1438db920	partial	Returns constant 0x146ca54b0; NeUIClassPoolBase name not provable from body.
+0x1438dba80	agree	Returns vcall(+0x60) minus vcall(+0x70).
+0x1438dbb60	agree	Formats message via vsnprintf wrapper into stack buffer (max 0x3ff) and calls Ne_ReportMemoryError with flags from +0x80.
+0x1438dc8d0	agree	Deleting dtor setting two vtable pointers (+0 and +0x20) then free via global allocator if flag.
+0x1438dcac0	agree	Deleting dtor resetting vtable then free via global allocator if flag.
+0x1438dcb70	agree	Deleting dtor: removes sub-object at +0x20 from locked ptr vector (field 0x19), frees field 0x1a, resets vtables, frees self if flag.
+0x1438dccc0	agree	Decrements live count at +0x18, calls virtual dtor (no free) on object, frees via sub-allocator at +0x20 slot 0x38.
+0x1438dcd30	agree	Deleting dtor: removes self from locked ptr vector (field 0x15), frees field 0x16, resets vtable, frees self if flag.
+0x1438dce30	agree	If freelist head at +0xa0 non-null calls vslot 3 (alloc) else forwards to parent allocator at +0x88 slot 0x10.
+0x1438dce70	agree	Pops node from free list at +0xa0, atomically bumps in-use/peak counters, else forwards to parent allocator.
+0x1438dcf00	agree	If owns block (vcall 0xe0) pushes onto free list at +0xa0 and updates counters, else forwards to parent free.
+0x1438dcfb0	agree	Deleting dtor: removes self from locked ptr vector (field 0x15), frees field 0x16, resets vtable, frees self if flag.
+0x1438dd0b0	agree	Deleting dtor setting two vtable pointers (+0 and +0x20) then free via global allocator if flag.
+0x1438dd2a0	agree	Decrements live count at +0x18, calls virtual dtor (no free) on object, frees via sub-allocator at +0x20 slot 0x38.
+0x1438dd310	agree	Deleting dtor resetting vtable then free via global allocator if flag.
+0x1438dd3c0	agree	Deleting dtor: removes sub-object at +0x20 from locked ptr vector (field 0x19), frees field 0x1a, resets vtables, frees self if flag.
+0x1438dd4d0	agree	Allocates fixed-size block via sub-allocator at +0x20 slot 0x18 (size matches name), inits fields/vtable, increments live count.
+0x1438dd580	agree	Decrements live count at +0x18, calls virtual dtor (no free) on object, frees via sub-allocator at +0x20 slot 0x38.
+0x1438dd5f0	agree	Deleting dtor: removes self from locked ptr vector (field 0x15), frees field 0x16, resets vtable, frees self if flag.
+0x1438dd6f0	agree	Deleting dtor setting two vtable pointers (+0 and +0x20) then free via global allocator if flag.
+0x1438dd7b0	agree	Allocates fixed-size block via sub-allocator at +0x20 slot 0x18 (size matches name), inits fields/vtable, increments live count.
+0x1438dda10	agree	Decrements live count at +0x18, calls virtual dtor (no free) on object, frees via sub-allocator at +0x20 slot 0x38.
+0x1438dda80	agree	Deleting dtor resetting vtable then free via global allocator if flag.
+0x1438ddb30	agree	Deleting dtor setting two vtable pointers (+0 and +0x20) then free via global allocator if flag.
+0x1438ddbf0	agree	Allocates fixed-size block via sub-allocator at +0x20 slot 0x18 (size matches name), inits fields/vtable, increments live count.
+0x1438ddca0	agree	Decrements live count at +0x18, calls virtual dtor (no free) on object, frees via sub-allocator at +0x20 slot 0x38.
+0x1438ddd10	agree	Deleting dtor resetting vtable then free via global allocator if flag.
+0x1438dddc0	agree	Deleting dtor setting two vtable pointers (+0 and +0x20) then free via global allocator if flag.
+0x1438dde80	agree	Allocates fixed-size block via sub-allocator at +0x20 slot 0x18 (size matches name), inits fields/vtable, increments live count.
+0x1438ddf30	agree	Decrements live count at +0x18, calls virtual dtor (no free) on object, frees via sub-allocator at +0x20 slot 0x38.
+0x1438ddfa0	agree	Deleting dtor resetting vtable(s) then free self via global allocator if flag set.
+0x1438de050	agree	Deleting dtor resetting vtable(s) then free self via global allocator if flag set.
+0x1438de110	agree	Allocates fixed-size block via sub-allocator at +0x20 slot 0x18 (size matches name), inits fields/vtable, increments live count.
+0x1438de1f0	agree	Decrements live count at +0x18, calls virtual dtor (no free) on object, frees via sub-allocator at +0x20 slot 0x38.
+0x1438de260	agree	Deleting dtor resetting vtable(s) then free self via global allocator if flag set.
+0x1438de310	agree	Deleting dtor resetting vtable(s) then free self via global allocator if flag set.
+0x1438de3d0	agree	Allocates fixed-size block via sub-allocator at +0x20 slot 0x18 (size matches name), inits fields/vtable, increments live count.
+0x1438de4a0	agree	Decrements live count at +0x18, calls virtual dtor (no free) on object, frees via sub-allocator at +0x20 slot 0x38.
+0x1438de510	agree	Deleting dtor resetting vtable(s) then free self via global allocator if flag set.
+0x1438de5c0	agree	Deleting dtor resetting vtable(s) then free self via global allocator if flag set.
+0x1438de680	agree	Allocates fixed-size block via sub-allocator at +0x20 slot 0x18 (size matches name), inits fields/vtable, increments live count.
+0x1438de760	agree	Decrements live count at +0x18, calls virtual dtor (no free) on object, frees via sub-allocator at +0x20 slot 0x38.
+0x1438de7d0	agree	Deleting dtor resetting vtable(s) then free self via global allocator if flag set.
+0x1438de880	agree	Deleting dtor resetting vtable(s) then free self via global allocator if flag set.
+0x1438dea30	agree	Decrements live count at +0x18, calls virtual dtor (no free) on object, frees via sub-allocator at +0x20 slot 0x38.
+0x1438deaa0	agree	Deleting dtor resetting vtable(s) then free self via global allocator if flag set.

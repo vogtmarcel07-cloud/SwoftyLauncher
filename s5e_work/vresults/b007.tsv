@@ -1,0 +1,36 @@
+0x14358dfd0	partial	Looks up 16 constant 64-bit hash keys in a robin-hood style hash table and stores the u32 at entry+8 (or 0) into 16 consecutive globals; ResolveHashKeys_Init fits but the 'IdTable' qualifier is not provable.
+0x1435b6010	agree	Sets vtables, references Sess_MultipleWarningsPenalty_SendData, resets/frees two vectors via allocator vtable+0x38 and sets base vtable: penalty object dtor body freeing vectors is supported.
+0x1435baa60	agree	Bus callback: reads first entry of message buffer (size check >0x10) and stores u32 at +0x1c and +0xc into two globals; else trap.
+0x1435baab0	partial	Looks up a service in map by key, stores at this+0x40, fetches sub-object via vtable+0x228 type check into this+0x88, then subscribes a 16-byte callback on a bus message; role right but 'Shutdown' not provable.
+0x1435bcbb0	agree	Bus callback: after size check (>0x30) copies u32 at msg+0x3c to this+0x70; else trap.
+0x1435bcbf0	partial	Resolves two services by key into this+0x40 and this+0x60 (errno-22 trace on miss) and subscribes callback 1435bcbb0 on the bus; 'Two' and subscribe fit, 'Shutdown' not provable.
+0x1435bd570	agree	Bus callback: size check (>0x20) then stores u32 at msg+0x2c into a global; else trap.
+0x1435bd5b0	agree	Resolves service into this+0x40, gets sub-object through vtable+0x228 with type-chain check and binds it at this+0x88, then subscribes callback 1435bd570 on the bus.
+0x1435be630	agree	Bus callback: size check then stores u32 at msg+0x1c to this+0x68 and u32 at msg+0xc to this+0x6c.
+0x1435be680	partial	Same pattern as the Two-service resolver: two map lookups into this+0x40/+0x60 and bus subscribe with callback 1435be630; 'Shutdown' not provable from body.
+0x1435caf70	agree	Scalar-deleting dtor tail: if flag set, gets global heap, calls vtable+0xe0 (owns?) and, if true, vtable+0x38 free; returns ptr.
+0x1435cb770	agree	Identical body: delete via global heap with ownership check then free when flag param set.
+0x1435cc700	agree	Sets vtable, iterates array of 0x28-byte elements clearing list nodes and SetCapacity(0), destroys node chains, frees array via allocator, then heap-deletes this if flag: pooled list array dtor+delete.
+0x1435ce870	agree	Sets vtables, calls bus (un)register with callback Ne_StaticDtor_1435baa60, frees a vector, restores base vtable, then heap-delete if flag; bus callback dtor-delete fits.
+0x1435cec00	agree	Same as other bus-callback dtor: vtables, bus call with callback 1435bcbb0, vector free, base vtable, conditional heap delete.
+0x1435ceea0	agree	Sets vtables, frees vector at +0x58, bus call with callback 1435bd570, frees second vector at +0x28, then conditional heap delete: two vectors confirmed.
+0x1435d61e0	agree	Conditional delete: global heap vtable+0xe0 ownership check then vtable+0x38 free if flag set.
+0x1435d6740	agree	Identical heap-owned free body with flag check.
+0x1435d6830	agree	Identical heap-owned free body with flag check.
+0x1435d6920	agree	Identical heap-owned free body with flag check.
+0x1435d6a10	agree	Identical heap-owned free body with flag check.
+0x1435d6b00	agree	Identical heap-owned free body with flag check.
+0x1435d6db0	agree	Identical heap-owned free body with flag check.
+0x1435d7990	agree	Heap adjust on 16-byte elements: sift down choosing child via Ne_Crt_DiffClock compare, then sift up with held value; shared-ptr refcount releases on overwritten slots.
+0x1435d7be0	agree	Sorts 3 16-byte shared-ptr elements by DiffClock of the pointed-to times with conditional swaps and refcount releases.
+0x1435d7e60	agree	Identical heap-owned free body with flag check.
+0x1435d7fa0	agree	Identical heap-owned free body with flag check.
+0x1435d80c0	agree	Identical heap-owned free body with flag check.
+0x1435d8230	agree	Identical heap-owned free body with flag check.
+0x1435d8b30	agree	Identical heap-owned free body with flag check.
+0x1435da870	partial	Pool grow: doubling block size up to 0x2000, allocates blocks of 0xc0-byte nodes and builds a free list; node size 0xc0 confirmed but 'HashMap' context not provable.
+0x1435db210	agree	Merge sort on 8-byte elements keyed by byte 0: insertion sort for <=0x20, else split recursion and merge helper; key is low byte of each u64.
+0x1435dd450	agree	Same merge sort on 8-byte elements keyed by byte 1 (bits 8-15) of each u64.
+0x1435df590	agree	Node pool grow with 0xb0 (176) byte nodes: block doubling up to 0x2000, free-list linking; matches Node176.
+0x1435e0de0	agree	Node pool grow with 0x60 (96) byte nodes, free-list linking, block doubling.
+0x1435e2a50	agree	Node pool grow with 0x60 (96) byte nodes, same as the other Node96 variant.

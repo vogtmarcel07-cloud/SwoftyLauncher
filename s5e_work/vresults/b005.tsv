@@ -1,0 +1,17 @@
+0x14331ff60	agree	Swiss-table style rehash: first-alloc init, load-factor 80% calc, in-place shift/grow decision, calls Reserve to grow
+0x143320240	agree	Allocates new bucket/ctrl arrays for param_2 slots, memset, iterates old slots and calls RehashInsertMove, frees old storage
+0x143320460	agree	Hashes key (mult+xorshift), probes ctrl bytes, shifts entries (Robin-Hood style), move-constructs 40-byte element into slot; may regrow table
+0x143320840	agree	Allocator-aware move-assign of a vector of 16-byte elements: if allocators equal swaps pointers, else reallocs (n<<4) and copies, clears source
+0x1433312a0	agree	FNV-1a 64 hash of C string, probe, strcmp match, destroys value, moves node to freelist, backshifts ctrl bytes, decrements count; returns found
+0x14334efa0	agree	Bus handler: validates message fields then calls Game_SafetyRatingSystem_ApplyGradeUpdateMessage; returns 0 (callee name supports Message/grade update)
+0x1433522e0	agree	Toggles flag at +0x20 (early out if unchanged); on set subscribes handlers (3 message ids) to bus, on clear unsubscribes them (erase from list); lots of errno-trace boilerplate
+0x1433530d0	partial	Handler: if flag and no pending, computes time delta+arg+field, clamps to min with +0x128 deadline, stores QPC stamp; clamp visible but Timer/BusHandler role not provable from body
+0x14335f9b0	agree	Copies fields/strings from a record into request object, rebuilds ref-string pair vector and U32 vector, calls Game_F1osRequest_SetSharedWeakListenerList
+0x143366a10	agree	Queues Live_UpdateInboxOperation range task, starts pending op, swaps handle at +0x178/+0x180 and unregisters/frees the old handle
+0x143434530	agree	Vector realloc-insert for 16-byte elements (ptr + refcounted ctrl block, refcount at +0xc incremented via LOCK), moves old elems, releases old buffer
+0x143435c00	agree	Identical realloc-insert for vector of 16-byte shared-ref elements (ptr + refcount at +0xc); growth 1.5x, move old, free old
+0x1434362f0	agree	Same realloc-insert/emplace body for vector of 16-byte ref-counted pointer elements; name matches the code
+0x143438c50	partial	Checks flag, thread-safe static init of global allocator, vtable+0xe0 ownership check then vtable+0x38 free; frees via global heap but 'Crt/ThreadHeap' and suffix G unproven
+0x143439030	partial	Byte-identical delete-if-flag pattern: static init of global heap, owns-check (+0xe0) then free (+0x38); suffix F and Crt/ThreadHeap qualifier unprovable
+0x1434391c0	partial	Same delete-if-flag pattern via global heap vtable +0xe0/+0x38; suffix E and Crt/ThreadHeap qualifier unprovable from body
+0x143439760	partial	Same pattern but int flag and returns param_1 (scalar-deleting-dtor style); frees through global heap if owned; suffix D and ThreadHeap qualifier unprovable

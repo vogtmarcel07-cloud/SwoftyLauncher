@@ -1,0 +1,19 @@
+0x14368b030	agree	Loops over frame elements, reads time (frame*1/30) plus 9 float fields and a mode string, inserts sorted time into vector and a 0x30-byte keyframe record; matches keyframe parsing. Timeline class from vtable only.
+0x14368c2f0	partial	Parses sequence XML: one attribute block into this+0x58, then frame entries with time and a flag byte, sorted insert; role is parse of per-frame values. 'ChangesOnly' and 'Packet' qualifiers not provable from body.
+0x14368d810	partial	Static destructor: unlinks a global node (0x146101280) from a list and calls Vm_Release_Node. Role as static dtor fine; 'SequencePacketTypes_Register' target not provable from body.
+0x14368dcc0	partial	Serializes two vectors of 8-byte (byte+u32 pairs) entries with count prefix then g_Sess_PitDecision_NextGarageReleaseTime and two more globals to stream; pit-state write is plausible via global name, FreeSessionData class only via vtable ref.
+0x143694f60	agree	Writes many sub-objects and three/five 28-byte-record vectors (count + records) and scalar fields to stream at param_2+8 cursor; serializer for session data. Class from vtable slot.
+0x143695710	agree	Mirror of the write function: reads same sub-objects, five Vector28_Append reads, then scalar fields from stream cursor in same order/offsets, with version-byte gated trailing fields.
+0x143695df0	agree	Reads u64 count from stream, then for each reads a 28-byte (0x1c) record and appends to vector with growth/realloc; stream read plus append.
+0x1436b1c00	partial	Returns constant 0x146100e70 only; a type-record getter shape but class NamedStringPacket cannot be proven from 8-byte body.
+0x1436b1d30	partial	Returns constant 0x146100f00 only; type-record getter shape, NamedWeightPacket class not provable from body.
+0x1436b1e60	partial	Returns constant 0x146100f40 only; type-record getter shape, NodeVisiblePacket class not provable from body.
+0x1436b1e70	agree	Sets vtables (0x145858700 and sub-object 0x1458587a0), frees two vectors, and if flag set releases self via allocator; scalar deleting dtor pattern. Class from vtable only.
+0x1436b1f90	partial	Returns constant 0x146100f80 only; type-record getter shape, Timeline class not provable from body.
+0x1436b1fa0	agree	Sets vtable 0x1458587a0, frees one vector, if flag set frees this via allocator (vslot 0xe0 check then 0x38 free); scalar deleting dtor pattern.
+0x1436b21b0	partial	Returns constant 0x146100fe0 only; type-record getter shape, VisiblePacket class not provable from body.
+0x1436b22e0	partial	Returns constant 0x1461012a8 only; type-record getter shape, BaseSessionData class not provable from body.
+0x1436b2320	partial	Returns constant 0x1461015a8 only; type-record getter shape, FreeSessionData class not provable from body.
+0x1436b26d0	partial	Returns constant 0x1461015c8 only; type-record getter shape, RaceSessionData class not provable from body.
+0x1436b26e0	agree	Sets vtable 0x145858f90, releases a series of owned vectors/objects then member vectors, and frees self if flag set; scalar deleting dtor pattern.
+0x1436b3110	partial	Returns constant 0x146100ec0 only; type-record getter shape, NamedStringPacketInstance class not provable from body.

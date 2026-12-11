@@ -1,0 +1,61 @@
+0x1438deb50	agree	Deleting dtor: sets slot0 and slot4 to base vtables, if flag set frees via global allocator (vslot 0xe0 owns check then 0x38 free)
+0x1438ded50	agree	Decrements pool count at +0x18, calls object vslot0 dtor with 0, frees via allocator at +0x20 slot 0x38
+0x1438dedc0	agree	Deleting dtor: sets single base vtable, if flag set frees via global allocator (0xe0 check, 0x38 free)
+0x1438dee70	agree	Deleting dtor: sets slot0 and slot4 to base vtables, if flag set frees via global allocator (vslot 0xe0 owns check then 0x38 free)
+0x1438def30	agree	Allocates 0x70 bytes via allocator at +0x20 slot 0x18, inits vtables/fields, increments pool count at +0x18
+0x1438defe0	agree	Decrements pool count at +0x18, calls object vslot0 dtor with 0, frees via allocator at +0x20 slot 0x38
+0x1438df050	agree	Deleting dtor: sets single base vtable, if flag set frees via global allocator (0xe0 check, 0x38 free)
+0x1438df100	agree	Deleting dtor: sets slot0 and slot4 to base vtables, if flag set frees via global allocator (vslot 0xe0 owns check then 0x38 free)
+0x1438df270	agree	Decrements pool count at +0x18, calls object vslot0 dtor with 0, frees via allocator at +0x20 slot 0x38
+0x1438df2e0	agree	Deleting dtor: sets single base vtable, if flag set frees via global allocator (0xe0 check, 0x38 free)
+0x1438df390	agree	Deleting dtor: sets slot0 and slot4 to base vtables, if flag set frees via global allocator (vslot 0xe0 owns check then 0x38 free)
+0x1438df450	agree	Allocates 0x1b8 bytes via allocator at +0x20 slot 0x18, inits vtables/fields, increments pool count at +0x18
+0x1438df4c0	agree	Decrements pool count at +0x18, calls object vslot0 dtor with 0, frees via allocator at +0x20 slot 0x38
+0x1438df530	agree	Deleting dtor: sets single base vtable, if flag set frees via global allocator (0xe0 check, 0x38 free)
+0x1438df5e0	agree	Deleting dtor: sets slot0 and slot4 to base vtables, if flag set frees via global allocator (vslot 0xe0 owns check then 0x38 free)
+0x1438df6a0	agree	Allocates 0x300 bytes via allocator at +0x20 slot 0x18, inits vtables/fields, increments pool count at +0x18
+0x1438df8f0	agree	Decrements pool count at +0x18, calls object vslot0 dtor with 0, frees via allocator at +0x20 slot 0x38
+0x1438df960	agree	Deleting dtor: sets single base vtable, if flag set frees via global allocator (0xe0 check, 0x38 free)
+0x1438dfa10	agree	Deleting dtor: sets slot0 and slot4 to base vtables, if flag set frees via global allocator (vslot 0xe0 owns check then 0x38 free)
+0x1438dfc80	agree	Decrements pool count at +0x18, calls object vslot0 dtor with 0, frees via allocator at +0x20 slot 0x38
+0x1438dfcf0	agree	Deleting dtor: sets single base vtable, if flag set frees via global allocator (0xe0 check, 0x38 free)
+0x1438dfda0	agree	Deleting dtor: sets slot0 and slot4 to base vtables, if flag set frees via global allocator (vslot 0xe0 owns check then 0x38 free)
+0x1438dff20	agree	Decrements pool count at +0x18, calls object vslot0 dtor with 0, frees via allocator at +0x20 slot 0x38
+0x1438dff90	agree	Deleting dtor: sets single base vtable, if flag set frees via global allocator (0xe0 check, 0x38 free)
+0x1438e0040	agree	Deleting dtor: sets slot0 and slot4 to base vtables, if flag set frees via global allocator (vslot 0xe0 owns check then 0x38 free)
+0x1438e01e0	agree	Decrements pool count at +0x18, calls object vslot0 dtor with 0, frees via allocator at +0x20 slot 0x38
+0x1438e0250	agree	Deleting dtor: sets single base vtable, if flag set frees via global allocator (0xe0 check, 0x38 free)
+0x1438e0300	agree	Deleting dtor: sets slot0 and slot4 to base vtables, if flag set frees via global allocator (vslot 0xe0 owns check then 0x38 free)
+0x1438e0530	agree	Decrements pool count at +0x18, calls object vslot0 dtor with 0, frees via allocator at +0x20 slot 0x38
+0x1438e05a0	agree	Deleting dtor: sets single base vtable, if flag set frees via global allocator (0xe0 check, 0x38 free)
+0x1438e0650	agree	Deleting dtor: sets slot0 and slot4 to base vtables, if flag set frees via global allocator (vslot 0xe0 owns check then 0x38 free)
+0x1438e0840	agree	Decrements pool count at +0x18, calls object vslot0 dtor with 0, frees via allocator at +0x20 slot 0x38
+0x1438e08b0	agree	Deleting dtor: sets single base vtable, if flag set frees via global allocator (0xe0 check, 0x38 free)
+0x1438e0960	agree	Deleting dtor: sets slot0 and slot4 to base vtables, if flag set frees via global allocator (vslot 0xe0 owns check then 0x38 free)
+0x1438e0a20	agree	Allocates 0x60 bytes via allocator at +0x20 slot 0x18, inits vtables/fields, increments pool count at +0x18
+0x1438e0ac0	agree	Decrements pool count at +0x18, calls object vslot0 dtor with 0, frees via allocator at +0x20 slot 0x38
+0x1438e0b30	agree	Deleting dtor: sets single base vtable, if flag set frees via global allocator (0xe0 check, 0x38 free)
+0x1438e0be0	agree	Deleting dtor: sets slot0 and slot4 to base vtables, if flag set frees via global allocator (vslot 0xe0 owns check then 0x38 free)
+0x1438e0ca0	agree	Allocates 0x48 bytes via allocator at +0x20 slot 0x18, inits vtables/fields, increments pool count at +0x18
+0x1438e0d40	agree	Decrements pool count at +0x18, calls object vslot0 dtor with 0, frees via allocator at +0x20 slot 0x38
+0x1438e0db0	agree	Deleting dtor: sets single base vtable, if flag set frees via global allocator (0xe0 check, 0x38 free)
+0x1438e0e60	agree	Deleting dtor: sets slot0 and slot4 to base vtables, if flag set frees via global allocator (vslot 0xe0 owns check then 0x38 free)
+0x1438e0fe0	agree	Decrements pool count at +0x18, calls object vslot0 dtor with 0, frees via allocator at +0x20 slot 0x38
+0x1438e1050	agree	Deleting dtor: sets single base vtable, if flag set frees via global allocator (0xe0 check, 0x38 free)
+0x1438e1100	agree	Deleting dtor: sets slot0 and slot4 to base vtables, if flag set frees via global allocator (vslot 0xe0 owns check then 0x38 free)
+0x1438e13b0	agree	Decrements pool count at +0x18, calls object vslot0 dtor with 0, frees via allocator at +0x20 slot 0x38
+0x1438e1420	agree	Deleting dtor: sets single base vtable, if flag set frees via global allocator (0xe0 check, 0x38 free)
+0x1438e14d0	agree	Deleting dtor: sets slot0 and slot4 to base vtables, if flag set frees via global allocator (vslot 0xe0 owns check then 0x38 free)
+0x1438e1590	agree	Allocates 0xa0 bytes via allocator at +0x20 slot 0x18, inits vtables/fields, increments pool count at +0x18
+0x1438e1660	agree	Decrements pool count at +0x18, calls object vslot0 dtor with 0, frees via allocator at +0x20 slot 0x38
+0x1438e16d0	agree	Deleting dtor: sets single base vtable, if flag set frees via global allocator (0xe0 check, 0x38 free)
+0x1438e1780	agree	Deleting dtor: sets slot0 and slot4 to base vtables, if flag set frees via global allocator (vslot 0xe0 owns check then 0x38 free)
+0x1438e1840	agree	Allocates 0x70 bytes via allocator at +0x20 slot 0x18, inits vtables/fields, increments pool count at +0x18
+0x1438e1900	agree	Decrements pool count at +0x18, calls object vslot0 dtor with 0, frees via allocator at +0x20 slot 0x38
+0x1438e1970	agree	Deleting dtor: sets single base vtable, if flag set frees via global allocator (0xe0 check, 0x38 free)
+0x1438e1a20	agree	Deleting dtor: resets vtables, removes self from locked ptr vector via Ui_LockedPtrVector_RemoveOrErrno2, frees if flag set
+0x1438e1b30	agree	Allocates 0xa08 bytes, inits 31 slot entries with djb2 hash (0x1505,*33) of snprintf names, resolves registry nodes; matches CreateObj InitHashedSlots
+0x1438e3150	agree	Decrements pool count at +0x18, calls object vslot0 dtor with 0, frees via allocator at +0x20 slot 0x38
+0x1438e31c0	agree	Deleting dtor: removes self from locked ptr vector, frees owned ptr, resets vtable, frees via allocator if flag set
+0x1438e32c0	agree	Deleting dtor: sets two base vtables (slot0, slot4), frees via global allocator if flag set and ownership check passes
+0x1438e33f0	agree	Decrements pool count at +0x18, calls object vslot0 dtor with 0, frees via allocator at +0x20 slot 0x38

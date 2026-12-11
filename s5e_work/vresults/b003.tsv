@@ -1,0 +1,31 @@
+0x143205960	agree	Pooled doubly linked list insert-before: grows pool via ResizePool when full, takes free node, copies 9 qwords (72-byte element), links before pos.
+0x143205c70	agree	Same pooled-list insert-before; copies 10 qwords (80-byte element); resize via FUN_143204440 (unnamed callee).
+0x143209f60	partial	Recursive free of subtree with virtual calls (+0x38 free) on value object and node; tree shape plausible but red-black property and VCall value role only loosely visible; decompile messy.
+0x143209fc0	agree	Recursive JSON value parser (tokens [ { " t f n numbers), strings unescaped in place with NUL terminator writes; error codes stored; in-situ supported.
+0x14320cbd0	agree	Sets vtable, destroys held functor (param_1[8], inline-vs-heap check at param_1+1 via vcall 0x20), then optional delete via allocator when flag set; std::function-holder dtor.
+0x14320cdb0	agree	If flag char nonzero, gets global allocator, checks vcall 0xe0 then vcall 0x38 free on object; delete-if-flag deleting-dtor tail.
+0x14320d020	agree	Same delete-if-flag via allocator (int flag), returns param_1.
+0x14320d0e0	agree	Destroys functor at +0x40 (inline buffer at +8 check) then optional allocator delete; function holder dtor (no vtable write).
+0x14320d260	agree	Delete-if-flag (char) via global allocator vcalls 0xe0/0x38.
+0x14320d430	agree	Sets vtable, destroys functor at [8] (inline at +1 check), optional allocator delete; function holder dtor variant.
+0x14320d620	agree	Delete-if-flag (char) via global allocator vcalls 0xe0/0x38.
+0x14320dff0	agree	Pooled list insert-before with 8-byte element (plVar[2]=*param_3), resize via FUN_14320d6e0, void return, ENOMEM errno trace on overflow.
+0x14320e2d0	agree	Same Elem8 pooled insert-before but returns int (0xc on failure, 0 success); same resize callee.
+0x14320e570	partial	Recursive pool set-capacity for list with 0x18-byte nodes (allocs 0x18*n chunk, reinserts via Node18 InsertBefore); resize role clear but Elem8 qualifier not proven (Elem8 insert calls FUN_14320d6e0 instead).
+0x143210640	agree	Delete-if-flag (int) via global allocator, returns param_1.
+0x143210810	agree	Delete-if-flag (int) via global allocator, returns param_1.
+0x143210950	agree	Delete-if-flag (int) via global allocator, returns param_1.
+0x143210e40	agree	Delete-if-flag (int) via global allocator, returns param_1.
+0x143210f60	agree	Delete-if-flag (int) via global allocator, returns param_1.
+0x143213760	agree	Hash table find: FNV-1a 64 over C string at key+0x10, tag-byte probing with Ne_Crt_Strcmp on stored key strings; returns slot index or end.
+0x143214bd0	agree	Delete-if-flag (char) via global allocator vcalls 0xe0/0x38.
+0x143214d20	agree	Delete-if-flag (char) via global allocator; same body as other flag-delete thunks.
+0x143214e60	agree	Delete-if-flag (int) via global allocator, returns param_1.
+0x143216f00	agree	Delete-if-flag (char) via global allocator vcalls 0xe0/0x38.
+0x1432184f0	agree	Hash map rehash: computes bucket count power of two, refills bucket array, relinks list nodes by hash (flag 0x10000000 -> key-hash from xor fields); key equality uses Ne_UserId_Equals for non-trivial keys.
+0x143219650	agree	Delete-if-flag (int) via global allocator, returns param_1.
+0x143219a50	agree	Reads bool from result block (+8 or default if +0x88 unset), invokes callback at +0x40 (vcall 0x10), then unregisters OS operation handle and frees; throws bad_function_call if empty.
+0x143219f10	agree	Same bool-result callback invoke then OS operation handle unregister/free (slot at +0x50/+0x58); bad_function_call if empty.
+0x14321a190	agree	Delete-if-flag (int) via global allocator, returns param_1.
+0x14321c0a0	agree	Bool-result callback invoke then OS operation handle unregister/free (slot +0x20/+0x28); bad_function_call if empty.
+0x14321c570	agree	Bool-result callback invoke then OS operation handle unregister/free (slot +0x30/+0x38); bad_function_call if empty.

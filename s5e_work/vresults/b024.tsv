@@ -1,0 +1,60 @@
+0x143940fe0	agree	Compares type ids via vtable then Ne_Crt_Strcmp of char* at +0x10 -> bool; mismatch sets errno 1
+0x143941b90	agree	Type-id check then byte-wise compare of [begin,end) ranges, sizes first -> bool
+0x143941db0	agree	Parse_Long, truncates to int8, sets via vtable+0x40, returns 0x54 on overflow
+0x143941e00	agree	Gets value ptr, StrBuf_Printf of signed char as int
+0x143942100	agree	Parses number, truncates to byte, sets, 0x54 on overflow
+0x143942450	agree	Parse_Long to int16, set, 0x54 on overflow
+0x1439424a0	agree	StrBuf_Printf of int16 as int
+0x1439427c0	agree	Parses number to ushort, set, 0x54 on overflow
+0x143942b30	agree	Parse_Long to 32-bit; EINVAL(0x16) if nothing parsed, else set value
+0x143942d70	partial	Vtable+0x28 checked read of fixed-size value, compares size via vtable+0x88, sets it via vtable+0x40, else errno 5 trace; 4-byte buffer, signedness (I32 vs U32) not provable; body identical to U32 twin
+0x143942fe0	agree	Str_ParseU32_SizeSuffix then set u32 via vtable+0x40
+0x1439430c0	partial	Vtable+0x28 checked read of fixed-size value, compares size via vtable+0x88, sets it via vtable+0x40, else errno 5 trace; 4-byte buffer, unsigned not provable; identical to I32 twin
+0x143943330	agree	64-bit parse of C string (callee unnamed), EINVAL if no digits, else store 8-byte value
+0x1439434d0	agree	StrBuf_Printf of 8-byte integer value
+0x143943570	agree	Vtable+0x28 checked read of fixed-size value, compares size via vtable+0x88, sets it via vtable+0x40, else errno 5 trace; 8-byte value
+0x1439437f0	agree	Ne_Crt_Strtoull, EINVAL if no digits, else store u64
+0x143943a30	agree	Vtable+0x28 checked read of fixed-size value, compares size via vtable+0x88, sets it via vtable+0x40, else errno 5 trace; 8-byte value
+0x143943cb0	agree	Ne_Parse_BoolCString, sets 1-byte value on success
+0x143943d90	partial	Vtable+0x28 checked read of fixed-size value, compares size via vtable+0x88, sets it via vtable+0x40, else errno 5 trace; 1-byte buffer, bool semantic not provable from body
+0x1439440f0	agree	Vtable+0x28 checked read of fixed-size value, compares size via vtable+0x88, sets it via vtable+0x40, else errno 5 trace; 4-byte value
+0x143944440	agree	Vtable+0x28 checked read of fixed-size value, compares size via vtable+0x88, sets it via vtable+0x40, else errno 5 trace; 8-byte value
+0x1439446c0	agree	Copies string, strtok_s into 4 atoi values, packs RGBA bytes into u32, set
+0x143944800	agree	Prints 4 bytes of u32 (shifts &0xff) into 64-byte buffer then copies to param_3 limited by size
+0x143944910	agree	Vtable+0x28 checked read of fixed-size value, compares size via vtable+0x88, sets it via vtable+0x40, else errno 5 trace; 4-byte value pre-init 0xffffffff
+0x143944b80	agree	strtok_s two tokens, float parse each, set 8-byte vec2
+0x143944c90	agree	StrBuf_Printf of two floats
+0x143944d50	agree	Vtable+0x28 checked read of fixed-size value, compares size via vtable+0x88, sets it via vtable+0x40, else errno 5 trace; 16-byte buffer
+0x143944f20	agree	Writes two 32-bit floats to stream with endian swap
+0x143944fc0	agree	Reads two 32-bit values with endian swap, set 8-byte vec2
+0x143945060	agree	strtok_s three tokens float parse, set vec3
+0x1439451a0	agree	StrBuf_Printf of three floats
+0x143945270	agree	Vtable+0x28 checked read of fixed-size value, compares size via vtable+0x88, sets it via vtable+0x40, else errno 5 trace; 16-byte zero-init buffer
+0x143945440	agree	Writes three 32-bit values with endian swap
+0x143945510	agree	Reads three 32-bit values with endian swap into 16-byte vec, set
+0x1439455f0	agree	strtok_s four tokens float parse, set vec4
+0x143945750	agree	StrBuf_Printf of four floats
+0x143945820	agree	Vtable+0x28 checked read of fixed-size value, compares size via vtable+0x88, sets it via vtable+0x40, else errno 5 trace; 16-byte buffer
+0x143945a00	agree	Writes four 32-bit values with endian swap
+0x143945a70	agree	strtok_s four tokens float parse, set vec4 (twin of ParseCString)
+0x143945bd0	agree	StrBuf_Printf of four floats
+0x143945ca0	agree	Vtable+0x28 checked read of fixed-size value, compares size via vtable+0x88, sets it via vtable+0x40, else errno 5 trace; 16-byte buffer
+0x143945e80	agree	Copies 16 bytes of value then Ne_Stream_WriteU32Quad
+0x143945ef0	agree	strtok_s 16 floats packed into 4 vec4 rows (vinsertps), set 64-byte matrix
+0x1439461e0	agree	StrBuf_Printf of 16 floats, 0x54 if buffer too small
+0x143946440	agree	Vtable+0x28 checked read of fixed-size value, compares size via vtable+0x88, sets it via vtable+0x40, else errno 5 trace; 64-byte buffer
+0x143946620	agree	Four Ne_Stream_WriteU32Quad calls over 0x10-spaced rows, returns first error
+0x143946960	agree	Vtable+0x28 checked read of fixed-size value, compares size via vtable+0x88, sets it via vtable+0x40, else errno 5 trace; 16-byte zero-init buffer
+0x143946f80	agree	Gets string ptr at +0x10, strlen, writes u8 length via vtable+0x50 then bytes
+0x143947610	agree	Returns strlen+1 (1 if null) = u8 length prefix size
+0x143947640	agree	strlen, ERANGE(0x22) if >32bit, writes u32 length with endian swap then bytes
+0x143947670	agree	Reads u32 length with endian swap, then bytes, copies into destination buffer
+0x1439477a0	agree	Writes u8 length then string bytes
+0x143947b70	agree	Returns strlen+1 (1 if null)
+0x143947ba0	agree	strlen, ERANGE(0x22) if >32bit, writes u32 length with endian swap then bytes
+0x143947bd0	agree	Reads u32 length with endian swap, then bytes, copies into destination buffer
+0x143947d40	agree	Writes u8 length then string bytes
+0x143948160	agree	strlen, ERANGE(0x22) if >32bit, writes u32 length with endian swap then bytes
+0x143948190	agree	Reads u32 length with endian swap, then bytes, copies into destination buffer
+0x143948710	agree	Returns strlen+1 (1 if null)
+0x143948740	agree	strlen, ERANGE(0x22) if >32bit, writes u32 length with endian swap then bytes

@@ -1,0 +1,5 @@
+0x143779830	agree	Static init subscribing 3 bus messages (inlined heap alloc of 0x10 handler + Ne_Subscribe_BusMessage); third handler is Game_StatEvent_DrsFirstActivation with inlined subscribe/hashmap insert.
+0x14377a640	agree	Compact form of same init: 3 subscribes via func_0x000143988350 with same message strings; third callback is Game_StatEvent_DrsFirstActivation.
+0x14377fb90	partial	Only 2 subscriptions visible: Game_StatEvent_WriteFlashback (msg 14565ea1e) and an inlined unnamed handler (msg 14565e2c3); WriteFlashback role fits but "Subscribe3" count (3) not supported.
+0x14378c250	agree	3 subscriptions (heap-alloc 0x10 handlers); first callback is Game_StatEvent_WritePitStopsCompleted, third inlined into hashmap insert; matches Subscribe3 Inlined.
+0x14378d600	agree	Compact: 3 subscribes through func_0x000143988350; first callback Game_StatEvent_WritePitStopsCompleted, plus two other handlers.

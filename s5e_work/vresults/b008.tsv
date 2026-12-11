@@ -1,0 +1,22 @@
+0x1435e3220	agree	Pool grow: walks chunk list doubling 4..0x2000, allocs n*0x60+8 via allocator vtable, threads free list of 0x60-byte nodes
+0x1435e39f0	agree	Same pool-grow body: 0x60-byte node stride, chunk doubling cap 0x2000, free-list threading
+0x1435e41c0	agree	Pool grow with 8-byte node stride (n*8|8 alloc, SIMD-threaded free list of 8-byte nodes)
+0x1435e5bf0	agree	Iterates occupied control bytes, for each bucket frees its inner list nodes via allocator vtable and returns bucket to pool; clears hash-map contents
+0x1435e5d20	agree	Same pool-grow body: 0x60-byte node stride, chunk doubling cap 0x2000
+0x1435e64f0	agree	Same pool-grow body: 0x60-byte node stride, chunk doubling cap 0x2000
+0x1435e6cb0	agree	Robin-hood style find-or-insert: hash of byte key *param_3 (mul + xorshift), probes control bytes, compares byte at slot ptr, inserts/shifts/rehashes via KeyU8 rehash
+0x1435e7280	partial	Body only calls Ne_Crt_InvalidParameterAbort then int3 (thunk role right) but the name suffix 1435e9810 does not match this address 1435e7280
+0x1435e7290	agree	Pool grow with 0x1b0 (432) byte element stride, chunk doubling cap 0x2000
+0x1435e7a80	agree	Twin of find-or-insert with byte key; same hash/probe/insert logic, calls KeyU8 rehash variant
+0x1435e8050	partial	Body only calls Ne_Crt_InvalidParameterAbort then int3 (thunk role right) but name suffix 1435ea5e0 does not match this address 1435e8050
+0x1435e8060	agree	Pool grow with 0x20 (32) byte element stride, returns new chunk ptr, doubling cap 0x2000
+0x1435f0650	agree	Introsort loop over pointer array comparing byte at +0x80, treated as 99 when flag byte +0x81 is 0 (optional byte); heapsort fallback, median-of-3, partition
+0x1435f1080	partial	Body only calls Ne_Crt_InvalidParameterAbort then int3 (thunk role right) but name suffix 1435f3610 does not match this address 1435f1080
+0x1435f1090	agree	Robin-hood rehash: byte keys (hash of u8), 4-byte values (alloc n*5+8 = 4 value bytes + 1 control), reinserts entries, frees old buffer
+0x1435f2c90	agree	If param_2 byte nonzero: lazy-init global heap via thread-safe init, vtable 0xe0 ownership query, then vtable 0x38 free
+0x1435f33b0	agree	If param_2 int nonzero: same global heap ownership check (vtable 0xe0) then free (0x38); returns param_1
+0x1435f3510	agree	Resizes pooled list: shrinks by moving nodes to free list, grows by allocating 0x18-byte node block (n*0x18) threaded as free chain; errno ENOMEM/EINVAL paths
+0x1435f3e20	agree	Inserts node before given iterator taking node from free list, stores u64 value *param_3, grows via SetCapacity (1.5x) when full, relinks doubly linked list
+0x1435f40a0	agree	Recursive list merge sort of circular doubly linked nodes comparing uint at node+0x10 (u32 key), splicing runs
+0x1435f4540	agree	Dtor: frees several vectors of 16-byte shared_ptr-like entries (atomic dec of refcounts, release/destroy vcalls), then Game_SaveDataContainer_Dtor and base cleanup
+0x14360c3b0	agree	Dtor body: unregisters callbacks Game_NetworkSafetyCarTether_OnPlayerDriverChanged and Sess_SafetyCarTether_OnStateEvent from a manager (or errno trace if absent), frees buffer, resets vtable

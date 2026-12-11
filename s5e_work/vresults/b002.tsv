@@ -1,0 +1,28 @@
+0x14314e6e0	agree	Allocates 0x198 obj via allocator vtable, sets vtables, memcpy + HashMap_CopyAssign_Str32Key_U64 and node-by-node copy of string-keyed map from param_1: clone-alloc.
+0x143155020	agree	Loops parsed ids: stoull-like strtoull of string, builds XorMaskedId3 into slot entries (+0x120), then Ui_F1WorldObjectives_GetEntryByKindAndId into slot +0x160; applies ids to slots and objectives.
+0x143166df0	partial	BitStream read: 4 raw bytes, ranged type <8, two xor-masked u64 ids, bools; id-record read is right but 'UserId' qualifier is not provable from body.
+0x143168bf0	agree	Resets vtables, clears/frees four vectors (0xb,0xe,0x13,0x17 begin/end via allocator free) then deletes child object param_1[1] via vtable dtor and free.
+0x143196dc0	agree	Writes 32-bit at +8, 32-bit at +0xc (bit-packed), then one bool bit from byte +0x10, with optional marker bits.
+0x143198af0	agree	Deleting dtor: frees member, finds this in owner's vector (owner+0x3c0, +400/+0x198), memmove-erases it, frees member[3], deletes self if flag.
+0x14319b800	agree	If delete flag: heap IsOwned (vtbl 0xe0) then free (vtbl 0x38) of param_1; returns param_1. Suffix J unverifiable but role matches.
+0x14319b8f0	agree	Identical body: if flag, heap vtbl 0xe0 ownership check then free; trivial deleting dtor.
+0x14319bb50	agree	Identical body: if flag, heap vtbl 0xe0 ownership check then free; trivial deleting dtor.
+0x14319bc40	agree	Identical body: if flag, heap vtbl 0xe0 ownership check then free; trivial deleting dtor.
+0x14319c010	agree	Identical body: if flag, heap vtbl 0xe0 ownership check then free; trivial deleting dtor.
+0x14319c2f0	agree	Identical body: if flag, heap vtbl 0xe0 ownership check then free; trivial deleting dtor.
+0x14319d350	agree	Identical body: if flag, heap vtbl 0xe0 ownership check then free; trivial deleting dtor.
+0x14319d7a0	agree	Identical body: if flag, heap vtbl 0xe0 ownership check then free; trivial deleting dtor.
+0x14319e960	agree	Adjusts this by -0x20, calls dtor body Ne_RacingSubSystem_Ctor_143168bf0, then delete-if-owned when flag set.
+0x14319f640	agree	Deleting dtor: unregisters, iterates occupancy-bitmap table at [0xb] deleting values, deletes [10], frees table, destroys 0x10-stride array (ushort count), then delete-if-owned.
+0x14319fb70	agree	Copy-construct of robin-hood map: allocates (n+cap)*0x11+8 (16-byte elems + 1 ctrl byte), copies header fields and memcpy of buffer.
+0x1431a1650	agree	Dtor of vector of 16-byte entries: atomically releases shared-ptr control block at +8 of each, frees vector buffer, delete-if-owned when flag.
+0x1431a17a0	partial	Only calls Ne_Std_ThrowStdException(const) and traps; thrower wrapper is right but the 'Thunk_1431a3d30' target cannot be confirmed from this body.
+0x1431a2fb0	agree	Copy-assign: destroys old 0x50-stride objects (ushort count), allocates count*0x50, inits each with RandomIdBlock, then copies 0x50-byte elements.
+0x1431c4790	agree	Pool grow: allocates block of n*0x90+8 (144-byte nodes), chains nodes into free list, links block into pool header.
+0x1431ccba0	agree	BitStream write: ranged value from +0xc then 128 bits (16 bytes from +0x10) bit-packed.
+0x1431cccc0	agree	BitStream read: ranged uint into +0xc then 128 bits into +0x10..; sets error flag on overrun.
+0x1431fd350	agree	Dtor of array-of-16-byte-objects holder with 3 chained vtable resets (level 1 of 3), destroys elements (ushort count), frees, delete-if-owned.
+0x1431fd4d0	agree	Same dtor with 2 vtable resets (level 2), destroys 0x10-stride objects, frees, delete-if-owned.
+0x1431fd640	agree	Same dtor with 1 vtable (level 3, base), destroys 0x10-stride objects, frees, delete-if-owned.
+0x143204d50	agree	Pooled list insert: grows pool if full (errno 0xc on failure), takes free node, copies 10 qwords (80-byte elem) and links before param_2.
+0x143205060	agree	Pool resize with 0x58-byte (72-byte elem + links) nodes: shrinks/grows pool, recursion rebuilding via Ne_PooledList_Elem72_InsertBefore, sets capacity fields [7],[8].

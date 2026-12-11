@@ -1,0 +1,42 @@
+0x14321d560	agree	Hash map insert with u8 key (byte at param_3), 0x20-byte element stride, ctrl-byte probing, rehash callee; matches name.
+0x14321db80	agree	Calls Ne_Crt_InvalidParameterAbort then swi(3); thin thunk.
+0x143273ba0	agree	If global socket != -1 calls closesocket and resets to -1.
+0x14328a2a0	agree	Vector push_back by move of 16-byte element (ptr + shared-ptr ctrl block), grows 1.5x, releases old refcounts.
+0x143299060	partial	Equality of two holders: pointer equal, else compares byte size (end-begin) of inner vector then memcmp; role right but 'ByteBlobHolder' class not provable from body.
+0x14329e3d0	agree	Compares vectors with 0xb0 stride elements via Ne_RecordFourStrIntEquals.
+0x14329e450	agree	Vector equality with 0xa8 stride, compares strings at +0x18,+0x40,+0x90, byte +0x58, int +0x78.
+0x14329e550	agree	Vector equality with 0x38 stride, compares int +8 and string +0x20.
+0x14329e920	agree	Four Ne_Crt_Strcmp at +0x18,+0x40,+0x68,+0x90 then int compare at +0xa8.
+0x14329f290	agree	Multi-field record equality: several vectors, memcmp blob, nested records and strings; generic name fits.
+0x14329f5f0	agree	Vector equality with 0x50 stride: three u64, two ints, string at +0x38.
+0x14329f6b0	agree	Vector equality with 0x170 stride element, many int/string/sub-record compares.
+0x1432acc50	agree	Destructor-like: sets vtables, releases two shared_ptr members (at +0x18 and +0x30) with refcount decrement.
+0x1432b1590	partial	Ticks listeners via vslot 0x18, checks ready flags, fires stored callback with status 1/2 and clears; role fits but 'OnlineServicesCoordinator' class not provable from body.
+0x1432b5920	agree	Calls Game_F1os_JsonWriter_Push_FormattedScope with a fixed constant format string.
+0x1432b9930	agree	Finds member in JSON object by key and copies its string value into output string.
+0x1432bfaa0	agree	Locks weak/shared ref, calls Game_TaskScheduler_DispatchEntries, then removes entries matching param_2 control block from vector (prune).
+0x1432c0520	agree	Sets byte flag at +8 then appends C string to string member at +0x10 (reserve + copy).
+0x1432c3af0	partial	Looks up 3 services by key in map into +0x50/+0x58/+0x48, then calls vslot 0x28 on 5 children; returns 0x16 on missing. Role fits; 'OnlineSystem' class not provable from body.
+0x1432c41c0	partial	Calls vslot 0x38 on each of 5 child objects (+0x40..+0x20), destroys and frees them, nulls pointers; role fits, class name OnlineSystem unproven.
+0x1432c4300	partial	Calls vslot 0x40 (slot 8) on the 5 child pointers +0x20..+0x40; role fits, OnlineSystem class unproven.
+0x1432c4380	partial	Calls vslot 0x50 (slot 10) on the 5 child pointers; role fits, OnlineSystem class unproven.
+0x1432c45e0	partial	Calls vslot 0x48 (slot 9) on the 5 child pointers; role fits, OnlineSystem class unproven.
+0x1432c6790	partial	Iterates module vector (+200..+0xd0) calling vslot 0x28 (slot 5); role fits, class unproven.
+0x1432c6810	partial	Iterates module vector calling vslot 0x40 (slot 8); role fits, class unproven.
+0x1432c6910	partial	Iterates module vector calling vslot 0x50 (slot 10); role fits, class unproven.
+0x1432c6950	partial	Iterates module vector calling vslot 0x58 (slot 11); role fits, class unproven.
+0x1432c7080	agree	Decodes base64 field to byte vector, wraps in memory read stream, calls Ne_BagCodec_ReadBag.
+0x1432d5800	agree	Uses time64 and Ne_Time_FindNextDailyBoundary to compute current/next daily window structs.
+0x1432d7f20	agree	Body is a destructor: tears down rb-trees, shared_ptr vectors, resets vtable and frees via allocator.
+0x1432ee7c0	agree	Calls Ne_Dtor_ObjWith3SharedPtrs_4Vtbl then optionally frees object (deleting dtor pattern).
+0x1432fadf0	partial	Returns constant 0x1460c4cf0 (type record); the OnlineServicesCoordinator attribution not provable from body alone.
+0x1432fae00	partial	Deleting dtor: releases vector of shared_ptrs at +0x38, resets base vtable, frees; role right, class name unproven.
+0x1432fc2e0	partial	Returns constant 0x1460c48f8 (type record); OnlineSystem attribution not provable from body alone.
+0x1432fc2f0	partial	Deleting dtor: sets vtable, clears globals/members, frees via allocator; role right, class name unproven.
+0x143300bb0	agree	Vector copy-assign with 0x48-byte elements (hash map objects), uses MoveAssign/CopyConstruct, realloc when capacity short.
+0x143300dd0	agree	Copy-assigns hash map: reallocs ctrl+slot storage, copies fields and memcpy of (n)*0x11+8 bytes (16-byte slots + 1 ctrl byte).
+0x143313050	agree	Recursive free of red-black tree nodes (sentinel flag at +0x19) via allocator vslot 0x38.
+0x14331b8b0	agree	CAS-locks weak ref, if owner not in state 3 erases this handle key from owner map at +0xe8, releases ref.
+0x14331e7f0	agree	Reserve/rehash into new storage of param_2 buckets with 8-byte slots (9 bytes per slot incl ctrl), reinserts old entries.
+0x14331f350	agree	Same reserve/rehash with 8-byte slots (*9 per bucket), reinserts via helper; matches name.
+0x14331fca0	agree	Find-or-insert with u32 key, 0x28-byte elements, rehash on full; returns index+status.

@@ -1,0 +1,49 @@
+0x1438e9f50	agree	Sets vtable[0] and vtable at +0x28 to base vtable, then frees via global allocator if flag param set (deleting dtor).
+0x1438ea010	agree	Allocates 0x90 bytes from allocator at +0x28, initializes fields/vtable, increments live count at +0x18.
+0x1438ea0c0	agree	Decrements count at +0x18, calls vslot0 dtor(obj,0), frees through allocator at +0x28.
+0x1438ea130	agree	Sets single vtable to base, frees via global allocator if flag set.
+0x1438ea1e0	agree	Hash table dtor: iterates slots, atomically decrements refcounts of key/value pointers and releases them, frees buffers, free-if-flag.
+0x1438ea4b0	agree	Sets vtable[0] and +0x28 base vtable, free-if-flag.
+0x1438ea570	agree	Allocates 0x90 bytes from allocator at +0x28, init, count++.
+0x1438ea620	agree	Count--, vslot0 dtor, free via allocator at +0x28.
+0x1438ea690	agree	Single base vtable set, free-if-flag.
+0x1438ea740	agree	Hash table dtor with refcount releases of slot pointers, free-if-flag.
+0x1438eaa10	agree	Sets vtable[0] and +0x28 base vtable, free-if-flag.
+0x1438eaad0	agree	Allocates 0xA0 bytes from allocator at +0x28, init extra fields, count++.
+0x1438eab90	agree	Count--, vslot0 dtor, free via allocator at +0x28.
+0x1438eb150	agree	Single base vtable set, free-if-flag.
+0x1438eb200	agree	Hash table dtor with refcount releases, free-if-flag.
+0x1438eb4d0	agree	Sets vtable[0] and +0x28 base vtable, free-if-flag.
+0x1438eb590	agree	Allocates 0x90 bytes from allocator at +0x28, init, count++.
+0x1438eb640	agree	Count--, vslot0 dtor, free via allocator at +0x28.
+0x1438ed4b0	partial	Only free-if-flag via global allocator; no TLS pool involved (tls_index is just thread-safe static init guard); suffix G is opaque.
+0x1438efbb0	partial	Only free-if-flag via global allocator; TLS index used only for static-init guard, so 'TlsPool' not proven.
+0x1438efc70	partial	Only free-if-flag via global allocator; 'TlsPool' not supported by body, suffix H opaque.
+0x1438f1260	partial	Only free-if-flag via global allocator; 'TlsPool' not supported by body, suffix I opaque.
+0x1438f1d70	agree	Under critical section allocs 0x20 node, copies fields, appends to list tail, ORs flag byte, sets event if signal flag and was empty; else sets errno-like 0x58/0xc.
+0x1438f2110	partial	Only free-if-flag via global allocator; 'TlsPool' not supported by body, suffix J opaque.
+0x1438f2230	partial	Locked queue append of a 0x80-byte (align 0x10) record copied by callee, signal event; 'EventRecord' meaning not provable from body.
+0x1438f4550	agree	Recursive postorder erase of RB-tree (nil flag at +0x19), frees each node through allocator.
+0x1438f75a0	agree	Robin Hood hash map insert: u32 key, 0x20-byte element stride, distance bytes, rehash call on growth.
+0x1438f7ba0	partial	Calls InvalidParameterAbort then int3 (thunk role right) but name suffix 1438fa130 is not this address.
+0x1438f8b40	agree	Dtor: for each pointer in vector calls Vm_Destroy_OwnedExtraBlock_At10 and frees it, frees vector storage, free-if-flag.
+0x1438fcff0	agree	FNV-1a (0xcbf29ce484222325, 0x100000001b3) over 4 key bytes, bucket lookup, inserts 0x18 node holding only the u32 key (set).
+0x1438ff2f0	agree	Vector push_back of pointer with 1.5x growth, memcpy, allocator free of old buffer.
+0x1438ff3f0	partial	Calls InvalidParameterAbort then int3 (thunk role right) but name suffix 901980 is not an address of this function.
+0x143901cf0	partial	Returns constant 0x14612a4d8; 'type record' nature not provable from body (only from refs/callers).
+0x143901d00	agree	Sets vtable to 145894ea0 and free-if-flag via global allocator.
+0x143903e60	agree	Pool chunk grow: doubling chunk count up to 0x2000, allocates n*0x98+8, links free list of 0x98-byte (152) nodes.
+0x143904c90	agree	Robin Hood map reserve/rehash: allocs n*0x11+8 (16-byte elems + control bytes), reinserts existing 0x10-stride elems via callee.
+0x143905670	agree	Postorder RB-tree erase; per node erases nested tree at +0x28 via callee, frees node.
+0x1439056f0	agree	Postorder RB-tree erase; per node erases nested tree at +0x28 (L1 callee) then frees node.
+0x143905970	agree	Postorder RB-tree erase; per node calls RbTree_DestroySubtreeFreeNodes whose nodes own vectors, frees node.
+0x1439059f0	agree	Recursive RB subtree destroy: frees each node's vector buffer (+0x30..0x40) and the node itself.
+0x143906330	agree	Hash map find-or-insert for u32 key, allocs node from pool (0x18 stride in grow), returns pointer to value at node+8.
+0x143907020	agree	Node pool grow: allocates n*0x18+8 chunk, links free list of 0x18-byte nodes.
+0x1439076b0	partial	Dtor-like: unregisters listener handle, unlinks two intrusive nodes, clears hash map, frees list; 'ListenerHolder' class name not provable (decompile header says RacingSubSystem).
+0x14390d7d0	agree	XOR-decodes embedded byte arrays into a C string and copies it into a string object (param_2 selects variant).
+0x14390e010	agree	png_malloc_warn: size product check, custom alloc callback at +0x408 else default, warning on failure.
+0x14390ed90	agree	png_colorspace_set_gamma: 'gamma value out of range', 'duplicate', sRGB mismatch warning, stores gamma.
+0x14390ef40	agree	png_colorspace_sync_info: copies colorspace fields to info struct, flag updates, frees ICC profile when invalid.
+0x14390f070	agree	png_colorspace_set_chromaticities: validates xy via callee, compares with sRGB, stores chromaticities/XYZ and flags.
+0x14390f950	agree	png_colorspace_set_sRGB: stores sRGB constant chromaticities/XYZ, gamma 45455 check, benign-error paths.

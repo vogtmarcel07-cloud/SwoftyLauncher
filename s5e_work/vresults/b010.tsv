@@ -1,0 +1,14 @@
+0x143667590	partial	Gated by flags&0x18==8; binary-searches sorted float key times, calls each listener vslot 0xa8 with key data for keys in a time range; 'Event' qualifier not provable from body
+0x143667a10	agree	Allocates 0x10-byte object via allocator vslot 0x18, stores owner in +8 and a vtable const at +0; instance factory
+0x143668ce0	agree	Parses child 'key' elements (time, frame*1/30, node name via Game_Get_ModelNodeId) into sorted float time array + parallel u32 array; sets mode 1/2/3 from type-id compare; timed node keys
+0x1436692f0	agree	Binary-searches key time array, iterates keys in [t0,t1) and calls listener vslots 0xb8 (start/remaining time) and 0xc0; dispatch keys in time range
+0x1436695b0	agree	Loops over listener array (param_2+8..+0x10) calling vtable offset 0xd0 (=slot 26) on each; exact match
+0x1436695f0	agree	Loops over listener array calling vtable offset 200 (=0xc8, slot 25) on each; exact match
+0x14366ad40	agree	Binary-searches key index for time param_4 and calls each listener vslot 0x38 with key-data pointer and a bool (listener id == key value); applies key at time to listeners
+0x14366aec0	agree	Iterates child elements, for 'key' parses time/frame*1/30/node name -> Game_Get_ModelNodeId, inserts sorted float + node id; then compacts vectors; timed node keys parse
+0x14366b420	agree	Early-outs on zero range/flag 8; binary-searches key range for time window and calls own vslot 0x30 (param_1,listener,keyIdx,delta) per key per listener; dispatch in time range
+0x14366c4f0	agree	Resolves property-set providers into param_2 fields, reads properties by name (time, bool, node name), Game_Get_ModelNodeId, finds entity component; binds target from properties
+0x14366d840	partial	Visitor (vtable 0x10/0x18/0x28) over fields at +0x30 (4B), +0x38 (bool), +0x34 (4B); visiting is clear but 'TimeState' qualifier is only inferred from field offsets shared with parse code
+0x14366dc90	agree	Parses packet: resets flag byte at +0xa0, reads 'absolute'-style header field into it, then parses key records (time, 7 floats, string-derived type) into 0x1c-byte sorted records plus extra key list
+0x14366ecf0	agree	Parses 'key' children with time, 1-byte bool value, frame; inserts into sorted float array and parallel byte array (+0x40); timed bool keys
+0x14366f680	agree	Allocates 0x10-byte object via allocator vslot 0x18, stores owner at +8 and vtable const at +0; instance allocation

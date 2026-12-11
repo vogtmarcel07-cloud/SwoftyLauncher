@@ -1,0 +1,44 @@
+0x143971ad0	agree	Scalar deleting dtor: resets vtables, DeleteCriticalSection on extra lock (+0x27) and on +0x15, then frees via global allocator if flag set; extra lock supports Locked variant
+0x143971c00	agree	Scalar deleting dtor: resets vtable, pool block range fixup, DeleteCriticalSection(+0x15), conditional free via allocator
+0x143971d10	agree	Same dtor shape as base heap: vtable reset, block range fixup, DeleteCriticalSection, conditional free if param_2
+0x143972950	agree	Only the conditional free tail: if param_2, call global allocator vslot 0xe0 check then vslot 0x38 free on param_1; suffix _D opaque
+0x143972de0	partial	Returns constant 0x14612a3d0 (type record address); Smallblocks class part not provable from body
+0x143972df0	agree	Deleting dtor: vtable resets, block range fixup, DeleteCriticalSection(+0x15), conditional free; class qualifier only via vtable ref
+0x143972f10	agree	Deleting dtor with extra DeleteCriticalSection(+0x75) plus base heap teardown and conditional free
+0x143973040	agree	EnterCriticalSection(+0x3a8), Ne_MemoryHeap_AllocLocked(param_4,param_5), Leave; 5 args
+0x143973090	agree	Locked wrapper calling Ne_MemoryHeap_AllocLocked(param_2,param_3)
+0x1439730e0	agree	Locked: size param_4 <= 0x10000 -> AllocLocked else AllocateAlignedFromTail; 5 args
+0x143973140	agree	Locked: size <= 0x10000 -> AllocLocked else AllocateAlignedFromTail; 3 args
+0x1439731a0	agree	Locked wrapper calling func 0x143963b50 with 3 args
+0x1439731f0	agree	Locked wrapper calling Ne_Heap_Free(param_1,param_2)
+0x143973230	agree	Takes two locks, compares param_2 to vslot results, returns 0 or errno-like 0xc/0x23 when size does not fit
+0x1439732d0	agree	Takes both locks (+0x75,+0x15) and calls vtable offset 0x130 (slot 38)
+0x143973330	agree	Locked read of field +0x98 (region base, matches range check in sibling)
+0x143973370	agree	Locks; if init flag (+0x25) zero calls vslot 0x130 lazily; returns field +0x1b
+0x1439733e0	agree	Locked, returns *(+0xf0) - *(+0x110)
+0x143973420	agree	Locked, returns *(+0x110) minus 0x4000 when +0x390 nonzero; Reserve naming plausible
+0x143973470	agree	Locked wrapper calling Ne_MemoryHeap_GetLargestFreeBlock
+0x1439734b0	agree	Locked: asks sub-allocator vslot 0x88 else if ptr in region reads size header at ptr-4
+0x143973530	agree	Locked wrapper calling Ne_MemoryHeap_CheckIntegrity
+0x143973570	agree	Locked copy of fields +8..+0x38 into param_2 struct (stats snapshot)
+0x143973650	agree	vsnprintf-formats message into stack buffer (max 0x3ff) then calls TempPool ReportError; Locked part not visible but error report clear
+0x143973760	agree	Deleting dtor with extra DeleteCriticalSection(+0x75), base teardown, conditional free
+0x143973890	agree	Deleting dtor: vtable resets, block range fixup, DeleteCriticalSection(+0x15), conditional free
+0x1439739b0	agree	Identical deleting dtor shape; conditional free on param_2
+0x143973ad0	agree	Identical deleting dtor shape; conditional free on param_2
+0x143976030	agree	Only conditional free tail via global allocator vslots 0xe0/0x38; variant letter opaque
+0x143976190	agree	Deleting dtor: vtable reset, DeleteCriticalSection(+0x18), conditional free; class qualifier only via vtable
+0x143976d10	agree	vsnprintf into stack buffer then TempPool ReportError call
+0x143976e20	agree	Deleting dtor, DeleteCriticalSection(+0x18), conditional free
+0x143979690	agree	Deleting dtor, DeleteCriticalSection(+0x1a), conditional free; class qualifier only via vtable
+0x14397a110	agree	vsnprintf into stack buffer then TempPool ReportError call
+0x14397a220	agree	Deleting dtor, DeleteCriticalSection(+0x1a), conditional free
+0x14397d3f0	agree	Deleting dtor base: block range fixup, DeleteCriticalSection(+0x74), conditional free; no derived lock
+0x14397d4f0	agree	Derived deleting dtor: extra DeleteCriticalSection(+0x7b) then base teardown, conditional free
+0x14397d610	agree	Locked (+0x3d8) call to FUN_14396ba40 with params 1,4,5
+0x14397d660	agree	Locked call to FUN_14396ba40 with params 1,2,3
+0x14397d6b0	agree	Locked (+0x7b) virtual call at vtable offset 0x10 with 4 args
+0x14397d720	agree	Locked virtual call at vtable offset 0x18 with 2 args
+0x14397d770	agree	Locked; returns 0xc if ptr outside [+0x98,+0x98+size) or < 0x800000, 0 for null
+0x14397d7e0	agree	Locked call to VSlot7 (Ne_MemorySmallblockAllocatorLockfree_VSlot7)
+0x14397d820	agree	Enter/Leave critical section then return 0

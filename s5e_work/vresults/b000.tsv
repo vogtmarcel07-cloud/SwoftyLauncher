@@ -1,0 +1,44 @@
+0x142fe44c0	partial	Scalar deleting dtor: if flag set, frees object via allocator; body trivial (no member teardown); role right, class UnlockResultDefault not provable (only vtable DATA ref).
+0x142fe4620	agree	Scalar deleting dtor: if flag set, frees object via allocator; trivial, generic name with address/slot suffix is consistent.
+0x142fe5360	partial	Returns constant 0x1460814e8 (type record); role right, VehicleActiveDecalSetSystem qualifier not provable from body, no refs.
+0x142fe7240	partial	Returns constant 0x146096788 (type record); role right, VehicleSimOptionsSystem qualifier not provable from body, no refs.
+0x142fe79d0	partial	Returns constant 0x146096828 (type record); role right, VehicleTerminalDamageSystem qualifier not provable from body, no refs.
+0x142fe7b80	partial	Returns constant 0x146096908 (type record); role right, VehicleBrakeLightsSystem qualifier not provable from body, no refs.
+0x142fe7ff0	partial	Returns constant 0x146096a28 (type record); role right, VehicleAntiStallSystem qualifier not provable from body, no refs.
+0x142fe8e40	partial	Returns constant 0x1460963b0 (type record); role right, Acceleration qualifier not provable from body, no refs.
+0x142fe9020	partial	Returns constant 0x146096580 (type record); role right, BeforeFirstCorner qualifier not provable from body, no refs.
+0x142fe9030	partial	Scalar deleting dtor: if flag set, frees object via allocator; trivial; class BeforeFirstCorner not provable.
+0x142fe90e0	partial	Returns constant 0x1460965c0 (type record); role right, Blocking qualifier not provable from body, no refs.
+0x142fe90f0	partial	Scalar deleting dtor: if flag set, frees object via allocator; also resets vtable and frees a vector member (fields 6-8); class Blocking not provable.
+0x142fe91d0	partial	Returns constant 0x1460965a0 (type record); role right, CannotRegainPosition qualifier not provable from body, no refs.
+0x142fe91e0	partial	Scalar deleting dtor: if flag set, frees object via allocator; trivial; class CannotRegainPosition not provable.
+0x142fe9630	partial	Returns constant 0x1460963d0 (type record); role right, Coasting qualifier not provable from body, no refs.
+0x142fe9640	partial	Scalar deleting dtor: if flag set, frees object via allocator; resets vtable, frees vector member; class Coasting not provable.
+0x142fe9720	partial	Returns constant 0x146095c28 (type record); role right, Deceleration qualifier not provable from body, no refs.
+0x142fe9ab0	partial	Returns constant 0x1460964f0 (type record); role right, DriHelp qualifier not provable from body, no refs.
+0x142fe9bf0	partial	Returns constant 0x146096988 (type record); role right, DrivingTheWrongWay qualifier not provable from body, no refs.
+0x142fe9c00	partial	Scalar deleting dtor: if flag set, frees object via allocator; sets vtable, errno trace branch, frees vector member; class DrivingTheWrongWay not provable.
+0x142fea010	partial	Returns constant 0x146096370 (type record); role right, ExpectedFuelBurn qualifier not provable from body, no refs.
+0x142fea980	partial	Returns constant 0x1460966c0 (type record); role right, LapProgressList qualifier not provable from body, no refs.
+0x142fea990	partial	Scalar deleting dtor: if flag set, frees object via allocator; sets vtable, frees two vector members; class LapProgressList not provable.
+0x142feab50	partial	Returns constant 0x1460966a0 (type record); role right, NoProgression qualifier not provable from body, no refs.
+0x142feac10	partial	Returns constant 0x1460965e0 (type record); role right, Sliding qualifier not provable from body, no refs.
+0x142fead00	partial	Returns constant 0x146096a68 (type record); role right, Spinning qualifier not provable from body, no refs.
+0x142fed140	partial	Returns constant 0x146096268 (type record); role right, RealtimeIBLSystem qualifier not provable from body, no refs.
+0x142fed150	partial	Scalar deleting dtor: if flag set, frees object via allocator; releases owned member pointers via virtual calls, resets vtable; class RealtimeIBLSystem not provable.
+0x142fefe00	agree	Deleting dtor: resets vtable, frees vectors, calls Ne_MsgDispatcher_Shutdown on embedded member, destroys array of 0x10-byte holder entries, then frees; name supported.
+0x142ff1330	agree	Allocates 0x28-byte object (vtable set, zeroed fields) via allocator at param+8 and push_back into a pointer vector with 1.5x grow, returns object.
+0x142ff1420	agree	Linear search of pointer vector for item, erase via memcpy; if not found sets errno 2 trace; then virtual-dtor + free item (uses a global vector).
+0x142ff6d00	agree	Copy-constructs robin-hood hash map (ctrl bytes + slots), copies nodes with inline 0x20-byte string buffer (size 0x20, ptr to inline) per node.
+0x142ff7d50	agree	Robin-hood hash insert slot: hash of u32 key, compares *param_3 u32 key, shifts 16-byte elems, rehash via U32Key_Elem16 callee; returns (slot,status).
+0x142ff8310	agree	Calls Ne_Crt_InvalidParameterAbort then int3 (swi 3); thunk matches name.
+0x143019170	partial	Allocates 0x48 operation object and 0x20 shared control block, builds shared_ptr-like result; 'OpQueue' and 'WithHandle' qualifiers not provable from body.
+0x143019550	agree	Unordered-map find-or-insert keyed by user id (variant tag char, XOR hashing, Ne_UserId_Equals), 0x50-byte node, rehash; no mapped value (variant A).
+0x143019df0	agree	Same user-id keyed find-or-insert (Ne_UserId_Equals, tag/XOR hash), 0xf0-byte node with extra inline string value (variant B).
+0x143023540	agree	Scalar deleting dtor: if flag set, frees object via allocator; sets vtable 145802e88 and frees a member; name consistent.
+0x143024600	agree	Inserts new node before given node in pooled list: grows pool via Ne_PooledList_SetLimits (1.5x), takes node from free list, copies 0x28-byte value, links before param_2, count++; ENOMEM errno trace on limit.
+0x143028ca0	agree	Pointer-vector erase of item (search, memcpy shift), errno 2 trace if missing, then virtual dtor and free; matches name.
+0x1430297e0	agree	RB-tree try_emplace with byte key at +0x20; node 0x38 with inner empty tree sentinel (0x30 alloc) at +0x28; rebalance inline; inner map value fits.
+0x143029c40	agree	Recursive RB-tree destroy: recurse right, free node via allocator, iterate left until nil sentinel (+0x19).
+0x143029d10	agree	RB-tree try_emplace with byte key at +0x1c, 0x30 node with 12-byte value (+0x20 ptr, +0x28 u32) zeroed, calls Ne_RbTree_InsertNode_Rebalance.
+0x14302ab90	agree	Pointer-vector erase of item (search, memcpy shift), errno 2 trace if missing, then virtual dtor and free; matches name.

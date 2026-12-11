@@ -1,0 +1,55 @@
+0x143948770	agree	Reads u32 length (byteswapped if non-LE flag), reads that many bytes into stack buffer, copies bounded into destination string buf; _B suffix not provable
+0x1439487a0	agree	strtoull(str,&end,0); if no digits consumed sets errno EINVAL(0x16) with trace ring, else stores value via vtable+0x40
+0x143948940	partial	Gets u64 via vtable+0x30 and snprintf's it into buffer; format string not visible so hex not provable from body
+0x1439489d0	agree	Reads 8-byte value via source vtable+0x28, compares read size to expected size (vtable+0x88), stores via setter or sets errno 5 (EIO)
+0x143948c60	agree	Requires 32-char string, splits into two 16-char halves, strtoull base 16 each into 128-bit value, assigns; empty -> zero, other length -> EINVAL
+0x143948fe0	agree	Gets two u64 via vtable+0x30 and snprintf's both into buffer when size > 0x20 (32 hex digits); format string not visible but consistent
+0x143949080	agree	Reads 16-byte value into stack via vtable+0x28, size check vs vtable+0x88, stores via vtable+0x40, errno 5 on size mismatch
+0x143949360	agree	Sets errno slot to 0x16 (EINVAL) in TLS list, records stack-trace ring entry if trace on, returns 0x16
+0x1439494c0	agree	Same body: sets errno 0x16 via TLS list, trace ring entry, returns 0x16
+0x143949670	agree	Reads 16-byte value via vtable+0x28, size check vs vtable+0x88, stores via vtable+0x40, errno 5 on mismatch
+0x1439499e0	agree	Gets string, writes u16 length then the bytes via writer vtable+0x48
+0x143949d90	agree	Returns strlen+2 (2 if null) for u16-prefixed string size
+0x143949dc0	agree	Writes u32 length (byteswapped if non-LE flag) then bytes; ERANGE 0x22 if length exceeds 32 bits; _B suffix unprovable
+0x143949df0	agree	Reads u32 length, errors ERANGE 0x22 if exceeds buffer capacity (+8), else reads bytes into buffer and null-terminates
+0x143949fd0	agree	Reserves string to strlen+1 and copies C string in, null-terminated; null input yields empty
+0x14394a330	agree	Returns strlen+4 (4 if null): size of u32-prefixed string
+0x14394a360	agree	Writes u32 length prefix (byteswap if needed) then bytes; ERANGE if length > 32 bits
+0x14394a390	agree	Reads u32 length, reads bytes into chkstk stack buffer, terminates, reserves destination string and copies
+0x14394a3c0	agree	Resizes byte vector to strlen/2 and decodes hex digit pairs (0-9,A-F,a-f) into bytes; null clears vector
+0x14394a6b0	agree	Reads u32 size, resizes byte vector to that size (grow/zero fill), reads that many bytes, errno 5 if short read
+0x14394b8e0	agree	Sets errno slot to 0x2d in TLS list, trace ring entry, returns 0x2d
+0x14394ba40	agree	Sets errno slot to 0x2d in TLS list, trace ring entry, returns 0x2d
+0x14394bbb0	agree	Sets errno slot to 0x2d in TLS list, trace ring entry, returns 0x2d
+0x14394bd10	agree	Sets errno slot to 0x2d in TLS list, trace ring entry, returns 0x2d
+0x14394e990	partial	Returns constant pointer 0x14618b148; being a type record is not provable from body
+0x14394e9a0	agree	Sets vtable pointer, if delete flag set frees object via global allocator (vtable+0xe0 check, +0x38 free)
+0x14394ea80	agree	Frees aligned block with header/guard offset, atomically reduces used bytes, updates counts, peak tracking and average; reports error on underflow
+0x14394ebf0	agree	Atomically zeroes ten counter fields at +8..+0x38, returns 0
+0x14394ed20	agree	Computes aligned msize of block minus header offset and overhead, returns usable size
+0x14394eda0	agree	Sets errno slot to 1 in TLS list, trace ring entry, returns 0
+0x14394eef0	agree	vsnprintf's varargs message into <=1023-byte stack buffer, then calls Ne_ReportMemoryError with flags from pool +0x80
+0x14394f050	agree	Aligned alloc with guard bytes, updates used/count/peak atomics, limit check at +0x90 with error report, returns pointer after header
+0x14394fae0	agree	Vtable set; for each element in pointer array calls virtual dtor-like calls and frees it, zeroes count, frees array, then deleting-dtor free if flag
+0x14394fc80	agree	Clears and releases own elements, reserves capacity for source count, moves old array, then for each source element looks up name in string table and calls Vm_Append_ReflectedValue_Checked
+0x1439510e0	agree	If delete flag nonzero, lazily inits global allocator and frees object via allocator (vtable+0xe0 check then +0x38), returns param_1
+0x1439511c0	agree	If delete flag nonzero, lazily inits global allocator and frees object via allocator (vtable+0xe0 check then +0x38), returns param_1
+0x1439512e0	agree	If delete flag nonzero, lazily inits global allocator and frees object via allocator (vtable+0xe0 check then +0x38), returns param_1
+0x1439513c0	agree	If delete flag nonzero, lazily inits global allocator and frees object via allocator (vtable+0xe0 check then +0x38), returns param_1
+0x1439514a0	agree	If delete flag nonzero, lazily inits global allocator and frees object via allocator (vtable+0xe0 check then +0x38), returns param_1
+0x1439516a0	agree	If delete flag nonzero, lazily inits global allocator and frees object via allocator (vtable+0xe0 check then +0x38), returns param_1
+0x143951860	agree	If delete flag nonzero, lazily inits global allocator and frees object via allocator (vtable+0xe0 check then +0x38), returns param_1
+0x143951940	agree	If delete flag nonzero, lazily inits global allocator and frees object via allocator (vtable+0xe0 check then +0x38), returns param_1
+0x143951a80	agree	If delete flag nonzero, lazily inits global allocator and frees object via allocator (vtable+0xe0 check then +0x38), returns param_1
+0x143951c90	agree	If delete flag nonzero, lazily inits global allocator and frees object via allocator (vtable+0xe0 check then +0x38), returns param_1
+0x143951da0	agree	If delete flag nonzero, lazily inits global allocator and frees object via allocator (vtable+0xe0 check then +0x38), returns param_1
+0x143951f20	agree	If delete flag nonzero, lazily inits global allocator and frees object via allocator (vtable+0xe0 check then +0x38), returns param_1
+0x143952260	agree	If delete flag nonzero, lazily inits global allocator and frees object via allocator (vtable+0xe0 check then +0x38), returns param_1
+0x143952420	agree	If delete flag nonzero, lazily inits global allocator and frees object via allocator (vtable+0xe0 check then +0x38), returns param_1
+0x143952540	agree	If delete flag nonzero, lazily inits global allocator and frees object via allocator (vtable+0xe0 check then +0x38), returns param_1
+0x143952740	agree	If delete flag nonzero, lazily inits global allocator and frees object via allocator (vtable+0xe0 check then +0x38), returns param_1
+0x143952820	agree	If delete flag nonzero, lazily inits global allocator and frees object via allocator (vtable+0xe0 check then +0x38), returns param_1
+0x143952940	agree	If delete flag nonzero, lazily inits global allocator and frees object via allocator (vtable+0xe0 check then +0x38), returns param_1
+0x143952a20	agree	Sets two vtable pointers, frees heap buffer at +0x18 if not the inline storage at +0x28, then frees object via allocator if delete flag
+0x143952b20	agree	Reserves destination string if capacity smaller than source, copies bounded C string with null termination
+0x143952b90	agree	If delete flag nonzero, frees object via global allocator after lazy init, returns param_1

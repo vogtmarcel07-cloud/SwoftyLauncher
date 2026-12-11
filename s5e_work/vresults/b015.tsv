@@ -1,0 +1,25 @@
+0x1437966f0	agree	Allocates two 0x10 handler objects (vtables UNK_143796d80 and Game_StatEvent_WriteMidSessionLoad) and calls Ne_Subscribe_BusMessage once for each; rest is errno-trace boilerplate on alloc failure.
+0x14379db00	agree	Opens file stream via Ne_FileSystem_OpenStream, waits, calls Ne_Libpng_CreateStruct and stores width/height/channels/size into output record; frees temp buffers.
+0x1437ae940	agree	Per-vehicle loop applying lap state via Game_TelemetryLap_ApplyAt (iVar4 modes 1/2/3) and, in the other branch, Game_VehicleGhostComponent_Ghost/Unghost on vehicles; matches name.
+0x1437b3760	agree	Reads quat key (Game_KeyStream_ReadQuatKey_AtTime or SampleQuatSlerp_AtTime), snprintf of 4 floats into 0x80 buffer, writes to sink via vtable+0x48.
+0x1437b3820	partial	Snprintf into 0x80 buffer with a single 8-byte arg from this+0x20 then sink write; Format-to-sink role right but 'Float4' and 'Labelled' (label text) not provable from body (format string unseen, one 8-byte arg).
+0x1437bbd40	partial	Only returns constant 0x146102680 (a type record address); 'GetTypeRecord' role plausible but the TelemetryHelperSystem owner cannot be proven from the body.
+0x1437c0c60	agree	Unlinks 17 intrusive hook nodes (offsets 0x19b..0x1dc, stride 4 qwords) via the same prev/next unlink + Vm_Release_Node pattern, then sets final vtable; count x17 matches.
+0x1437c3170	agree	Samples a float3 via Game_LapRecord_SampleFloat3_AtTime, snprintf of 3 floats into 0x80 buffer, writes to sink via vtable+0x48.
+0x1437c31f0	partial	Snprintf into 0x80 buffer with a single 8-byte arg from this+0x20 then sink write; Float3/Labelled not provable from body (format string unseen).
+0x1437c8920	agree	Time-of-day update: advances clock from delta*scale, adds real-time (QPC) offset, clamps via vmaxss, then loops over entries writing clock time (+0x68) / 86400.0 wrap handling for 10 and 4 entries.
+0x1437e9e20	agree	Four lookups with U32 keys 0x58543146('F1TX'), 0x41584354('TCXA'), 0x45543146('F1TE'), 0x53463146('F1FS') each followed by Vm_BehaviourRegistry_EraseByValue and destroy/free of entry; returns last nonzero error.
+0x14382b390	agree	Builds a 4x4 matrix from static globals and calls Ui_Element_UpdateAspectFit16x9_AndNotify(param_1-0x48, matrix); callback composes matrix then notifies.
+0x14386c810	agree	Clears low 3 bits (&0xfffffff8) of this+0x20; if param_2+0x10 set, builds a message with (flags==0) and posts it via func on global service.
+0x143887db0	agree	Calls base VSlot42, queries service 0x146106aa8 via vtable+0x28 of param_2's vtable+0x70 object, stores at this+0x88, sets errno 0x16 (EINVAL) trace if null.
+0x143887f50	partial	Reads a string attribute and strcmp-s against a constant, then sets/clears flag bits (0x7b8/0x7ba) on this+0x88 object and returns shared string; 'AttrFade_InOut' semantics not provable from body (strings unseen).
+0x1438881f0	partial	Reads string attribute, strcmp vs constant, returns whether anim state (+0x50 of this+0x88 obj +0x790) == (strcmp!=0)*2; 'IsAnimStateMatching' fits, 'AttrFade' qualifier unprovable.
+0x143888da0	agree	Base VSlot42, queries service 0x14604ec98, then RobinHoodMap_U64_FindIndex with key 0x1460764e0 in its map and stores found entry at this+0x88; errno 0x16 on failure.
+0x143889a40	agree	Twin of service binder: base VSlot42, queries 0x146106aa8 via vtable+0x28, stores at this+0x88, errno 0x16 if null.
+0x14388a3b0	agree	Twin of service binder: base VSlot42, queries 0x146106aa8 via vtable+0x28, stores at this+0x88, errno 0x16 if null.
+0x14388b680	agree	Queries service 0x146106aa8 into this+0x20, allocates two 0x198-byte objects (same vtable, differing ids 0xf/0x16) into this+0x28/+0x30, then calls vtable+0x10 init on both.
+0x14388bb60	agree	Calls vtable+8 on objects at this+0x28 and this+0x30, destroys and frees each via allocator at this+0x10, nulls both pointers.
+0x14388e800	agree	Destructor: releases hash maps, vectors, ref-counted strings and per-entry arrays; walks a bitmap/map and logs leftover entries via Ne_Log_Thunk before final cleanup.
+0x1438aabd0	agree	If param_3 non-null: calls its vtable+8 (destructor with 0) then owner allocator (this+8) vtable+0x38 free on it.
+0x1438b0670	agree	Destructor: clears global ptr, zeroes 64 slot pointers (0x146106420..+0x200) freeing via allocator, two DeleteCriticalSection calls, releases vectors/pool entries.
+0x1438b12b0	agree	Builds key 0x146080c28 on stack, Ne_RobinHoodMap_U64_FindIndex in map param_1, returns entry value (+8) or 0 if at end.

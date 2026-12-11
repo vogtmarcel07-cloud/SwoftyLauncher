@@ -1,0 +1,67 @@
+0x1438e3460	agree	Sets single vtable at *this, then if flag param_2 != 0 conditionally frees this via global allocator (vtable +0xe0 check, +0x38 free); matches deleting dtor.
+0x1438e3510	agree	Sets two vtables (this[4] and *this), then if flag set frees via global allocator (+0xe0 check, +0x38 free); matches deleting dtor.
+0x1438e35d0	agree	Allocates 0x170 bytes from pool allocator, inits base fields/vtable, resolves four registry nodes (Vm_Resolve_RegistryNode) and copies names into members, bumps pool count.
+0x1438e3d10	agree	Decrements pool count at +0x18, calls object virtual dtor (slot0, flag 0), then frees via allocator at pool+0x20 (vtable +0x38).
+0x1438e3d80	agree	Sets single vtable at *this, then if flag param_2 != 0 conditionally frees this via global allocator (vtable +0xe0 check, +0x38 free); matches deleting dtor.
+0x1438e3e30	agree	Sets two vtables (this[4] and *this), then if flag set frees via global allocator (+0xe0 check, +0x38 free); matches deleting dtor.
+0x1438e3f60	agree	Decrements pool count at +0x18, calls object virtual dtor (slot0, flag 0), then frees via allocator at pool+0x20 (vtable +0x38).
+0x1438e3fd0	agree	Sets single vtable at *this, then if flag param_2 != 0 conditionally frees this via global allocator (vtable +0xe0 check, +0x38 free); matches deleting dtor.
+0x1438e4080	agree	Sets two vtables (this[4] and *this), then if flag set frees via global allocator (+0xe0 check, +0x38 free); matches deleting dtor.
+0x1438e41b0	agree	Decrements pool count at +0x18, calls object virtual dtor (slot0, flag 0), then frees via allocator at pool+0x20 (vtable +0x38).
+0x1438e4220	agree	Sets single vtable at *this, then if flag param_2 != 0 conditionally frees this via global allocator (vtable +0xe0 check, +0x38 free); matches deleting dtor.
+0x1438e42d0	agree	Sets two vtables (this[4] and *this), then if flag set frees via global allocator (+0xe0 check, +0x38 free); matches deleting dtor.
+0x1438e4400	agree	Decrements pool count at +0x18, calls object virtual dtor (slot0, flag 0), then frees via allocator at pool+0x20 (vtable +0x38).
+0x1438e4470	agree	Sets single vtable at *this, then if flag param_2 != 0 conditionally frees this via global allocator (vtable +0xe0 check, +0x38 free); matches deleting dtor.
+0x1438e4520	agree	Sets two vtables (this[4] and *this), then if flag set frees via global allocator (+0xe0 check, +0x38 free); matches deleting dtor.
+0x1438e4740	agree	Decrements pool count at +0x18, calls object virtual dtor (slot0, flag 0), then frees via allocator at pool+0x20 (vtable +0x38).
+0x1438e47b0	agree	Sets single vtable at *this, then if flag param_2 != 0 conditionally frees this via global allocator (vtable +0xe0 check, +0x38 free); matches deleting dtor.
+0x1438e4860	agree	Sets two vtables (this[4] and *this), then if flag set frees via global allocator (+0xe0 check, +0x38 free); matches deleting dtor.
+0x1438e49c0	agree	Decrements pool count at +0x18, calls object virtual dtor (slot0, flag 0), then frees via allocator at pool+0x20 (vtable +0x38).
+0x1438e4a30	agree	Sets single vtable at *this, then if flag param_2 != 0 conditionally frees this via global allocator (vtable +0xe0 check, +0x38 free); matches deleting dtor.
+0x1438e4ae0	agree	Sets two vtables (this[4] and *this), then if flag set frees via global allocator (+0xe0 check, +0x38 free); matches deleting dtor.
+0x1438e4ca0	agree	Decrements pool count at +0x18, calls object virtual dtor (slot0, flag 0), then frees via allocator at pool+0x20 (vtable +0x38).
+0x1438e4d10	agree	Sets single vtable at *this, then if flag param_2 != 0 conditionally frees this via global allocator (vtable +0xe0 check, +0x38 free); matches deleting dtor.
+0x1438e4dc0	agree	Sets two vtables (this[4] and *this), then if flag set frees via global allocator (+0xe0 check, +0x38 free); matches deleting dtor.
+0x1438e4f20	agree	Decrements pool count at +0x18, calls object virtual dtor (slot0, flag 0), then frees via allocator at pool+0x20 (vtable +0x38).
+0x1438e4f90	agree	Sets single vtable at *this, then if flag param_2 != 0 conditionally frees this via global allocator (vtable +0xe0 check, +0x38 free); matches deleting dtor.
+0x1438e5040	agree	Sets two vtables (this[4] and *this), then if flag set frees via global allocator (+0xe0 check, +0x38 free); matches deleting dtor.
+0x1438e5100	agree	Allocates 0x58 bytes from pool allocator, initialises common base header and vtable, bumps pool count.
+0x1438e51a0	agree	Decrements pool count at +0x18, calls object virtual dtor (slot0, flag 0), then frees via allocator at pool+0x20 (vtable +0x38).
+0x1438e5210	agree	Sets single vtable at *this, then if flag param_2 != 0 conditionally frees this via global allocator (vtable +0xe0 check, +0x38 free); matches deleting dtor.
+0x1438e52c0	agree	Sets two vtables (this[4] and *this), then if flag set frees via global allocator (+0xe0 check, +0x38 free); matches deleting dtor.
+0x1438e5440	agree	Decrements pool count at +0x18, calls object virtual dtor (slot0, flag 0), then frees via allocator at pool+0x20 (vtable +0x38).
+0x1438e5790	agree	Sets two vtables (this[4] and *this), then if flag set frees via global allocator (+0xe0 check, +0x38 free); matches deleting dtor.
+0x1438e5a10	agree	Sets single vtable at *this, then if flag param_2 != 0 conditionally frees this via global allocator (vtable +0xe0 check, +0x38 free); matches deleting dtor.
+0x1438e5ac0	agree	Resets vtable, clears pool list (Ne_PoolList_Reserve) and frees RB-tree subtree, then sets base vtables and conditionally frees as deleting dtor.
+0x1438e5f20	agree	Walks list at pool+0xe0 for param_2, unlinks node and decrements list count, then decrements pool count, runs object dtor and frees via allocator; error-trace path if not found.
+0x1438e6160	agree	Sets two vtables (this[4] and *this), then if flag set frees via global allocator (+0xe0 check, +0x38 free); matches deleting dtor.
+0x1438e7300	agree	Sets two vtables (this[4] and *this), then if flag set frees via global allocator (+0xe0 check, +0x38 free); matches deleting dtor.
+0x1438e76a0	agree	Sets two vtables (this[4] and *this), then if flag set frees via global allocator (+0xe0 check, +0x38 free); matches deleting dtor.
+0x1438e7760	agree	Allocates 0xa0 bytes, inits object, resolves registry node, and subscribes bus message with Game_TOPLevelUI_InitialiseConnectHelperAfter callback; bumps pool count.
+0x1438e7c30	agree	Sets single vtable at *this, then if flag param_2 != 0 conditionally frees this via global allocator (vtable +0xe0 check, +0x38 free); matches deleting dtor.
+0x1438e7ce0	agree	Sets base vtable at this[4] (offset 0x20) and derived vtable at *this, then conditionally frees via global allocator when flag set; matches deleting dtor with base at 0x20.
+0x1438e7fa0	agree	Decrements pool count at +0x18, calls object virtual dtor (slot0, flag 0), then frees via allocator at pool+0x20 (vtable +0x38).
+0x1438e8010	agree	Sets single vtable at *this, then if flag param_2 != 0 conditionally frees this via global allocator (vtable +0xe0 check, +0x38 free); matches deleting dtor.
+0x1438e80c0	agree	Sets base vtable at this[4] (offset 0x20) and derived vtable at *this, then conditionally frees via global allocator when flag set; matches deleting dtor with base at 0x20.
+0x1438e8240	agree	Decrements pool count at +0x18, calls object virtual dtor (slot0, flag 0), then frees via allocator at pool+0x20 (vtable +0x38).
+0x1438e82b0	agree	Sets single vtable at *this, then if flag param_2 != 0 conditionally frees this via global allocator (vtable +0xe0 check, +0x38 free); matches deleting dtor.
+0x1438e8360	agree	Sets base vtable at this[4] (offset 0x20) and derived vtable at *this, then conditionally frees via global allocator when flag set; matches deleting dtor with base at 0x20.
+0x1438e8570	agree	Decrements pool count at +0x18, calls object virtual dtor (slot0, flag 0), then frees via allocator at pool+0x20 (vtable +0x38).
+0x1438e85e0	agree	Sets single vtable at *this, then if flag param_2 != 0 conditionally frees this via global allocator (vtable +0xe0 check, +0x38 free); matches deleting dtor.
+0x1438e8690	agree	Sets base vtable at this[4] (offset 0x20) and derived vtable at *this, then conditionally frees via global allocator when flag set; matches deleting dtor with base at 0x20.
+0x1438e8980	agree	Decrements pool count at +0x18, calls object virtual dtor (slot0, flag 0), then frees via allocator at pool+0x20 (vtable +0x38).
+0x1438e89f0	agree	Sets single vtable at *this, then if flag param_2 != 0 conditionally frees this via global allocator (vtable +0xe0 check, +0x38 free); matches deleting dtor.
+0x1438e8aa0	agree	Sets base vtable at this[4] (offset 0x20) and derived vtable at *this, then conditionally frees via global allocator when flag set; matches deleting dtor with base at 0x20.
+0x1438e8b60	agree	Allocates 0x250 bytes (align 0x10) from pool allocator, large field/vtable init, bumps pool count.
+0x1438e8dd0	agree	Decrements pool count at +0x18, calls object virtual dtor (slot0, flag 0), then frees via allocator at pool+0x20 (vtable +0x38).
+0x1438e8e40	agree	Sets single vtable at *this, then if flag param_2 != 0 conditionally frees this via global allocator (vtable +0xe0 check, +0x38 free); matches deleting dtor.
+0x1438e8ef0	agree	Sets vtable at *this and base vtable at this[5] (offset 0x28), then conditionally frees via global allocator when flag set; matches deleting dtor with base at 0x28.
+0x1438e8fb0	agree	Allocates 0x90 bytes from allocator at pool+0x28, initialises fields and vtable, bumps pool count.
+0x1438e9060	agree	Decrements pool count at +0x18, calls object virtual dtor (slot0, flag 0), then frees via allocator at pool+0x28 (vtable +0x38).
+0x1438e90d0	agree	Sets single vtable at *this, then if flag param_2 != 0 conditionally frees this via global allocator (vtable +0xe0 check, +0x38 free); matches deleting dtor.
+0x1438e9180	agree	Sets hash-table vtable, walks slots releasing refcounted entries (dec/free via +0x38), frees buffers, drops refcounted member, then conditional free if flag set.
+0x1438e9490	agree	Sets vtable at *this and base vtable at this[5] (offset 0x28), then conditionally frees via global allocator when flag set; matches deleting dtor with base at 0x28.
+0x1438e9550	agree	Allocates 0x90 bytes from allocator at pool+0x28, initialises fields and vtable, bumps pool count.
+0x1438e9600	agree	Decrements pool count at +0x18, calls object virtual dtor (slot0, flag 0), then frees via allocator at pool+0x28 (vtable +0x38).
+0x1438e9bd0	agree	Sets single vtable at *this, then if flag param_2 != 0 conditionally frees this via global allocator (vtable +0xe0 check, +0x38 free); matches deleting dtor.
+0x1438e9c80	agree	Sets hash-table vtable, walks slots releasing refcounted entries (dec/free via +0x38), frees buffers, drops refcounted member, then conditional free if flag set.

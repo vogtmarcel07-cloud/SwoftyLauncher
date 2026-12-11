@@ -1,0 +1,52 @@
+0x14366f700	partial	Parses keyframe list: time, r/g/b/a floats packed to 32-bit, sorted insert; colour role clear but no name field parsed so 'Named' unprovable
+0x1436701c0	partial	Allocates 0x10 object, stores vtable and back-pointer = instance factory; Enum qualifier only via vtable constant
+0x1436707a0	agree	Parses keyframes: time plus string name looked up in enum name tables (strcmp loop), sorted insert; enum name lookup visible
+0x143670a90	partial	Binary search of keyframe time, calls listener vslot 0x78 with 4-byte value; Slot78 matches, Enum vs Int qualifier not provable
+0x143670b90	partial	Allocates 0x10 object with vtable and back-pointer = instance factory; Int qualifier only via vtable constant
+0x143670e30	partial	Same time search as enum variant, calls listener vslot 0x70 with 4-byte value; Slot70 matches, Int qualifier not provable
+0x143670f30	partial	Allocates 0x10 object with vtable and back-pointer = instance factory; ResourceID qualifier only via vtable constant
+0x143670fb0	agree	Parses keyframes: time plus resource string hashed via Ne_HashedName_FromString into 16-byte records, sorted insert
+0x143671380	agree	Time binary search, copies 16-byte hashed value, calls listener vslot 0x88 with pointer to it; fits ResourceID packet instance
+0x143671ab0	agree	Calls ctor-like fn 14360c3b0 then conditional allocator free when flag set = scalar deleting dtor via that function
+0x143671b70	agree	this-0x20 adjustor, calls 14360c3b0 then conditional free = deleting dtor thunk with this-0x20
+0x143671c30	agree	this-0x28 adjustor, calls 14360c3b0 then conditional free = deleting dtor thunk with this-0x28
+0x1436798b0	partial	Returns constant 0x146100bb8 (type record pointer); SafetyCarVehicleSystem class not provable from body
+0x143679b20	agree	Sets vtable 145855580, frees/reset vector at +0x50, resets base vtable, deletes owned ptr, conditional free = scalar deleting dtor with vec reset
+0x14367a370	agree	Sets TLS errno chain value 0x4e (78), records in errno trace ring, returns 0x4e
+0x14367a900	agree	Calls Ne_ListenerHandle_Unregister, CloseHandle on several handles, atomic refcount release, conditional free = deleting dtor with listener unregister
+0x14367aa30	partial	Returns constant 0x146100490 (type record); NeSequence class not provable from body
+0x14367aca0	partial	Returns constant 0x1461004b0 (type record); NeSequenceResource class not provable from body
+0x14367ae80	partial	Returns constant 0x1461004f0 (type record); SequenceSystem class not provable from body
+0x14367b320	partial	Returns constant 0x146100590 (type record); AudioStatePacket class not provable from body
+0x14367b330	partial	Deleting dtor: frees two vectors, conditional free; generic body, AudioStatePacket qualifier not provable
+0x14367b450	partial	Returns constant 0x1461005d0 (type record); AudioStreamPacket class not provable from body
+0x14367b460	agree	Deleting dtor: calls Snd_SpeechVO_ResetDurationDelegate, frees vectors and statics, conditional free; audio/speech link supports AudioStreamPacket
+0x14367b640	partial	Returns constant 0x146100610 (type record); AudioStreamPacketInstance class not provable from body
+0x14367b650	partial	Deleting dtor: calls vslot 0x28 on member then conditional free; Instance/AudioStream qualifier not provable
+0x14367b810	partial	Returns constant 0x146100650 (type record); ClipInstance class not provable from body
+0x14367bc10	partial	Returns constant 0x1461006f0 (type record); EventPacket class not provable from body
+0x14367bd40	partial	Returns constant 0x146100710 (type record); NeSequenceInstance class not provable from body
+0x14367c0b0	partial	Returns constant 0x146100788 (type record); MovementPacket class not provable from body
+0x14367c250	partial	Returns constant 0x1461007c8 (type record); NamedBoolPacket class not provable from body
+0x14367c380	partial	Returns constant 0x146100808 (type record); NamedColourPacket class not provable from body
+0x14367c4b0	partial	Returns constant 0x146100848 (type record); NamedEnumPacket class not provable from body
+0x14367c4c0	partial	Deleting dtor: frees two vectors, conditional free; generic body, NamedEnumPacket qualifier not provable
+0x14367c5e0	partial	Returns constant 0x146100910 (type record); NamedIntPacket class not provable from body
+0x14367c710	partial	Returns constant 0x146100950 (type record); NamedResourceIDPacket class not provable from body
+0x14367f690	partial	Returns constant 0x146100530 (type record); AnimationPacketInstance class not provable from body
+0x14367f870	agree	Only conditional free via allocator (no dtor body) = scalar delete free-only; slot number from vtable ref not verifiable but role clear
+0x14367f950	agree	Only conditional free via allocator (no dtor body) = scalar delete free-only; slot number not verifiable but role clear
+0x14367fb10	agree	Only conditional free via allocator (no dtor body) = scalar delete free-only; slot number not verifiable but role clear
+0x143680000	partial	Returns constant 0x1461008f0 (type record); NamedEnumPacketInstance class not provable from body
+0x143680010	partial	Free-only deleting dtor (conditional allocator free); role right, NamedEnumPacketInstance qualifier not provable
+0x1436800f0	partial	Free-only deleting dtor (conditional allocator free); role right, NamedIntPacketInstance qualifier not provable
+0x1436801d0	partial	Free-only deleting dtor (conditional allocator free); role right, NamedResourceIDPacketInstance qualifier not provable
+0x143682030	agree	Recursive tree erase: recurses on child [2], frees node via allocator vslot 0x38, iterates to [0]; nil flag at +0x19 (red-black tree)
+0x143683170	agree	Takes node from freelist, copies 64-byte string key buffer, stores value ptr, calls FindOrReserveSlot StrKey, links node by result = emplace with 64-byte string key and pointer value
+0x143688700	agree	Binary search in float vector, inserts value at sorted position (grows vector when empty/full), returns index
+0x143688ac0	partial	Time binary search, copies 4-byte value, calls listener vslot 0x80 with pointer; Slot80 matches, String qualifier not provable
+0x143688f80	agree	Sets TLS errno chain value 0x4c (76), records in errno trace ring, returns 0x4c
+0x1436890e0	agree	Sets TLS errno chain value 0x4c (76), records in errno trace ring, returns 0x4c
+0x143689610	partial	Parses keyframes: time, int, string mode compared to two literals, two floats, packs 16-byte records; Weight/Named not provable
+0x14368a0a0	partial	Allocates 0x10 object with vtable and back-pointer = instance factory; NodeVisiblePacket qualifier only via vtable constant
+0x14368a900	partial	Parses keyframes: time, string compared to two literals, byte-valued records, adds sentinel key; bool-like but NodeVisible not provable

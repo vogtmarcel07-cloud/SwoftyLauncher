@@ -1,0 +1,36 @@
+0x14343d6a0	agree	Builds string from hardcoded fragments "online_services_generic_exception_(n_offline|n_online)_with_code" plus djb2 hash(0x1505,*33) of strings appended, written to out string; clearly a loc key builder
+0x14343ff00	agree	Gets global heap singleton, vtable[0xe0] ownership check then vtable[0x38] free when flag set; same body as A/B
+0x143440730	agree	Identical body: free via global heap if heap owns pointer and flag param nonzero
+0x143440880	agree	Identical body: free via global heap if heap owns pointer and flag param nonzero
+0x143440a10	disagree	Gets type of obj at param_2+0x18 and walks a type chain for 0x146129ca0; invokes std::function at param_1+0x40 only when it does NOT match (and non-null). Name says IfMatch, inverted
+0x143440e70	disagree	Same body: invokes std::function at +0x40 only when the type check does NOT match; name IfMatch is inverted
+0x1434412e0	disagree	Same body: invokes std::function at +0x40 only when type does NOT match; name IfMatch is inverted
+0x143441760	disagree	Same body: invokes std::function at +0x40 only when type does NOT match; name IfMatch is inverted
+0x143441c10	agree	Invokes std::function at param_1+0x40 (throws bad_function_call if empty) unless the event's type chain matches 0x146129ca0; name fits
+0x14344a870	partial	Body is delete-via-global-heap if heap owns ptr and flag set; FreeIfOwned role fits but PoolObj qualifier not provable (identical to ThreadHeapDelete bodies)
+0x14344ac20	partial	Identical heap-owned free body; PoolObj qualifier unproven
+0x14344aec0	partial	Identical heap-owned free body; PoolObj qualifier unproven
+0x14344b420	partial	Identical heap-owned free body; PoolObj qualifier unproven
+0x14344b560	partial	Identical heap-owned free body; PoolObj qualifier unproven
+0x14344ba10	partial	Identical heap-owned free body; PoolObj qualifier unproven
+0x14344bc80	partial	Identical heap-owned free body; PoolObj qualifier unproven
+0x14344cb70	agree	Vector of 16-byte elems (u32 + refcounted ptr at +8, short refcount at +4): grow 1.5x, place new element at insert pos, move others, release old refs, free old buffer
+0x143450fd0	agree	If flag at +0x68 set: EnterCriticalSection, alloc 0x20 node, copy 32 bytes, append to linked list (+0x58/+0x60), Leave, SetEvent; else sets errno-style error
+0x1434594d0	agree	Zeroes first field, then for each nested child ptr (+0x18,+0x20,+0x28) zeroes/frees grandchildren and children via allocator vtable[0x38]
+0x1434664f0	partial	Frees linked list of blocks, then frees several nested children incl. a call to Game_Vfx_ValueNode_ReleaseChildren; Clear role plausible but BlockTable not provable
+0x1434b1100	agree	Static destructor: frees global vector buffer at 0x1460fb6b0 (heap-owner check + free), zeroes begin/end/cap
+0x1434b1200	agree	Static destructor: frees global vector buffer at 0x1460fb6f0, zeroes begin/end/cap
+0x1434b1300	agree	Static destructor: frees global vector buffer at 0x1460fa1d8, zeroes begin/end/cap
+0x1434b1400	agree	Static destructor: loops 32-byte std::string elems (SSO cap 0xf) freeing heap buffers, then frees vector storage at 0x1460fa1f0
+0x1434b1610	agree	Static destructor: loops 0x50-byte records (string at +0 and a vector at +0x20) freeing both, then frees vector storage at 0x1460fa1c0
+0x1434ce0c0	agree	Calls RobinHoodMap U64 FindIndex with fixed key 0x1460447f8; returns value at +8 of slot or 0 if end
+0x1434dee50	agree	Assigns an empty handle to listener handle at +0x508, unregisters temp, resets a vector end=begin at (+0x538)->+0x68
+0x1434e39f0	agree	Recursive RB-tree destroy: recurses on right child, frees node via global heap if owned, iterates left until nil flag at +0x19; no payload dtor
+0x1434e4e90	agree	std::vector<u32> realloc-insert: 1.5x growth, 32-byte aligned alloc for >0x3ff elems, memcpy before/after insert point, free old
+0x1434ee5b0	partial	Sets up stack-pool allocator, converts value, calls RapidJson_Value_AcceptWriter, frees buffers and releases shared_ptr ctrl block (param_4[1]); SharedValue/ToStackBuffer details only plausible
+0x1434eef60	agree	Vector of 16-byte shared_ptr (ptr, ctrl): push_back with 1.5x growth, ctrl refcount++ at +8, moves old, releases old refs
+0x1434ef0e0	agree	Copies C-string (from param_1+0x18) into pool-allocated string value, grows member array (32-byte members) and appends name const + string value; rapidjson AddMember string
+0x143510a90	agree	Clears open-addressing hash map: ClearNodes, memset control bytes, resets sizes, frees node list, resets pointers
+0x143567220	agree	Dtor body: calls Sess_Rules_ClearVehicleRuleFlags per flagged vehicle, zeroes rule flag fields, drains message queue, frees owned objects, sets base vtable
+0x143567510	agree	Sets vtables, unregisters listener handles (+0x980..+0x9d0) on child objects, frees them and the child vector; dtor-style release of child listeners
+0x14357bf80	agree	Dtor body: sets vtables, frees buffer, then for each child pair resets its internal vectors and frees the child, frees child vector, restores base vtable
