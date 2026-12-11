@@ -1,0 +1,8 @@
+0x143bd43f0	agree	Flushes 11 pending sets (age 3) then walks a robin-hood map of pending resources by frame age, dispatching typed deferred-release calls and erasing entries; flush-pending-releases fits.
+0x143be6a10	partial	Vtable lookups then robin-hood int-key map find-or-insert on param_2 (rehash/probe loop) and sets entry field+4 to 0; map-entry reset role plausible but DDGI/VolumeConfig and the node-match condition are not visible.
+0x143bf2c90	agree	Loops vector of object pointers, calls vtable+0x10 on each and atomically stores 0 into the refcount slot at +8; release entries with zero ref fits.
+0x143bf2ce0	agree	Reads surface mips back, writes them to a file path (OpenWrite, FileStream_Write, per-mip offset/size table) then calls Texture_CreateFromResourceCore; dump mips then create supported.
+0x143c2f9c0	partial	Calls GeometryPass_Ctor, sets vtable, lazily creates a shared material and binds 7 named inputs from a prop bag; pass ctor role right but DepthNormalArray qualifier not provable (names are string constants).
+0x143c39570	partial	Calls GeometryPass_Ctor, sets vtable, hashed names, lazily creates shared material, binds 2 optional prop-bag inputs (source/target-like), allocates 0x98 helper; Ctor role right but SourceTargetFx name not provable from body.
+0x143c4b740	partial	Copies two uint vectors into one stack array, allocates 0x1d8 surface desc plus SRV buffer resource, registers resource notifies, logs counts; buffer creation fits but Crowds/Palette qualifier not provable.
+0x143c84e10	partial	Calls GeometryPass_Ctor, sets vtable, builds an MD5-hashed obfuscated name for slot 0 and binds 3 prop-bag inputs; pass ctor role right but Ddgi/NormalDepth qualifier not provable.

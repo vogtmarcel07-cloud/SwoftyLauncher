@@ -1,0 +1,1 @@
+0x143a088b0	partial	Body interns export-name strings (FNV hash) into vectors, builds per-export maps/lists of wide strings with log lines; table-building role fits, but the RtShader qualifier is not provable from body.

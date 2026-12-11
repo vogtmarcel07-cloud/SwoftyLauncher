@@ -1,0 +1,20 @@
+0x142d5d3c0	partial	Full body: resets lap times/transforms/safety car type, subscribes messages, registers three string-keyed trigger callbacks (mid_session_trigger etc.); role fits Enter+RegisterTriggers but 'FormationLap' class only from vtable REFS, not body.
+0x142daefb0	partial	Returns constant 0x14607efb8 (type record pointer); getter role right, class qualifier SessionRulesetInterface not provable from body.
+0x142daf100	partial	Returns constant 0x14607f1c0; type-record getter role right, class StartLights unprovable from body.
+0x142db0940	partial	Returns constant 0x14607f038; type-record getter, class AuCroRuleset unprovable from body.
+0x142db0a30	partial	Returns constant 0x14607ee78; type-record getter, class AverageSpeedChallengeRuleset unprovable from body.
+0x142db0cf0	partial	Returns constant 0x14607f180; type-record getter, class BaseChallengeRuleset unprovable from body.
+0x142db0ff0	partial	Returns constant 0x14607d190; type-record getter, class DevRuleset unprovable from body.
+0x142db10f0	partial	Returns constant 0x14607d1b0; type-record getter, class DrChaRuleset unprovable from body.
+0x142db11b0	partial	Returns constant 0x14607ee58; type-record getter, class EliminationRuleset unprovable from body.
+0x142dd3fe0	partial	Under critical section registers callback (vtable 142cf6850 + param_2) in a per-event-name list/hash map keyed by a C string constant, with dedupe; subscribe role right, event name 'TimeTrialPbChanged' not visible in body (string content unknown).
+0x142e013d0	partial	Makes a string from a constant C string, calls func(owner+0x778, 4, str, out, buf), releases refcounted strings; 'Kind4' matches, 'empty string' and 'StoryHub' not provable from body.
+0x142e01ec0	agree	Sets out link to default FlowLinkStay, finds session event data, reads event row string, parses snapshot setup JSON and returns a flow link id chosen by a flag; matches ResolveFlowLinkFromSnapshot.
+0x142e02030	agree	Calls Sess_InGame_OnStateExitHideHud and, if it returns true, Sess_State_Unpause; matches OnStateExit_HideHudUnpause.
+0x142e06400	agree	Clears byte at +0xde1, clears bit 0x800 of flags at (+0xc88)+0x7b8, resets state fields; matches ClearBit0x800_ClearFlagDE1.
+0x142e06dd0	agree	Clears byte at +0xdc9, clears bit 0x800 of flags at (+0xc88)+0x7b8, same tail as sibling; matches ClearBit0x800_ClearFlagDC9.
+0x142e0b390	agree	Resolves spawn record from entrants system by index, expands multiple anim package paths (Game_SceneSpawn_ExpandAnimPackagePath) into param_1 buffers, looks up Gdb strings; asset path resolution fits.
+0x142ea5ae0	agree	Recursive: copies node path, calls vslot, builds dotted path, inits Gdb table cursor, iterates rows via Gdb_Get_RowByIndex and recurses into children; fits ConfigTreeNode recursive read.
+0x142ea6340	agree	Finds object by C string in pool, type-checks, reads byte value clamped to max 2 into this+8, then dispatches through vslot 0x50; error paths set errno-like 0x57/0x58.
+0x142f00090	agree	Resets 0x24-ish slot array, iterates/clears a player record map, resets robinhood map, reads player vehicle indices, zeros record and calls Game_UiMessage_Close_Thunk; matches PlayerRecords reset + close UI message.
+0x142f116b0	agree	5-byte thunk target: per-vehicle handler of a rolling-start message, sets per-vehicle slot fields, controller and calls Game_RollingStartSystem_PlaceVehicle; matches OnRollingStartMessage.

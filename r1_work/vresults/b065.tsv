@@ -1,0 +1,1 @@
+0x143d9af90	agree	Records many compute/ray passes for a path tracer: calls PathTrace_CreatePassResourcesOnce, binds light-table/ReGIR resources, dispatches and transitions textures, mesh draw.

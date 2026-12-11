@@ -1,0 +1,1 @@
+0x14126a1a0	partial	Large career schedule function taking a calendar entry index: computes entry minute offsets/start, adds/ignores/removes activities per day record, rerolls track choices, rebuilds stage activities; also contains merged season-start/teardown/message-post blocks, so Refresh-for-entry only covers part.

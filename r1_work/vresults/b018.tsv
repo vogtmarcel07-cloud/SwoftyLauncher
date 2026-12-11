@@ -1,0 +1,1 @@
+0x1416473a0	partial	Callback creates ~7 screen/view-model objects (alloc+ctor+vector push_back) after looking up a registry entry; role of creating and appending screen objects fits, but DriverSuit/Slot1 qualifier not provable from body.

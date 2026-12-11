@@ -1,0 +1,12 @@
+0x140d9d200	partial	Renewal update code (AllSlotsMeetMinimum, HumanDriverAvailable, approach/sign loop) is visible; 'Slot8' vtable slot index not provable from body.
+0x140dbac50	partial	Stores day (time>>5 scaled) into field +0x56 of entry and posts bus message with entrant id; DriverContractsMyTeam qualifier not provable.
+0x140dbae10	partial	Stores day into +0x58, posts message, seeds mt19937 and rolls vs float threshold, then posts per-rival messages and sets flag +0x66; class qualifier not provable.
+0x140f51c50	partial	Removes entries from a hash map then reads save property list (id u16 -> uint pairs) into map; 'NumLaps' stat not provable from body.
+0x140fa4a00	partial	Scalar-deleting-dtor shape: if flag param nonzero frees object via global allocator; 'Career_CbSlot0' qualifier not provable.
+0x140fa4ad0	partial	Scalar-deleting-dtor shape: if flag param nonzero frees object via global allocator; 'Career_CbSlot0' qualifier not provable.
+0x140fa7cb0	partial	Scalar-deleting-dtor shape: if flag param nonzero frees object via global allocator; 'Career_CbSlot0' qualifier not provable.
+0x140ffcc70	agree	Checks single/co-op participation, finds entrant in list, calls IsOtherPlayersContractEndingThis..., compares entrant identity with other player's seat.
+0x14101a450	partial	Hash-map lookup by key, returns ref-counted (shared) pointer pair with refcount increment; 'Registry' qualifier not provable.
+0x14105a180	partial	Builds vector of 0x118-byte strings: package-placeholder-expanded paths from character list plus rows of table 'press_interviews.questions' formatted by sprintf; 'Audio2Face agdesc' not visible.
+0x141100060	agree	Writes reflected field A with type global _DAT_146129d30 (0x2bd30), stores byte value into child, appends to child array.
+0x141106600	agree	Finds team record, selects sponsor entry, flags active at +0x159, sets contract provider ref, finds free day and schedules team activity entry.

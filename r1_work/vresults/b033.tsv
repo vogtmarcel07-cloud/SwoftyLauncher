@@ -1,0 +1,1 @@
+0x1420a6090	partial	Binds RenownFormLevelCard (Release/Bind), updates renown text panel, reads PlayerDriverStatistics/Rival components, fills rating rows (ResourcePoints text, pill icons); Init+Bind Renown supported but name is cut off ('BindRenownAnd_') so full role/suffix unproven.

@@ -1,0 +1,8 @@
+0x140448590	agree	Null-checks a C string, builds std::string (SSO/heap via allocator) and assigns it into the string member at this+0xa0 freeing the old buffer
+0x14046e9b0	agree	Builds text/JSON output string starting with '{\n', header via Game_Build_AnalyticsRecordHeader_A, then 7 formatted fields via Ne_VaListForward; generic record formatter, record type not named in claim
+0x14046fdb0	agree	Same analytics-record text/JSON writer template: opening '{\n', header builder, 3 VaListForward formatted fields, returns output string
+0x140472cf0	agree	Same analytics-record text/JSON writer template: opening '{\n', header builder, 5 VaListForward formatted fields, returns output string
+0x140482460	agree	Same string-assign pattern as SetCStringAtA0 but target std::string is at this+0x50 (param_1+10 qwords)
+0x14050f940	agree	Protobuf serialize: writes header message as field 1/2 (Game_Build_AnalyticsRecordHeader_A), message field 3, then one of two string fields (tag 4 or 5) as length-delimited string (oneof)
+0x14052a4d0	agree	Same analytics-record text/JSON writer template: header builder plus 10 VaListForward formatted fields, returns output string
+0x14052eec0	agree	Same analytics-record text/JSON writer template: header builder plus 12 VaListForward formatted fields, returns output string

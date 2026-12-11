@@ -1,0 +1,12 @@
+0x144546b50	partial	Property reader: six float fields at +0x18..+0x2c read via typed-property lookup (type-checked, errno 0x16 on mismatch); clip/rotation meaning not provable (anonymous string args).
+0x14455d780	partial	Reads bool at +0x28, floats at +0x30/+0x34, then calls CameraDistanceEase_ReadProperties(+0x60); role is a property reader, 'Offset' qualifier unprovable.
+0x14455de00	partial	Reflect/describe: registers bool +0x28, floats +0x30/+0x34/+0x60/+0x64, bools +0x68/+0x69; matches a distance-ish property set but class qualifier (Offset vs plain) unprovable.
+0x14455e1e0	partial	Property reader: bool +0x28, floats +0x30/+0x34, then CameraDistanceEase_ReadProperties(+0x60); 'Roll' part not visible in body.
+0x14455ebe0	partial	Property reader: bool +0x28, floats +0x38/+0x3c/+0x40, another typed value +0x44, bool +0x48; 'DistanceAnim' qualifier unprovable.
+0x14455f820	partial	Reflect registering the exact fields read by DistanceAnim_ReadProperties (+0x28,0x38,0x3c,0x40,0x44,0x48); role right, class name only inferable from pairing.
+0x14455fc20	partial	Property reader: bool +0x28, floats +0x30/+0x34, ease reader at +0x40; Fov/Distance qualifier and _A suffix unprovable (UpdateFov uses these offsets, supports Fov).
+0x1445602a0	partial	Reflect of bool +0x28, floats +0x30/+0x34/+0x40/+0x44, bools +0x48/+0x49; fields coincide with those used by UpdateFov, but class name (Fov vs FovDistance) unproven.
+0x144560480	agree	Computes distance between camera and target position, normalises it over range +0x40..+0x44, evaluates easing between +0x30/+0x34 fov values, writes result into projection scale: fov-by-distance update.
+0x1445664b0	partial	Property reader: 3 bools and ~8 floats at +0x30..+0x58; 'look limits' semantics not provable from body.
+0x144567ca0	partial	Reflect/describe of 12 fields (floats and bools) at +0x30..+0x58 matching the LookLimits layout; 'LookCamera' class name not provable.
+0x14456bdd0	partial	Calls helper then rescales projection entries (+0xa4/+0xa8) using fov value at param_1+0x40 and clip planes (+0xb4/+0xc0); fov-to-projection role plausible, 'RttView' and 'Offset' not provable.

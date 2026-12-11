@@ -1,0 +1,7 @@
+0x143c930e0	agree	Pass ctor (GeometryPass_Ctor base) with many named inputs plus NVIDIA vendor (0x10de) gated feature-support probes via GUIDs and a 0xa10 state object; consistent with a DLSS pass, exact string not visible.
+0x143c9cb40	partial	GeometryPass_Ctor-based pass ctor, lazily creates shared material, binds 8 prop-bag inputs and a 0xf8 helper with 1.0/0.01 defaults; Velocity/MotionVectors qualifier not provable from body.
+0x143cb96a0	partial	Pass ctor (non-Geometry base) creating BindLayout with 0x1b (27) entries, material, binds ~27 hashed names from a descriptor incl. MD5-obfuscated names; 27 supported, NameTable/role qualifier not provable.
+0x143cc4640	partial	GeometryPass_Ctor-based ctor binding ~15 prop-bag named inputs, stores param_5 and an optional flag from a string compare; pass ctor right but ParticleMultiRes qualifier not provable.
+0x143cd88c0	agree	Pass ctor from a descriptor struct: BindLayout 0x13 entries, hashed names bound from desc fields, and MD5 of bytes decoding to g_skyshadowmasktex; SkyShadowMask supported, FromDesc fits.
+0x143d0d0a0	agree	Allocates a 0x50 pass node from graph arena, pushes it into the pass vector, then for each resource in param_1 list creates a resource desc (RenderGraph_CreateResourceDesc) and appends use entries; add pass with resource uses fits.
+0x143d17960	partial	GeometryPass_Ctor-based ctor binding prop-bag inputs, creates 5 gfx buffers plus constant tables in a 0x590 helper; pass ctor right but DepthDownsize qualifier not provable.

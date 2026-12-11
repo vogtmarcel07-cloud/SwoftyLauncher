@@ -1,0 +1,1 @@
+0x141f79ef0	partial	Releases old node handles if built flag set, then creates ~25 Vm props/lists, builds 7 practice stat graph widgets (TyreWear, QualiPace, TrackAcclim...), selects tab, dispatches event; more a full Init/Build than a tab-content-only rebuild; Vm part unproven.

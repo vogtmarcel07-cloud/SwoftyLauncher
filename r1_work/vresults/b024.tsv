@@ -1,0 +1,7 @@
+0x141935160	agree	Destructor: two loops over 3 slot blocks (stride 0x24 qwords) each releasing shared-ptr vectors (atomic dec refcounts, vcall dtor/free) and clearing inline arrays; matches 2x3
+0x1419360c0	agree	Destroys two slot blocks (offsets 0x24 and 0) of shared-ptr vector (atomic refcount release, free buffer) and clears small inline array; matches x2
+0x141995490	partial	Reads customisation context, MyTeamSetupData static init, builds driver item selection and calls Ui_Setup_DriverFrontendForPerkAcclaim; setting up team owner driver frontend is plausible but 'Spawn' / TeamOwner not directly proven
+0x1419a3e40	partial	Looks up localised string via vcall, then formats it with a numeric arg (type 7, param_3, 'NUM' tag) into out string: format-localised-num role right; TeamHq qualifier not provable from body
+0x1419b2e80	partial	Calls localisation vtable (vcall 0x18) with key param_3 and assigns result to out string; lookup-localised-string role right, TeamHq part not provable from body
+0x1419d50c0	agree	Creates ViewModel child nodes in registry: several Vm_Set_String (empty) and Vm_Set_Bool defaults plus one list child, stored via MoveAssign into members 0x2a8..; matches create default child nodes string/bool/list
+0x1419db060	agree	UI event handler switching on event hash: next page (index+1 of page list, fetches element), previous page (index-1), enter/leave, sets nav-button bool nodes; matches multipage popup page navigation

@@ -1,0 +1,7 @@
+0x142f29600	partial	Read-only predicate: needs record byte3 !=0 then returns (byte2 == 0) after validating indices and flag bits; nothing is written to byte2 (only caches a pointer), and 'Penalty' is not evident from the body.
+0x142f31d10	agree	Handles a sector message: logs, FindOrCreateLapTimesData, stores sector times via helper, updates lap records/fastest-sector tracking, BuildSectorComparison; matches LapTimes OnSectorReceived.
+0x142f32480	agree	Handles a lap message: logs, FindOrCreateLapTimesData, stores 3 sector entries and lap flags, IsNewFastestLap checks and PostNewLapRecorded; matches OnLapReceived.
+0x142f327a0	agree	Message handler: FindOrCreateLapTimesData for vehicle id, deserialises a network lap history blob (Game_NetworkLaptimes_DeserialiseNetwork), sets dirty flag; matches HandleVehicleLapHistoryMessage.
+0x142f6b170	partial	Large virtual-session routine: per-sector loop, estimates lap time (VirtualSession_EstimateLapTime), writes sector times to lap data, fastest-lap checks, ends with VirtualSessionBroadcastNewLap; virtual-session/entrant lap simulation, but name 'EntrantEntrant' is garbled/uninformative.
+0x142f91900	partial	Returns boolean from many counters/state ints (elapsed >=0.1s, pending counts zero, autosave/storage state, FullyOnline); consistent with a tasks-settled check, but exact meaning and ghost-lap link only from callee names.
+0x142fb6630	agree	Leaderboard VM: if row count/state ok calls Ui_RankedListVM_Refresh_VisibleRows, else RequestRows and clears list/bool node values per row; matches RefreshOrClearRows.

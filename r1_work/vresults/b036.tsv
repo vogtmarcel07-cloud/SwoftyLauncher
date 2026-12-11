@@ -1,0 +1,13 @@
+0x142324230	agree	Vector emplace_back-with-move: capacity check (count*0xE0 via /7 magic), alloc 0xE0*n, moves 7 handle nodes (0x20 each) with back-pointer fixups, Vm_Release_Node on old elements; stride 0xE0.
+0x142331ab0	partial	Fetches a component by k_Career_CostCapComponentDesc and calls Career_Unk_140c9d470 with values read from another component; 'ApplyPlayerValues' semantics of the values not provable from body.
+0x1424237b0	partial	Looks up entity index by param_3, finds a component and clears bit 0x40 of byte at +0x134 in its data; 'TyreTempFreeze' meaning of that bit is not provable from the body.
+0x142456690	partial	Searches entrants vector for entry matching id (u16 at +0x52, byte at +0x50), then identity-match and copies array via Ui_Copy_MyTeamNodeArray; 'LinkedEntrants'/'StatId' qualifier not provable.
+0x142457f60	agree	Collects int at +0x48 of each 0x88-byte element into vector, sorts it, then returns first index i where sorted[i]!=i (lowest unused index).
+0x142479ea0	agree	Calls ReplaceDriverRecords, TeamCustomisationMap insert, VehicleRecords, DriverCustomisations, VehicleCustomisations, BadgeRecords on member sets and posts messages on message bus.
+0x14248b610	partial	Formats a string via Game_Character_FindPlaceholderSlot with placeholder keys from param_3 fields and text from param_4+0x10; text-placeholder formatting supported, 'CutSceneParams' not provable.
+0x1424cb020	agree	Returns constant 0x14606ecb8; name encodes that address.
+0x142518bd0	partial	Destroys a node: iterates pair vector at +0x80..+0x88 freeing each child (clears two vectors) then frees vector and node itself; 'ParsedNode' qualifier not provable.
+0x142524080	agree	Binds fields by name hash and stores Game_VehicleNameEventNode_Execute as handler in value table; typed-value event node bind/register.
+0x142526fc0	agree	Binds three fields by hash and registers FUN_142527060 as handler in table at +0x68 of param_2 struct; matches name's handler address; 'Snd' module prefix from symbol only.
+0x14252ae70	partial	Constructor initializing many fixed-layout field slots, timers (QueryPerformanceCounter), badge emblem info and inline strings; 'PlayerLifeData' qualifier not provable from body.
+0x142539a70	agree	Iterates lobby players, dedupes by user id, copies customisation data, builds list, shuffles with mt19937 (Ne_Rng_Mt19937_Refill) and fills remaining slots with random-id entries.

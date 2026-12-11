@@ -1,0 +1,15 @@
+0x142c14c40	agree	Builds strings from constants and inserts into string set at +0x228, then adds literal keys "flashbacks_parent_onboarding_tutorial" and "flashback_message_shown"; matches flashback tutorial key set.
+0x142c17410	partial	Large constructor initialising inline strings (0x20/0x40/0x100/0x80/0x10 capacity) and arrays with param_2 allocator; clearly a record ctor but F1DataFeed class not provable from body.
+0x142c1c090	agree	Builds car stream file path, gets file write time (Game_F1DataFeed_Get_CarStreamFileWriteTime), reads file lines, parses numeric fields into 0x60 records, builds kd-tree (Build_KdTreeNode).
+0x142c28c30	agree	Copy-constructs record: copies POD fields, sets inline Str128 buffer pointers, calls helpers to copy vector members; matches copy with vectors.
+0x142c2e460	partial	Move-assigns record fields (inline string buffers re-pointed, vectors moved via Ne_Vector_PushBack_Elem168 and cleared); move-assign right but F1DataFeed Record qualifier not provable.
+0x142c3bac0	partial	Releases/clears hash table and buffers (memset control bytes, frees arrays, resets sizes); clear-cache role right but F1DataFeed/stream qualifier not provable from body.
+0x142c44090	agree	Queries interface via vtable+0x28 with fixed id, stores at +0x238, sets errno-like 0x16 and trace ring when null; matches resolve required interface slot 0x238.
+0x142c49350	partial	Checks session/player state conditions (vehicle index, state byte ==3, type checks) and returns bool eligibility; header old name RaceOption; which results option is not provable.
+0x142c4c710	agree	Checks size, AES-256 CBC decrypts buffer (Ne_Aes256_CbcDecryptBuffer), validates PKCS padding, reads bag with Ne_BagCodec_ReadBag; decrypt/read header bag.
+0x142c4cb70	partial	Destructor: sets vtables, frees vectors/hash tables, logs per entry via Ne_Log_Thunk; destruct role right but FullRaceReplayContainer type not provable from body.
+0x142c89ab0	agree	CloseHandle, Ne_Thread_Destroy x2, DeleteCriticalSection, clears slot vector, then frees object via allocator vfunc 0x38; threaded worker destroy and free.
+0x142cf24b0	agree	When state==2 stores received time fields (+0x70..0x9c) from message and logs; else logs; handler for received session time/clock message.
+0x142d0e310	agree	Reads state from owner, resets flag arrays, calls vfuncs then registers option restrictions (Game_OptionRestriction_Register) and applies option values; ruleset init.
+0x142d0ec30	agree	Cached bool: if not cached or global flag clear, counts flagged cars, calls vfunc +0x208 and stores result at +0x73*8; otherwise returns cached; matches cached condition via vfunc 0x208.
+0x142d32190	agree	Per-update loop over entrants, uses vtable calls and lap progress (Game_VehicleProgressSystem_GetLapProgress), sets flags, posts bus messages; qualifying update logic.

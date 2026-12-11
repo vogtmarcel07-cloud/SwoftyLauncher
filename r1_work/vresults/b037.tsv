@@ -1,0 +1,3 @@
+0x14253a8e0	agree	Looks up the user id in hash maps (+0x118,+0x168,+0x1b8); if absent builds a default PlayerLifeData (copy-ctor, defaults chosen by user-id kind via tables), then calls Game_PlayerLifeDataMap_InsertOrAssign.
+0x142545a20	agree	Builds local PlayerLifeData, collects scene objects of kind 3, sorts them, maps lobby players to custom drivers (FindOrCreateNewCustomDriver/SetupCustomDriver), calls SpawnCustomDriverCharacter and posts a bus message.
+0x1425704a0	partial	Builds a deduped vector of candidate player ids (0x50-byte entries) up to param_2 using Sess_Lobby_Build_PlayerList_WithRandomFill and session participants; 'ParticipantsSetup' class qualifier not provable from body.

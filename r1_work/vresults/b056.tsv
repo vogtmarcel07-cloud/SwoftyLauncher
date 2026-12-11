@@ -1,0 +1,6 @@
+0x14346c0f0	agree	Fills 44 output params with randomised spawn position, direction, velocity, size, lifetime via Ne_Crt_Rand/Sin/Cos; uses tyre slip intensity from Game_Vfx_Compute_TyreSlipIntensity_VariantB (matches B suffix); particle spawn attributes.
+0x14346d890	agree	Computes a single float rate clamped to 500 (0x43fa0000) from speed, distances and tyre slip (calls TyreSlipIntensity_VariantB), scaled by a global; emission rate role plausible, B tied via callee.
+0x14346f3f0	agree	Twin of the B spawn-attribs: randomised spawn pos/dir/velocity/size/lifetime outputs; calls TyreSlipIntensity_VariantC, matching C suffix.
+0x143470b90	agree	Emission-rate computation clamped to 500 using speed/distance/tyre slip (calls TyreSlipIntensity_VariantC); C tied via callee.
+0x14347ad70	partial	Constructor-like routine: allocates many small linked containers via allocator vtable+0x18, calls Game_Vfx_ValueTree_Init and Game_Vfx_ValueChains_Init; Vfx tree builder plausible but 'NodeTree' and address suffix not provable.
+0x1434961c0	partial	Allocates nested containers through allocator vtable, inits three sub-objects via FUN_ calls with static vtables, sets param_1[4]; generic tree/container construction, no explicit Vfx or node-tree evidence in body.

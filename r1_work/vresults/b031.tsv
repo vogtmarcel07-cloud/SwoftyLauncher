@@ -1,0 +1,1 @@
+0x1420069f0	agree	Binds many Vm props, builds slot entries from loadout/customisation (Game_Customisation_ConstructWithTimestamp, AddNewSlotEntry_IfBelowSix), subscribes bus message FlushThenRequestProfileSave; init props and slot entries (header VSlot13).

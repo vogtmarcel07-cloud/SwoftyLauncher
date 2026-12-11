@@ -1,0 +1,4 @@
+0x142a8f0f0	partial	Param selects between two hash pairs, scans panels for current panel hash, calls helper with hashes and resets timers; panel-switch role plausible but MFD system class not provable from body.
+0x142ad6480	agree	Reads bitstream (ranged uint), djb2 option-name hashes (0x1505,*33), looks up options, applies deserialised values, builds restriction vector and registers them; matches replicated options deserialise.
+0x142afbeb0	agree	Calls Game_F1World_IsOnlineFeatureAvailable, toggles stored flag on change, registers option restrictions and re-applies option values; matches updating online availability.
+0x142b7dab0	agree	Gets name via Gdb_FindMetadata, djb2-hashes it, switches on hash constants and allocates/registers specific option objects (vtables) stored in option list; create option by name hash.

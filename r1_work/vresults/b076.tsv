@@ -1,0 +1,1 @@
+0x1441b49e0	agree	Pushes Vm_BehaviourRegistry_UnregisterAllTypes cleanup entry then allocates and registers 16 behaviour type objects (inline names like NeUICommandList/NeUIEventList/NeUIViewModelBehaviour) via Ne_IdMap_Register; full body seen.

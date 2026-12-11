@@ -1,0 +1,18 @@
+0x143ecf870	agree	Takes lock, copies batched upload data, resolves pipeline state, binds resource list, calls Render_Gfx_Dispatch with 3 group counts
+0x143ed00f0	partial	Resolves resource by index, type-checks, then issues a transition/barrier-style debug/command call with state codes (8 etc.); 'UAV' specifically not provable
+0x143ee4150	agree	Under lock, if both resources valid calls Render_Gfx2Context_CopyTextureAllMips and records error code in TLS errno trace
+0x143ee4400	partial	Loops items, binds resources into slots and calls Render_Gfx_SubmitMeshDraw per item under lock; 'CrowdZone' not provable from body
+0x143ee5cc0	partial	Per-entry: allocates upload placement, writes per-decal floats/flags, binds named shader resources, SubmitMeshDraw; 'Customisation'/'PlacementOut' qualifiers not provable
+0x143ee7270	agree	Under lock: callback, upload-texture-subresource state change 8->0x40, vcall execute, state change 0x40->8 (bracket around pass execute)
+0x143ee8770	agree	Writes width, height, 1/width, 1/height of texture and a flag/size delta into constant buffer floats
+0x143eed740	agree	Calls reporter vcall with fmt strings, resource size (+0x20) and name (+8) from object at param_1+0x80
+0x143eede40	agree	Same: reporter vcall with size/name of resource at param_1+0x80
+0x143eede80	agree	Loops 0x8000-element chunks, allocs constants, binds resources, dispatches (count+63)>>6 groups per chunk under lock
+0x143eee1d0	agree	Same: reporter vcall with size/name of resource at param_1+0x80
+0x143eee420	agree	Reporter vcall with size/name of resource at param_1+0x58
+0x143ef3020	agree	Reporter vcall with size/name of resource at param_1+0x38
+0x143ef6680	partial	Computes texel-size constants and pow-based params, fills CB, binds 3-5 textures, SubmitMeshDraw; Bloom upsample/combine plausible but not provable from body
+0x143f00e90	agree	Reporter vcall with size/name of resource at param_1+0x68
+0x143f0a560	agree	Resets generator state fields, critical section delete, frees buffer and object (deinit)
+0x143f8be30	partial	Builds draw packet from named resource match and sets params by name; 'VideoResolve' not provable (only hashed string)
+0x143f945e0	agree	Allocs 0x348 object, string 'EGO_VIDEO_BUFFER', '.bk2' handling and video name logging; creates/initializes video resource

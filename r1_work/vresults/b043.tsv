@@ -1,0 +1,5 @@
+0x14280d410	partial	Builds error-code string 'online_services_generic_exception_offline/online_with_code' plus hash ids; BuildErrorCodeString role fine but 'ClaimAllRewards' not provable (generic exception text).
+0x1428ac180	partial	Toggles a heap handle at +0x208: param_2==0 frees it, else creates and fills (0x210..0x240 floats); toggle role ok, class FrontendSceneCar and 'Handle208' only by offset.
+0x1428c6130	partial	Returns false if flag +0x6981 clear, else hash lookup by ushort id and returns flags +0x94/+0x95 both zero (or true if not found); role fits, class qualifier unprovable.
+0x1428cde10	partial	Same as car twin: flag +0x44c, lookup by id +0x44a, returns flags +0xf0/+0xf1 both zero; role fits, FrontendSceneDriver class not provable from body.
+0x14290b0e0	agree	Hash lookup keyed by byte at +0x80 of object at +0x2b0 in map; returns entry+0x18 only if byte flag at +0x151 set, else 0.

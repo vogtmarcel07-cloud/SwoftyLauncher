@@ -1,0 +1,12 @@
+0x142d17d60	KEEP	Sess_AverageSpeedChallengeRuleset_VSlot9	0x1592ea5b8	Decompile identical to slot 8 (0x30 bytes later): shared body builds time-attack gates (Game_TimeAttackGates_BuildGates) and places two vehicles with Game_GridSlot_PlaceVehicle using Ai_SplineCursor; cannot attribute to this entry alone.
+0x142d17d90	KEEP	Sess_AverageSpeedChallengeRuleset_VSlot8	0x1592ea5c4	Decompile identical to slot 9 (shared/spliced body with Game_TimeAttackGates_BuildGates and Game_GridSlot_PlaceVehicle); cannot separate behaviour per slot.
+0x142d32190	RAISE	Sess_OneShotQualifyingRuleset_Update	0x1592eac24	Counts participants in state 2, queries Game_VehicleProgressSystem_GetLapProgress per car, sets flag bit 2 when lap progress condition holds, calls vfuncs, then posts bus messages via Ne_Post_BusMessage; per-tick rules update returning a bool. Matches name.
+0x142d5d3c0	RENAME	Sess_SessionStateFormationLap_Enter_ResetAndRegisterTriggers	0x1592eb434	First call: resets lap times (Sess_LapTimes_Reset), node transforms (Game_NodeVector_ResetEntry3Transforms), Sess_Set_SafetyCarDeploymentType; then Vm_SyncPoint_Reset, Sess_InGame_SubscribeMessages, Ne_Replay_SetState, practice-qualifying check, and registers named callbacks (trigger_mid_session_save, ..._load, checkpoint_load) in a string map. Enter/start of the state.
+0x142daefb0	RAISE	Sess_SessionRulesetInterface_GetTypeRecord	none	thunk: returns constant 0x14607efb8 (type record); whole body 8 bytes; class from vtable slot-0 reference.
+0x142daf100	RAISE	Sess_StartLights_GetTypeRecord	none	thunk: returns constant 0x14607f1c0 (type record); class from vtable slot-0 reference.
+0x142db0940	RAISE	Sess_AuCroRuleset_GetTypeRecord	none	thunk: returns constant type record pointer; class from vtable 0x1457da370 slot 0.
+0x142db0a30	RAISE	Sess_AverageSpeedChallengeRuleset_GetTypeRecord	none	thunk: returns constant type record pointer; class from vtable 0x1457da8d0 slot 0.
+0x142db0cf0	RAISE	Sess_BaseChallengeRuleset_GetTypeRecord	none	thunk: returns constant type record pointer; class from vtable 0x1457dabf0 slot 0.
+0x142db0ff0	RAISE	Sess_DevRuleset_GetTypeRecord	none	thunk: returns constant type record pointer; class from vtable 0x1457db1a0 slot 0.
+0x142db10f0	RAISE	Sess_DrChaRuleset_GetTypeRecord	none	thunk: returns constant 0x14607d1b0 (type record); class from vtable 0x1457db390 slot 0.
+0x142db11b0	RAISE	Sess_EliminationRuleset_GetTypeRecord	none	thunk: returns constant 0x14607ee58 (type record); class from vtable 0x1457db700 slot 0.

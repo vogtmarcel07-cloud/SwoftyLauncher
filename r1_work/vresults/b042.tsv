@@ -1,0 +1,7 @@
+0x1427a5170	agree	Builds event record: event title string (Ui_BuildEventTitleString), career param, lap times via Sess_LapTimes_GetCarData/SortByTime, best-lap values into 0x98 record; header shows old GridPositionDelta name only.
+0x1427b68c0	agree	Copies option-restriction groups, hashes names, registers each via Game_OptionRestriction_Register after OptionBinding_Detach, appends to list; matches Register_OptionRestrictions.
+0x1427e0480	partial	Remove-two-bus-handlers pattern (FUN_1427cfaa0, OnOnlineStateChanged_MapToEvent); 'GetF1WorldData' qualifier not provable from body.
+0x1427e22d0	agree	OnMessage handler: shows UI message via Game_UiMessage_DisplayMessage with Live_RetryDialog_OnAction callback, builds exception-code string; retry dialog supported.
+0x1427f6730	agree	OnMessage handler shows retry dialog with callback Live_RetryDialog_OnAction_1427f98c0 and calls Game_F1os_GetLeaderboard_BuildErrorCodeString.
+0x1427fd350	agree	OnMessage handler shows retry dialog with Live_RetryDialog_OnAction_142800510 and calls Game_F1os_GetEliteLeaderboard_BuildErrorCodeString.
+0x1428093b0	partial	Remove-two-bus-handlers pattern (FUN_142807360/390, flag +0x1d0); 'ClaimRewards' qualifier not provable from body.

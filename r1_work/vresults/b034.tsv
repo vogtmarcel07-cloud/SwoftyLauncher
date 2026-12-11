@@ -1,0 +1,6 @@
+0x1420ae230	agree	Rebinds details flags (Career_RenownLevelUpVM_BindDetailsFlags), clears old rows/nodes, appends rows via Vm_List_AppendChild + LevelChange_Build, and builds rating delta rows (BuildRatingDeltaRow/AppendRatingRowAndBind) from driver statistics. Body fully visible.
+0x1420db250	partial	Calls the bus unsubscribe func 0x143988350 (same one used by SessionPlayerList unsubscribe) with key UNK_14576d2c8 and handler Ui_StateMatch_DispatchNamedEvent+this; unsubscribe role supported but 'VisibilityKey'/RatingsRttPanel part cannot be proven from body.
+0x1420f9300	agree	Body is just return 0x14606b9f0; matches the name suffix (type record address).
+0x1420fb310	agree	Body is just return 0x14606bb18; matches the name suffix (type record address).
+0x14216b640	partial	Inlined message-bus subscribe: allocates (handler,this+adj) pair, locks bus CS, cancels a matching pending-removal entry or inserts into hash map keyed by C-string UNK_14576d2c8; subscribe role supported, 'DriverRatingsRtt' and 'Visibility' key meaning unproven.
+0x14219b210	agree	Loops event records (stride 0xf0) of param_2, creates per-row VM nodes (id, bool, ints, strings, track DB ref via Game_TrackData_GetTrack, renown text, icon) and sets them; ends with Ne_UiEvent_DispatchByName. Row population supported; EventsList class from vtable only.

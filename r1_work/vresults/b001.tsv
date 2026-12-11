@@ -1,0 +1,12 @@
+0x140102230	partial	Selects slot ptr by param_5 (0/1/2 at +0x3e8/0x3f8/0x408), syncs its [3] field to view+0x930 depending on flag, then forwards to vtable+8 of param_2; sync-then-forward vcall8 right, ViewSlotOverride qualifier unproven
+0x140102560	agree	Ctor: allocs 6 0x28-byte slice objects in a loop into a vector, then builds per-slice (loop over index) config objects/passes from named strings; six-slice target set
+0x140129e80	partial	Create wrapper: clones resource desc arrays, allocs 0x560, calls Render_RayTracedGeometryPass_Ctor; RT trace pass fits but the Nrd part is not visible and callee is named RayTracedGeometryPass
+0x14012a010	partial	Same create wrapper (0x560) calling Render_RtLightingPass_Ctor; ray-tracing pass but PathTrace vs lighting naming not provable from body
+0x14012a1a0	agree	Create wrapper: clones desc arrays, allocs 0x560, calls Render_ScreenSpaceReflectionPass_Ctor
+0x14012a330	agree	Builds param list from args, clones desc arrays, allocs 0x560, calls Render_TemporalAAPass_Ctor
+0x14012a9a0	agree	Create wrapper: clones desc arrays, allocs 0x550, calls Render_InputOutputPass_Ctor
+0x14012af00	partial	Interns per-view formatted names (FNV hash), allocs 0x60 object, calls Render_SkyShadowMaskPass_Ctor_FromDesc; Object60/NamedPerView matches, but sky shadow mask role is not reflected in name
+0x14012b200	agree	Generic param-list pass creator: pushes named params, clones desc arrays, allocs 0x560, calls ctor func_0x143cc1370 with param_1[2]+0x60; address-suffixed generic name fits
+0x14012bbf0	partial	Create wrapper allocs 0x580 and calls Render_XeSSPass_Ctor; upscale pass yes, TransparencyMask qualifier not provable from body
+0x14012bd80	partial	Create wrapper allocs 0x580 and calls Render_DlssPass_Ctor; upscale pass yes, RrGuides (ray reconstruction guides) not visible in body
+0x14012bf10	agree	Create wrapper allocs 0x580 and calls Render_VelocityMotionVectorsPass_Ctor

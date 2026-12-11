@@ -1,0 +1,3 @@
+0x143a22040	agree	Thread loop waiting on 2 events, pops work items, creates state objects via device vtable calls with GPU-vendor handling, timing/log, publishes results under locks; worker loop supported.
+0x143a59bf0	agree	Calls id-resolver then Game_AssetGroupRegistry_LookupById, aborts if null, push_back of resolved pointer into vector (param_1+8..); add-resolved to request list fits.
+0x143b73b10	agree	Sets vtables then tears down a huge object: releases subobjects, deletes critical sections, TlsFree, calls Dtor/Release helpers for passes/IBL/hair etc.; renderer destructor supported.

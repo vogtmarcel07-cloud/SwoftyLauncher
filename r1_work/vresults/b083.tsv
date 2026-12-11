@@ -1,0 +1,7 @@
+0x144febca0	agree	Mix bus node init: stores owner at +0x68, sets up list from param_5, allocates 0x210 bus object and wires it (back pointer at +0x200), allocates per-channel arrays and finishes with ring/slot init; error codes 2 / 0x34 on failure.
+0x1451a81e0	agree	Builds an array of channel lane pointers (base + i*stride*4 bytes, AVX-vectorised for >=16 channels) on the stack, then calls Snd_Mix_RampGainChannels_Avx2 with it.
+0x1451e4740	agree	Allocates zeroed 0x18-byte object via Ne_Openssl_Crypto_Zalloc with OpenSSL error push (alloc failure) and sets field +4 to 4; callback slot 0 role consistent with Obj24 Kind4.
+0x1451e4870	agree	If obj non-null: frees data pointer at +8 unless flag 0x10 set, then frees object itself unless flag 0x80 set, via Ne_Openssl_Crypto_Free.
+0x1452f6aa0	agree	Calls IdeaSetEncryptKey into ctx+0xc0 for encrypt/CFB-style modes, otherwise builds encrypt schedule on stack then IdeaSetDecryptKey into ctx+0xc0 and wipes temp (0xd8 bytes): IDEA key schedule setup.
+0x1452f6e00	agree	Loops over input in steps of block size (ctx+0x28), calling a block function per block with key schedule at ctx+0xc0, independently per block: ECB bulk loop; specific cipher not named.
+0x14858daf0	partial	Looks up three options in an options store by keys (strings not visible), caches their values at +0xe40/+0xe48/+0xe50 and a field-int at +0xe39 on the game-mode object; caching role clear, 'Allowed' semantics not provable.

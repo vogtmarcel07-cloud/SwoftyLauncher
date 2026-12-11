@@ -1,0 +1,4 @@
+0x14295e240	partial	Returns lap count via Game_RaceLength_ComputeLapCount from tyre-allocation lookup; race lap count role supported, but Fuel/Practice qualifier not visible (no fuel data, tyre allocation index used).
+0x142972660	partial	Returns vtable(0x150)-evaluated value times field +0x318 and (+0x17c)+1; squares a vehicle-table float (0x98^0xa0) and uses level table lookups; speed-squared scaled term plausible, Car/Vehicle qualifier and "speed" meaning unproven.
+0x14297b740	partial	Looks up two keys (one k_Live_DifficultySystemKey) in a hash map, stores into param_1[1],[2], then vcall +0x68; Bind_Dependencies supported, PassiveObjective class not provable, EINVAL(0x16) path on failure.
+0x14297f0d0	agree	Calls Game_PracticeSession_ResetPlayerCarForLap, records vehicle lap stats, BuildLapTimeCache, posts bus message, copies acclimatisation, resets lap/flags; stores param_3 flag; fits ResetLapState.

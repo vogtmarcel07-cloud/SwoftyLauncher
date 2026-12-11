@@ -1,0 +1,5 @@
+0x140006540	partial	Checks Wooting analog SDK lib loaded + version==nonzero compat, then calls slot[1] fn ptr from a second lazy-once struct; init role fine but _B suffix only distinguishes it from twin via different once slot
+0x140006a70	agree	Lazy-loads Wooting analog SDK lib (Once), checks Version, errors 0xfffff839/836/83a, then calls initialise fn pointer from slot struct
+0x14000a0de	agree	Enumerates D3DKMT adapters (dynamic fn ptrs, LocalAlloc 0x14-byte entries), queries adapter info, tests vendor 0x10de/NVDA, checks name, builds path with PathCombine; chunk of NVIDIA adapter scan
+0x1400fa1f0	agree	Walks session->0x88->0x260->0xf88; for slot<0x20 compares byte at +0x101+slot*2 against local peer id from vtable call, else mode check; returns owned-by-local bool
+0x1400fd6d0	agree	Constructs scene pass set from desc: formats names, hashes them, builds gbuffer/deferred-resolve/resource-desc passes via ParamList and stores them in object slots, branching on desc flag

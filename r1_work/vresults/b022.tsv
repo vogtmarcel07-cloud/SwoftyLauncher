@@ -1,0 +1,2 @@
+0x1418a46a0	agree	Builds colour groups by count (Vm_ColourPicker_BuildColourGroupNodes for 0..2, then for >=4 builds group child, RGB to HSL conversion, HSL float nodes, formatted text nodes, hex/RGBA string nodes, bool children); matches groups plus HSL nodes.
+0x1418a4cf0	agree	Same structure as its twin: Vm_ColourPicker_BuildColourGroupNodes per count, then HSL float child nodes (Vm_Node_CreateFloatChildByName), Ne_Colour_HslToRgb, formatted text nodes, bool children; groups and HSL nodes supported.

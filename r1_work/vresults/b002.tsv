@@ -1,0 +1,1 @@
+0x14016d890	agree	Large per-frame setup: computes render-scale (ComputeUpscaleRenderScale, UpdateUpscalePassParams, UpdateResolutionScaleFactors), creates image surfaces/views, then calls Taa_UpdateHaltonJitter; all three parts visible in body

@@ -1,0 +1,3 @@
+0x1409ed930	partial	Reads prop-bag: optional scalar key, then a list of sub-bags, matches names against existing entries and sets int fields (+0x78/+0x7c); strings not visible so 'MyTeamAttributeSets' qualifier unproven; read-from-bag role fits.
+0x140a01440	agree	Evaluates state flag bits (0x5c, 0xffb) and, once (sets bit 8 of +0x68), fires the same cue (0x146cb96c0,1.0,0.5) via vcall 0x58 on three part objects (qword slots 0xb8, 0x132, 0x1ac).
+0x140a12d30	agree	Audio state event handler: swaps state id for MyTeam mode, appends to state list, hash-looks-up state, flushes emitters/speech VO queue, posts Wwise id from string via vcall; post-state-event role fits.

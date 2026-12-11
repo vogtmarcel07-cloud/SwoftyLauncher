@@ -1,0 +1,15 @@
+0x1442072b0	partial	Reads 4 string props (hashed), a bool and a 4-byte value after Vm_ElementBase_Init into object fields 0x50-0x70: a params reader; the CascadeFade class part is not provable from the body.
+0x144242f40	partial	UI element property reader: binds a property by hash to callback/attribute bindings, reads strings/bools/enum-by-strcmp into fields; Particle part is not provable from the body.
+0x14424de90	partial	Clears a vector and re-adds unique child pointers from two lists (0x1b0/0x1b8) of the owner at +0x50 by mode (+0xd8), then counts items passing filter callbacks; role plausible, ContainerList naming unproven.
+0x14426f5e0	partial	After Vm_ElementBase_Init reads only an interned string prop (to +0x48) and a bool prop (to +0x58); no child-node iteration visible so ReadChildNodes is not supported.
+0x1442aea70	agree	Copies name into buffer, strtok-splits it by a delimiter and walks nested group lists comparing each segment by strcmp; returns the found group or null; matches FindGroupByDottedPath.
+0x1442f66d0	partial	Reads prop-bag strings, builds name plus ".generator" suffix, hashes it and fills a record with fixed 128/64-char strings; parsing role clear but GeneratorViewportPass not provable.
+0x1443335c0	partial	Destructor: sets vtables, queues/destroys GPU device resources (Gfx2Device), deletes critical sections, optional deleting via allocator; DirectGfxGen class and Destroy-vs-dtor not provable.
+0x144333d50	agree	Thunk adjusting this by -8, calls Render_Pass_DestroyOutputBuffers then frees via allocator when delete flag set; matches thunk deleting dtor.
+0x1443344a0	agree	Calls Render_PassResourceCache_Destruct then frees object via allocator when flag set: deleting destructor.
+0x1443e89b0	partial	Computes angle (acos of normalized dot, in degrees) between a vector and a queried delta and writes it as a named parameter to the sub-object at +0x40; angle update plausible, Orientation/Effect class unproven.
+0x1443fde80	agree	Per-frame debug camera update: commit targets, control state, mouse input, orbit/keyboard/pad modes, shake and sway, then a raycast; callees are Game_DebugCam_*.
+0x144407010	agree	Builds rotation from three angles in a vec (range-reduced sin/cos polynomials) and multiplies into a 4x4 matrix in param_1; matches Rotate_Mat44_ByAngleVec.
+0x14440a4c0	partial	Loops over views and writes per-view camera data (position, fov/aspect, quaternion-to-rotation matrix, flags) into render command buffers; role right but RenderToTargetSystem class not provable.
+0x14440abd0	agree	Evaluates providers into param_2, finds camera component, copies pose/matrix into param_1 and computes fov = 2*atan(...); matches view params from component.
+0x14440ae40	agree	Finds camera component, copies pose into object and computes fov = 2*atan(half/height ratio); same as _A without provider evaluation; fits UpdateViewParamsFromComponent.

@@ -1,0 +1,10 @@
+0x140233ed0	agree	Finds local player's entrant in session list, looks up team id via customisation system, then calls Sess_ResolveEntityHandle with it
+0x1402354a0	agree	Maps two name-table ids to strings, converts each to Wwise ids via Game_Get_WwiseIdFromString and calls a vtable fn (0xd8) with the pair
+0x140248f10	partial	Decompile is garbled (flag junk); visible: three Game_Entrants_FindDriverStatIdByEntrant calls then a helper call per found driver; podium/top3 and asset parts not provable
+0x14024c240	partial	Looks up entry by byte/ushort index in session tables, matches against scene-context list and returns a bool flag byte (default true); enabled role plausible, GridDriver qualifier unprovable
+0x14025aba0	partial	If event byte at +0x10 ==1 calls Team_RaceCrewClothes_ApplyColours with team id from +0x12; team-changed handler plausible but Frontend/event type not provable
+0x140261150	partial	Gets local career entrant, checks contract manager flow state, builds MyTeamNode array and returns an entrant pointer; contract-talk role plausible, DriverHq/Talk part not provable
+0x140293570	partial	Only returns constant 0x1460449b0 (static record pointer); Team_SystemDesc part not provable from the body
+0x1403187a0	partial	Reads a record via vtable and compares int and a pointed-to qword to param; is an equality predicate, Team_MapEntry qualifier not provable
+0x140331390	agree	Destructor-like member cleanup of renderer module: frees buffers and calls Render_Pass_ReleaseOutputBuffersAndFree repeatedly for pass members
+0x140331d30	agree	Full body: sets many static SIMD constants/Wwise ids, string XOR decode, InitializeCriticalSection and a long run of Ne_Crt_Atexit registrations

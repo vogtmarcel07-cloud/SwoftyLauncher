@@ -1,0 +1,8 @@
+0x1411395e0	agree	For each human entrant (flag 0x10) creates stat handle objects and pushes ref-counted handles into vector at +0x5b0 if empty.
+0x14113ef50	agree	For each human entrant and each stat name creates mod-instance one-shot handles and pushes them into vector at +0x5f0 if empty.
+0x14119ec50	agree	Returns &k_Sess_DevSessionSetupComponentType.
+0x1411abab0	partial	Vector copy-assign of 0x140-byte elements with vtables and two optional sub-vectors; 'StatisticInfo' element type not provable.
+0x1411baa50	agree	Bounds-checks index, gets bag at index (type Bag), clears existing children of target container and merges bag in; replace semantics.
+0x1411cdca0	agree	Clears child field array, writes reflected field with self value (vtable+8 result) and re-calls vtable+0x10; rebuilds own field record.
+0x141206530	agree	Finds active entry (flag +0xc0==1), looks up scenario by name in g_Game_Scenarios, applies via vtable, sets bytes to 0xE, calls Sess_Weekend_Apply_Layout.
+0x141206da0	agree	Resets per-car flags, finds local human entrant, copies large participant data block (~0x1af8..0x1b98) into own cache fields at +0x2fc.. and sets flag.

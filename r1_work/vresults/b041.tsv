@@ -1,0 +1,1 @@
+0x142767670	agree	Builds session-exit stats record (lap/time/tyre data), then calls Ne_NetSystemCommon_LeaveSession and Game_GameSessionManager_OnLeavingSession; leave-session role supported.

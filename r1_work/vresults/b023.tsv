@@ -1,0 +1,1 @@
+0x141901070	agree	Fills penalty-log row VM nodes (bool/string/icon nodes, position, time via Ne_Time_BreakDown, driver/team badge) from an entry using Sess_PenaltyLog_FormatInfringementText and FormatPenaltyText; row view-model fill from entry supported.

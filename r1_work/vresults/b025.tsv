@@ -1,0 +1,1 @@
+0x1419fc870	agree	VM update: ticks countdown, gets focused list entry, on change loads driver/loadout, toggles scene driver visibility, custom decals, scene light groups via FrontendSceneManager; matches shop focused entry preview scene (class is brand-specific shop VM)

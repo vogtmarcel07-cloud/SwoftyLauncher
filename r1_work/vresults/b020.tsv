@@ -1,0 +1,8 @@
+0x14166c840	agree	Builds two int-typed named params (names at +8/+0x10, values param_3/param_4) as loc args then InternedString_ManageB; two named int params supported.
+0x14166db30	agree	Initialises driver customisation context: stores driver id, looks up driver customisation record via Wear_Get_DriverCustomisation_Thunk, career/entrant identity matching.
+0x141689e20	agree	Flushes list, builds sorted entry handle list from entries, resolves entitlement customisation value per entry and adds records via Ui_ListVM_AddEntryRecord; old header name BuildEntryHandleList; Option qualifier mildly unproven.
+0x1416ba780	partial	Ctor-like: calls base init, stores two ref-counted strings (+0x360 and +0x380) plus extra fields; two string args supported but SceneObject class not provable from body.
+0x1416bef10	partial	Finds selected child index in VM list, reads u32 value of selected item (type check) and calls two helpers with it; role plausible but PaintSelector qualifier not provable here.
+0x1416bf080	partial	Looks up selected index in two VM lists, reads colour u32 from array in param_2 (+0x230) and calls Game_PaintSelector_SetColour; 'Sc' meaning unproven.
+0x1416c8280	agree	Builds vehicle customisation via Game_SponsorLoadout_BuildVehicleCustomisation, copies it and applies it to target at param_1+0x18, then destroys temporaries; preview apply role supported.
+0x1416cda40	agree	Appends child via Vm_List_AppendChild, grows vector of 0x200-byte RatingSlider rows, constructs Career_RatingSlider, sets text/three-S32 nodes and renown form props; append+bind supported.

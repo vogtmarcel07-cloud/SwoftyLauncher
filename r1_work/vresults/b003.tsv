@@ -1,0 +1,9 @@
+0x14017b620	agree	Removes this from owner's ptr vector (RemoveByValue_Slot24), under lock looks up/erases entry in name table by 128-bit key (Fnv1a), then releases/destroys inner object; teardown/unregister
+0x14018ff70	agree	Under critical section loops actor list: RequestSetDisabled(actor,1), for each camera child sets flag +0x560=1 and calls ProcessVisibilityRequest(...,0) to hide; disable all camera actors
+0x1401aff40	agree	Looks up byte entry id (0xff=none) in manager hash map, resolves customisation item records by id/subtype, fills out struct with up to two optional item records (flags set at +0x30/+0x68)
+0x1401b71c0	agree	Calls Wear_Spawner_ResolveDriverSetup to build setup then Game_DriverActorSpawner_MakeSceneSetupAndSpawn, then destroys temporary vectors (0x28-byte elements); returns spawn result
+0x1401c4d30	agree	Only when param_4==1: resets one vector end to begin, calls vtable+8 destructor on 0x28-stride elements of another and resets its end, resets a third pointer pair; clear vectors on event 1
+0x1401cefb0	partial	Iterates node names, matches by prefix (strncmp) or substring when name starts with ~ (strstr), copies a 0x30 (3x4) matrix from source array +0x18 to pose array +0x10, then recomposes and queues jobs; copy source being the bind pose is not proven
+0x1401d0be0	agree	Sets dirty-derived byte at +0x88, posts job via atomic state 0->2 and scheduler vcall, commits pending config fields (CommitMaskedFieldsToRecord) flag 0x40, then clears dirty byte param_1+0x50
+0x1401e8fd0	agree	Calls Game_Scene_BlendInstanceTransforms(...) then Game_SceneManagerSpawn_SpawnScene with the blended transform
+0x14020aa40	agree	Helicopter camera instance update: lazily spawns scene found by name via SceneManagerSpawn_SpawnScene, binds sequence clips, then per frame selects target vehicle from Sess vehicle table and smoothly follows it (damped position, sin blends); body fully visible

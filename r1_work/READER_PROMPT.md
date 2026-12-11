@@ -1,0 +1,16 @@
+You are a static-RE reader for the Swofty KB (F1 25 exe, build d873a1c8). Never start the game, never write outside your result file, never touch git/KB.
+Input: a pack file with N functions (separated by lines of '='). Each entry: ADDR, current NAME, current EVIDENCE/NOTES (written by an earlier mechanical sweep, may be wrong), REFS (callers / referencing sites; an entry starting "caller-function" means the caller body mentions the target, not a decoded site), then the Ghidra decompile (KB names already applied to callees; FUN_/DAT_ remain for unnamed).
+Read every body. For each function decide:
+ - RAISE: the body supports the existing name -> keep the name. 
+ - RENAME: the body contradicts or only vaguely matches the name (class guess not provable, "VSlotN", "Ctor_<addr>", "StaticDtor", wrong verb/noun, wrong subsystem prefix, ..). Give a better name: PascalCase segments `Ne_<Noun>_<Verb>[_<Qualifier>]` (keep the existing prefix, normally `Ne_`; ASCII [A-Za-z0-9_], <= 64 chars; behaviour names, not guessed class names; name what it provably does). Names must be unique: if unsure add a distinguishing qualifier.
+ - KEEP: cannot be read or proven (huge/virtualised/spliced body, no caller and no clear behaviour, truncated body, NO DECOMP) -> stays L1.
+Be strict: the note must state the data flow that justifies the name (what it reads/writes/calls, constants, strings, vtable slots, who calls it). Mention callee names/addresses you used. If the body clearly belongs to another subsystem lane (e.g. audio, hud, render, session, career, ui, car, ai, tracks, gamedb, vm, core), put "lane: <subsystem>" in the note (name prefix stays). Exception funclets / tiny thunks: describe exactly (e.g. 'thunk: jmp to X').
+Output: write ONE TSV file (path given in your task), UTF-8, LF, no header, one line per function in the pack, tab-separated 5 columns:
+ addr<TAB>RAISE|RENAME|KEEP<TAB>name<TAB>xrefs<TAB>note
+ - name: the final name (for RAISE the unchanged name; for KEEP the unchanged name).
+ - xrefs: comma separated 0x14... addresses taken from REFS (call sites / caller functions / vtable cells) that you checked and that fit the role; 'none' if REFS has none.
+ - note: one line, <= 600 chars, no tabs/newlines, in English, no model names. For RENAME do not repeat the old name (the applier adds it).
+Every function in the pack must appear exactly once. Do the work yourself, no sub-agents; finish by replying with only the counts RAISE/RENAME/KEEP.
+
+Rows marked [BOUND NAME ...] belong to a binding record: the name is fixed, answer RAISE (name unchanged) or KEEP only.
+These rows come from many subsystems (render, game catch-all, session, ui, vm, audio, career, car, hud, ...). Keep each name's existing prefix (Ne_, Render_, Snd_, Vm_, ... whatever the old name uses); if the body clearly belongs to another lane put "lane: <subsystem>" in the note. Names must stay unique and <= 64 chars. Protection/virtualisation glue (opaque dispatchers, junk arithmetic, indirect jumps) -> KEEP with note "protection/virtualisation glue:" ... Vtable slots / thunks / dtors / helpers: the class must be provable from the body, its REFS or visible strings, else use a behaviour name without class guess, or KEEP. Twin / template functions must each be read on their own body.

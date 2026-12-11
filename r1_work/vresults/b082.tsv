@@ -1,0 +1,27 @@
+0x14471a200	partial	Releases old renderer at +0x458 (removes from global list), fetches up to 5 required resources (+optional 6th) from list at +0x20, allocates 0x240 object via ctor with them, registers in list; 'Skidmarks' part only via old name (DrySkidMarks_Init).
+0x14471a870	partial	Same rebuild pattern with a single resource from list at +0x20: frees old renderer at +0x458, allocates 0x240 object, passes one resource, appends to global list; Skidmarks qualifier only via old name (WetSkidMarks_Init).
+0x14471d900	partial	Reads a bool setting, allocates 0x42c0 manager with many initialised slots, critical sections, large buffers (0x16200, 0x1f6800, 0x849540), registers with actor manager: create-manager role clear; Skidmarks identity not provable from body.
+0x144725070	partial	Under critical section sets flag at record+0x3c, logs a message with an id, clears fields +0x37/+0x30 and unlocks: stop-record-like state change; Skidmark replay class not provable.
+0x1447a7300	agree	Matches png_destroy_read_struct: frees info and end-info structs through png free callbacks, frees row/palette/trans buffers, copies+clears 0x510 png struct and frees it; Ne_Libpng_FreeData callee.
+0x1447d3c70	partial	Constructor-like: allocates buffer, loads a big-endian font file (table counts, ushort arrays, 16-byte records) from memory stream and creates a gfx resource object; font loader role plausible but 'BasicFont' not provable.
+0x1449e9730	agree	Comment shows export AK::SoundEngine::Query::GetState(const wchar*, uint&); body converts wide string to ID, takes lock, looks up state, returns AK_Success(1) or AK_Fail(0xf).
+0x1449e9950	agree	Export AK::SoundEngine::Query::GetGameObjectDryLevelValue; body looks up game object in registry, reads float from key and stores to out param, returns 1 or 0xf.
+0x1449e9a00	agree	Export AK::SoundEngine::Query::GetObjectObstructionAndOcclusion; body finds listener entry by id in object's array and returns two float values (obstruction/occlusion) via out params.
+0x1449e9cc0	agree	Export AK::SoundEngine::Query::QueryAudioObjectIDs(const wchar*, uint&, AkObjectInfo*); wide string to ID, hash lookup under reader lock, fills id list.
+0x1449e9d00	agree	Export AK::SoundEngine::Query::QueryAudioObjectIDs(const char*, ...); same body as wide variant but ID from char string, lookup and FillAudioObjectIdList.
+0x1449eacd0	agree	Export AK::SpatialAudio::SetGameObjectRadius; validates outer>=inner, posts command (type 0x16) with two floats into audio manager ring buffer.
+0x1449ec1c0	agree	Export AK::SpatialAudio::SetDiffractionOrder(uint,bool); clamps order to 8 and posts command 0x15 to ring buffer.
+0x1449ec430	agree	Export AK::SpatialAudio::SetGameObjectToPortalObstruction; posts command 6 with game object id, portal id, float to ring buffer.
+0x1449ec4c0	agree	Export AK::SpatialAudio::SetPortalToPortalObstruction; posts command 7 with two ids and a float to ring buffer.
+0x1449ec550	agree	Export AK::SpatialAudio::QueryWetDiffraction; locks, finds spatial audio object for id and returns float at +0x128.
+0x1449ec620	agree	Export AK::SpatialAudio::QueryDiffractionPaths; copies listener/emitter positions and up to 8 diffraction path entries per path into out array, returns count.
+0x1449f1070	agree	Export AK::StreamMgr::RemoveLanguageChangeObserver(void*); linearly searches observer array (stride 0x10) for cookie and removes entry by memcpy, decrementing count.
+0x1449f4890	agree	Export AK::GetWindowsDeviceName; CoInitializeEx, MMDevice enumerator, gets device by index or default endpoint, returns id and friendly name.
+0x1449f4ae0	agree	Export AK::GetWindowsDevice; MMDevice enumerator, gets endpoint by index/default, hashes its id string to AK device id, optionally returns IMMDevice; returns bool.
+0x144c2e380	partial	Builds a request object, logs with EADP/Live helpers, and either logs an error or issues Live_AdeptRpc_MakeRequest (id 0x515) with shared response ptr, then registers continuation; RPC response/continuation role plausible, old name is stale (Hud ViewModel).
+0x144c6ea40	agree	Vorbis synthesis init: calls internal init, DspClear on failure, otherwise sets pcm/granule fields to -1 and block-size derived values (blocksize shifts) as in vorbis_synthesis_init.
+0x144c704e0	partial	Vorbis encode setup with min/nominal/max bitrate params, sets managed-bitrate fields (+0x1560.. block) and calls setup helpers; matches vorbis_encode_setup_managed; 'Abr' qualifier not provable.
+0x144d41a30	agree	Pink-noise generator: Voss-McCartney using trailing-zero index of counter, LCG random (0xbb38435), running sum, gain from powf(10, dB*0.05) with ramp, clamps to [-1,1], writes samples.
+0x144d51620	partial	Constructor: sets vtable, sample rate 44100 (0xac44), constructs five embedded sub-objects at +7,+0xb,+0xf,+0x13,+0x17 qwords via same helper, then sets final vtable and a double 10.0; McDsp identity not provable (old name McDspLimiter_Construct).
+0x144efc380	partial	Zero-inits two state blocks (at +0 and +0x430 words), sets 0x10000 gain-like fields, first-frame flag, SIMD feature bits and defaults (0x14, 2) in each: two-channel decoder state init; Silk vs generic Opus decoder unprovable.
+0x144f908e0	partial	Gets cipher ctx num (Ne_Openssl_EvpCipherCtx_GetNum), builds args with ctx+0x28, calls a stream cipher routine with in/out/len, writes updated num back via SetNum: EVP stream do-update with num; 'CbSlot1' only a callback-slot guess.

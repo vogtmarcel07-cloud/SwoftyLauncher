@@ -1,0 +1,3 @@
+0x143da13a0	partial	GeometryPass-derived ctor creating two material/shader instances with resource-notify and propbag-driven slot setup; Lighting qualifier not provable from body.
+0x143da6190	partial	Per-frame execute that selects ray variants via RtPathTracePass_SelectVariant, waits pipeline compile, uploads/dispatches; role ExecuteFrame fits but Reflections qualifier unproven (callees are PathTrace named).
+0x143da7010	agree	Allocates 0x98 pass node with vtable 145a3b800, hashes pass name, registers it in render graph and creates resource descs/uses (CreateResourceDesc x many, ResourceMap_FindOrAdd).

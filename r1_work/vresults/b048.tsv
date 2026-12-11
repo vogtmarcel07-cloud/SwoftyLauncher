@@ -1,0 +1,1 @@
+0x142a44740	agree	Rebuilds per-car marker ribbon points: reads lap data, raycasts ground (Ne_PhysWorld_RaycastClosest), ThreeColourRamp colours, computes tangents, writes 0x90 vertex records; PracticeTyreWearManagement callee supports Practice.

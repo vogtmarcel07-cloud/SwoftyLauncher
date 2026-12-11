@@ -1,0 +1,1 @@
+0x141651640	partial	View-model virtual update: calls Game_FrontendScenePreview_UpdateTick(this+0x450,dt) then handles async handle cleanup, weak-ptr vectors and lookups; scene-preview tick supported, PaddockPassFlow owner and extra work not provable.

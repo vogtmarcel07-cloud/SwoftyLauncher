@@ -1,0 +1,3 @@
+0x141bba2a0	partial	Builds up to 4 TabViewModels (heap alloc, Vm_Construct_TabViewModel), registers via Ui_Build_TeamHqMyTeamTabViewModels, enables first tab or fires route; tab building right but callees say TeamHq MyTeam tabs, 'Login' qualifier unproven
+0x141bc6240	partial	Posts bus message, calls helper(param_1,1), then sets flag bit 8 in two fields of a 0x14-stride entry array indexed by byte at +0x2f0; confirm/exit and flag plausible, GarageCockpit class not provable
+0x141bd2070	agree	Replay controls VM update: resolves registry nodes, checks strings/flashback tutorial (CanShowFlashbackOnboardingTutorial), sets many bool/int nodes (visibility/enabled flags) from replay state

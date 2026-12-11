@@ -1,0 +1,11 @@
+0x140a7beb0	agree	Career-type check, finds entrant by driver index byte (+0x32), gets driver id, compares with standings entry at position 0 (GetEntryIdAtPosition); returns 1.0f if equal else 0.
+0x140a9cc10	agree	Career component lookup, hashmap find by string key, resolves entrant record via identity match, calls vcall 0xf0 to read value, returns float (or -1/huge sentinel); keyed entrant float value getter.
+0x140aae860	agree	Gets tyre component for car index and lap data, counts laps over 0x78-byte stint records matching current set id/compound, clamped by laps; returns (float)count; laps on current tyre set.
+0x140ab5c50	agree	Switch on kind (0..3): finds phase/session record by key (+0xf offset) in 0xa0-stride list, then matches entrant identity in sub-lists and returns record pointer; find entrant record by phase kind.
+0x140ac14e0	agree	Builds two masked ids from ctx (+0xe18 ushort, +0x2b0 byte), walks 0x370-byte entries and tests bitsets at +0x138/+0x13c, returns first match; find entry by masked ids.
+0x140ac8960	agree	Career schedule/time components, finds player entrant, collects active entries at the current day, returns false if any entry's sub-record byte==4 else true; no kind4 active entry check.
+0x140ad67e0	agree	Inits option group sets, copies settings bytes into enum group maps, filters option ids via OptionGroupSets_ContainsOptionId, allocates 0x28-byte option records from settings and pushes them; builds option records.
+0x140af88b0	partial	Switch on kind: kinds 0/2 return whether a list is non-empty, kinds 1/3 look up phase record and return state==2; role is per-kind check but 'HasData' only partly matches (state==2 test).
+0x140b03c20	agree	Trivial getter returning constant 0x1460543b0 (type record); name matches (decompile label LeadTrackingSystem).
+0x140b1af10	partial	Releases three owned objects at +0x1a8 (ResultRecord destruct + free), +0x1c8, +0x1b8 via allocator vcalls; free-result role fits, 'GetCalendar' qualifier unprovable.
+0x140b67b50	partial	If flag +0x1d0 set, unregisters two message-bus handlers (via bus vcall with string keys) or sets error 0x58 when bus off, clears flag; remove-bus-handlers fits, 'GetActiveScenario' unprovable.

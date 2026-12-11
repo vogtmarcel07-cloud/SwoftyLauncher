@@ -1,0 +1,18 @@
+0x14440b200	partial	Adds rotated offset to position and multiplies a quaternion, converts fov via trig and writes pose/fov to the struct at param_2+0x10; role right, RttView class unprovable.
+0x14440b5e0	partial	Evaluates providers, reads 4 property fields (+0xa0,+0xa4,+0x90,+0x78) and finds a camera component at +0x30; reads props, but CameraSmooth class cannot be proven and sibling DescribeProps uses CameraDistanceSmooth.
+0x14440bc80	partial	Describes four fields (+0xa0,+0xa4,+0x90,+0x78) through visitor vtable: descriptor role right; same fields as CameraSmooth_ReadProps so class name is inconsistent/unproven.
+0x14440ce10	partial	Evaluates providers, reads props into +0x30,+0x5c,+0x40,+0x68, derives a ratio (range quotient) at +0x60 and finds camera component; read-props role right, Zoom class not provable.
+0x14440d250	partial	Describes four fields (+0x30,+0x5c,+0x40,+0x68) via visitor; same fields as CameraZoom_ReadProps so class is Zoom not ZoomTarget; descriptor role right.
+0x144469b90	partial	Reads one float prop into +0x24, re-creates a small object, writes a 0x50-byte record (value plus identity-like matrix) into a render command; resolve-like but ReflectionBlend not provable.
+0x14446a160	partial	Registers one 4-byte field at +0x24 plus a callback via visitor; describe role right, ReflectionBlend class only inferred from pairing with Resolve reading the same offset.
+0x1444710e0	partial	Evaluates providers, resolves a string and a bool prop (name tested for 'e_' prefix), finds component and queues object into a double-buffer queue; parsing role plausible, ParticleEffect not provable.
+0x1444764c0	partial	Registers one 4-byte field at +0x28 with a callback through visitor vtable: a describe function; RenderProperties class not provable.
+0x144478660	agree	Frees owned sub-objects, clears global pointers, calls Render_Gfx2Renderer_UpdateFrameDefaults, deletes renderer and the global at DAT_14618caa0 then nulls it; destroy and reset globals fits.
+0x144478b20	partial	Derives a value from fields at +0x138/+0x13c (division), logs it and writes a 4-byte value into a command buffer; plausible default-fps setter but Fps/Proxy not provable.
+0x14447ac20	partial	Registers two fields (0x28-byte block at +0x28, float at +0x50) with a callback via visitor: a describe function; AnimatedLight class not provable.
+0x14447f6e0	partial	Describes about 10 fields with an 'update-thread' string and Ne_TransformNode_RecomputeWorld callback; describe role right, RealTimeIbl class not provable.
+0x144482030	partial	Describes ~13 fields (float/bool) via visitor; shared light fields; PointLight class not provable from body.
+0x144485430	partial	Describes ~16 fields (floats, bools, a 16-byte vector) via visitor; QuadLight class not provable from body.
+0x14448c840	partial	Describes ~8 fields (floats, bools) via visitor; SphereLight class not provable from body.
+0x144491ce0	partial	Describes ~25 fields (cone-like floats, bools, 16-byte vector) via visitor; SpotLight class not provable from body.
+0x14449e0f0	agree	Single call to Game_NeUgc_OpenLegalAgreementInSteamOverlay with *(param_1+0x20) then returns 0: thunk opening the legal agreement overlay.

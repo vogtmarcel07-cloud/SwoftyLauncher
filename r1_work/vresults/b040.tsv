@@ -1,0 +1,5 @@
+0x142668600	partial	Removes two message-bus handlers (FUN_142664fb0/fe0) guarded by flag at +0x1d0 and clears it; remove-handlers role proven, 'AssignGoal' message not provable from body.
+0x14268eb90	partial	Same remove-two-bus-handlers pattern (FUN_1426894b0/e0, flag +0x1d0); 'GetInventory' qualifier not provable from body.
+0x1426d0590	partial	Frees three owned members (+0x1a8 via ResultRecord_Destruct, +0x1c8, +0x1b8) via allocator; FreeResult role fine, 'GetCompendiumRewards' not provable.
+0x14272e7a0	agree	Releases cached handler list, hash-looks up entries for key param_2, calls vfunc +0x20 on each (activate), then registers Objectives bus callback thunk under lock (subscribe).
+0x142742170	agree	Swaps std::function from param_2 into request +0x18; if request state already completed (4..6) invokes the stored callback with status, then clears it: SetCompletionCallback.

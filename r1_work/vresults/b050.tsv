@@ -1,0 +1,6 @@
+0x142b84080	agree	Finds options by type id (0x1e,0x22,0x1a,0x20,0x1f...), builds exclusion bitmasks and pushes restriction/update records via helper, re-clamps option value indices; matches applying option restrictions.
+0x142bb2160	partial	Hash-table lookup by byte slot key, stores value at +0x10 then posts PaddockPassXpBoosterUpdate bus message; set slot value and notify right, but TransactionSystem class not provable and message is XP-booster specific.
+0x142bd84d0	agree	Writes reflected field array: per element (stride 0x98) writes 14 named fields via Gdb_Write_ReflectedFieldA into property list; vtable slot of PhotoModeSystem per REFS.
+0x142bd8e70	agree	Reads property list by name, loops entries, reads same 14 reflected fields with type checks (errors 0x57/0x58) and appends 152-byte records via Ne_Vector_Grow152; mirror of writer.
+0x142bf5870	agree	Initialises record: zero/0xff defaults, Ne_Make_RandomIdBlock id block twice, inline Str128 string setup (g_Ne_InlineStr128Vtable); matches IdBlock+Str128 record init.
+0x142c13820	agree	Gets player vehicle index, checks session/state flags, formation lap active/running, vehicle state; returns eligibility bool; vtable slot of GameReplaySystem.

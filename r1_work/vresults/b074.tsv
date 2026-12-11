@@ -1,0 +1,1 @@
+0x143fe0c90	partial	Builds EADP messages (PlayerId, PlayerNetworkId, DevicePlatformId, ProductId, GameInviteV1Values) with platform strings (EA, PSN, XBOX, STEAM, Windows, PlayStation4/5, Xbox...) and sends request; 'Crossplay' qualifier inferred only

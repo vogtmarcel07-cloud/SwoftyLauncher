@@ -1,0 +1,1 @@
+0x142fc8910	agree	Large per-frame UI update: sets VM bool nodes, resolves ~14 registry node bindings, calls Game_TimeTrialLeaderboard_SelectBoard, sets node refs/strings (branding), UIDB ref; menu update role and time-trial link (SelectBoard) supported.

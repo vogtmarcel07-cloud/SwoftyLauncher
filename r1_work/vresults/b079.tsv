@@ -1,0 +1,8 @@
+0x1444b3e60	agree	Allocates handlers and Ne_Subscribe_BusMessage for several video messages (ResumeVideo_Thunk, PlayIntervalForQueued, etc.) on a video manager, stores them in param_1; fits VideoMessages_Subscribe.
+0x1444d4400	agree	Deleting dtor: sets vtables 145a92c40 and 145a92cc0, calls destruct helper, frees via allocator when flag set; name carries the vtable address.
+0x1444d44c0	agree	Same deleting dtor on this-0x10 (puVar1=param_1-2) with vtables set at -2 and 0, frees puVar1; matches thunk this minus 0x10.
+0x1444e5270	agree	Calls Render_Gfx2Device_SetLatencyMarker(1,...) then ticks a frame queue (pool, critical section, streaming ProcessRequest); marker group 1 supports Group1; body broader than latency only.
+0x1444e5400	agree	Same tick body but with SetLatencyMarker(0,2) and queue at +0x70 instead of +0x68; marker group 0 supports Group0; body broader than latency only.
+0x1444f82e0	partial	Trivial forwarder: optionally calls global hook then calls vtable slot 0x48 of object at +0x140; no capture or save visible, so CaptureAndSave and Screenshot are not provable.
+0x1445458a0	agree	Evaluates providers, reads 7 bool props into +0x1c-0x22 and an int into +0x18, then packs bools into a bitmask at +0x24: ReadProperties of a flags object; Camera part unprovable.
+0x144546900	partial	Describes the same 7 bools and 1 int via visitor and recomputes the same bitmask at +0x24; describe role right but same fields as CameraTypeFlags_ReadProperties so CameraSettings is unproven.

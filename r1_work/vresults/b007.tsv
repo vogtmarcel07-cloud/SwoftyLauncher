@@ -1,0 +1,3 @@
+0x140530c90	partial	Full body is an analytics record text/JSON writer (opens '{\n', header builder, bool field at +0x60, sub-object at +0x68, array at +0x78..0x80, closes with '}'); role Braced-format fits, ChosenLivery record type not provable from body
+0x1406b0380	partial	Reads a property list: per-entry type byte (hash switch of 8 names), appends 0x90-byte records and calls Game_Read_CameraSettings for global and per-entry bags; settings reader fits but body shows camera settings, Tweaks/Car part not provable
+0x1406c1730	partial	Looks up camera index/state in session tables and posts one of two bus messages (ids 0x104/0x105) via Ne_Post_BusMessage carrying camera byte; Post+camera state fits, Target part not provable

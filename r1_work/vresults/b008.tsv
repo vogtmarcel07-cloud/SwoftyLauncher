@@ -1,0 +1,1 @@
+0x140784ca0	agree	Truncated? no. Reads ~30 graphics option values via LookupOptionValue and OptionsStore, GetSystemMetrics, fills a settings record, then Analytics_GfxHardwareSettings ctx + Analytics_QueueEvent and ElasticReporter_QueueEvent; hardware/graphics settings report.

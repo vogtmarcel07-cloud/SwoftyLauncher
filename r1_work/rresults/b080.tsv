@@ -1,0 +1,38 @@
+0x143e8a830	RAISE	Render_RttGenerator_Destruct	none	Destructor: sets vptr, Ne_LinkResolver_RegisterLinkable, Render_Gfx2_LookupEntryOrDefault, frees vectors and queues device handles via Render_Gfx2Device_QueueDeferredRelease/ResolveHandle; fits a render generator teardown.
+0x143e92cd0	RAISE	Render_Material_ExtractScreenEffectParams	none	Looks up material params via Render_Material_FindParamIndexByHash with hash keys in pkg (+0x2c8..+0x4d8), converts colour sRGB to linear (powf 2.4) and fills a 0x1c-byte output; name fits screen-effect params extraction.
+0x143e96050	RAISE	Render_Gfx2Renderer_Destruct_Delete	none	calls Render_Gfx2Renderer_Destruct then frees via global allocator vtable (+0xe0 check, +0x38 free) when the delete flag arg is set
+0x143e96330	RAISE	Render_Gfx2Renderer_Destruct_Adj8	none	this-8 thunk to Render_Gfx2Renderer_Destruct then delete
+0x143e963f0	RAISE	Render_Gfx2Renderer_Destruct_Adj16	none	this-0x10 thunk to Render_Gfx2Renderer_Destruct then delete
+0x143e964c0	RAISE	Render_Gfx2Renderer_Destruct_Adj24	none	this-0x18 thunk to Render_Gfx2Renderer_Destruct then delete
+0x143e978f0	RAISE	Render_FrameResources_Destruct	none	Sets vptr, frees block-allocator entries (Render_Gfx2_BlockAllocator_Free) under critical section, Render_FrameResources_FlushPendingSet, queues handle releases, DeleteCriticalSection, deleting tail.
+0x143e982b0	RAISE	Render_NeFxResource_Dtor_Delete	none	Sets vptr, Ne_LinkResolver_RegisterLinkable, releases 0x18-byte entries array and members, deleting tail; deleting destructor shape.
+0x143e99050	RAISE	Render_Gfx2Texture_DeletingDtor	none	Deleting dtor: sets vptr 0x1458c11f0, Ne_LinkResolver_RegisterLinkable, releases device handles via Render_Gfx2Device_ResolveHandle at +0xd0 and +8, deleting tail.
+0x143e9a6c0	RAISE	Render_NeMaterialRes_Dtor_Delete	none	Calls Render_NeMaterialRes_Dtor then frees via global allocator vtable (+0xe0 check, +0x38 free) when the delete flag arg is set
+0x143e9a790	RAISE	Render_NeMaterialRes_Dtor_Adj8	none	this-8 thunk to Render_NeMaterialRes_Dtor then delete
+0x143e9db60	RAISE	Render_NeCMAA2Pass_Destruct	none	Sets vtable, frees member +0x550, static refcount decrement then Render_Gfx_ConfigObject_Destroy, deleting tail; destructor shape.
+0x143e9ded0	RAISE	Render_CrowdTintPalette_Destroy_Delete	none	Calls Render_CrowdTintPalette_DestroyMembers then frees via global allocator vtable (+0xe0 check, +0x38 free) when the delete flag arg is set
+0x143e9edc0	RAISE	Render_DecalProxy_DeletingDtor	none	Deleting dtor: releases +8 via global 0x146c621e0 vt+0x20 then deleting tail; DecalProxy per KB vtable string.
+0x143e9ee90	RAISE	Render_DecalProxy_DeletingDtor_Slot2	none	Releases inner obj+0x10 via allocator obj+8 (inner+0xf0 callback, vt+0x20, free vt+0x38) then deleting tail.
+0x143e9efc0	RAISE	Render_DecalProxy_DeletingDtor_Slot6	none	Calls vt+0x10 of obj+0x10 with constant 0x1464d2650 then deleting tail; DecalProxy cell neighbour.
+0x143e9f080	RAISE	Render_RenderListGen_DeletingDtor	none	Frees vectors +0x78/+0x88/+0x98.., resets vptr to base, DeleteCriticalSection(obj+8), deleting tail.
+0x143e9f320	RAISE	Render_CustomisationDecals_Teardown_Delete	none	Calls Render_CustomisationDecals_Teardown then frees via global allocator vtable (+0xe0 check, +0x38 free) when the delete flag arg is set
+0x143e9f6b0	RAISE	Render_DecalsSetProxy_Dtor_Delete	none	Calls Ne_DecalsSetProxy_Dtor then frees via global allocator vtable (+0xe0 check, +0x38 free) when the delete flag arg is set
+0x143e9f9d0	RAISE	Render_Gfx2Renderer_ReleaseResources_Adj16	none	this-0x10 thunk to Render_Gfx2Renderer_ReleaseResourcesBody then delete
+0x143ea06b0	RAISE	Render_Gfx2Pass_ReleaseResources_Delete	none	Calls Render_Gfx2Pass_ReleaseResources then frees via global allocator vtable (+0xe0 check, +0x38 free) when the delete flag arg is set
+0x143ea1690	RAISE	Render_NeFfxSsrtPass_Destruct	none	Sets vtable, frees member +0xaa, static refcount decrement then Render_Gfx_ConfigObject_Destroy, deleting tail; same shape as CMAA2 pass.
+0x143ea1c10	RAISE	Render_NeFSR3FrameGenerationPass_Dtor_Delete	none	Sets vtable, frees member +0xaa, Render_Gfx_ConfigObject_Destroy, deleting tail.
+0x143ea2ab0	RENAME	Render_DecalsBc7_ScalarDeletingDtor	none	Body calls Render_DecalsBc7_Dtor (not a Gfx2Device teardown) then frees via global allocator vtable (+0xe0 check, +0x38 free) when the delete flag arg is set; the old name contradicts the callee.
+0x143ea2b80	RAISE	Render_LinkedResourceRef_Destruct_Delete	none	Calls Render_LinkedResourceRef_Destruct then frees via global allocator vtable (+0xe0 check, +0x38 free) when the delete flag arg is set
+0x143ea36e0	RAISE	Render_SkyShadowMaskPass_FromDescCb_DeletingDtor	none	Deleting dtor: Ne_LinkResolver_RegisterLinkable, atomic release of refcounted +0x38, deleting tail.
+0x143ea3b20	RAISE	Render_Gfx2Context_ReleaseAll_Delete	none	Calls Render_Gfx2_Context_ReleaseAll_143b76ac0 then frees via global allocator vtable (+0xe0 check, +0x38 free) when the delete flag arg is set
+0x143ea3cb0	RENAME	Render_GBufferExport_ScalarDeletingDtor	none	Body calls Render_GBufferExport_Dtor then frees via global allocator vtable (+0xe0 check, +0x38 free) when the delete flag arg is set; the old name does not match the callee.
+0x143ea4c30	RENAME	Render_TressFxHairRenderer_Destroy_Delete	none	Calls Render_TressFxHairRenderer_Destroy then frees via global allocator vtable (+0xe0 check, +0x38 free) when the delete flag arg is set; behaviour name instead of closure-slot name.
+0x143ea5a30	RAISE	Render_HemiSSAOPass_DeletingDtor	none	Calls Render_HemiSSAOPass_DestroyMembers then frees via global allocator vtable (+0xe0 check, +0x38 free) when the delete flag arg is set
+0x143ea5c40	RENAME	Render_TrackedResourceSetDerived_DeletingDtor	none	Releases +0x180 via Render_Gfx2_LookupEntryOrDefault, resets vptr at +0x1a8, Ne_Handle_ReleaseSlotWithErrorTrace(+0x1c0), calls base Render_Gfx2_TrackedResourceSet_Dtor, deleting tail; derived-of-TrackedResourceSet deleting dtor.
+0x143ea5e10	RAISE	Render_IblSystem_ScalarDeletingDtor	none	Calls Render_IblSystem_Dtor then frees via global allocator vtable (+0xe0 check, +0x38 free) when the delete flag arg is set
+0x143ea5ee0	RAISE	Render_IblSystem_ScalarDeletingDtor_Adj10	none	this-0x10 thunk to Render_IblSystem_Dtor then delete
+0x143eabb00	RAISE	Render_ModelInstance_ScalarDtor_Thunk_90	none	this-0x90 thunk to Render_ModelInstance_Dtor then delete
+0x143eabbc0	RAISE	Render_ModelInstance_ScalarDtor_Thunk_A0	none	this-0xa0 thunk to Render_ModelInstance_Dtor then delete
+0x143eabc80	RAISE	Render_ModelInstance_ScalarDtor_Thunk_1A0	none	this-0x1a0 thunk to Render_ModelInstance_Dtor then delete
+0x143eabd40	RAISE	Render_Gfx2Renderer_ScalarDeletingDtor	none	Calls Render_Gfx2Renderer_ReleaseMembers then frees via global allocator vtable (+0xe0 check, +0x38 free) when the delete flag arg is set
+0x143eabe80	RAISE	Render_Gfx2Renderer_ScalarDeletingDtor_Adj8	none	this-8 thunk to Render_Gfx2Renderer_ReleaseMembers then delete

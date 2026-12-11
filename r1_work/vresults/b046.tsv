@@ -1,0 +1,1 @@
+0x142982ff0	partial	Calls Game_PracticeAcclimatisation_ReadState and Game_PracticeEvent_StateDeserialize_FromStream then syncs track acclimatisation (CopyAssign/StoreBestIfBetter) on lap change; Deserialise+Sync role supported, Programme class qualifier not provable (callees say PracticeEvent).

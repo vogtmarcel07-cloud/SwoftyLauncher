@@ -1,0 +1,14 @@
+0x140351e10	agree	Enters critical section, iterates child entries and calls vtable slot 0x98 (arg 1) on each sub-object, then leaves the lock
+0x1403537d0	agree	Disables world actor proxies (RequestSetDisabled), sets cutscene state finished, waits flag, inits tyre compounds, restarts garage crew session and shows all crew
+0x140354350	agree	Body identical in role to the _C twin: disables proxies, CutSceneScript_SetStateFinished, tyre compound init, GarageCrewModule_RestartSession, ShowAll
+0x140354f90	agree	Calls GarageCrew_ShowAll, finds tyre system by car index (+0x1e4) and calls TyreSystem_HideAllParts, then hides matching garage crew instances
+0x1403687e0	partial	Per-frame update: AnimatedSceneManager_Update, TodLightSets_UpdateEnableFlags, then loop over 3 slots formatting driver stat name with vsnprintf into a log buffer; name only covers the log part
+0x14037f1c0	agree	Ten Ne_HashMapU32_FindOrInsert_Elem16 calls with global keys storing a (key, ptr) pair, using this+0x78 as stored pointer value
+0x140390d50	partial	Actor ctor (Game_Actor_PrepareActorFromArchetype) with 29 embedded 0x50-byte sub-structs initialised (-1 ids, 1.0f); embedded ClipTarget meaning and SequenceActor class not provable from body
+0x14039f960	agree	Calls Car_Visual_Compute_PartVibrationEnvelope for 9-10 car parts with per-part constants and output slots
+0x1403a0c40	agree	Computes smooth cosine/powf-based envelope of a part vibration from min/max of part values, writes envelope weights and forces into car visual state
+0x1403b9410	partial	If active flag +0x450 set: posts a 3-byte bool message (value 1), clears flag, RequestSetDisabled on 27 proxies, clears byte +0x81 on 5 items; DisableAll fits, PostOff/IfActive roughly fits (posted value is 1)
+0x1403d2d60	agree	If pooled item pointer at +0x848 non-null calls Ne_LockedPool_ReleaseItem and clears pointer; returns 0 (virtual slot style)
+0x1403d2da0	agree	Dtor: loops 128 scene entries, releases refs and calls Game_Scenemanagerspawn_RemoveScene, resets vtable and frees base object
+0x140404930	agree	Full protobuf-style parser: tag switch, length-delimited sub-messages, varint U32 fields, repeated entries built with Game_Proto_UpgradeReward_Ctor
+0x14043ff30	agree	Allocates 16-byte delegate (object, this+offset) from allocator and calls Ne_Subscribe_BusMessage with message id 145623d41; error paths return errno 0x58/0xc

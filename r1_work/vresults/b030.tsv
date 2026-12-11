@@ -1,0 +1,5 @@
+0x141fbe700	agree	Binds many Vm props/nodes, calls Game_ChallengeCareer_BuildTrackTiles, Ui_ChallengeEpisodeList_Refresh, dispatches event and subscribes bus message; init binding props and building tiles (header shows VSlot13).
+0x141fea3a0	agree	Clears output map, iterates catalogue items, partitions into maps by type, then filters by unlock method/entry id and inserts surviving keys into output set; collects selectable item keys.
+0x141fed6b0	agree	QueryPerformanceCounter based timer restart, zeroes 16 bytes at +0x5d0 (pending), conditionally calls Game_DecalEditor_Apply_SnappedMoveInput.
+0x142001b90	agree	Event handler switching on event hash: colour picker command/PaintSelector_SetColour and prev/next camera via Game_FrontendSceneSystem_ChangeMainCamera plus camera collection link; matches camera and colour picker.
+0x142002880	agree	Calls Game_SponsorLoadout_ApplyCustomisationPreview, changes main camera by name, then links/unlinks preview entity in Game_CameraCollection_FindByName list; preview and camera link.

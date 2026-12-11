@@ -1,0 +1,44 @@
+0x143e92cd0	partial	Reads material params (hash lookups, sRGB->linear colour, intensity, decal lookups) into an output struct; 'ScreenEffect' qualifier not provable from body
+0x143e96050	agree	Calls Render_Gfx2Renderer_Destruct then conditional operator delete (deleting dtor wrapper)
+0x143e96330	agree	this-8 adjust then Render_Gfx2Renderer_Destruct then conditional delete
+0x143e963f0	agree	this-0x10 adjust then Render_Gfx2Renderer_Destruct then conditional delete
+0x143e964c0	agree	this-0x18 adjust then Render_Gfx2Renderer_Destruct then conditional delete
+0x143e978f0	agree	Destructs object: frees block allocator entries, FlushPendingSet, deferred-release handles, DeleteCriticalSection, optional delete
+0x143e982b0	partial	Dtor with link-resolver unregistration, array/handle releases and conditional delete; 'NeFxResource' class not provable
+0x143e99050	partial	Deleting dtor: unregisters linkable, resolves/releases device handles, conditional delete; 'Texture' not provable from body
+0x143e9a6c0	agree	Calls Render_NeMaterialRes_Dtor then conditional delete
+0x143e9a790	agree	this-8 adjust then Render_NeMaterialRes_Dtor then conditional delete
+0x143e9db60	partial	Pass destructor pattern (config object destroy, static refcount, lookup release, delete); CMAA2 name not provable from body
+0x143e9ded0	agree	Calls Render_CrowdTintPalette_DestroyMembers then conditional delete
+0x143e9edc0	partial	Deleting dtor calling global object vcall with member then conditional delete; Decal/Proxy not provable from body
+0x143e9ee90	partial	Deleting dtor releasing a std::function-like member and freeing; DecalProxy slot2 qualifier not provable
+0x143e9efc0	partial	Deleting dtor invoking vcall on member then conditional delete; DecalProxy/Slot6 not provable from body
+0x143e9f080	partial	Deleting dtor freeing vectors, DeleteCriticalSection; RenderListGen name not provable from body
+0x143e9f320	agree	Calls Render_CustomisationDecals_Teardown then conditional delete
+0x143e9f6b0	agree	Calls Ne_DecalsSetProxy_Dtor then conditional delete
+0x143e9f9d0	agree	this-0x10 adjust, calls Render_Gfx2Renderer_ReleaseResourcesBody, conditional delete
+0x143ea06b0	agree	Calls Render_Gfx2Pass_ReleaseResources then conditional delete
+0x143ea1690	partial	Pass dtor pattern (ConfigObject destroy, static refcount, lookup); FfxSsrt name not provable from body
+0x143ea1c10	partial	Pass dtor pattern (ConfigObject destroy, delete); FSR3FrameGeneration name not provable from body
+0x143ea2ab0	agree	Calls Render_DecalsBc7_Dtor then conditional delete
+0x143ea2b80	agree	Calls Render_LinkedResourceRef_Destruct then conditional delete
+0x143ea36e0	partial	Deleting dtor: unregisters linkable, atomic refcount release, delete; SkyShadowMaskPass/FromDescCb not provable from body
+0x143ea3b20	agree	Calls Render_Gfx2_Context_ReleaseAll then conditional delete
+0x143ea3cb0	agree	Calls Render_GBufferExport_Dtor then conditional delete
+0x143ea4c30	agree	Calls Render_TressFxHairRenderer_Destroy then conditional delete
+0x143ea5a30	agree	Calls Render_HemiSSAOPass_DestroyMembers then conditional delete
+0x143ea5c40	agree	Releases lookup entry/handle then Render_Gfx2_TrackedResourceSet_Dtor (base) then conditional delete
+0x143ea5e10	agree	Calls Render_IblSystem_Dtor then conditional delete
+0x143ea5ee0	agree	this-0x10 adjust, Render_IblSystem_Dtor, conditional delete
+0x143eabb00	agree	this-0x90 adjust, Render_ModelInstance_Dtor, conditional delete
+0x143eabbc0	agree	this-0xA0 adjust, Render_ModelInstance_Dtor, conditional delete
+0x143eabc80	agree	this-0x1A0 adjust, Render_ModelInstance_Dtor, conditional delete
+0x143eabd40	agree	Calls Render_Gfx2Renderer_ReleaseMembers then conditional delete
+0x143eabe80	agree	this-8 adjust, Render_Gfx2Renderer_ReleaseMembers, conditional delete
+0x143ead300	partial	Large deleting dtor releasing many GPU resources/handles, DeleteCriticalSection; RainSheets not provable from body
+0x143eaef90	agree	Deleting dtor releasing many device resources, Render_DirectGfxGen_ReleaseSlots x3, DeleteCriticalSection, delete
+0x143eaf310	partial	Pass destroy pattern (ConfigObject destroy, static refcount); RtAO name not provable from body
+0x143eb0f40	agree	Calls Render_SkyDomeProxy_Dtor then conditional delete
+0x143ec92e0	agree	Releases child resources (deferred release, hashmap free) of owned sub-objects and frees them
+0x143ecf250	agree	Replays command: resolves two resource indices to typed objects, copies batched upload data, calls Gfx2Context_CopyTextureRegion under critical section
+0x143ecf6a0	agree	Draw item submit: binds targets, pipeline state, VB/IB, resources, sets viewport/topology, Render_Gfx_Draw

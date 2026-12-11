@@ -1,0 +1,2 @@
+0x140d8c1b0	agree	Driver contract renewal update: ApplyForcedTeamMoves, checks AllSlotsMeetMinimum/HumanDriverAvailable, Add/RemoveEvent, sorted driver pass, PickDriverToApproach, AiApproach, Sign_DriverToTeam; 'Tail' is just a split part.
+0x140d99040	agree	Loop picks driver to approach (PickDriverToApproach), AiApproach, PostAiApproachMessage, and Career_Sign_DriverToTeam; matches approach+sign pass.

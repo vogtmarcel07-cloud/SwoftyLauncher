@@ -1,0 +1,4 @@
+0x141f912f0	partial	Formats a message string from a table indexed by field 0x6e0 and a lookup result, displays it via Game_UiMessage_DisplayMessage with OnTrackStateEvent callback; message-display role seen, but "programme confirm" meaning not provable from body.
+0x141fa5500	agree	If flag set: clears it, restores state, calls RacingCameraArbitrator_RequiresCrossfade, resets camera/screen widget state and sets screen sub-objects back; matches restore camera and screen.
+0x141fa9110	agree	Gets player tyre component, calls Game_GarageTabletTyreSelectVM_BuildTyreSetList twice and BuildSetToggleNodes, destroys old TyreSetNode and rebinds list/ref nodes; refreshes tyre set nodes.
+0x141fb9ce0	agree	Constructs tile (FeTile_Construct_Tile), sets Vm string/int/bool props, status icon (ChallengeCareerEpisodeTile_SetStatusIcon), renown text, timer nodes, events; builds a challenge career episode tile.

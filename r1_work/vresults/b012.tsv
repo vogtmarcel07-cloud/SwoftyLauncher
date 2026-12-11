@@ -1,0 +1,11 @@
+0x140b885b0	agree	Reads prop list; per bag reads u16 id (14-bit+2) and an inner bag list of (byte,uint) pairs appended into per-entry 8-byte-pair vectors; matches id to entries.
+0x140ba5250	agree	Finds career save via IsGrandPrix predicate, then Launch, SetupMode, SetupTrackList, ApplyWeekendSessionSetup, resets weather overrides, sets game mode.
+0x140ba54d0	agree	Iterates a byte set, formats each byte as text (Ui_Format_NumberText) and compares with param_2 string; returns matching byte or 0xff.
+0x140bb9100	agree	Seeds mt19937 by time/session params, maps practice programme names to indices, shuffles and fills up to 3 picks in output array (programme 4 forced first).
+0x140bc8d70	partial	Scans entries by bitset filters, hashes a key and looks up a node in a table, returns node pointer; 'CareerWizardTrackSelectVm' qualifier not provable from body.
+0x140bf2ff0	partial	Computes current week (time>>5)/45 minus latest start of type-6 entries collected by range; role fits but unit 'weeks' and 'Active' not provable.
+0x140bf92b0	partial	Posts UI message with constants 0x12 and 0xA6 via bus; StateCareerHub class not provable from body.
+0x140c93bd0	partial	Vector grow-and-emplace of 0x118-byte string-like elements (256 inline buffer) with relocation; 'UnlockPackage' element type not provable.
+0x140c95ef0	partial	Constructor-like loader: inits mt19937 and vectors, reads Gdb tables ('Contract...Stat'), hashes names to enum, builds counteroffers and sponsor strings; name only covers part.
+0x140d14900	agree	Returns &k_Career_CareerComponentDesc, a type record.
+0x140d6f0b0	agree	Writes reflected field A, creates child by type global _DAT_1461297c8, sets value, appends to child array; type tag matches 0x2b7c8 suffix.

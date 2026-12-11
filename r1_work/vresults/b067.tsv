@@ -1,0 +1,4 @@
+0x143da87c0	partial	GeometryPass-derived ctor with material instance setup, hashed names, propbag slot lookups; RayTracedGeometry qualifier not provable from body.
+0x143daee50	agree	Registers a render-graph pass node (vtable 145a3b880): interns name hash, allocates node, grows vectors, many CreateResourceDesc/ResourceMap_FindOrAdd resource uses.
+0x143db02c0	partial	GeometryPass-derived ctor with material setup, printf-built names and propbag lookups; RtTargetNrdScene qualifier not provable from body.
+0x143db8f00	partial	GeometryPass-derived ctor with material setup and 5 input slots (0-4); role as pass ctor right, NormalDepth and the 5 suffix not proven.

@@ -1,0 +1,2 @@
+0x1425a8920	partial	Handler with state byte (5=loaded): copies an int list into a component, parses 0x1a8-byte records and inserts them into hash maps/vectors (rebuild), sets flags, updates expiry timer; 'Goals' qualifier only from old name, not provable from body.
+0x1425ae920	agree	On state 6/5 clears F1W inventory (Game_F1WInventory_ClearAll), adds wallet, creates items from defs (Game_Inventory_CreateItemFromDef/AddItem), syncs unlocks, objectives, queues world requests, posts bus message; applies loaded state response to inventory.

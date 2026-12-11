@@ -1,0 +1,1 @@
+0x142767670	RAISE	Game_Network_LeaveMultiplayerSession	0x14258fc0a	Bound. Body calls Ne_NetSystemCommon_LeaveSession and Game_GameSessionManager_OnLeavingSession(mgr,0,4), builds session summary (tyre sets via Game_Network_GetTyreSetsString, queue error report) and posts via Ne_Post_BusMessage on g_Game_MessageBus.

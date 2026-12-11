@@ -1,0 +1,3 @@
+0x144020c90	agree	Recursively reads named nodes from reader (names, entries, children with case-insens compare), creates children via Game_Options_CreateNode, recurses
+0x144165f20	agree	For each key looks up node, collects child pointers de-duplicated by name (strcmp) into vector, drops entries matching a fixed name
+0x144194ad0	agree	Iterates scene list, InsertOrAssign each into RobinHood U64 map, on success destroys scene node and erases the list entry

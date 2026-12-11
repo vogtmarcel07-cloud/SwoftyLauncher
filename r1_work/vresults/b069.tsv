@@ -1,0 +1,4 @@
+0x143dd1600	partial	Same view-record loop as BuildIfVisible without the outer visibility check: per-record flag test, Render_SceneView_BuildViewParams, fills global per-view constant array, dispatches to sink; role fits BuildViewParams but "LightViews" qualifier not provable from body.
+0x143dd2cf0	agree	Reads a dword prop from PropBag (cast to float) if key present, allocates 0x10-byte object with vtable, stores value and value*value; matches "read float, create value-square object".
+0x143dd5960	agree	Allocates pass record in arena, then repeatedly calls Render_RenderGraph_CreateResourceDesc/DescC/DescB for many pass inputs/outputs and registers them in the resource-desc vector; matches building pass resource descs.
+0x143ddad10	agree	Guarded by enable flag; uploads texture subresources, submits mesh draw, then calls Render_Streamline_SetResourceTag for depth/motion-vector/color style buffers; Streamline motion-vector pass Execute is supported.

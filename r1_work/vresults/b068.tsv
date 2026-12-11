@@ -1,0 +1,3 @@
+0x143dc9f80	agree	Creates two render targets plus SRVs, then loops 8 mip levels creating per-mip RTV/SRV views, bind layout (PipelineState_RebuildFromStageResources callback) and param objects; consistent with mip-chain pass resource creation.
+0x143dd06d0	partial	Iterates view records (stride 0x90), builds view params via Render_SceneView_BuildViewParams, fills a global per-view constant array, and calls sink vtable+8 with record resources; "Light" qualifier not provable from body (could be any view set).
+0x143dd1570	partial	Same view-record loop (stride 0xb0) gated by per-record flag bytes (+0xe49 visible-like) then BuildViewParams and sink dispatch; "IfVisible" gating supported, "LightViews" qualifier not provable from body.

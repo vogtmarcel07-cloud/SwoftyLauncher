@@ -1,0 +1,1 @@
+0x142947400	agree	Sets session-begin state: calls Game_PracticeEvent_SetCarStartDistance, ERS save/clear, OverrideProtectedPair, local-player entry copy, then tyre-wear/ramp line building; Practice event methods on param_1.

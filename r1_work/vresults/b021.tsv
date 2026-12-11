@@ -1,0 +1,9 @@
+0x1416da390	partial	Zeroes a struct and binds several VM node refs via Vm_Set_NodeRef/child lookups under param_3 node, stores flag param_4 and param_2; BindNodes role fine but Team_DriverComparison qualifier not provable from body.
+0x1416e7580	partial	Reads a type byte via vtable (0x12/0x11) and calls Ui_Format_RenownText with a 0xe arg then runs a few vtable calls; decompile is partly broken (stack params); Renown formatting supported, 'ModeText' mode part weakly supported.
+0x1416f9b20	agree	Fetches loc template for key via vtable, loops over float vector, rounds each (vroundss) and builds named int args from index snprintf; keys with rounded float args supported.
+0x14172efc0	partial	Looks up system keys (GameMode and one more) in a hash map, stores ptrs at +0x148/+0x138/+0x140 and returns 0 on success else EINVAL 0x16; init-from-systems role fine, FeHome_StoryItem class not provable.
+0x141735430	partial	Compares string at *param_2+9 with a constant and stores 3 minus (equal) into +0x160 (3 or 2); stores a result enum but 'Command'/'Accept' semantics not provable from the body.
+0x141786e40	partial	Constructor of a VM-like object: sets vtables 0x1456f6550/6570, initialises many node handles and a vtable ptr callback at +0x308/+0x310, reads flag from *param_2; ctor role fine, Hud module part not provable.
+0x1417f8e20	partial	Hashes key string (djb2 0x1505*33) to get a child node of param_2 node, gets a list child (hash 0x42afd9bd), stores node handles into param_1 (+0x18/+0x58); Compounds qualifier not provable.
+0x1418431e0	agree	Resolves system pointers from map by keys k_Live_GameModeSystemKey, EntrantsSystemKey, SessionSystemKey and more into fields +0x380.., returns 0 or EINVAL 0x16; matches name.
+0x141854190	agree	Looks up badge in cache vector (0x188-byte entries), else adds entry, calls Ent_EntrantsSystem_AddBadge_2 and Ui_SceneCapture_RequestCapture with callback, queues callbacks by state; request badge supported.

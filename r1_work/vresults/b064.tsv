@@ -1,0 +1,4 @@
+0x143d3e970	agree	Recomputes render instance world bounds: transforms local AABB by 3x4 matrix, bounding radius, ground-height probe, writes bounds/sphere fields and double-buffers state.
+0x143d5d160	partial	Pass ctor (GeometryPass base, material/ resource-notify setup, 24 input names from propbag); no string or logic proves the RtDenoise qualifier.
+0x143d679b0	agree	GeometryPass-derived pass ctor; stores inline string "ParticleWater" in the pass name field, reads 16 propbag inputs.
+0x143d95e20	partial	GeometryPass-derived ctor with material setup and many float defaults plus propbag reads; role as pass ctor right but DepthHierarchyTrace qualifier not provable from body.

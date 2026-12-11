@@ -1,0 +1,1 @@
+0x142597ae0	partial	Handler taking a result state (5=ok,6=fail): clears/rebuilds entry vectors, parses response lists (tiers, ids, strings), calls Ui_Purchase_BuildTierButtons and posts bus messages (Ne_Post_BusMessage); 'FanZones' only supported by callee Gdb_F1WFanZonesComponent_ScopeGuardReleaseNode.
