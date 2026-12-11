@@ -1,0 +1,96 @@
+0x1408e4000	agree	Builds AdeptEnvelope objects (Eadp construct) from queued entries under critical section and appends shared_ptrs to output vector.
+0x1408e4770	partial	Static object free/dtor: frees two global ptrs via vtable; role fits but event/record name not provable from body (unnamed globals).
+0x1408e5a10	partial	Static object free/dtor: frees two global ptrs via vtable; role fits but event/record name not provable from body (unnamed globals).
+0x1408e6cb0	partial	Static object free/dtor: frees two global ptrs via vtable; role fits but event/record name not provable from body (unnamed globals).
+0x1408e7f50	partial	Static object free/dtor: frees two global ptrs via vtable; role fits but event/record name not provable from body (unnamed globals).
+0x1408e8dc0	agree	Analytics JSON record writer; its callees (ctx/record write) carry the claimed event name; header/fields/braces written to buffer.
+0x1408e91b0	partial	Static object free/dtor: frees two global ptrs via vtable; role fits but event/record name not provable from body (unnamed globals).
+0x1408ea450	partial	Static object free/dtor: frees two global ptrs via vtable; role fits but event/record name not provable from body (unnamed globals).
+0x1408eb6b0	partial	Static object free/dtor: frees two global ptrs via vtable; role fits but event/record name not provable from body (unnamed globals).
+0x1408ec950	partial	Static object free/dtor: frees two global ptrs via vtable; role fits but event/record name not provable from body (unnamed globals).
+0x1408edbf0	partial	Static object free/dtor: frees two global ptrs via vtable; role fits but event/record name not provable from body (unnamed globals).
+0x1408eea60	partial	Analytics record emitter; role fits but callees only loosely match the claimed event qualifier.
+0x1408eee90	partial	Static object free/dtor: frees two global ptrs via vtable; role fits but event/record name not provable from body (unnamed globals).
+0x1408efd00	agree	Analytics JSON record writer; its callees (ctx/record write) carry the claimed event name; header/fields/braces written to buffer.
+0x1408f1680	partial	Static object free/dtor: frees two global ptrs via vtable; role fits but event/record name not provable from body (unnamed globals).
+0x1408f24f0	agree	Analytics JSON record writer; its callees (ctx/record write) carry the claimed event name; header/fields/braces written to buffer.
+0x1408f3bc0	partial	Static object free/dtor: frees two global ptrs via vtable; role fits but event/record name not provable from body (unnamed globals).
+0x1408f4a30	agree	Analytics JSON record writer; its callees (ctx/record write) carry the claimed event name; header/fields/braces written to buffer.
+0x1408f4e60	partial	Static object free/dtor: frees two global ptrs via vtable; role fits but event/record name not provable from body (unnamed globals).
+0x1408f5cd0	agree	Analytics JSON record writer; its callees (ctx/record write) carry the claimed event name; header/fields/braces written to buffer.
+0x1408f6100	partial	Static object free/dtor: frees two global ptrs via vtable; role fits but event/record name not provable from body (unnamed globals).
+0x1408f6f70	partial	Analytics record emitter; role fits but callees only loosely match the claimed event qualifier.
+0x1408f73a0	partial	Static object free/dtor: frees two global ptrs via vtable; role fits but event/record name not provable from body (unnamed globals).
+0x1408f8640	partial	Static object free/dtor: frees two global ptrs via vtable; role fits but event/record name not provable from body (unnamed globals).
+0x1408f98e0	partial	Static object free/dtor: frees two global ptrs via vtable; role fits but event/record name not provable from body (unnamed globals).
+0x1408fab80	partial	Static object free/dtor: frees two global ptrs via vtable; role fits but event/record name not provable from body (unnamed globals).
+0x1408fbde0	partial	Static object free/dtor: frees two global ptrs via vtable; role fits but event/record name not provable from body (unnamed globals).
+0x1408fd040	partial	Static object free/dtor: frees two global ptrs via vtable; role fits but event/record name not provable from body (unnamed globals).
+0x1408ff540	partial	Static object free/dtor: frees two global ptrs via vtable; role fits but event/record name not provable from body (unnamed globals).
+0x1409003b0	agree	Analytics JSON record writer; its callees (ctx/record write) carry the claimed event name; header/fields/braces written to buffer.
+0x1409007e0	partial	Static object free/dtor: frees two global ptrs via vtable; role fits but event/record name not provable from body (unnamed globals).
+0x140901650	agree	Analytics JSON record writer; its callees (ctx/record write) carry the claimed event name; header/fields/braces written to buffer.
+0x140901a80	partial	Static object free/dtor: frees two global ptrs via vtable; role fits but event/record name not provable from body (unnamed globals).
+0x140905260	partial	Static object free/dtor: frees two global ptrs via vtable; role fits but event/record name not provable from body (unnamed globals).
+0x140907760	partial	Static object free/dtor: frees two global ptrs via vtable; role fits but event/record name not provable from body (unnamed globals).
+0x140908a00	partial	Static object free/dtor: frees two global ptrs via vtable; role fits but event/record name not provable from body (unnamed globals).
+0x140909870	agree	Analytics JSON record writer; its callees (ctx/record write) carry the claimed event name; header/fields/braces written to buffer.
+0x140909ca0	partial	Static object free/dtor: frees two global ptrs via vtable; role fits but event/record name not provable from body (unnamed globals).
+0x14090ab10	agree	Analytics JSON record writer; its callees (ctx/record write) carry the claimed event name; header/fields/braces written to buffer.
+0x14090af40	partial	Static object free/dtor: frees two global ptrs via vtable; role fits but event/record name not provable from body (unnamed globals).
+0x14090bdb0	agree	Analytics JSON record writer; its callees (ctx/record write) carry the claimed event name; header/fields/braces written to buffer.
+0x14090d400	partial	Static object free/dtor: frees two global ptrs via vtable; role fits but event/record name not provable from body (unnamed globals).
+0x14090e660	partial	Static object free/dtor: frees two global ptrs via vtable; role fits but event/record name not provable from body (unnamed globals).
+0x14090f8c0	partial	Static object free/dtor: frees two global ptrs via vtable; role fits but event/record name not provable from body (unnamed globals).
+0x140910b20	partial	Static object free/dtor: frees two global ptrs via vtable; role fits but event/record name not provable from body (unnamed globals).
+0x140911d80	partial	Static object free/dtor: frees two global ptrs via vtable; role fits but event/record name not provable from body (unnamed globals).
+0x140912fe0	partial	Static object free/dtor: frees two global ptrs via vtable; role fits but event/record name not provable from body (unnamed globals).
+0x140913e50	agree	Analytics JSON record writer; its callees (ctx/record write) carry the claimed event name; header/fields/braces written to buffer.
+0x140914240	partial	Static object free/dtor: frees two global ptrs via vtable; role fits but event/record name not provable from body (unnamed globals).
+0x1409150b0	agree	Analytics JSON record writer; its callees (ctx/record write) carry the claimed event name; header/fields/braces written to buffer.
+0x1409154e0	partial	Static object free/dtor: frees two global ptrs via vtable; role fits but event/record name not provable from body (unnamed globals).
+0x140916350	agree	Analytics JSON record writer; its callees (ctx/record write) carry the claimed event name; header/fields/braces written to buffer.
+0x140916740	partial	Static object free/dtor: frees two global ptrs via vtable; role fits but event/record name not provable from body (unnamed globals).
+0x1409175b0	agree	Analytics JSON record writer; its callees (ctx/record write) carry the claimed event name; header/fields/braces written to buffer.
+0x1409179e0	partial	Static object free/dtor: frees two global ptrs via vtable; role fits but event/record name not provable from body (unnamed globals).
+0x140918510	partial	Generic AdeptEnvelope queue build loop identical to other twins; envelope builder role fits, event name not provable from body.
+0x140918850	agree	Analytics JSON record writer; its callees (ctx/record write) carry the claimed event name; header/fields/braces written to buffer.
+0x140918c40	partial	Static object free/dtor: frees two global ptrs via vtable; role fits but event/record name not provable from body (unnamed globals).
+0x140919770	partial	Generic AdeptEnvelope queue build loop identical to other twins; envelope builder role fits, event name not provable from body.
+0x140919ab0	agree	Analytics JSON record writer; its callees (ctx/record write) carry the claimed event name; header/fields/braces written to buffer.
+0x140919ea0	partial	Static object free/dtor: frees two global ptrs via vtable; role fits but event/record name not provable from body (unnamed globals).
+0x14091a9d0	partial	Generic AdeptEnvelope queue build loop identical to other twins; envelope builder role fits, event name not provable from body.
+0x14091ad10	agree	Analytics JSON record writer; its callees (ctx/record write) carry the claimed event name; header/fields/braces written to buffer.
+0x14091b470	partial	Static object free/dtor: frees two global ptrs via vtable; role fits but event/record name not provable from body (unnamed globals).
+0x14091c2e0	agree	Analytics JSON record writer; its callees (ctx/record write) carry the claimed event name; header/fields/braces written to buffer.
+0x14091c5a0	partial	Generic vector push_back realloc of 24-byte elements; role fits, event qualifier not provable from body.
+0x14091c710	partial	Static object free/dtor: frees two global ptrs via vtable; role fits but event/record name not provable from body (unnamed globals).
+0x14091d580	agree	Analytics JSON record writer; its callees (ctx/record write) carry the claimed event name; header/fields/braces written to buffer.
+0x14091d970	partial	Static object free/dtor: frees two global ptrs via vtable; role fits but event/record name not provable from body (unnamed globals).
+0x14091e7e0	agree	Analytics JSON record writer; its callees (ctx/record write) carry the claimed event name; header/fields/braces written to buffer.
+0x14091ea60	partial	Generic vector push_back realloc of 24-byte elements; role fits, event qualifier not provable from body.
+0x14091ef00	partial	Static object free/dtor: frees two global ptrs via vtable; role fits but event/record name not provable from body (unnamed globals).
+0x14091fd70	agree	Analytics JSON record writer; its callees (ctx/record write) carry the claimed event name; header/fields/braces written to buffer.
+0x14091fff0	partial	Generic vector push_back realloc of 24-byte elements; role fits, event qualifier not provable from body.
+0x140920160	partial	Static object free/dtor: frees two global ptrs via vtable; role fits but event/record name not provable from body (unnamed globals).
+0x140920fd0	agree	Analytics JSON record writer; its callees (ctx/record write) carry the claimed event name; header/fields/braces written to buffer.
+0x140921250	partial	Generic vector push_back realloc of 24-byte elements; role fits, event qualifier not provable from body.
+0x1409213c0	partial	Static object free/dtor: frees two global ptrs via vtable; role fits but event/record name not provable from body (unnamed globals).
+0x140921ef0	partial	Generic AdeptEnvelope queue build loop identical to other twins; envelope builder role fits, event name not provable from body.
+0x140922230	agree	Analytics JSON record writer; its callees (ctx/record write) carry the claimed event name; header/fields/braces written to buffer.
+0x140922950	partial	Static object free/dtor: frees two global ptrs via vtable; role fits but event/record name not provable from body (unnamed globals).
+0x1409237c0	agree	Analytics JSON record writer; its callees (ctx/record write) carry the claimed event name; header/fields/braces written to buffer.
+0x140923a40	partial	Generic vector push_back realloc of 24-byte elements; role fits, event qualifier not provable from body.
+0x140923bb0	partial	Static object free/dtor: frees two global ptrs via vtable; role fits but event/record name not provable from body (unnamed globals).
+0x1409246e0	partial	Generic AdeptEnvelope queue build loop identical to other twins; envelope builder role fits, event name not provable from body.
+0x140924a20	agree	Analytics JSON record writer; its callees (ctx/record write) carry the claimed event name; header/fields/braces written to buffer.
+0x140924e10	partial	Static object free/dtor: frees two global ptrs via vtable; role fits but event/record name not provable from body (unnamed globals).
+0x140925940	partial	Generic AdeptEnvelope queue build loop identical to other twins; envelope builder role fits, event name not provable from body.
+0x140925c80	agree	Analytics JSON record writer; its callees (ctx/record write) carry the claimed event name; header/fields/braces written to buffer.
+0x140927310	partial	Static object free/dtor: frees two global ptrs via vtable; role fits but event/record name not provable from body (unnamed globals).
+0x140928180	agree	Analytics JSON record writer; its callees (ctx/record write) carry the claimed event name; header/fields/braces written to buffer.
+0x1409285b0	partial	Static object free/dtor: frees two global ptrs via vtable; role fits but event/record name not provable from body (unnamed globals).
+0x140929420	agree	Analytics JSON record writer; its callees (ctx/record write) carry the claimed event name; header/fields/braces written to buffer.
+0x140929850	partial	Static object free/dtor: frees two global ptrs via vtable; role fits but event/record name not provable from body (unnamed globals).
+0x14092a6c0	agree	Analytics JSON record writer; its callees (ctx/record write) carry the claimed event name; header/fields/braces written to buffer.
+0x14092aaf0	partial	Static object free/dtor: frees two global ptrs via vtable; role fits but event/record name not provable from body (unnamed globals).

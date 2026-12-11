@@ -1,0 +1,28 @@
+0x140567be0	partial	Protobuf serialize: writes base-context header as field 1 and base ctx as field 2 only, no other fields; PlayGoSessionEntered record name not provable from body
+0x140567cb0	agree	Parse loop for tag 10 (header) and 0x12 (base ctx submessage via GetOrCreate-style alloc 400 bytes at +0x50); generic header-merge parse, no other fields
+0x1405680b0	partial	Text formatter printing base-context fields only inside braces; role correct, PlayGoSessionEntered qualifier not provable from body
+0x140569c50	agree	Text formatter: base ctx header/ctx then repeated element list at +0x60..+0x68 (stride 16), generic record FormatText
+0x14056ad70	partial	JSON writer: begin object, base ctx, then 3 string fields at +0x60/+0x80/+0xa0; PracticeProgramme name not provable (field-name strings not decoded)
+0x14056aeb0	agree	ByteSize computation: base ctx header + 3 string fields (+0x60,+0x80,+0xa0), stores size at +0x48; generic record name
+0x14056afc0	partial	Protobuf serialize: base ctx fields 1,2 then 3 strings (tags 3,4,5); role right, PracticeProgramme record name not provable from body
+0x14056b0f0	partial	Protobuf parse of tags 0x0a/0x12 base ctx then strings 0x1a,0x22,0x2a; role right, PracticeProgramme name not provable from body
+0x14056b610	partial	Text formatter: base ctx then 3 optional string fields; role right, PracticeProgramme qualifier not provable from body
+0x14056cbf0	partial	JSON writer: base ctx then 4 string fields (+0x60,+0x80,+0xa0,+0xc0); role right, PracticeSelectChoice name not provable
+0x14056cd50	partial	ByteSize: base ctx + 4 string fields; role right, Resolved/PracticeSelectChoice qualifier not provable from body
+0x14056ce80	partial	Protobuf serialize: base ctx fields 1,2 then 4 strings (tags 3,4,5,6); role right, PracticeSelectChoiceResolved record name not provable
+0x14056cfd0	partial	Protobuf parse: tags 0x0a/0x12 base ctx then strings 0x1a,0x22,0x2a,0x32; role right, PracticeSelectChoiceResolved name not provable
+0x14056ebe0	agree	Ctor: builds std::string f1.proto.PressInterviewQuestionResultRecord (decoded constants), sets vtable and zeroes u32/2 strings/bool fields
+0x14056ee30	partial	JSON writer: base ctx, int, 2 strings, int, bool; same layout as the PressInterviewQuestionResult record (vtable slot adjacent to its ctor), claimed name omits Result
+0x14056f0a0	agree	Protobuf serialize: base ctx fields 1,2, u32 tag3, strings tags 4,5, int tag6, bool tag7 (0x38); layout matches PressInterviewQuestionResultRecord ctor
+0x14056f1f0	agree	Protobuf parse: base ctx (0x0a/0x12), varint u32 0x18, strings 0x22,0x2a, int 0x30, bool 0x38; layout matches PressInterviewQuestionResultRecord
+0x14056f630	agree	Lazily allocates 400-byte BaseContext (refcounted control block) at +0x50/+0x58 and returns shared pointer pair; record name part (PressInterviewQuestionResultRecord) not provable from this body but consistent
+0x14056f790	agree	Text formatter: base ctx then u32, 2 strings, int, bool optional fields; matches PressInterviewQuestionResult layout
+0x140570870	agree	Ctor: builds std::string f1.proto.ProgressionMeetingOfferedRecord (decoded constants), sets vtable, zeroes fields
+0x140570a80	agree	JSON writer: base ctx, int, int, float, int, string; layout equals ProgressionMeetingOffered ctor/serialize; name Write vs record consistent
+0x140570cd0	agree	Protobuf serialize: base ctx 1,2, ints tags 3,4,6, float tag 5, string tag 7 (0x3a); layout matches ProgressionMeetingOffered record
+0x140571240	agree	Lazily allocates 400-byte BaseContext at +0x50/+0x58 and returns shared pair; generic GetOrCreateBaseContext, record name not provable but consistent
+0x1405713a0	agree	Text formatter: base ctx, int, int, float, int, string fields; matches ProgressionMeetingOffered layout
+0x140572720	agree	Protobuf parse: base ctx message (0x0a/0x12), u64 tag 3 (0x18), u32 tag 4 (0x20), string tag 5 (0x2a), u32 tag 6 (0x30); matches Msg_U64_U32_Str_U32
+0x140573c20	partial	JSON writer: base ctx, 2 ints, array of objects with 2 ints each; role right, Weekend qualifier (record is RaceWeekendSession...DriverChoices) not provable from body
+0x140574070	partial	Protobuf serialize: base ctx 1,2, ints tags 3,4, repeated message tag 5 (stride 16); role right, RaceWeekendSession record name not provable from body
+0x1405741b0	partial	Protobuf parse: base ctx, ints 0x18,0x20, repeated 0x2a element built with name f1.proto.TeamDriverChoice (decoded), appended to vector at +0x68; RaceWeekendSession name not provable

@@ -1,0 +1,25 @@
+0x1405c6a60	agree	Generic debug text formatter: copies indent prefix, appends '{\n', prints header via record header builder if base ctx at +0x50, then optional fields at +0x60/0x80/0x84-86, closes with '}'; no record-specific fields.
+0x1405c7840	agree	Ctor: builds string 'f1.proto.ThrottlerConnRecord' (0x1c chars), passes it to base ctor, sets vtable and zero-inits fields to +0xb0.
+0x1405c7a70	agree	JSON writer: base ctx object at +0x50 then double@0x60,int64@0x68,bools,string@0x78,int@0x98,double@0xa0,ints a8/ac/b0; layout matches the ThrottlerConn ctor/serializer/FormatText twins.
+0x1405c7d90	agree	Protobuf serialize: header field1, base ctx field2, then fields 3..9,11,12 from +0x60..+0xb0 with varint tail; same layout as ThrottlerConn Write/FormatText.
+0x1405c8520	partial	Lazy-creates 400-byte refcounted base-context at +0x50/+0x58 and returns a shared ref; generic pattern, ThrottlerConnRecord qualifier not provable from body.
+0x1405c8680	agree	Text formatter: prefix, '{', header, then printf-style fields double@0x60,int64@0x68,bools,string@0x78,ints 0x98..0xb0, '}'; same fields as ThrottlerConn JSON writer.
+0x1405c9540	agree	Ctor: builds string 'f1.proto.ThrottlerRecord' (0x18 chars), base ctor, vtable, zero-inits to +0xac.
+0x1405c9770	agree	JSON writer: base ctx then 0x60..0x78 common fields then six int32 at 0x98..0xac; layout matches ThrottlerRecord ctor and serializer.
+0x1405c9ab0	agree	Protobuf serialize: header f1, base ctx f2, f3..f7 common, then int fields at 0x98..0xac (tags 8,9,10,11,12,13); matches ThrottlerRecord layout.
+0x1405ca280	partial	Same lazy base-context get-or-create at +0x50/+0x58 (400-byte block); generic, ThrottlerRecord qualifier not provable from body.
+0x1405ca3e0	agree	Text formatter: prefix, '{', header, fields 0x60..0x78 and six ints 0x98..0xac, '}'; matches ThrottlerRecord JSON/serialize twins.
+0x1405cb2c0	agree	Ctor: builds string 'f1.proto.TimedEventRecord' (0x19 chars), base ctor, vtable, zero-inits string@0x60 and double@0x80.
+0x1405cb4c0	agree	JSON writer: base ctx object then string field @0x60 and double @0x80; matches TimedEventRecord ctor layout.
+0x1405cb7c0	agree	Protobuf parse loop: resets fields, tags 0x0a header, 0x12 base ctx (lazy-created), 0x1a string@0x60, 0x21 fixed64@0x80, skip unknown; fits TimedEventRecord layout.
+0x1405cbb00	partial	Same lazy base-context get-or-create at +0x50/+0x58; generic, TimedEventRecord qualifier not provable from body.
+0x1405cbc60	agree	Text formatter: prefix, '{', header, then string@0x60 and double@0x80, '}'; matches TimedEventRecord JSON writer.
+0x1405cd270	agree	Text formatter: prefix, '{', header, then a single int32 field at +0x60 printed if nonzero, '}'; name describes exactly that.
+0x1405ce660	partial	Text formatter: header then int32@0x60 and string@0x68 if set; role right, TitleSponsorUnlocked record identity not provable from body (no ctor/strings visible).
+0x1405d0e70	partial	JSON writer: base ctx then many fields (strings, int64s, floats, bools) up to +0x1b0; role right, AnalyticsTransport record name not provable (field-name strings not visible).
+0x1405d48c0	agree	Ctor: builds string 'f1.proto.TransportRecordPlayFab.PeerRttEntry' (0x2c chars), base ctor, vtable, zero-inits string and int.
+0x1405d5110	agree	JSON writer: base ctx, common fields, 10 int64 at 0x98..0xe0, then nested object iterating an rb-tree map at +0xe8 (string key -> int64 peer RTT); same layout as PlayFab WriteFields/Parse.
+0x1405d56f0	agree	Protobuf serialize: header f1, base ctx f2, fields 3..0x11, then loop over map at +0xe8 building PeerRttEntry (ctor) and writing it as field 0x12; PlayFab record confirmed by PeerRttEntry use.
+0x1405d5f80	agree	Protobuf parse loop: tags 0x0a,0x12,0x19,0x20,0x28,0x30,0x3a,0x40..0x88 and 0x92 repeated PeerRttEntry inserted into rb-tree map at +0xe8; matches TransportRecordPlayFab layout.
+0x1405d8af0	partial	JSON writer: base ctx object then a single string field at +0x60; role right, TrialUpsellScreenEntered identity not provable from body (strings not visible).
+0x1405d8cb0	partial	Protobuf serialize: header f1, base ctx f2, then one length-delimited string (tag 0x1a, field 3) from +0x60/+0x70; role right, TrialUpsellScreenEntered record identity not provable from body.

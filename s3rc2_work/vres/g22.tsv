@@ -1,0 +1,53 @@
+0x141782fc0	partial	Loops entries, Ne_Crt_Strcmp key against param, resolves list element and sets UIDB ref property; bind-by-key role fits but InvitationalEventSelect qualifier not provable from body.
+0x141796010	agree	Deleting dtor: sets vt_Vm_ViewModelHelper at this-0x298, releases node handles, optionally frees via allocator vfunc 0xe0/0x38 (adjusted this-thunk).
+0x141796310	agree	Deleting dtor: sets vt_Vm_ViewModelHelper at this-0x298, releases node handles, optionally frees via allocator vfunc 0xe0/0x38 (adjusted this-thunk).
+0x141796610	agree	Deleting dtor: sets vt_Vm_ViewModelHelper at this-0x298, releases node handles, optionally frees via allocator vfunc 0xe0/0x38 (adjusted this-thunk).
+0x141796910	agree	Deleting dtor: sets vt_Vm_ViewModelHelper at this-0x298, releases node handles, optionally frees via allocator vfunc 0xe0/0x38 (adjusted this-thunk).
+0x141796c10	agree	Deleting dtor: sets vt_Vm_ViewModelHelper at this-0x298, releases node handles, optionally frees via allocator vfunc 0xe0/0x38 (adjusted this-thunk).
+0x141796f10	agree	Deleting dtor: sets vt_Vm_ViewModelHelper at this-0x298, releases node handles, optionally frees via allocator vfunc 0xe0/0x38 (adjusted this-thunk).
+0x141797090	partial	Returns constant 0x146066870 (type record address); PaddockPassFlowViewModel class part not provable from body.
+0x1417970a0	partial	Calls Vm_ViewModel_DtorBody_MapsStringsVec then frees via allocator if flag; deleting dtor role right, PaddockPassFlowViewModel qualifier unproven.
+0x141797390	agree	Deleting dtor: sets vt_Vm_ViewModelHelper at this-0x298, releases node handles, optionally frees via allocator vfunc 0xe0/0x38 (adjusted this-thunk).
+0x141797810	agree	Deleting dtor: sets vt_Vm_ViewModelHelper at this-0x298, releases node handles, optionally frees via allocator vfunc 0xe0/0x38 (adjusted this-thunk).
+0x141797e10	agree	Deleting dtor: sets vt_Vm_ViewModelHelper at this-0x298, releases node handles, optionally frees via allocator vfunc 0xe0/0x38 (adjusted this-thunk).
+0x141798110	agree	Deleting dtor: sets vt_Vm_ViewModelHelper at this-0x298, releases node handles, optionally frees via allocator vfunc 0xe0/0x38 (adjusted this-thunk).
+0x141798410	agree	Deleting dtor: sets vt_Vm_ViewModelHelper at this-0x298, releases node handles, optionally frees via allocator vfunc 0xe0/0x38 (adjusted this-thunk).
+0x141798710	agree	Deleting dtor: sets vt_Vm_ViewModelHelper at this-0x298, releases node handles, optionally frees via allocator vfunc 0xe0/0x38 (adjusted this-thunk).
+0x141799070	agree	Deleting dtor: sets vt_Vm_ViewModelHelper at this-0x298, releases node handles, optionally frees via allocator vfunc 0xe0/0x38 (adjusted this-thunk).
+0x1417994f0	partial	Same body as adjusted ViewModelHelper deleting dtor (vt_Vm_ViewModelHelper, node releases, free); DriverSuitScreens qualifier not provable.
+0x141799af0	partial	Same body as adjusted ViewModelHelper deleting dtor; DriverSuitScreens qualifier not provable.
+0x1417c8ec0	agree	Calls virtual +0x10 (destroy) on self with 0, then releases object to owner allocator param_1[3] via vfunc +0x38.
+0x1417c8f00	agree	If flag set, asks allocator vfunc +0xe0 whether it owns the pointer, then frees via vfunc +0x38.
+0x1417cb140	agree	Heap sift-down/up (std::__adjust_heap) over index array, comparing records at +200 via lookup in vector at +0x268 with Game_InstantRace_FlagSaveSlot callee.
+0x1417cb430	agree	Median-of-3 swap ordering of three indices by key at +200 of looked-up slot records, with Game_InstantRace_FlagSaveSlot.
+0x1417dec30	agree	Binds tile properties, sets string/bool/node-ref VM nodes, loops items (stride 0x2a8) calling Game_NewsHubItem_BindVmFields, sets selected-item/has-multiple flags.
+0x1417df990	agree	Loops news items, compares item key string with target key (Ne_Crt_Strcmp), on match copies refcounted value and calls Game_NewsHubItem_BindVmFields.
+0x1417fe8a0	partial	Compares string to a constant, finds option in options store, clamps value index and sets toggles, then calls callback; RacingStylePreset qualifier not provable.
+0x14184daf0	partial	Loops player records, builds entry id string, constructs Game_FriendsList_PlayerEntryVm, sets VM fields and pushes to vector/map; SocialHubList class qualifier not proven (callee says FriendsList).
+0x1418537b0	partial	Vector erase-remove: finds entries whose key byte/ushort matches param, shifts later 0x188-byte entries down and destroys last; Badge/ReplicationMsg qualifier not provable.
+0x141853c80	partial	Posts/subscribes message (errno 0x58 if bus not ready) with Game_Badge_ReplicationMsg_EraseMatchingEntries callback, then destroys and clears entries vector; Badge qualifier from callee only.
+0x141883020	partial	Looks up selected entry (stride 0x2b0), counts valid entries, posts bus message via Ne_Post_BusMessage; role fits, TrophyRoom qualifier not provable.
+0x14188ef00	partial	Sets bool VM node, reads customisation config, applies rarity style, resolves registry node and sets UIDB ref; options refresh role plausible, FrontendStore qualifier unproven.
+0x1418a2e40	partial	Fetches system via vfunc +0x28, looks up GameModeSystemKey and others in map, stores pointers or errno 0x16; ResolveSystems role fits, ChallengeCareerEpisodeViewModel qualifier unproven.
+0x1418a5040	agree	Looks up PlayerCustomisationInfoSystemDesc and three other keys in robin-hood map, stores pointers at +8/+0x18/+0x10/+0x20, errno 0x16 on miss.
+0x1418c71d0	partial	Scans vector of (string key, refcounted value) for key equal to a constant string and returns value or empty default; Inbox qualifier not provable.
+0x1418cfc80	agree	Calls Game_Read_GameConfig_2() and returns 0; thin wrapper.
+0x141915210	partial	Deleting dtor: sets vt_FeTile_TileBase, releases nine VM node handles, frees; FriendsListGapEntry class part not provable.
+0x141923ae0	partial	Only frees object through allocator if flag set (no member teardown); deleting-dtor shape fits, TrophyRoom SelectedMsg qualifier unproven.
+0x1419304a0	partial	Static dtor: sets three global node handles to empty vtable and releases them via Vm_Release_Node; EventObjectives_ShowTargetPosition qualifier not provable.
+0x141935070	agree	Deleting dtor: sets vtables, calls Game_Destroy_SharedPtrSlotBlocks_2x3 and _x2 on member blocks, frees if flag.
+0x1419353d0	agree	Deleting dtor: sets vtable, calls Game_Destroy_SharedPtrSlotBlocks_2x3, frees if flag.
+0x14193dd90	agree	If bus ready allocates 0x10 payload with two qwords, builds random-id header and posts via Ne_Subscribe_BusMessage; errno 0x58/0xc otherwise.
+0x141947920	agree	Loops two entry vectors, calls Ne_UserIdPairVec_FindByUserId per entry and stores resolved refcounted ref in entry, releases old ref.
+0x141965490	agree	Resets task holder: checks task state under critical section, calls stop callback, Game_OnlineSubsystemTaskBase_StopTask, clears and releases shared ptr.
+0x141965550	agree	Stores callbacks, for block/unblock mode picks Game_EadpSDK_RequestBlockPlayer or RequestUnblockPlayer and creates user-request task.
+0x141965680	partial	Creates F1os task (vtable 145835780), stores callback fields, user id and copies string name, assigns to holder and releases old; EadpSDK qualifier unproven from body.
+0x1419d46a0	agree	If flag at +0xbb0, accumulates dt into +0xbb4 and when > 1.2 dispatches UI event by name and clears flag.
+0x1419d4ba0	agree	Fetches systems from context vfunc +0x28 and looks up GameModeSystemKey, SessionSystemKey, EntrantsSystemKey in map, errno 0x16 on miss; Live VM bind.
+0x1419d9000	partial	Fetches systems from context and map lookups (GameModeSystemKey etc.), errno 0x16 on miss; bind role right, PopupViewModel qualifier not provable.
+0x1419fed20	agree	Matches event vehicle id against entries (stride 0x88) and calls Hud_BroadcastIntro_FillDriverCard with matched driver slot.
+0x141a06600	agree	Resets state/widgets, sets F1Career2025 id strings, calls Career_Find_CareerSaveByPredicate and stores result, clears several bool VM nodes.
+0x141a07070	agree	Sets back-handler pointer by param (0/1) and once dispatches UI event string via vfunc +0x50 after setting game mode.
+0x141a071c0	agree	Invokes handler at +0x288 adjusted by +0x290, then if task at +0x13b8 is done releases shared ptr.
+0x141a07240	agree	Unregisters OS op handle, stops async job, runs cleanup, iterates a hash map releasing nodes with callback list invoke; teardown/release nodes.
+0x141a07620	agree	Copies F1os struct entries from a tree into vector and scans for entry whose id equals param id; returns match flag, destroys temp.

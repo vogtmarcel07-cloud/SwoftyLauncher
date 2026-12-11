@@ -1,0 +1,27 @@
+0x140588ed0	partial	FormatText builds '{' + header(+0x50)/ctx(+0x60) + 4 extra int fields (+0x70..0x7c) + '}'; role right, 'RnDUpgradeAdapted' not provable from body
+0x140589d90	agree	Ctor: builds string decoded as f1.proto.RnDUpgradeDevelopmentCancelledRecord, sets vtable, zeroes fields
+0x14058a730	partial	Lazy-creates BaseContext (400 bytes) at +0x50 with shared ptr +0x58, returns it; 'DevCancelled' qualifier not provable from body
+0x14058a890	partial	Lazy-creates RnDUpgradeInfo (0x138) at +0x60/+0x68 and returns shared ref; record qualifier DevelopmentCancelled not provable from body
+0x14058a9e0	partial	FormatText: '{' + header(+0x50) + ctx(+0x60) + '}' template; role right, record qualifier not provable
+0x14058b7f0	agree	Ctor: string decodes to f1.proto.RnDUpgradeDevelopmentStartedRecord, sets vtable, zeroes fields
+0x14058f490	agree	Ctor: string decodes to f1.proto.RnDUpgradeInfo, sets vtable, inits several std::string fields (cap 0xf)
+0x140590660	agree	Copies C string into std::string member at +0x90 (frees old heap buffer, assigns new); no-op if null
+0x140592ae0	agree	Ctor: string decodes to f1.proto.RnDUpgradeResearchCancelledRecord, sets vtable, zeroes fields
+0x140593480	partial	Lazy-creates BaseContext (400 bytes) at +0x50, returns shared ref; 'ResearchCancelled' qualifier not provable from body
+0x1405935e0	partial	Lazy-creates RnDUpgradeInfo (0x138) at +0x60/+0x68, returns shared ref; record qualifier not provable from body
+0x140593730	partial	FormatText: '{' + header + ctx(+0x60) + '}' template; record qualifier not provable
+0x140594540	partial	Ctor: string decodes to f1.proto.RnDUpgradeResearchPurchasedRecord (name omits 'Record'); ctor role right
+0x140594ee0	partial	Lazy-creates BaseContext (400 bytes) at +0x50, returns shared ref; 'ResearchPurchased' qualifier not provable from body
+0x140595040	partial	Lazy-creates RnDUpgradeInfo (0x138) at +0x60/+0x68, returns shared ref; record qualifier not provable from body
+0x140595190	partial	FormatText: '{' + header + ctx(+0x60) + '}' template; record qualifier not provable
+0x1405961e0	partial	JSON write: base ctx (+0x50), string fields +0x60/+0x80, bool +0xa0, int +0xa4, string +0xa8, bool +0xc8; Write role right, 'RunningProcesses' not provable
+0x140599ca0	partial	DebugFormat: '{' + header/ctx(+0x50) + one int field (+0x60) + '}'; role right, record name not provable
+0x14059afa0	partial	DebugFormat: '{' + header/ctx(+0x50) + one int field (+0x60) + '}'; role right, record name not provable
+0x14059bbe0	partial	JSON write: base ctx (+0x50) then one bool field (+0x60); Write role right, 'SecretMeetingAccepted' not provable
+0x14059bd80	partial	Protobuf serialize: header field 1, ctx field 2, bool field 3 (tag 0x18); role right, 'SecretMeetingOffered' not provable
+0x14059c2a0	partial	DebugFormat: '{' + header/ctx + one bool field (+0x60) + '}'; role right, record name not provable
+0x1405a05b0	agree	Lazy-creates Eadp Timestamp object (0x70) at +0x128/+0x130 via Ne_EadpProto_Timestamp_Ctor, returns shared ref
+0x1405a7800	agree	Lazy-creates 0x398-byte sub-object at +0x50/+0x58 (ctor 14059e7c0), returns shared ref; matches 'Record398Field GetOrCreate'
+0x1405a8400	partial	JSON write: base ctx (+0x50), string field +0x60, bool +0x80; Write role right, 'ShowTutorial' not provable
+0x1405a85f0	partial	Protobuf serialize: header f1, ctx f2, string f3 (+0x60), bool f4 (tag 0x20, +0x80); role right, 'ShowTutorialRecord' not provable
+0x1405a86f0	partial	Protobuf parse loop: tags 0x0a header, 0x12 ctx, 0x1a string(+0x60), 0x20 bool(+0x80), resets fields first; role right, record name not provable

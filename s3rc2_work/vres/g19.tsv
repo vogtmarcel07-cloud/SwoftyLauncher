@@ -1,0 +1,42 @@
+0x140ad1800	agree	Removes vector entries whose first-dword flags match mask, releases shared refs, then re-sorts via SelectAndSortEntries and posts a bus message.
+0x140ada4c0	agree	Init resolves dependencies from context/map into state fields, allocates two state objects, calls ResolveSystemsThenEntrants; returns 0x16 on missing dep.
+0x140adab50	agree	If current event expired (time compare), increments event index at +0x80, sets done flag when index reaches count, posts bus message.
+0x140adbcb0	agree	Frees/clears event vectors (shared refs released), calls EventData_ReleaseContents and resets vtable; release of event data.
+0x140adc3a0	agree	Logs, calls ILeaderboardReader_DeleteCachedEntries and zeroes cache fields (+0x10, +0xe8/0xf0).
+0x140aeb970	agree	Inserts component into name-keyed hash map and into a type-desc rb-tree set walking desc parent chain up to ChampionshipComponentDesc, then appends to vector.
+0x140af2690	agree	Loops sessions and entrants calling Career_Replace_EntrantIdentity with new identity, then rebuilds unique entrant list.
+0x140af3190	partial	Finds entry by id in vector at +0x70, matches identity in list at +0x20 and returns value at +0x50 (default 0x3fff0000); CameraSequenceSound qualifier not provable from body.
+0x140afbef0	agree	Reads session list property bag: weekend format, session defs, AddSessionFromDef, result tables; errors 0x57/0x58, rebuilds entrants/group results.
+0x140afd170	agree	Reads weekend format props, creates typed (0/1/2) session objects and calls WeekendSession_ReadFields per bag; stores clamped type byte.
+0x140afe1e0	agree	Calls virtual dtor on each 0xa0-byte session element, resets vector pointers and frees storage.
+0x140b03930	partial	Returns constant 0x146053b00; GetTypeRecord shape fine but HudTutorialNotificationsSystem class not provable from body.
+0x140b040f0	partial	Returns constant 0x1460542f0; type record getter, class qualifier not provable from body.
+0x140b04d30	partial	Returns constant 0x146054270; type record getter, class qualifier not provable from body.
+0x140b05680	partial	Returns constant 0x146054370; type record getter, class qualifier not provable from body.
+0x140b06120	partial	Returns constant 0x146054290; type record getter, class qualifier not provable from body.
+0x140b06130	partial	Deleting dtor shape: frees vector, resets vtable to base, conditional free by param; AnimatedVoSystem class not provable from body.
+0x140b0a280	partial	Returns constant 0x146054550; type record getter, class qualifier not provable from body.
+0x140b0a290	partial	Deleting dtor shape with secondary vtable at +0x20 and sub-object dtor, free if flag; BroadcastSystem class not provable from body.
+0x140b0a390	partial	Same dtor adjusted by -4 qwords (secondary base thunk shape: this-0x20); role right, BroadcastSystem name not provable from body.
+0x140b0a860	partial	Body only does conditional free of object when flag set (no member cleanup); CallbackObject/ChallengeCareerSystem qualifier not provable.
+0x140b0a910	agree	Returns 0x1460545b0 which Game_ChallengeCareerSystem_Init uses as its own key for state lookup; consistent with ChallengeCareerSystem type record.
+0x140b0a920	agree	Deleting dtor: calls ChallengeCareer_ReleaseEventData for each 0x5770-byte element, releases handles, resets vtable, conditional free.
+0x140b0aac0	agree	Deleting dtor: calls ILeaderboardReader_DeleteCachedEntries, clears cache fields, unregisters OS operation handle, frees vector, conditional free.
+0x140b0af70	agree	Calls Game_SaveDataContainer_Dtor then conditionally frees object (deleting dtor).
+0x140b14d20	partial	Returns constant 0x1460c4b10; type record getter, long Base/Result class name not provable from body.
+0x140b14d30	partial	Calls GetCalendarOperationBase_Dtor then conditional free (deleting dtor); VtableSlot1 qualifier not provable from body.
+0x140b14de0	agree	Queries context for services (keys 0x146cb8258, 0x14604ec98), looks up three handles in map into +0xf8/+0x100/+0x108, copies flag, else error 0x16.
+0x140b15580	agree	Builds status/error strings (online_services_* names) by status code switch and constructs ServerOpResult from C strings; uses GetCalendarOperation_BuildErrorCodeText.
+0x140b17b10	agree	If pending request present, cancels via vtable or error path, clears request fields and releases shared ref.
+0x140b17da0	agree	Nulls and destroys four result members (calls F1os_ResultRecord_Destruct on one) via allocator free.
+0x140b17e00	agree	Calls F1os_UnsubscribeMsgs_GetCalendar then releases the same four result members as ReleaseResultMembers.
+0x140b17e60	agree	Allocates 0xc0 result object, copies fields (+8,+0xc,+0x10 and shared ptr with refcount inc) from member at +0x1c8, returns shared pair; clone.
+0x140b17ff0	agree	Calls GetCalendarOperationBase_Dtor then conditional free (deleting dtor).
+0x140b180a0	agree	Base dtor: unregisters listener/OS handle, destroys result record, frees vectors and strings, calls base dtor.
+0x140b18330	agree	Builds online-services error code text: string selection by platform state, djb2 hashes (0x1505,*33) of names, appends code number, writes to output strings.
+0x140b1dc10	partial	Returns constant 0x1460c4b70; type record getter, long Base/Op class name not provable from body.
+0x140b1dc20	partial	Deleting dtor shape calling Game_ServerMethodOperation_Ctor_140b21140 (callee named Ctor) then conditional free; FriendsCC class not provable from body.
+0x140b1e470	agree	Same status-string builder as GetCalendar twin: switch on status, online_services_* strings, calls GetFriendsCCLeaderboardOp_BuildOnlineErrorText, constructs ServerOpResult.
+0x140b213d0	agree	Twin of GetCalendar BuildErrorCodeText: platform-dependent online_services_exception strings, djb2 hash of names, appends codes to output.
+0x140b24350	partial	Shared-ptr deleter: destroys vector of 0x88-byte entries and frees storage; role right, F1os LbEntry qualifier not provable from body.
+0x1415ff7a0	agree	Scalar deleting dtor adjusted -0x298: resets vtable to vt_Vm_ViewModelHelper, frees vector, unlinks/releases VM node, conditional free.

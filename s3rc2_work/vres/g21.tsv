@@ -1,0 +1,11 @@
+0x1416a5a50	agree	Loops over row array (stride 0x170), sets per-row bool node (row field == param_2) and stores selected row index at +0x1c0 from a UI state compare; fits UpdateRowSelection.
+0x1416bbfa0	agree	Calls Vm_ViewModel_ReleaseBindings on three sub-binding blocks, then unlinks/releases node vector entries and a single node handle via Vm_Release_Node; release bindings and clear nodes.
+0x1416cd670	partial	Sets three S32 properties (Ne_Property_SetS32IfChanged) on nodes at +8,+0x28,+0x48 from two int params; 'three S32 nodes' proven, DcRewardsDriverRatings qualifier not provable from body.
+0x1416cd7c0	partial	Sets three string nodes and one bool node from a 4-field string struct then releases the refcounted strings; SetStringNodes role ok, DcRewardsDriverRatings qualifier unproven (bool node also set).
+0x1416cf6c0	partial	Builds a row: finds entrant in list, computes rating value from curve interpolation minus stored value, sets sign flag and picks a RenownForm string by delta sign; delta row role fits, DcRewards qualifier unproven.
+0x1416d1960	agree	If active: calls FindOrCreateNewCustomDriver, builds item selection, SetupCustomDriver with custom driver data and appends the returned id (u16) to a vector at +0x38; setup custom driver and record id.
+0x1416f0c20	agree	Copies string chars to a 512-byte buffer skipping everything inside nested { } (depth counter, braces dropped) and writes back via Ne_Make_StrFromCStr; strips brace sections.
+0x14172c0f0	agree	If task slot empty: sets flag, CreateTask_CheckPrivilege, releases old refcounted handle, calls SetPrivilegeCheckRequest(task, 8, ...); StartType8 matches.
+0x141735350	agree	Once-guard flag at +0x15c, then Game_UiMessage_DisplayMessage with inline string 'start_new_gp_warning_msg' and listener handle assign; shows start new GP warning once.
+0x141739b40	agree	If task slot empty: sets flag, CreateTask_CheckPrivilege, releases old handle, calls SetPrivilegeCheckRequest(task, 4, ...); StartType4 matches.
+0x1417772f0	partial	Large per-driver row loop updating UI nodes (flags, timing gap strings, pit stops, tyre icon, lap stats) and selection afterwards; UpdateRows role fits, SpectatorMenuPane qualifier not provable from body.

@@ -1,0 +1,44 @@
+0x1407fd470	partial	Posts queue nodes and bus messages, toggles state and pool-list insert depending on a bool in param_2+0x10; role of interrupt begin/end plausible but SessionManager/Interrupt not provable from body.
+0x140815310	partial	Queries services from param_2 vtable and a RobinHood map, stores ptrs in object, returns 0 or 0x16 with errno trace; binding role clear, SuperLicence qualifier not provable.
+0x140815710	partial	Allocates two 16-byte handler objects and subscribes them to message bus (FUN_140815bc0/f40); role right, SuperLicence qualifier not provable.
+0x140816190	partial	Same as SubscribeBusHandlers but with stack-built handlers and inline call; role right, SuperLicence/Inline qualifier only inferred.
+0x140816480	agree	Polls identity from service at +0x390, copies 0x40 bytes into +0x120, then calls Game_SuperLicence_ResolveUserIdAndDisplayName twice; per-frame update of local user identity.
+0x140816590	agree	Resolves user id via Game_Vm_UserId and display name via NameCache lookup, stores strings and flags; matches name.
+0x14081b470	partial	Returns constant 0x14604e9e8 (type record address); class CacheSystem not provable from body.
+0x14081b480	agree	Deleting dtor: sets vtable, EraseTree on map at +0x20, releases, base dtor, frees when param_2 set; CacheSystem via EraseTree callee.
+0x14081c040	partial	Returns constant 0x14604e6f8; type-record role plausible, class BroadcastCameraManager not provable.
+0x14081cfa0	partial	Returns constant 0x14604e8b8; type-record role plausible, class CinematicDirector not provable.
+0x14081cfb0	partial	Deleting dtor with only base vtable reset and free; role right, CinematicDirector not provable from body.
+0x14081ea00	agree	Deleting dtor: destroys vector of 0xe0-byte elements with sub-objects, calls DestroyedOnlineSubsystemTaskBase, frees if param_2; vtable 145644ac0 set at start.
+0x14081ecb0	agree	Dtor with param_2 flag: releases shared ptrs, destroys vectors/arrays of 0x1e0/0xe0 elements, calls DestroyedOnlineSubsystemTaskBase, frees; vtable 145644bb0.
+0x14081f030	agree	Dtor: sets vtable 145644f20, releases members, falls to base 145644ac0 vector cleanup, DestroyedOnlineSubsystemTaskBase, conditional free.
+0x140821c80	partial	Returns constant 0x14604e6d8; type-record role plausible, class GameSuperLicenceSystem not provable.
+0x140821c90	partial	Dtor: unregisters Steam callback, releases shared strings/ptrs, detaches listener, base vtable, conditional free; SuperLicence class not provable.
+0x140822d80	partial	Queries services from param_2 and map lookups, stores ptrs at +0xf0..+0x108, tail-calls another func, returns 0x16 on failure; BindServices role ok, UpdateSessionOp not provable.
+0x140823610	partial	Switch on status code builds online_services_* key strings and calls Ne_ServerOpResult_ConstructFromCStrs; build-status-result role right, UpdateSession only via sibling callee name.
+0x140826860	agree	Calls RequestObject_Destruct then frees object if param_2 set; deleting dtor.
+0x140827060	partial	Builds online_services_generic_exception_with_code style keys (hash:platform) into out strings; error-code-key role right, UpdateSession not provable from body.
+0x14082b6d0	partial	Destroys vector of 0x60-byte elements and frees the block via allocator; dispose role ok, PlatformEntry vector ctrl not provable.
+0x14082b780	partial	Calls vtable slot 0x10 on self then frees self via allocator at +0x18; delete-self role ok, PlatformEntryVectorCtrl not provable.
+0x14082bbd0	agree	Deleting dtor: calls RequestList_Destroy for member, resets vtables, destroys function-object at +0x48, conditional free.
+0x14082ede0	partial	Parses JSON object (keys of 13/14/21 chars) setting bool flags at +0x642/+0x643 and hashing array strings into 199-slot set; config read role ok, ElasticSearch not provable.
+0x14082f2f0	partial	If flags +0x641 and +0x642 set, inserts djb2xor hash of a constant string into 199-slot open-addressed set at +8; hash registration ok, Logfile not provable.
+0x140833b00	partial	Returns constant 0x1460c4a10 (truncated-name type record getter); GetAttestationToken part not provable.
+0x140833b10	partial	Calls ServerMethodOperation base destruct then frees if param_2; deleting dtor role right, GetAttestationToken not provable.
+0x140834450	partial	Same status switch building online_services_* strings then Ne_ServerOpResult_ConstructFromCStrs; calls BuildOnlineErrorText; role right, GetAttestationToken not provable.
+0x140837560	partial	Builds online_services_generic_exception_with_code keys with hashed ids into out strings; error text role right, GetAttestationToken op not provable.
+0x140848700	partial	Recursive red-black tree node erase with shared-ptr release and node free; role right, CacheSystem only via caller.
+0x14084c370	partial	Static dtor: resets vtable, destroys held object and zeroes fields; SystemInfo_Collect not provable.
+0x14084e770	agree	Gets logfile ctx, writes analytics field pair and JSON object with key 14562d921 (same as logfile hash key), writes LogFileRecord JSON with braces/newline.
+0x140850140	agree	Same emit pattern with NetworkCapture_GetCached and NetworkCapture_Write; emits network-capture analytics record.
+0x140854340	agree	Under critical section iterates queue entries, builds AdeptEnvelope shared objects, pushes into output vector, counts; BuildEnvelopes role matches (twin of other copies).
+0x140854680	agree	Emit pattern with InteractionRecord ctx/header/WriteJson; emits interaction analytics record.
+0x1408555e0	agree	Identical body to other BuildEnvelopes twins: locks, builds AdeptEnvelope per queue entry into vector.
+0x140855920	agree	Emit pattern with LoadingTimeRecord ctx and WriteJson; emits loading-times analytics record.
+0x140855be0	partial	Vector push_back of 24-byte elements with realloc growth and move; role ok, LoadingTimesEnd qualifier not provable.
+0x140856880	agree	Identical body to other BuildEnvelopes twins: locks, builds AdeptEnvelope per queue entry into vector.
+0x140856bc0	agree	Emit pattern with TimedEventRecord base ctx and WriteTimedEvent; emits timed-event record.
+0x140857e30	agree	Identical body to other BuildEnvelopes twins: locks, builds AdeptEnvelope per queue entry into vector.
+0x1408590d0	agree	Identical body to other BuildEnvelopes twins: locks, builds AdeptEnvelope per queue entry into vector.
+0x140859840	partial	Static dtor: if two globals set, calls destructor on object and frees it; ReportForceRelay not provable from body.
+0x14085aae0	partial	Static dtor: destroys and frees global object; ElasticSearchReporterModule/Report_VoiceChat not provable from body.

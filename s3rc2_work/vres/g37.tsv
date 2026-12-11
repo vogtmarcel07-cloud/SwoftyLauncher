@@ -1,0 +1,17 @@
+0x14202a350	partial	Focus-change select handler: resolves upsell, tracks focused entry, submits driver select request, copies reward item; role fits but Emotes qualifier not provable from body (REFS vtable only)
+0x14202a540	partial	Generic customisation UI input dispatcher (hash event ids, popup/privilege check, scene switch); HandleUiInputEvent role right, DriverEmotes class not shown in body
+0x14202d8a0	agree	UI input handler with gloves-specific paths: colour picker state, PaintSelector, GlovesViewModel_ApplyColourAndHidePicker/OnColourPickerEvent callees, gloves colour groups, falls into common input handling
+0x14202e400	agree	Strcmp on picker event names; on apply rebuilds colour group nodes, releases bindings, submits driver select request; closes picker; matches Gloves ViewModel OnColourPickerEvent
+0x14202ec50	agree	Compares item setup colours, rebuilds colour group nodes, writes 4 colour values to focused entry, hides picker (flag 0x166=0), posts bus message; matches ApplyColourAndHidePicker
+0x1420302f0	agree	Pending flag at 0x5ba checked and cleared, builds item setup, optionally refreshes from focused item, calls SubmitDriverSelectRequest_3Sets; flush of pending select request
+0x142030b30	agree	Gets focused list entry and requests customisation item thumbnail, stores returned handle in entry; Gloves qualifier only from vtable but role exact
+0x142030bd0	agree	Calls Game_DriverGlovesVM_RefreshItems, clears flag, dispatches UI event, rebinds node ref and sets bool node false; refresh items and notify
+0x142030fd0	agree	Reads focused item colours into view-model fields then for focused entry gets item setup and calls GlovesViewModel_ApplyColourAndHidePicker; apply focused item colours
+0x142031280	agree	Gets item setup, if valid appends 4 colour uints (uStack_58..4c) into per-entry vector at stride 0x838 with growth; append item colours to entry list
+0x142031630	partial	Copies driver customisation record, fills select request ids, spawn position for context, calls Ui_Setup_DriverFrontendForPerkAcclaim; builds a select request but Head qualifier not provable
+0x142031ff0	agree	Resolves upsell, updates focused entry, copies reward item, and when changed flag set calls Game_CustomisationDriverHeadViewModel_BuildSelectRequest; fits Head focus request select
+0x142032170	partial	Same generic customisation UI input dispatcher as other categories (hash events, popup block, privilege task, scene switch); no Head-specific logic visible
+0x1420322d0	agree	Rebuilds item lists: flushes entry lists, builds maps of owned/unlockable items by id, filters by unlock state, repopulates entries via AddEntryRecord and PopulateEntries; matches RebuildItemLists
+0x142034e30	agree	Calls Game_DriverHeadsVM_RebuildItemLists, clears flag, dispatches UI event, rebinds node ref, sets bool node false; refresh items and notify
+0x1420352a0	partial	Fetches driver and driver customisation, stores param_3 at index param_2 of selection array, builds setup copy and calls SubmitDriverSelectRequest_3Sets; select request role ok, Helmet qualifier not shown
+0x142035930	partial	Resolves upsell, on focus change reads item setup into view-model, submits driver select request, copies reward item; role matches, Helmet qualifier not provable from body

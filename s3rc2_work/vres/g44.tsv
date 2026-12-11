@@ -1,0 +1,44 @@
+0x1420ff170	partial	Returns constant 0x14606bd18 (type record); role fits GetTypeRecord, class qualifier not provable from body.
+0x1420ff180	partial	Deleting dtor: resets vtables, calls Vm_SponsorLoadout_ReleaseNodesAndItems, unlinks node, then flag-conditional delete via allocator; deleting-dtor role OK, DecalLoadout class not provable (sponsor loadout release).
+0x1420ff2e0	agree	Same dtor body as DeletingDtor but this-0x260 adjusted subobject (param_1[-0x4c]) with delete flag; matches Dtor thunk adj 260, class qualifier from sibling only.
+0x1420ff450	partial	Returns constant 0x14606bd38 (type record); role OK, class not provable.
+0x1420ff480	partial	Calls Ui_ViewModelHelperDerived_Dtor_ListenersNodeBlock then flag-conditional delete; deleting dtor role OK, DecalMenu class not provable.
+0x1420ff530	agree	this-0x260 then Ui_ViewModelHelperDerived_Dtor_ListenersNodeBlock + conditional delete; adjustor deleting-dtor thunk at 0x260 matches name.
+0x1420ff5f0	agree	this-0x268 then same dtor body call + conditional delete; adjustor thunk at 0x268 matches name.
+0x1420fff10	partial	Returns constant 0x14606bd58 (type record); role OK, class not provable.
+0x1420fff20	agree	Calls Vm_ViewModel_Dtor_ReleaseNodesAndDecals then conditional delete; deleting dtor with decal-specific release supports Decal ViewModel.
+0x1420fffd0	agree	this-0x260 then Vm_ViewModel_Dtor_ReleaseNodesAndDecals + conditional delete; adjustor thunk 260 matches.
+0x142100090	partial	Returns constant 0x14606bd78 (type record); role OK, class not provable.
+0x1421000a0	partial	Scalar deleting dtor: sets vtables (0,0x4c,0x4d), releases refcounted vector at 0x195, calls ReleaseSectionVector400AndTree, conditional delete; role OK, 'DecalsMultiplayer' class not provable.
+0x142100250	agree	Same body as multiplayer scalar deleting dtor at this-0x4c*8 (0x260) subobject (vtable slot 1), returns adjusted ptr; ThunkBase1 matches secondary base adjust.
+0x1421003e0	agree	Same body at this-0x4d*8 (0x268) adjusted pointer, third vtable subobject; ThunkBase2 matches second secondary base.
+0x142100570	partial	Returns constant 0x14606bd98 (type record); role OK, class not provable.
+0x142100580	partial	Calls Vm_CustomisationViewModel_DtorBody_SponsorToggles then conditional delete; scalar deleting dtor role OK, Slot class not provable.
+0x142100630	agree	this-0x260 then SponsorToggles dtor body + conditional delete; adjustor thunk base1 plausible, class from sibling only.
+0x1421006f0	partial	Returns constant 0x14606bdb8 (type record); role OK, class not provable.
+0x142100720	partial	Sets 4 vtables (0,0x4c,0x4d,0x193), releases registry entry at 0x19c via Ui_Get_UiRegistryEntry_A, ReleaseSectionVector400AndTree, conditional delete; scalar deleting dtor OK, Car class unproven.
+0x142100840	agree	Same body as Car VM deleting dtor on this-0x4c*8 subobject (vtable offsets rebased), returns adjusted ptr; ThunkBase1 fits.
+0x142100960	agree	Same body on this-0x4d*8 subobject with vtable offsets rebased; ThunkBase2 fits.
+0x142100a80	agree	Same body on this-0x193*8 subobject (fourth vtable), rebased; ThunkBase3 fits.
+0x142101ae0	partial	Returns constant 0x14606be38 (type record); role OK, class not provable.
+0x142101af0	partial	Calls Vm_ViewModel_Dtor_ReleaseSectionVector400AndTree then conditional delete; scalar deleting dtor OK, DriverEmotes class unprovable.
+0x142101bf0	agree	this-0x260 then ReleaseSectionVector400AndTree + conditional delete; adjustor thunk base1 fits.
+0x142101cb0	agree	this-0x268 then same dtor + conditional delete; adjustor thunk base2 fits.
+0x142101d70	partial	Returns constant 0x14606be58 (type record); role OK, class not provable.
+0x142101d80	partial	Calls ReleaseSectionVector400AndTree then conditional delete; scalar deleting dtor OK, DriverGloves class unprovable.
+0x142101e30	agree	this-0x260 adjust then same dtor body + conditional delete; thunk base1 fits.
+0x142101ef0	agree	this-0x268 adjust then same dtor body + conditional delete; thunk base2 fits.
+0x142101fb0	partial	Returns constant 0x14606be78 (type record); role OK, class not provable.
+0x142101fc0	partial	Calls ReleaseSectionVector400AndTree then conditional delete; deleting dtor OK, DriverHead class unprovable.
+0x1421020c0	agree	this-0x260 then dtor body + conditional delete; Adj260 deleting-dtor thunk fits.
+0x142102180	agree	this-0x268 then dtor body + conditional delete; Adj268 deleting-dtor thunk fits.
+0x142102240	partial	Returns constant 0x14606be98 (type record); role OK, class not provable.
+0x142102250	partial	Calls ReleaseSectionVector400AndTree then conditional delete; deleting dtor OK, DriverHelmet class unprovable.
+0x142102300	agree	this-0x260 then dtor body + conditional delete; Adj260 thunk fits.
+0x1421023c0	agree	this-0x268 then dtor body + conditional delete; Adj268 thunk fits.
+0x142102b90	partial	Returns constant 0x14606bf38 (type record); role OK, class not provable.
+0x142102ba0	partial	Calls ReleaseSectionVector400AndTree then conditional delete; deleting dtor OK, DriverSuit class unprovable.
+0x142102c50	agree	this-0x260 then dtor body + conditional delete; Adj260 thunk fits.
+0x142102d10	agree	this-0x268 then dtor body + conditional delete; Adj268 thunk fits.
+0x142102dd0	partial	Returns constant 0x14606bf58 (type record); role OK, class not provable.
+0x142102de0	partial	Calls ReleaseSectionVector400AndTree then conditional delete; deleting dtor OK, DriverVictoryVO class unprovable.

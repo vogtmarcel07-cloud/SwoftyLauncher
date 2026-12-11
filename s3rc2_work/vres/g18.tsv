@@ -1,0 +1,10 @@
+0x1409eee90	partial	Constructor-like reader: fills 4 ints and 3 256-byte strings from a Gdb row (Gdb_Get_FieldInt, XOR-decoded strings); role 'read record' fits, but 'StatisticInfo' not provable from body
+0x1409ef880	agree	Loads effect definition from Gdb row: metadata name, type enum via FNV hash of string (3 values), resolves two named refs in param_3 list, flags, reads 'EffectTimer' row timer value
+0x140a0ed10	partial	Pause handling: gated on param_2, checks state id, derives speed (abs<0.01 => paused), notifies via vcall, sets flag; sync-playback-speed role plausible but 'Replay' not provable from body
+0x140acd470	partial	Resolves dependencies from a RobinHood map (GameModeSystemKey etc.) and query-interface vcalls into fields at +0x1ac0..; returns 0 or EINVAL (0x16) on missing; 'BroadcastSystem' class not provable
+0x140acdc80	agree	Per-frame: if track count set, calls TalkingPoints_BuildTrack, PreloadCutscene when state==2, and clears slots and count when state==5; cutscene update fits (Broadcast class from callees)
+0x140aced90	agree	Toggles enabled flag at +0x20; on enable subscribes 4 handlers (incl. RebuildPurchaseTierEvent_Type4/_Type16, Ui_Calendar_RebuildPurchaseTierEntry) to message bus, on disable unsubscribes them
+0x140ad0510	partial	Removes entries by mask 4, finds last matching item in set, builds a kind-4 UI event record from strings, adds to entries vector, SelectAndSortEntries, posts bus msg; rebuild-by-type fits, 'PurchaseTier' not provable
+0x140ad0b30	partial	Removes entries by mask 0x10, builds a kind-0x10 event record from fields of param_2 payload, adds to vector, SelectAndSortEntries, posts bus msg; rebuild-by-type fits, 'PurchaseTier' not provable
+0x140ad0d50	agree	Loops over source rows (stride 200) creating entry records (kind 1 or 2 by field), copies strings/fields, appends to entries vector, then sorts via SelectAndSortEntries and posts bus message
+0x140ad14e0	agree	Clears selected list (+0x140), picks entries from +0x120 (kind==2 up to limit +0x28, others up to +0x2c), fills remaining with unselected, then sorts selected by field +0x60 (introsort/insertion sort)

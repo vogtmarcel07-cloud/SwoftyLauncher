@@ -1,0 +1,8 @@
+0x141a83a60	partial	Resolves service/system refs from key map (RobinHood lookups, Vm_SystemRefs_ResolveFromKeyMap, returns 0x16 on missing) - role right; ChallengeEventTab class part not provable from body
+0x141aa78c0	agree	Resets/releases member at +0x860, copies hashmap arg, calls Game_F1WorldCompendium_OpenCard with shared-ptr copy, then frees temp map - thin wrapper
+0x141abc020	agree	Per-frame tick: enables tab when state==5, inits fan zone tracking, ticks each enabled tab via vcall - tabs and fan zone both seen
+0x141abdf90	agree	Switch on event id: tab 0x12 calls Game_F1WorldHub_SelectTab, other ids fire named route via Vm_Fire_Route, then forwards to base handler
+0x141acf400	agree	Rebinds item panel nodes (ItemCard, DismantleRewards, TechLevelComparison, Warning), switch on item kind sets text/icons/pill view via Loadout_UpdatePillView/ResolveItemHandle
+0x141ad6240	partial	Copies event info fields into node strings/bool, sets state, dispatches UI event by name - role fits; F1WorldEvent class part not provable from body
+0x141ae39d0	partial	Releases three child objects via Goals_SaveStateAndReleaseChild, clears hashmap, releases bindings with DismantleRewards, resets state fields - role fits; LoadoutCardOpen class not provable
+0x141ae3d50	agree	Command-hash switch: fires routes, toggles bool nodes, equip item request, item upgrade/UpdateItemCard flow with item popup UI nodes and Loadout item handles

@@ -1,0 +1,107 @@
+0x141b2a730	partial	Resets bound nodes, builds FacilityTileWidget rows in a loop, fills name/id props, dispatches UI event, resolves ActivityContainer and switches scene; Populate role fits but Vendors qualifier not shown in body.
+0x141b2c9c0	partial	Listener action on param_2 0/1: sets state and on 0 dispatches a named UI event on owner at this-0x268; DispatchEvent fits, F1WorldVendors qualifier not provable.
+0x141b38260	partial	Deleting dtor: calls BroadcastDriverMoves row-handle destroy, resets vt_Vm_ViewModelHelper, releases node, frees; dtor role right but BaseNodeViewModel name not supported (callee suggests BroadcastDriverMoves).
+0x141b383b0	partial	Secondary-base deleting dtor thunk (this-0x260 via offsets); calls BroadcastDriverMoves row-handle destroy; BaseNodeViewModel qualifier not supported.
+0x141b38520	partial	Scalar deleting dtor: NodeHandleBlock_ReleaseAll37, resets ViewModelHelper vtable, releases node, frees; dtor role right, BaseNodeViewModel qualifier not provable.
+0x141b38670	partial	Secondary-base scalar deleting dtor thunk (-0x260), NodeHandleBlock release then ViewModelHelper teardown; BaseNodeViewModel qualifier not provable.
+0x141b387e0	partial	Returns constant type-record address 0x1460...; role fits GetTypeRecord but class name not provable from body.
+0x141b387f0	agree	Calls Vm_MultipagePopupViewModel_Dtor then conditional free via allocator (deleting-dtor pattern).
+0x141b388a0	agree	this-0x260 adjust, calls Vm_MultipagePopupViewModel_Dtor, then conditional free; secondary-base deleting dtor thunk.
+0x141b39130	partial	Returns constant type-record address 0x1460...; role fits GetTypeRecord but class name not provable from body.
+0x141b39140	partial	Inline scalar deleting dtor releasing 3 node refs, ViewModelHelper teardown, free; dtor role right but BootVideo class not provable from body.
+0x141b393e0	partial	Secondary-base (-0x260) scalar deleting dtor inlined: node releases, ViewModelHelper teardown, free; BootVideo class not provable.
+0x141b3a2d0	partial	Returns constant type-record address 0x1460...; role fits GetTypeRecord but class name not provable from body.
+0x141b3a300	agree	Calls Game_BroadcastIntrosViewModel_Dtor then conditional free.
+0x141b3a3b0	agree	this-0x260 adjust then BroadcastIntrosViewModel_Dtor and conditional free.
+0x141b3a470	agree	this-0x268 adjust then BroadcastIntrosViewModel_Dtor and conditional free.
+0x141b3a530	agree	this-0x270 adjust then BroadcastIntrosViewModel_Dtor and conditional free.
+0x141b3ac50	partial	Returns constant type-record address 0x1460...; role fits GetTypeRecord but class name not provable from body.
+0x141b3ac60	partial	Calls generic Vm_ViewModelHelper_Destruct_141b9d930 then conditional free; deleting dtor role right, Career2PContinue class not provable.
+0x141b3aea0	partial	Returns constant type-record address 0x1460...; role fits GetTypeRecord but class name not provable from body.
+0x141b3b320	partial	Returns constant type-record address 0x1460...; role fits GetTypeRecord but class name not provable from body.
+0x141b3b780	partial	Returns constant type-record address 0x1460...; role fits GetTypeRecord but class name not provable from body.
+0x141b3be00	partial	Returns constant type-record address 0x1460...; role fits GetTypeRecord but class name not provable from body.
+0x141b3c190	partial	Returns constant type-record address 0x1460...; role fits GetTypeRecord but class name not provable from body.
+0x141b3c890	partial	Inline dtor: vector release, listener handle unregisters, node releases, ViewModelHelper teardown, free; CareerWizardClassicDrivers class not provable.
+0x141b3dc40	partial	Returns constant type-record address 0x1460...; role fits GetTypeRecord but class name not provable from body.
+0x141b3dc50	partial	Calls generic Vm_ViewModelHelper_Destruct_141b9f090 then conditional free; class OnlineTypeSelect not provable.
+0x141b3ee30	partial	Returns constant type-record address 0x1460...; role fits GetTypeRecord but class name not provable from body.
+0x141b3ee40	partial	Calls generic Vm_ViewModelHelper_Destruct_141b9f390 then conditional free; class TeamIconsSelect not provable.
+0x141b3f920	partial	Returns constant type-record address 0x1460...; role fits GetTypeRecord but class name not provable from body.
+0x141b3f930	partial	Inline dtor: vtable resets, node releases, ViewModelHelper teardown, free; CreateSessionDLCSelectTab class not provable.
+0x141b3fc40	partial	Secondary-base (-0x260) inline dtor of same shape (holder block clear, node releases, free); class not provable.
+0x141b40280	partial	Returns constant type-record address 0x1460...; role fits GetTypeRecord but class name not provable from body.
+0x141b40290	agree	Calls Vm_CreditsSelect_Dtor then conditional free.
+0x141b40340	agree	this-0x260 adjust, Vm_CreditsSelect_Dtor, conditional free; secondary-base thunk.
+0x141b40400	partial	Returns constant type-record address 0x1460...; role fits GetTypeRecord but class name not provable from body.
+0x141b40430	agree	Calls Vm_ViewModelHelper_Destruct_141b9ffb0 then conditional free; generic ViewModel scalar deleting dtor.
+0x141b404e0	agree	this-0x260 adjust, Vm_ViewModelHelper_Destruct_141b9ffb0, conditional free.
+0x141b405a0	agree	this-0x268 adjust, Vm_ViewModelHelper_Destruct_141b9ffb0, conditional free.
+0x141b40660	agree	this-0x298 adjust, Vm_ViewModelHelper_Destruct_141b9ffb0, conditional free.
+0x141b40990	partial	Returns constant type-record address 0x1460...; role fits GetTypeRecord but class name not provable from body.
+0x141b409a0	partial	Inline dtor: listener unregister, node release, FUN_141756740 member dtor, ViewModelHelper teardown, free; F1LifeEntry class not provable.
+0x141b40b80	partial	Secondary-base (-0x260) inline dtor of same shape; F1LifeEntry class not provable.
+0x141b41330	partial	Returns constant type-record address 0x1460...; role fits GetTypeRecord but class name not provable from body.
+0x141b41340	partial	Inline dtor releasing node refs and TopLevelFacilityNodes vector, ViewModelHelper teardown, free; DriverSelectHeader class not provable.
+0x141b416d0	partial	Returns constant type-record address 0x1460...; role fits GetTypeRecord but class name not provable from body.
+0x141b416e0	agree	Calls Vm_DriverCareerSelect_Release then conditional free.
+0x141b41790	agree	this-0x260 adjust, Vm_DriverCareerSelect_Release, conditional free.
+0x141b41e40	partial	Returns constant type-record address 0x1460...; role fits GetTypeRecord but class name not provable from body.
+0x141b41e50	partial	Calls Vm_ViewModel_DtorBody_RnDSlotsFinanceTab_141ba0f00 (named for a different class) then free; TeamMateSelect qualifier not supported.
+0x141b41f00	partial	this-0x260 adjust, same RnDSlotsFinanceTab dtor body, free; TeamMateSelect qualifier not supported.
+0x141b43ed0	agree	Decrements strong count of shared ptr at param_2+8, calls vfunc0 on zero, then weak count and vfunc8, returns 0.
+0x141b44c00	partial	Returns constant type-record address 0x1460...; role fits GetTypeRecord but class name not provable from body.
+0x141b44c40	agree	Calls Vm_F1WorldActivityContainerVm_Dtor then conditional free.
+0x141b44f60	partial	Returns constant type-record address 0x1460...; role fits GetTypeRecord but class name not provable from body.
+0x141b44f90	partial	Calls generic Vm_ViewModelMembers_Release_141ba30f0 then free; ActivityTab class not provable.
+0x141b45050	partial	this-0x260 adjust, generic ViewModelMembers_Release, free; ActivityTab class not provable.
+0x141b452a0	partial	Returns constant type-record address 0x1460...; role fits GetTypeRecord but class name not provable from body.
+0x141b452d0	partial	Calls DtorBody_ListenerRefsPanel then free; ChallengeEventCatalogueTab class not provable.
+0x141b45380	partial	this-0x260 adjust, DtorBody_ListenerRefsPanel, free; class not provable.
+0x141b455c0	partial	Returns constant type-record address 0x1460...; role fits GetTypeRecord but class name not provable from body.
+0x141b455f0	partial	Calls DtorBody_ChapterEntries then free; ChallengeEventTab class not provable.
+0x141b456a0	partial	this-0x260 adjust, DtorBody_ChapterEntries, free; class not provable.
+0x141b47420	partial	Inline deleting dtor with this adjust of -0x268 (param_1[-0x4d]); holder/node releases, ViewModelHelper teardown, free; F1WorldHub PlayTilesCb qualifier not provable.
+0x141b476e0	partial	Inline deleting dtor thunk with this-0x630, node releases, ViewModelHelper teardown, free; HubPlayTiles class not provable.
+0x141b479b0	partial	Returns constant type-record address 0x1460...; role fits GetTypeRecord but class name not provable from body.
+0x141b479c0	agree	Calls Vm_ViewModel_DtorBody_CompendiumCardOpen then conditional free.
+0x141b47a70	agree	this-0x260 adjust, CompendiumCardOpen dtor body, conditional free.
+0x141b482a0	partial	Returns constant type-record address 0x1460...; role fits GetTypeRecord but class name not provable from body.
+0x141b482e0	partial	Calls generic Game_ViewModel_DtorBody_Vt14572ce10 then free; CompendiumContainer class not provable.
+0x141b48390	partial	this-0x260 adjust, generic DtorBody_Vt14572ce10, free; class not provable.
+0x141b48450	partial	this-0x268 adjust, generic DtorBody_Vt14572ce10, free; class not provable.
+0x141b48830	partial	Returns constant type-record address 0x1460...; role fits GetTypeRecord but class name not provable from body.
+0x141b48870	partial	Calls DtorBody_ListenerChild then free; F1WorldContainer class not provable.
+0x141b49650	partial	Returns constant type-record address 0x1460...; role fits GetTypeRecord but class name not provable from body.
+0x141b49660	partial	Calls DtorBody_CraftingBlueprint (different name than CraftingCurrencyTab) then free; class not proven.
+0x141b49890	partial	Returns constant type-record address 0x1460...; role fits GetTypeRecord but class name not provable from body.
+0x141b498a0	agree	Calls Vm_F1WorldCraftingRewardViewModel_Dtor then conditional free.
+0x141b49950	agree	this-0x260 adjust, F1WorldCraftingRewardViewModel_Dtor, conditional free.
+0x141b49f80	partial	Returns constant type-record address 0x1460...; role fits GetTypeRecord but class name not provable from body.
+0x141b4a2f0	partial	Returns constant type-record address 0x1460...; role fits GetTypeRecord but class name not provable from body.
+0x141b4a320	agree	Calls Game_F1WorldGoalsTabVm_Dtor then conditional free.
+0x141b4a3e0	agree	this-0x260 adjust, GoalsTabVm_Dtor, conditional free.
+0x141b4a4a0	agree	this-0x268 adjust, GoalsTabVm_Dtor, conditional free.
+0x141b4a560	agree	this-0x630 adjust, GoalsTabVm_Dtor, conditional free.
+0x141b4a630	partial	Returns constant type-record address 0x1460...; role fits GetTypeRecord but class name not provable from body.
+0x141b4a640	agree	Calls Vm_F1WorldLoadoutCardOpenViewModel_Dtor then conditional free.
+0x141b4a6f0	agree	this-0x260 adjust, LoadoutCardOpen dtor, conditional free.
+0x141b4a7b0	partial	Returns constant type-record address 0x1460...; role fits GetTypeRecord but class name not provable from body.
+0x141b4a7c0	partial	Calls generic Ui_ViewModel_Dtor_NodeRefBlockArray_Vt14572efe0 then free; LoadoutSlot class not provable.
+0x141b4a870	partial	this-0x260 adjust, generic NodeRefBlockArray dtor, free; class not provable.
+0x141b4a930	partial	this-0x268 adjust, generic NodeRefBlockArray dtor, free; class not provable.
+0x141b4c1d0	partial	Returns constant type-record address 0x1460...; role fits GetTypeRecord but class name not provable from body.
+0x141b4c200	partial	Calls unnamed FUN_141ba9930 then conditional free; PlayTab class not provable.
+0x141b4c2c0	partial	this-0x260 adjust, FUN_141ba9930, free; PlayTab class not provable.
+0x141b4cb90	partial	Returns constant type-record address 0x1460...; role fits GetTypeRecord but class name not provable from body.
+0x141b4ceb0	partial	Returns constant type-record address 0x1460...; role fits GetTypeRecord but class name not provable from body.
+0x141b4d7c0	partial	Returns constant type-record address 0x1460...; role fits GetTypeRecord but class name not provable from body.
+0x141b5b780	partial	Only the conditional free half of a deleting dtor (param_2 != 0), no member teardown; callback-delete-stub role fits, owner/callback (CreditsSelectVM OnScreenActivated) not provable.
+0x141b5bcc0	partial	Only the conditional free half of a deleting dtor (param_2 != 0), no member teardown; callback-delete-stub role fits, owner/callback (DriverCareerDriverSelectViewModel) not provable.
+0x141b5c810	partial	Only the conditional free half of a deleting dtor (param_2 != 0), no member teardown; callback-delete-stub role fits, owner/callback (DriverCareerTeamSelect OnMessage) not provable.
+0x141b5c8d0	partial	Only the conditional free half of a deleting dtor (param_2 != 0), no member teardown; callback-delete-stub role fits, owner/callback (DriverCareerTeamSelect OnMessage) not provable.
+0x141b5cd50	partial	Only the conditional free half of a deleting dtor (param_2 != 0), no member teardown; callback-delete-stub role fits, owner/callback (ChallengeEvent OnTabActivated) not provable.
+0x141b7b0b0	agree	Releases node refs, unbinds CompendiumCardSlot props over a vector and frees it, then releases remaining node handles; ReleaseNodes fits.
+0x141b8bac0	agree	Iterates goal entries at +0xba0, sums a byte for flagged ones, sets a property with the count, calls RefreshFocusedGoalFlags, clears shared ptr at +0xbd8; refresh summary for goals.
+0x141b8e9a0	agree	Calls MarkFocusedGoalDeleted, dispatches a named UI event, clears shared ptr at +0xbd8 (focus ref); delete focused and refresh fits.
+0x141b8edc0	partial	Dispatches UI event, clears shared ptr at +0xbd8, sets property from ActiveEntry byte sum; refresh and detach plausible, F1WorldScreen qualifier not provable.

@@ -1,0 +1,114 @@
+0x141df7900	partial	Builds a 0x110 node set: base ctor then Vm_Set_Bool x2 and a typed child; state-node-set role fits, Blocked-tab qualifier only from a vtable DATA ref.
+0x141df7b70	agree	Sets bool node false, then Vm_SlotNode_SetNameAndPlatformIcon for slot 0 (name) and slot 1 (found entry flag==1): fills two card slots from entry data.
+0x141dfa250	agree	Checks event id 0x7ac40398, scans tab vector for node whose handle equals the event node, memcpy 0x110 selection and dispatches UI event: select tab by node handle.
+0x141dfa6d0	partial	Creates three tab objects (kinds 6,7,8) appended to a vector, with a FriendsEntryPlayer helper between 2nd and 3rd; actual creation order Invites, X, Friends helper, third - order in name not proven.
+0x141dfb850	partial	Tests three tab-ready states (+0xa1 flag); if none pending calls vtable+0xa8 and releases the shared-ptr handle at 0x105/0x106; 'pending task' meaning inferred only.
+0x141dfb930	agree	Calls F1os Tasksystem CreateTask twice (two different vtables) and replaces task handles at +0x7e0 and +0x810 releasing old shared ptrs, clears flags: reset two tasks.
+0x141dfba50	agree	For three task handles (+0x7e0,+0x810,+0x828) calls TaskSchedulerSystem_StopTask then zeroes and releases shared refs: stop tasks and release handles.
+0x141e04a60	agree	Computes tile count from vector sizes, loops constructing FeTile EnabledInteractableTile (0x130 bytes) and appends to a vector: add enabled tiles.
+0x141e07dd0	partial	Returns constant 0x146068d70 (type record); GetTypeRecord role fits, class qualifier unprovable from body.
+0x141e07de0	partial	Calls generic Vm_ViewModelHelper_Destruct then conditional delete via allocator vtable; deleting-dtor role fits, class generic.
+0x141e080d0	partial	Returns constant 0x146068d90; GetTypeRecord role fits, class qualifier unprovable.
+0x141e080e0	partial	Generic Vm_ViewModelHelper_Destruct then delete if flag; deleting-dtor role fits, class not shown in body.
+0x141e08c00	partial	Returns constant 0x146068e80; role fits, FEHome qualifier unprovable.
+0x141e08c30	agree	Calls Vm_FeHomeViewModel_Destroy_ReleaseNodes then conditional deallocation: FEHome deleting dtor.
+0x141e08ce0	agree	this-0x260 adjust then Vm_FeHomeViewModel_Destroy_ReleaseNodes and conditional delete: FEHome dtor thunk adj 0x260.
+0x141e08da0	agree	this-0x268 adjust then Vm_FeHomeViewModel_Destroy_ReleaseNodes and delete: FEHome dtor thunk adj 0x268.
+0x141e08e60	agree	this-0x298 adjust then Vm_FeHomeViewModel_Destroy_ReleaseNodes and delete: FEHome dtor thunk adj 0x298.
+0x141e08f20	partial	Returns constant 0x146068ea8; role fits, class unprovable.
+0x141e08f30	partial	Generic Vm_ViewModelHelper_Destruct then conditional delete; class not shown in body.
+0x141e09220	partial	Returns constant 0x146068ed8; role fits, class unprovable.
+0x141e09230	agree	Calls Game_FENewsViewModel_DtorBody_NoDelete then conditional delete: FENews deleting dtor.
+0x141e092e0	agree	this-0x260 then Game_FENewsViewModel_DtorBody_NoDelete and delete: FENews dtor thunk 0x260.
+0x141e093a0	agree	this-0x268 then Game_FENewsViewModel_DtorBody_NoDelete and delete: FENews dtor thunk 0x268.
+0x141e09460	agree	this-0x298 then Game_FENewsViewModel_DtorBody_NoDelete and delete: FENews dtor thunk 0x298.
+0x141e09520	partial	Returns constant 0x146068ef8; role fits, FEShowroom qualifier unprovable.
+0x141e09530	partial	Sets vt_Game_ShowroomViewModel (not FE-prefixed), unregisters listener, ViewModelHelper_Destruct, conditional delete; deleting dtor fits, 'FE' prefix unproven.
+0x141e0b4b0	partial	Returns constant 0x146069000; role fits, class unprovable.
+0x141e0b4c0	agree	Calls Vm_GrandPrixContinueVm_Destruct then conditional delete: GrandPrixContinue deleting dtor.
+0x141e0b570	agree	this-0x260 then Vm_GrandPrixContinueVm_Destruct and delete: dtor thunk -0x260.
+0x141e0b630	agree	this-0x268 then Vm_GrandPrixContinueVm_Destruct and delete: dtor thunk -0x268.
+0x141e0f240	partial	Returns constant 0x146069160; role fits, class unprovable.
+0x141e0f270	partial	Calls Vm_ViewModel_Destruct_SoloTeamSelectCustomisation then delete; deleting dtor fits, HomeSoloTeamSelect vs SoloTeamSelectCustomisation naming not proven.
+0x141e0f320	partial	this-0x260 then SoloTeamSelectCustomisation destruct and delete; thunk role fits, class qualifier only loosely supported.
+0x141e0fbb0	partial	Returns constant 0x146069220; role fits, class unprovable.
+0x141e0fbe0	partial	Inline dtor: releases node handles, resets vtables to vt_Vm_ViewModelHelper, releases nodes, conditional delete; deleting-dtor fits, HudCustomisation not provable.
+0x141e0ff10	partial	Same inline dtor body as primary but with this-0x260 adjustment; thunk role fits, class unprovable.
+0x141e10240	partial	Inline dtor body with this-0x268 adjustment, conditional delete; thunk role fits, class unprovable.
+0x141e125b0	partial	Returns constant 0x1460693f8; role fits, class unprovable.
+0x141e125c0	partial	Inline dtor: clears node-handle entry array (0x17-qword stride), resets several vtables, releases nodes, conditional delete; deleting dtor fits, InvitationalEventSelect unprovable.
+0x141e17c10	partial	Returns constant 0x146069518; role fits, class unprovable.
+0x141e17c20	partial	Calls Vm_ViewModel_Destruct_OwnedSevenHandleBlock then delete; deleting dtor fits, LaptopDriverDetails not shown.
+0x141e17cd0	partial	this-0x260 then OwnedSevenHandleBlock destruct and delete; thunk role fits, class unprovable.
+0x141e18fe0	partial	Returns constant 0x146069558; role fits, class unprovable.
+0x141e19010	agree	Calls Vm_LaptopFitUpgradesViewModel_Destruct then conditional delete: deleting dtor.
+0x141e190c0	agree	this-0x260 then Vm_LaptopFitUpgradesViewModel_Destruct and delete: dtor thunk 0x260.
+0x141e19180	agree	this-0x268 then Vm_LaptopFitUpgradesViewModel_Destruct and delete: dtor thunk 0x268.
+0x141e25630	partial	Returns constant 0x14606a1c8; role fits, class unprovable.
+0x141e25660	partial	Calls Vm_ViewModel_Destruct_ItemArrayAndNodeHandles then delete; dtor role fits, LoadingScreen class not shown.
+0x141e25710	partial	this-0x260 then ItemArrayAndNodeHandles destruct and delete; thunk role fits, class unprovable.
+0x141e257d0	partial	this-0x268 then ItemArrayAndNodeHandles destruct and delete; thunk role fits, class unprovable.
+0x141e25890	partial	this-0x270 then ItemArrayAndNodeHandles destruct and delete; thunk role fits, class unprovable.
+0x141e25950	partial	Returns constant 0x14606a1e8; role fits, class unprovable.
+0x141e25990	partial	Inline dtor: resets vtables, releases node, Vm_NeUITabbingViewModel_Dtor_ReleaseNodes, releases shared ptr, conditional delete; deleting dtor fits, LoadoutCompendiumContainer not provable.
+0x141e26a10	partial	Returns constant 0x14606a228; role fits, MailTab qualifier unprovable.
+0x141e26d30	partial	Atomically decrements refcount of shared-ptr control block at arg2+8, calls dispose/destroy virtuals; release role fits, PurchasablePackageSystem owner not provable.
+0x141e27090	partial	Returns constant 0x14606a268; role fits, class unprovable.
+0x141e270c0	partial	Calls Vm_ViewModel_Destruct_NodeEntryArrayMsgUnsub then delete; dtor role fits, MultiplayerSeasonComplete class not shown.
+0x141e27170	partial	this-0x260 then NodeEntryArrayMsgUnsub destruct and delete; thunk role fits, class unprovable.
+0x141e27230	partial	this-0x268 then NodeEntryArrayMsgUnsub destruct and delete; thunk role fits, class unprovable.
+0x141e28230	partial	Returns constant 0x14606a2c8; role fits, class unprovable.
+0x141e28240	partial	Inline dtor: Game_OptionsBreadcrumbPanel_Dtor, destroys range of 528-byte elements, resets vtable, conditional delete; deleting dtor fits, ColourCorrection class not provable.
+0x141e283d0	partial	Same inline dtor body addressed from secondary-base pointer (param_1[-0x4c]); thunk role fits, class unprovable.
+0x141e28570	partial	Returns constant 0x14606a310; role fits, class unprovable.
+0x141e28580	partial	Inline dtor: releases 0x28-stride node array, Game_OptionsBreadcrumbPanel_Dtor, resets vtable, conditional delete; Crossplay class not provable.
+0x141e287b0	partial	Same inline dtor body from secondary-base pointer (-0x4c qwords); thunk role fits, class unprovable.
+0x141e29ca0	partial	Returns constant 0x14606a3f0; role fits, class unprovable.
+0x141e29cd0	partial	Calls Vm_SocialHubFriendsBaseViewModel_Dtor then delete; deleting dtor fits, PauseMenuFriendsTab vs social hub friends base not distinguishable.
+0x141e29d80	partial	this-0x260 then Vm_SocialHubFriendsBaseViewModel_Dtor and delete; thunk role fits, PauseMenu class unproven.
+0x141e2a500	partial	Calls Vm_ViewModel_Dtor_ReleaseNodeGroups_ListenersAndHelper then delete; deleting dtor fits, BaseNode class not shown.
+0x141e2a5b0	partial	this-0x260 then ReleaseNodeGroups_ListenersAndHelper dtor and delete; thunk role fits, BaseNode class unprovable.
+0x141e2e4b0	partial	Returns constant 0x14606a690; role fits, class unprovable.
+0x141e2e4e0	agree	Calls Vm_ProLeaguesLeagueEntries_Dtor then conditional delete: ProLeaguesTab deleting dtor.
+0x141e2e590	agree	this-0x260 then Vm_ProLeaguesLeagueEntries_Dtor and delete: ProLeaguesTab dtor thunk 0x260.
+0x141e2f760	partial	Returns constant 0x14606a710; role fits, class unprovable.
+0x141e2f790	partial	Inline dtor: sets vtables, releases optional node, Vm_Release_NodeHandles_Cleanup, conditional delete; deleting dtor fits, RaceDirectorContainer not provable.
+0x141e2f8e0	partial	Same dtor body with this-0x4c qwords (0x260 bytes) adjust; thunk fits, 'Adjust4C' is qword index, class unprovable.
+0x141e2fa40	partial	Same dtor body with this-0x23a qwords adjust (secondary base); thunk fits, class unprovable.
+0x141e31100	agree	Calls Game_RenderDriverNameViewModel_Dtor then conditional delete: RenderDriverName scalar deleting dtor.
+0x141e311b0	agree	this-0x260 then Game_RenderDriverNameViewModel_Dtor and delete: dtor thunk 0x260.
+0x141e347c0	partial	Returns constant 0x14606a998; role fits, class unprovable.
+0x141e34800	partial	Calls Ui_ViewModel_DtorBody_PooledObjectAndVectors then delete; deleting dtor fits, SettingsContainer class not shown.
+0x141e34bd0	partial	Returns constant 0x14606a9b8; role fits, class unprovable.
+0x141e34be0	agree	Calls Ui_SettingsControlsVm_DtorBody then conditional delete: SettingsControlsScreen deleting dtor.
+0x141e34cd0	agree	this-0x260 then Ui_SettingsControlsVm_DtorBody and delete: SettingsControlsScreen dtor thunk 0x260.
+0x141e35c00	partial	Returns constant 0x14606aa10; role fits, class unprovable.
+0x141e35c30	agree	Calls Game_SettingsEditScreenVM_Dtor_RelMembersResetVtable then conditional delete: SettingsEditScreen deleting dtor.
+0x141e35cf0	agree	this-0x260 then SettingsEditScreenVM dtor and delete: Adj260 thunk.
+0x141e35db0	agree	this-0x268 then SettingsEditScreenVM dtor and delete: Adj268 thunk.
+0x141e35e70	agree	this-0xaa0 then SettingsEditScreenVM dtor and delete: AdjAA0 thunk.
+0x141e3a220	partial	Returns constant 0x14606aa40; role fits, SettingsHomeScreen qualifier unprovable.
+0x141e3af00	partial	Returns constant 0x14606aa68; role fits, SelectAiDriversTab qualifier unprovable.
+0x141e3af10	agree	Calls Game_SelectAiDriversTabViewModel_DtorBody_ReleaseMembersAndBases then conditional delete: deleting dtor.
+0x141e3afd0	agree	this-0x260 then SelectAiDriversTab dtor body and delete: Adj260 thunk.
+0x141e3b150	partial	Returns constant 0x14606aa88; role fits, SelectAiVehiclesTab qualifier unprovable.
+0x141e3b390	partial	Returns constant 0x14606aaa8; role fits, SettingsSaveLoadTab qualifier unprovable.
+0x141e3b3a0	partial	Inline dtor: sets vtables, unregisters listener, releases nodes/vector, Vm_NeUIViewModel_Dtor_ReleaseNodesAndOptionStores, conditional delete; SaveLoadTab class not provable.
+0x141e3b570	partial	Same inline dtor body addressed from secondary base (-0x4c qwords); thunk fits, class unprovable.
+0x141e3dc40	partial	Returns constant 0x14606ab60; role fits, class unprovable.
+0x141e3dc50	partial	Inline dtor: sets vtables, unregisters listener, destroys 0x88-byte entries (releases refs), RbTrees destruct, conditional delete; BlockedPlayersTab class not provable.
+0x141e3e130	partial	Returns constant 0x14606aba0; role fits, class unprovable.
+0x141e3e140	agree	Sets vtables, releases two shared ptrs, calls Game_SocialHubContainer_Destruct, conditional delete: SocialHubContainer deleting dtor.
+0x141e3e280	agree	Secondary-base (-0x4c qwords) variant: releases two shared ptrs, Game_SocialHubContainer_Destruct, conditional delete: Adj260 thunk.
+0x141e3e3c0	agree	Secondary-base (-0x4d qwords = 0x268) variant: releases two shared ptrs, Game_SocialHubContainer_Destruct, delete: Adj268 thunk.
+0x141e3f510	partial	Returns constant 0x14606ac20; role fits, class unprovable.
+0x141e3f520	agree	Calls Vm_SocialHubFriendsBaseViewModel_Dtor then conditional delete: SocialHubFriendsTab deleting dtor.
+0x141e3f5d0	agree	this-0x260 then Vm_SocialHubFriendsBaseViewModel_Dtor and delete: Adj260 thunk.
+0x141e3ff10	agree	this-0x260 then Vm_InvitesAndRequestsTabBaseViewModel_Dtor and delete: InvitesAndRequestsTab dtor thunk.
+0x141e459c0	agree	Empty body, only conditional delete via allocator vtable: trivial scalar deleting dtor.
+0x141e4d650	partial	Returns constant 0x14606aae8; role fits, class unprovable.
+0x141e4d660	partial	Calls Vm_NeUIViewModel_Dtor_ReleaseNodesAndOptionStores then delete; deleting dtor fits, SettingsTabbingBase class not shown.
+0x141e4d710	partial	this-0x260 then NeUIViewModel dtor and delete; thunk fits, class unprovable.
+0x141e4df70	partial	Releases node handles (3 singles plus loop of 4-node elements with FUN_141e4e320 element cleanup and base node); release role fits, SelectAiDriversTab class not provable.
+0x141e57e90	partial	Resets a static global smart pointer: sets vtable and releases object via allocator vtable, zeroes; release role fits, HudCustomisation/LeaveScreen context unprovable.
+0x141e6d020	partial	Copy-constructs ~15 node-handle members from source (+8 per member, default empty handle) plus 2 scalars; copy-construct role fits, RoundEntry name unprovable.

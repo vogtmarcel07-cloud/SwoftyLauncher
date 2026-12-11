@@ -1,0 +1,11 @@
+0x1415ffaa0	agree	Thunk adj -0x298: resets vtables to vt_Vm_ViewModelHelper, unlinks/releases registry node, frees child vector, deletes self via allocator when param_2 set; scalar deleting dtor pattern.
+0x1416000a0	agree	Same body as sibling: scalar deleting dtor thunk with this-adjust -0x298, vt_Vm_ViewModelHelper reset, Vm_Release_Node, conditional free on param_2.
+0x1416430a0	agree	Thread-safe local static init (Ne_Crt_InitThreadHeader), zeroes g_Game_PlatformStateRef globals, InitializeCriticalSection, registers atexit; Game_PlatformStateRef supported by global symbol.
+0x1416496e0	agree	Queries interface from param_2 (vcall 0x28) else sets errno 0x16; creates one 0x2a0-byte child, pushes to vector, then loops children calling their init vfunc with (param_2,param_3).
+0x141649b30	agree	Same structure as sibling: query iface, create one 0x2a0 child (different vtables), push to child vector, dispatch init to each child.
+0x1416548e0	partial	Calls vfunc 0x70 if flag 0x10, calls deinit vfunc on each child, releases/frees each, clears vector, vfunc 0x38 if flag 4; generic child deinit/release, PaddockPassFlow class part not provable from body.
+0x14165ba60	agree	Allocates three children (sizes 0x3a8, 0xa30, 0x890) with ctors, pushes each into the vector, then dispatches init vfunc to each child with (param_2,param_3).
+0x14165bef0	agree	Queries interface from param_2 (vcall 0x28 with a key); on failure sets errno 0x16; on success creates three children (0x700,0x7f0,0xf10), pushes, dispatches init to each; query supported.
+0x1416606c0	agree	Queries param_2 with g_Game_JoinRequestOwnerKey; if absent errno 0x16, else creates two children (0x880,0x8a0), pushes and dispatches init to each.
+0x141687970	agree	Returns default value (+4) or alternate (+0xc) depending on access checks: HasActiveEaAccess, Live_PremiumAccess_Check, IsEaAccessTrial, HasOriginAccess; refcounted service access.
+0x141699160	partial	Builds accolade tier entries (Career_Renown_BuildAccoladeTierEntries), filters, pages into FeTile tiles with Vm_TitleIconValueActiveItem rows (name, value); accolade rows proven, DriverSelect qualifier not provable from body.

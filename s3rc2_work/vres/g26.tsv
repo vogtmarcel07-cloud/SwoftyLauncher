@@ -1,0 +1,10 @@
+0x141ae4630	agree	Pops first of pending item-handle list (+0xe48/0xe50), resolves item, updates upgrade-card/pill/tile views, sets bool UI nodes, shows 'n of total' string, dispatches UI event; empty list fires route. 'Result' qualifier loosely supported.
+0x141aeb960	agree	Switches on page state at +0x11d8; per state sets bool UI nodes, selection state, layout/panel mode, dispatches UI events (card list, pills, menu layout) - applies loadout page state.
+0x141b11210	partial	Resolves system pointers by key from service map into object fields (returns 0x16 on any miss) - matches ResolveSystemRefs; PlayTab class part not provable (only Live_GameModeSystemKey/Entrants keys seen).
+0x141b13570	partial	Gets selected entry, reads uint property at +0x1f0, returns element at index in array (+0x15b8, stride 0x70) or 0 - matches GetRecordByPropIndex; PlayTabCopy qualifier is only a twin disambiguator.
+0x141b171a0	agree	Gets selected entry from screen VM, reads uint index property +0x1f0, bounds-checks and returns record in array at +0x15b8 stride 0x70, else 0.
+0x141b1f0c0	agree	Weekly GP goto: checks pending flag bits at +0xfc (clears one, shows message dialog with Game_WeeklyGp_DialogAction callback) else navigates/finds entry, fires game-mode event, async request; WeeklyGp supported by callee.
+0x141b21160	agree	Dialog callback: compares action string against several ids, on match clears listener and replays the goto logic (flags +0xfc, navigate, game mode event); else clears flags at +0xfc - weekly GP dialog action.
+0x141b23610	partial	Resolves system refs from COM-like getter and key map into fields, binds by global key, returns 0x16 on miss - matches ResolveSystemRefs; VendorGoals part not provable from body.
+0x141b26400	partial	Listener callback with event int: 0 sets vtable-ish ptr at +0x20 and dispatches UI event by name on owner (param_1-0x268); 1 sets other ptr - DispatchEvent fits; VendorGoals qualifier unprovable.
+0x141b2a240	partial	Resolves system refs via getters and key map into fields (+0xd0..+0xf0), binds by global key, returns 0x16 on miss - ResolveSystemRefs fits; Vendors class part not provable.

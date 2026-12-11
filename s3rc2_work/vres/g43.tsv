@@ -1,0 +1,81 @@
+0x1420a0cb0	agree	Guarded by flag bytes, unlinks and releases ~15 VM nodes via Vm_Release_Node, clears flags; class qualifier only from vtable data ref.
+0x1420ab200	agree	Builds a pill object (ConstructPill, string/noderef VM bindings), appends it to the vector at param_2+0x50, sets two C-strings; returns the pill.
+0x1420abab0	agree	Calls HandleCommandAttachSpawner, then if command id matches (-0x501f61d8) posts a bus message via Ne_Post_BusMessage.
+0x1420ad610	partial	Constructs a block of VM bindings (strings, bool, int, node-ref) from a parent node; Build role fits but LevelChange qualifier not provable from body.
+0x1420add00	agree	Looks up GameMode/Entrants and other system keys in a map, stores them in fields, returns EINVAL (0x16) when one is missing; ResolveSystemDeps fits.
+0x1420af1e0	agree	Clears row-vector of node groups, releases node handles and Vm nodes under flag guards; ReleaseVmBindings fits.
+0x1420b5220	partial	Updates pager/selection, loops list items binding visible/selected bool nodes, dispatches a UI event; not clearly an attach-spawner action, name only partly supported.
+0x1420b6560	agree	Appends a child to a VM list, allocates a 0x88 pill node with a node-ref binding, pushes into vector at +0x2b8 (with growth), returns last element.
+0x1420bc6e0	agree	Loops rows of size 0x448, releases three nodes each and destroys row model (RowVec6), sets count to 0; DestroyRowModels fits.
+0x1420cb3e0	agree	Non-MyTeam mode: finds entrant by identity and calls FrontendScene_PlaceEntrantDriverPose; else sets up custom driver; PlaceDriverPose fits.
+0x1420cb590	agree	If flag set, iterates queued u16 ids in a vector, passes each to a callee, then clears the vector; FlushQueuedU16Ids fits.
+0x1420cb5f0	agree	Creates 0x188 pill (ConstructPill, two string bindings) and appends to vector at param_2+0x50, sets two C-strings; AddPillEntry fits.
+0x1420cd230	partial	Finds selected pill by node match, derives a small code from a string hash (5 known hashes), posts a bus message with it; posts a hash-derived value, not clearly a plain pill index.
+0x1420d0090	agree	Reads system pointers (GameMode, Entrants etc.) from a map into fields, returns EINVAL on missing, then calls sub-binder; BindSystemsFromMap fits.
+0x1420d05c0	agree	Releases bindings, rebinds details flags, resets node-handle rows, re-inits unit cache and loops 6 perk entries filling tiles; Rebind nodes and perk tiles fits.
+0x1420d0a60	agree	Resets node ref group, releases row vectors and node handles, unlinks Vm nodes under flags; ReleaseAllNodes fits.
+0x1420d0cc0	agree	Calls Ui_SpecialistPerkTile_Fill four times with indices 0..3 and updates points cards; FillPerkTiles fits.
+0x1420d1af0	agree	Compares message id: one id sets flag and posts a bus message, another sets a flag at +0x4c0; HandleBusMessage fits.
+0x1420ea310	partial	Returns a constant type-record pointer only; role fits, but the class qualifier cannot be proven from the body (no refs).
+0x1420ea320	agree	Deleting dtor: sets vtables/releases members, then conditionally frees via allocator (param_2 flag); SplashTransition members released.
+0x1420ea4e0	agree	Thunk variant: adjusts this by -0x260 and runs same destroy/free path.
+0x1420ea6c0	partial	Returns a constant type-record pointer only; role fits, but the class qualifier cannot be proven from the body (no refs).
+0x1420ea6d0	agree	Deleting dtor: sets vtables/releases members, then conditionally frees via allocator (param_2 flag); frees vectors and eleven-handle object.
+0x1420ea870	agree	Thunk variant: adjusts this by -0x260 and runs same destroy/free path.
+0x1420eb7f0	partial	Returns a constant type-record pointer only; role fits, but the class qualifier cannot be proven from the body (no refs).
+0x1420eb800	agree	Calls VecOfVecsHolder dtor body then conditionally frees via allocator; deleting dtor shape.
+0x1420eb8b0	agree	Thunk: this-0x260, dtor body call, conditional free; DestroyDeleting_Thunk fits.
+0x1420ebef0	partial	Returns a constant type-record pointer only; role fits, but the class qualifier cannot be proven from the body (no refs).
+0x1420ebf00	agree	Calls Vm_ViewModel_Dtor_UnwindVtablesToHelperBase then conditional free; deleting dtor shape.
+0x1420ebfb0	agree	Thunk: this-0x260, dtor body call, conditional free; fits.
+0x1420ec850	partial	Returns a constant type-record pointer only; role fits, but the class qualifier cannot be proven from the body (no refs).
+0x1420ec880	agree	Deleting dtor: sets vtables/releases members, then conditionally frees via allocator (param_2 flag); clears 0x50-sized element vector and node handles.
+0x1420eca50	partial	Secondary-base deleting dtor adjusting this by -0x260 and tearing down same members; the SecondaryBase16 index suffix is not provable from the body.
+0x1420ecc30	partial	Secondary-base deleting dtor adjusting this by -0x268 and tearing down same members; the SecondaryBase21 index suffix is not provable from the body.
+0x1420f15a0	partial	Returns a constant type-record pointer only; role fits, but the class qualifier cannot be proven from the body (no refs).
+0x1420f15d0	agree	Calls TilesVec60 dtor body then conditional free; deleting dtor shape.
+0x1420f2290	partial	Returns a constant type-record pointer only; role fits, but the class qualifier cannot be proven from the body (no refs).
+0x1420f22a0	agree	Deleting dtor: sets vtables/releases members, then conditionally frees via allocator (param_2 flag); destroys 0x48-row and 0x408-row vectors, callback node.
+0x1420f3410	partial	Returns a constant type-record pointer only; role fits, but the class qualifier cannot be proven from the body (no refs).
+0x1420f3420	agree	Calls ReleaseNodeArrayChain dtor body then conditional free; deleting dtor shape.
+0x1420f34d0	partial	Secondary-base thunk: this-0x260, dtor body, conditional free; role fine, SecondaryBase28 suffix and abbreviated VM class name not provable.
+0x1420f5760	partial	Returns a constant type-record pointer only; role fits, but the class qualifier cannot be proven from the body (no refs).
+0x1420f5770	agree	Calls Sess_PuPanel_Destroy then conditional free; deleting dtor shape.
+0x1420f5820	partial	Secondary-base thunk: this-0x260, Sess_PuPanel_Destroy, conditional free; SecondaryBase28 suffix not provable from body.
+0x1420f7da0	partial	Returns a constant type-record pointer only; role fits, but the class qualifier cannot be proven from the body (no refs).
+0x1420f7dd0	agree	Deleting dtor: sets vtables/releases members, then conditionally frees via allocator (param_2 flag); releases entry vector and UID ref-list binding.
+0x1420f7f40	partial	Secondary-base deleting dtor (this-0x260) with same member teardown; SecondaryBase16 suffix not provable.
+0x1420f80d0	partial	Secondary-base deleting dtor (this-0x268) with same member teardown; SecondaryBase21 suffix not provable.
+0x1420f8fe0	partial	Returns a constant type-record pointer only; role fits, but the class qualifier cannot be proven from the body (no refs). Name is DataGatherer, not a ViewModel.
+0x1420fb9e0	partial	Returns a constant type-record pointer only; role fits, but the class qualifier cannot be proven from the body (no refs).
+0x1420fba10	agree	Calls UnregisterOsHandles/ReleaseNodes dtor body then conditional free; deleting dtor shape.
+0x1420fbac0	partial	Secondary-base thunk: this-0x260, same dtor body, conditional free; SecondaryBase16 suffix and abbreviated VM name not provable.
+0x1420fbb80	agree	Thunk: this-0x268, same dtor body, conditional free; Neg268 matches.
+0x1420fbf60	partial	Returns a constant type-record pointer only; role fits, but the class qualifier cannot be proven from the body (no refs).
+0x1420fbf90	agree	Calls ReleaseTwoNodeVectors dtor body then conditional free; deleting dtor shape.
+0x1420fc040	agree	Thunk: this-0x260, same dtor body, conditional free; Neg260 matches.
+0x1420fc100	agree	Thunk: this-0x268, same dtor body, conditional free; Neg268 matches.
+0x1420fc4e0	partial	Returns a constant type-record pointer only; role fits, but the class qualifier cannot be proven from the body (no refs).
+0x1420fc510	agree	Calls OsHandle/Listeners/NodeRows dtor body then conditional free; deleting dtor shape.
+0x1420fc5c0	agree	Thunk: this-0x260, same dtor body, conditional free; Neg260 matches.
+0x1420fc680	agree	Thunk: this-0x268, same dtor body, conditional free; Neg268 matches.
+0x1420fc740	agree	Thunk: this-0x298, same dtor body, conditional free; Neg298 matches.
+0x1420fcc20	partial	Returns a constant type-record pointer only; role fits, but the class qualifier cannot be proven from the body (no refs).
+0x1420fcc50	agree	Calls TwoConditionalNodeGroups dtor body then conditional free; deleting dtor shape.
+0x1420fcd00	agree	Thunk: this-0x260, same dtor body, conditional free; Neg260 matches.
+0x1420fcdc0	agree	Thunk: this-0x268, same dtor body, conditional free; Neg268 matches.
+0x1420fd260	partial	Returns a constant type-record pointer only; role fits, but the class qualifier cannot be proven from the body (no refs).
+0x1420fd270	agree	Deleting dtor: sets vtables/releases members, then conditionally frees via allocator (param_2 flag); destroys BadgeSlotEditorViewData and frees vector.
+0x1420fd400	agree	Secondary-base thunk: this-0x4c*8 adjusted, destroys BadgeSlotEditorViewData and vector, conditional free; fits.
+0x1420fe000	partial	Returns a constant type-record pointer only; role fits, but the class qualifier cannot be proven from the body (no refs).
+0x1420fe030	agree	Calls ViewModel Destruct_ListenerTreeNodeRefs then conditional free; deleting dtor shape.
+0x1420fe0e0	agree	Thunk: this-0x260, same destruct call, conditional free; Neg260 matches.
+0x1420fe1a0	agree	Thunk: this-0x268, same destruct call, conditional free; 268 matches.
+0x1420fecb0	partial	Returns a constant type-record pointer only; role fits, but the class qualifier cannot be proven from the body (no refs).
+0x1420fece0	agree	Calls DecalCatalogue VM dtor body then conditional free; deleting dtor shape.
+0x1420fed90	agree	Thunk: this-0x260, DecalCatalogue dtor body, conditional free; 260 matches.
+0x1420fee50	agree	Thunk: this-0x268, DecalCatalogue dtor body, conditional free; 268 matches.
+0x1420fef10	partial	Returns a constant type-record pointer only; role fits, but the class qualifier cannot be proven from the body (no refs).
+0x1420fef40	agree	Calls Car_DecalEditorVm_Reset then conditional free; deleting dtor shape.
+0x1420feff0	agree	Thunk: this-0x260, Car_DecalEditorVm_Reset, conditional free; 260 matches.
+0x1420ff0b0	agree	Thunk: this-0x268, Car_DecalEditorVm_Reset, conditional free; 268 matches.

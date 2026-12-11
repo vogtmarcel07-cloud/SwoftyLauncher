@@ -1,0 +1,30 @@
+0x1405b9ff0	agree	Lazily allocates 400-byte refcounted object, Proto_BaseContext_Construct at +0x10, stores raw ptr/control block at +0x50/+0x58, returns shared_ptr copy.
+0x1405ba150	partial	Format/debug-text role right (base ctx + int +0x60, int +0x64, bool +0x68 into braces); 'News' qualifier not provable from body or REFS.
+0x1405babe0	agree	Builds string bytes decoding to f1.proto.StoryHubSocialInteractionCompleteRecord, base ctor, sets vtable, zeroes fields.
+0x1405baf90	agree	Protobuf serialize: field1 header msg, field2 base ctx msg, field3 bool at +0x60; layout matches Social record (adjacent slots to Social ctor); Social not in body text.
+0x1405bb4b0	agree	Debug text format: base ctx header + bool at +0x60 only; consistent with Social record layout and adjacent to Social ctor/serialize slots.
+0x1405bd890	agree	Builds std::string from C string (null check, strlen, SSO/heap alloc) and assigns it into string field at +0x90, freeing old buffer.
+0x1405bdb70	agree	String bytes decode to f1.proto.StoryObjectiveFailedResponseRecord; sets vtable, zeroes fields incl. two std::strings at +0x88/+0xa8.
+0x1405be130	partial	Protobuf ParseFields: base ctx(f1), u32(f3,f4), strings(f5,f6) matching ObjectiveFailedResponse layout; 'Es' in name not supported (proto name has no Es).
+0x1405be520	agree	Identical GetOrCreate pattern: 400-byte refcounted BaseContext lazily created at +0x50/+0x58, shared_ptr returned.
+0x1405be680	partial	Debug format: base ctx, int +0x60, int +0x64, strings +0x68/+0x88 matching ObjectiveFailedResponse record; 'Es' qualifier unprovable.
+0x1405bf730	agree	String bytes decode to f1.proto.StoryPhoneCallResponseRecord; vtable set, two std::strings initialised.
+0x1405bf950	agree	JSON write: BeginObject, base ctx fields, then two string fields at +0x60 and +0x80 matching PhoneCallResponse record layout.
+0x1405bfb60	partial	Protobuf serialize: base ctx f1/f2, strings f3(+0x60), f4(+0x80); role right, 'Triggered' qualifier not provable.
+0x1405bfc70	partial	Protobuf ParseFields: base ctx f1(0x0a,0x12 lazily created), strings 0x1a and 0x22 at +0x60/+0x80; role right, 'Triggered' not provable.
+0x1405bffd0	agree	Same GetOrCreate pattern: lazily creates 400-byte BaseContext refcounted object, returns shared_ptr copy.
+0x1405c0130	agree	Generic record debug-text formatter: base ctx header then two optional strings at +0x60 and +0x80 inside braces; generic name fits.
+0x1405c1180	agree	String bytes decode to f1.proto.SuperLicenceTrophyFavouritedRecord; vtable set, two strings plus int at +0xa0 initialised.
+0x1405c13b0	agree	JSON write: object begin, common header, two string fields (+0x60,+0x80) and int64 (+0xa0), matching TrophyFavourited record layout.
+0x1405c1900	agree	GetOrCreate variant allocating 0x398-byte refcounted object with different vtable and ctor, stored at +0x50/+0x58, shared_ptr returned.
+0x1405c1a50	agree	Text formatter: base ctx header, strings +0x60/+0x80, int +0xa0 matching SuperLicenceTrophyFavourited record layout.
+0x1405c2840	partial	JSON write: base ctx, int64 +0x60, int64 +0x64, string +0x68; write role right, 'TeamActivitiesAutoAssigned' not provable from body.
+0x1405c2a50	partial	Protobuf serialize: base ctx f1/f2, ints f3/f4, string f5; role right, TeamActivitiesAutoAssigned qualifier not provable.
+0x1405c2b70	partial	Protobuf ParseFields: base ctx, u32 f3 f4, string f5; role right, record name qualifier not provable.
+0x1405c3050	agree	Generic debug-text formatter: base ctx header, ints +0x60/+0x64, string +0x68 inside braces; generic name fits.
+0x1405c4280	partial	Protobuf serialize: base ctx, int f3, bool f4, int f5, strings f6/f7; role right, 'TeamActivityStarted' not provable.
+0x1405c43d0	partial	Protobuf ParseFields: base ctx, u32, bool, u32, two strings (f3-f7); role right, record qualifier not provable.
+0x1405c4960	agree	Generic debug-text formatter: base ctx, int +0x60, bool +0x64, int +0x68, strings +0x70/+0x90; generic name fits.
+0x1405c6130	partial	JSON write: base ctx, string +0x60, int +0x80, three bools +0x84..0x86; write role right, 'TeamhqTimeAdvance' not provable.
+0x1405c6390	partial	Protobuf serialize: base ctx f1/f2, string f3, int f4, bools f5-f7; role right, TeamHQTimeAdvance qualifier not provable.
+0x1405c64e0	partial	Protobuf ParseFields: base ctx, string f3, u32 f4, three bools f5-f7; role right, record qualifier not provable.

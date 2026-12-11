@@ -1,0 +1,59 @@
+0x14092b960	agree	Analytics write: builds record header, writes JSON object and calls event-specific record writer; callee names match claimed event (CollabEventAcquired)
+0x14092bd90	partial	Static dtor: tests two globals and calls virtual dtor then allocator free; role fits but event/record name is not provable from body, only REFS data slot
+0x14092cc00	agree	Analytics write: builds record header, writes JSON object and calls event-specific record writer; callee names match claimed event (ChallengeEventItemPurchased)
+0x14092d030	partial	Static dtor: tests two globals and calls virtual dtor then allocator free; role fits but event/record name is not provable from body, only REFS data slot
+0x14092dea0	agree	Analytics write: builds record header, writes JSON object and calls event-specific record writer; callee names match claimed event (ChallengeLandingOpened)
+0x14092e2d0	partial	Static dtor: tests two globals and calls virtual dtor then allocator free; role fits but event/record name is not provable from body, only REFS data slot
+0x14092f140	agree	Analytics write: builds record header, writes JSON object and calls event-specific record writer; callee names match claimed event (ChallengeCatalogueOpened)
+0x14092f570	partial	Static dtor: tests two globals and calls virtual dtor then allocator free; role fits but event/record name is not provable from body, only REFS data slot
+0x140931ab0	partial	Static dtor: tests two globals and calls virtual dtor then allocator free; role fits but event/record name is not provable from body, only REFS data slot
+0x140932920	agree	Analytics write: builds record header, writes JSON object and calls event-specific record writer; callee names match claimed event (ProgressionMeetingOffered)
+0x140932d50	partial	Static dtor: tests two globals and calls virtual dtor then allocator free; role fits but event/record name is not provable from body, only REFS data slot
+0x140933ff0	partial	Static dtor: tests two globals and calls virtual dtor then allocator free; role fits but event/record name is not provable from body, only REFS data slot
+0x140935290	partial	Static dtor: tests two globals and calls virtual dtor then allocator free; role fits but event/record name is not provable from body, only REFS data slot
+0x140936100	agree	Analytics write: builds record header, writes JSON object and calls event-specific record writer; callee names match claimed event (PlayerTeamDriverLeverages)
+0x140936530	partial	Static dtor: tests two globals and calls virtual dtor then allocator free; role fits but event/record name is not provable from body, only REFS data slot
+0x1409373a0	agree	Analytics write: builds record header, writes JSON object and calls event-specific record writer; callee names match claimed event (PlayerFormChanged)
+0x1409377d0	partial	Static dtor: tests two globals and calls virtual dtor then allocator free; role fits but event/record name is not provable from body, only REFS data slot
+0x140938a70	partial	Static dtor: tests two globals and calls virtual dtor then allocator free; role fits but event/record name is not provable from body, only REFS data slot
+0x140939d10	partial	Static dtor: tests two globals and calls virtual dtor then allocator free; role fits but event/record name is not provable from body, only REFS data slot
+0x14093afb0	partial	Static dtor: tests two globals and calls virtual dtor then allocator free; role fits but event/record name is not provable from body, only REFS data slot
+0x14093c250	partial	Static dtor: tests two globals and calls virtual dtor then allocator free; role fits but event/record name is not provable from body, only REFS data slot
+0x14093d0c0	partial	Analytics write for RivalryCompleted: ctx callee is RivalryCompletedRecord but the record writer callee is named WriteCareerWeekendFinished, conflicting; role right, event partially unproven
+0x14093d4f0	partial	Static dtor: tests two globals and calls virtual dtor then allocator free; role fits but event/record name is not provable from body, only REFS data slot
+0x14093e790	partial	Static dtor: tests two globals and calls virtual dtor then allocator free; role fits but event/record name is not provable from body, only REFS data slot
+0x140942de0	agree	Analytics write: builds record header, writes JSON object and calls event-specific record writer; callee names match claimed event (SpecialistsRelationshipChanged)
+0x140943210	partial	Static dtor: tests two globals and calls virtual dtor then allocator free; role fits but event/record name is not provable from body, only REFS data slot
+0x140944080	agree	Analytics write: builds record header, writes JSON object and calls event-specific record writer; callee names match claimed event (DriverRecognitionChanged)
+0x1409444b0	partial	Static dtor: tests two globals and calls virtual dtor then allocator free; role fits but event/record name is not provable from body, only REFS data slot
+0x140945320	agree	Analytics write: builds record header, writes JSON object and calls event-specific record writer; callee names match claimed event (AccoladeCompleted)
+0x140948120	agree	Analytics write: builds record header, writes JSON object and calls event-specific record writer; callee names match claimed event (HardwareDisplaySettings)
+0x140949380	agree	Analytics write: builds record header, writes JSON object and calls event-specific record writer; callee names match claimed event (HardwareSettings)
+0x14094a5e0	agree	Analytics write: builds record header, writes JSON object and calls event-specific record writer; callee names match claimed event (UnexpectedShutdowns)
+0x14094a9f0	agree	Binds option object to slider: stores callbacks, reads option value via ClampValueIndex, maps index to slider float, registers listener; fits OptionSliderBinding_Bind
+0x14094ba20	agree	Analytics write: builds record header, writes JSON object and calls event-specific record writer; callee names match claimed event (GfxHardwareSettings / WriteGraphicsSettings)
+0x14094cb30	partial	Static dtor: tests two globals and calls virtual dtor then allocator free; role fits but event/record name is not provable from body, only REFS data slot
+0x140951170	agree	Analytics write: builds record header, writes JSON object and calls event-specific record writer; callee names match claimed event (VrSettings)
+0x1409523d0	agree	Analytics write: builds record header, writes JSON object and calls event-specific record writer; callee names match claimed event (AudioLanguageSettings)
+0x140953630	agree	Analytics write: builds record header, writes JSON object and calls event-specific record writer; callee names match claimed event (UserInterfaceSettings)
+0x1409597b0	partial	Scalar deleting dtor: resets vtables, releases shared refs, frees std::function-like storage, conditional deferred delete; F1os/EntitlementAttestation functor qualifier not provable from body
+0x140959930	partial	Scalar deleting dtor of small holder: sets vtable, destroys stored function (inline buffer check), conditional delete; Holder/F1osEntAttest qualifier not provable
+0x140959a00	partial	Type-checks arg then invokes stored std::function at +0x40 (throws bad_function_call if empty); invoke-stored-function role right, Entitlement Attestation Handler part not provable
+0x14095d380	agree	Deleting dtor: sets derived vtable, frees two owned objects, calls Game_F1osTask_Destroy, conditional delete by flag
+0x14095d980	partial	Task base destroy: frees vector of 0x50 entries, logs, unregisters listener, releases refs, frees members; destroy role right, F1osTask qualifier only from caller name
+0x14095da90	agree	Scalar deleting dtor: resets vtables, releases shared refs, calls DestroyOnlineServiceTaskBase, conditional delete; body identical to A twin
+0x14095e070	agree	Scalar deleting dtor: resets vtables, releases shared refs, calls DestroyOnlineServiceTaskBase, conditional delete; body identical to B twin
+0x14095f310	partial	Destroys array elements (0x28 bytes, virtual dtor) then frees buffer and container via allocator; role right, StoreProduct/Entitlements qualifier not provable
+0x14095f3c0	partial	Calls vtable+0x10 dtor then frees self via allocator stored at +0x18; role right, StoreProduct/Entitlements qualifier not provable
+0x140962cc0	agree	Destroys vector of 0x18-byte polymorphic objects then frees buffer and container; generic DestroyObjectVector fits
+0x140962d70	partial	Calls vtable+0x10 dtor then frees self via allocator; DeleteSelfViaAllocator role right, Json StatRangeArray holder qualifier not provable
+0x140963840	agree	Destroys vector of 0x18-byte polymorphic objects then frees buffer and container; generic DestroyObjectVector fits
+0x140964160	partial	Destroys array elements (0xb0 bytes) then frees buffer and container; role right, JsonReader NewEventUnlock qualifier not provable
+0x140964210	partial	Calls vtable+0x10 dtor then frees self via allocator; role right, NewEventUnlockArr holder qualifier not provable
+0x140964a00	partial	Destroys array elements (0xa8 bytes) then frees buffer and container; role right, JsonReader NewCustomisationItem qualifier not provable
+0x140964ab0	partial	Calls vtable+0x10 dtor then frees self via allocator; role right, NewCustomisationItemArr holder qualifier not provable
+0x140967010	agree	Destroys vector of 0x18-byte polymorphic objects then frees buffer and container; generic DestroyObjectVector fits
+0x14097fdc0	partial	Subscribes ~11 handlers to the message bus (alloc 16 bytes each, Ne_Subscribe_BusMessage, errno trace on alloc fail), handlers include vector push-back and entry-list name check; role right, HudTutorialNotificationsSystem class not provable
+0x140983df0	partial	Pops front items from several member queues (memmove) and posts bus messages, with flag checks; drain-and-post role right, HudTutorialNotifSystem class not provable
+0x1409a4bd0	agree	Reads shape type string (sphere/box/capsule packed constants), builds shape desc, creates shape and rigid body via Ne_PhysWorld_CreateRigidBody from desc properties
+0x1409a9ce0	partial	Under critical section deletes owned object at +0x20 and nulls it, then clears members and releases shared ref; release-guarded-object-and-shared-ref role right, ActorResourceSystem class not provable

@@ -1,0 +1,36 @@
+0x140559e00	partial	Protobuf-record text formatter: '{' header, base-context header, string field at +0x60, '}'; record class (PlayerHubTilePressed) not provable from body.
+0x14055adf0	agree	Computes protobuf byte size: base header message + float field at +0x60 (5 bytes if nonzero), stores size at +0x48.
+0x14055aec0	partial	Protobuf serialize: field1 header, field2 base ctx, float at +0x60 as tag 0x1d; role right, PlayerRenownAwarded class not provable.
+0x14055afb0	partial	Protobuf ParseFields: tags 0x0a/0x12 header, 0x1d float32 at +0x60; role right, record class not provable from body.
+0x14055c120	agree	ByteSize: header size + uint32 field at +0x60 varint size; stores at +0x48.
+0x14055c1f0	partial	Protobuf serialize: header fields 1/2, uint32 varint tag 0x18 at +0x60; role right, LevelIncreased class not provable.
+0x14055c2d0	partial	Protobuf ParseFields: tags 0x0a/0x12 header, 0x18 varint u32 at +0x60; role right, record class not provable.
+0x14055c710	partial	Text formatter: header printed, then uint32 at +0x60 if nonzero; role right, record class not provable (only format-string refs).
+0x14055d160	agree	Ctor: builds type-name string decoding to 'f1.proto.PlayerReportedRecord', sets vtable, zeroes two std::string members at +0x60/+0x80.
+0x14055d380	partial	JSON writer: BeginObject, base ctx fields, then two string fields (+0x60,+0x80); role right, event name PlayerReported only via string refs.
+0x14055da30	agree	Generic protobuf SerializeFields: field1 header msg, then length-delimited string field 2 (+0x60) or 3 (+0x80).
+0x14055dd70	partial	Lazy-creates 0x398-byte shared object (ctor 14059e7c0, not the common BaseContext) at +0x50 and returns shared_ptr; getorcreate role right, PlayerReported/Record part unprovable.
+0x14055ec70	partial	JSON writer: base ctx then array of {int at +0x50, float at +0x54} elements from vector at +0x60/+0x68; array name only by string refs.
+0x140560e00	agree	ByteSize: header + two u32 fields (+0x60,+0x64) and two int32 fields (+0x68,+0x6c).
+0x140560f00	partial	Protobuf serialize: header 1/2, fields 3,4 u32, int32 field 5 or 6; role right. Class name 'PlayerWarnedAbout...' differs from sibling 'PlayerWarnedBreaching...': one is wrong, unprovable here.
+0x140561030	partial	ParseFields tags 0x0a/0x12 header, 0x18,0x20 u32, 0x28,0x30 int32; role right, class not provable (and name differs from Serialize sibling).
+0x140561540	partial	Text formatter: header then four optional numeric fields (+0x60,+0x64,+0x68,+0x6c); role right, class not provable.
+0x140562000	agree	Ctor: type-name string decodes to 'f1.proto.PlayFabPartyDisconnectRecord', sets vtable, zeroes fields.
+0x140562200	partial	JSON writer: base ctx then bool (+0x60) and two int fields (+0x64,+0x68); role right, event name only by string refs.
+0x140562300	agree	ByteSize: header + bool (2 bytes) + two int32 fields (+0x64,+0x68).
+0x1405623f0	partial	Protobuf serialize: header 1/2, bool field 3, int32 field 4 or 5; role right, record class not provable from body.
+0x140562860	partial	Lazy-creates 400-byte shared BaseContext (Ne_Proto_BaseContext_Construct) at +0x50 and returns shared_ptr; role right, PlayFabPartyDisconnect qualifier not provable.
+0x1405629c0	partial	Text formatter: header, then bool, two int fields (+0x60,+0x64,+0x68); role right, class not provable beyond string refs.
+0x140563450	agree	Ctor: type-name string decodes to 'f1.proto.PlayFabPartyTerminalRecord', sets vtable, zeroes string at +0x60 and numeric fields.
+0x1405637c0	agree	ByteSize: header + string(+0x60) + int32 (+0x80) + four uint64 (+0x88..+0xa0).
+0x140563910	partial	Protobuf serialize: header 1/2, string 3, int32 4, uint64 5-8; role right, record class not provable from body.
+0x140563a80	partial	ParseFields: tags 0x12 header, 0x1a string, 0x20 int32, 0x28..0x40 varint64; role right, class not provable beyond sibling layout.
+0x140564050	partial	Text formatter: header then string (+0x60), int (+0x80), four uint64 fields; role right, class not provable beyond string refs.
+0x140565060	partial	JSON writer: base ctx, int64 (+0x60) and string (+0x68); role right, event name only by string refs.
+0x140565160	agree	ByteSize: header + uint64 (+0x60) + string (+0x68).
+0x1405657f0	partial	Text formatter: header, uint64 (+0x60), string (+0x68); layout matches sibling ByteSize; class name unprovable from body.
+0x140566820	agree	ByteSize: header + one uint64 field at +0x60.
+0x1405668f0	partial	Protobuf serialize: header 1/2, uint64 field 3 (tag 0x18) at +0x60; role right, Opened/class not provable.
+0x140566e20	partial	Text formatter: header then uint64 (+0x60) if nonzero; role right, class not provable (only format-string refs).
+0x140567a60	partial	JSON writer emitting only the base context object, no extra fields; role right, PlayGoSessionEntered name not provable from body.
+0x140567b20	agree	ByteSize: header message size only, stores total at +0x48 (record with no extra fields).

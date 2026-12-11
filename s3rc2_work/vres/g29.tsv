@@ -1,0 +1,7 @@
+0x141cb2810	agree	Switch on entry kind (0-7): driver-stats inbox message resolved, info-loaded, open external URL with warning, debug saved-game upload, default location message; Inbox VM fields, posts bus message. Full body read.
+0x141cb4ec0	agree	Dispatches UI event by name, requests profile save via SaveMgr with fade-out continuation, unregisters pending op handle; back/exit handler of a profile screen (event string not visible).
+0x141cbbd90	partial	Resolves services from registry (vtable lookup 0x28 and RobinHood map lookups), stores into fields, returns 0x16 on any miss with errno trace; ResolveServices role proven, MultiplayerSeasonComplete class not provable from body.
+0x141cc5070	partial	ResolveServices pattern: Game_Bind_CustomisationSystems_FromMap, SaveMgr key, several lookups, 0x16 on failure; colour-correction class part not provable from body.
+0x141cc7050	partial	ResolveServices pattern: three registry/map lookups stored at +0x1170..0x1190, 0x16 on failure; Crossplay class part not provable from body.
+0x141cc7b40	partial	Polls async query (id 0xb) result into bool at +0x13f9; on success sets option via OptionsStore_FindOption, fires route, updates flags; polling role right, crossplay specificity only inferred (query result bool, option toggled).
+0x141ceae20	partial	Per-frame PhotoMode VM tick: several QPC-based timers clear/refresh option text, enable flags, DOF enables, capture counter/photo count text, message display, capture size options rebuild; name covers only the timed option refresh part.

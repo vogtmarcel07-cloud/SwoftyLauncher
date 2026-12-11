@@ -1,0 +1,38 @@
+0x1405d8da0	partial	Protobuf parse loop (tags 10,0x12,0x1a: header submsg, submsg, string); role ParseFields right, TrialUpsellScreenEntered record not provable from body (no string).
+0x1405d91f0	partial	JSON-ish text formatter for proto record ({ header, string field, }); role FormatText right, record name not provable from body.
+0x1405da150	partial	JSON writer: BeginObject, common header fields, 4 bools/ints, string, int, bool; role Write right, UdpTelemetrySettings not provable (strings unseen).
+0x1405daa30	partial	Text formatter for record: header, 3 bools, 2 ints, string, int, bool; role FormatText right, record name not provable.
+0x1405db3f0	agree	Ctor builds name string bytes 'f1.proto.UnexpectedShutdownsRecord', sets vtable, zeroes fields; matches claimed record Ctor.
+0x1405db6d0	partial	JSON writer: header, 6 string fields, 5 bools, string; role Write right, UnexpectedShutdowns not provable (strings unseen).
+0x1405dc300	partial	Lazy-create refcounted 0x398-byte header sub-object at +0x50 and return shared ptr; role GetOrCreate right, 'SysInfoHdr' and owner record not provable.
+0x1405dc450	partial	Text formatter: header, 6 strings, 5 bools, string at 0x148; role FormatText right, UnexpectedShutdownsRecord not provable from body.
+0x1405ddb00	partial	Assigns std::string from C-string into field at this+0x100 (param_1[0x20]); setter role right, 'SystemInfo' class not provable.
+0x1405ddde0	partial	Assigns std::string from C-string into field at this+0x120; setter role right, 'SystemInfo' class not provable.
+0x1405de0c0	partial	Assigns std::string from C-string into field at this+0x148; setter role right, 'SystemInfo' class not provable.
+0x1405de3a0	agree	Ctor builds name string 'f1.proto.UnrankedRecord', sets vtable, zeroes fields; matches claimed Ctor.
+0x1405de590	partial	JSON writer: BeginObject, base ctx fields, one int64 field at +0x60; role Write right, 'UnrankedCluster' name not provable.
+0x1405de730	partial	Protobuf serialize: field1 header msg, field2 msg, field3 varint int at +0x60; role Serialize right, UnrankedRecord not provable.
+0x1405dec50	partial	Text formatter: header plus one int field at +0x60; role FormatText right, UnrankedRecord not provable.
+0x1405df6a0	agree	Ctor builds name string 'f1.proto.UpgradeReward', sets vtable, zeroes two strings; matches claimed Ctor.
+0x1405dfc30	partial	Assigns std::string from C-string into field at this+0x50; setter role right, 'FacilityUpgradeInstalled' class not provable.
+0x1405dff00	partial	Assigns std::string from C-string into field at this+0x70; setter role right, 'FacilityUpgradeInstalled' class not provable.
+0x1405e01d0	agree	Ctor builds name string 'f1.proto.UpsellScreenOpenedRecord', sets vtable, zeroes two strings; matches claimed Ctor.
+0x1405e03f0	partial	JSON writer: header plus 2 string fields (+0x60,+0x80); role Write right, UpsellScreenOpened not provable.
+0x1405e0600	partial	Protobuf serialize: field1 header, field2 msg, string field 3 (+0x60) and 4 (+0x80); role Serialize right, record not provable; decompile has PIC artifacts.
+0x1405e0bd0	partial	Text formatter: header plus 2 string fields; role FormatText right, UpsellScreenOpenedRecord not provable.
+0x1405e1c20	agree	Ctor builds name string 'f1.proto.UserInterfaceSettingsRecord', sets vtable, zeroes fields; matches claimed Ctor.
+0x1405e1e20	partial	JSON writer: header plus one string field (+0x60); role Write right, UserInterfaceSettings not provable.
+0x1405e1fa0	partial	Parse loop: tag 10 creates/parses 0x398 header sub-msg, tag 0x12 reads string at +0x60; merge-from-stream role right, record not provable.
+0x1405e2220	partial	Lazy-create refcounted 0x398 header sub-object at +0x50 and return shared ptr; GetOrCreate right, 'SysInfoHdr'/UserInterfaceSettings not provable.
+0x1405e2370	partial	Text formatter: header plus one string field (+0x60); role FormatText right, UserInterfaceSettingsRecord not provable.
+0x1405e2950	partial	Assigns std::string from C-string into field at this+0x60; setter role right, 'SystemInfo' class not provable.
+0x1405e2e40	partial	JSON writer: header plus 2 string fields (+0x60,+0x80); role Write right, VirtualHelpPageAccessed not provable.
+0x1405e3050	partial	Protobuf serialize: field1 header, field2 msg, string fields 3 (+0x60) and 4 (+0x80); role Serialize right, record not provable; decompile has PIC artifacts.
+0x1405e5270	partial	Text formatter: header, string at +0x60, 5 optional fields at +0x80..+0xa0; role FormatText right, VoiceChatRecord not provable.
+0x1405e6070	agree	Ctor builds name string 'f1.proto.VRHardwareSettingsRecord', sets vtable, zeroes fields; matches claimed Ctor.
+0x1405e6290	partial	JSON writer: header plus 2 string fields (+0x60,+0x80); role Write right, 'VrHardwareInfo' not provable (record is VRHardwareSettings).
+0x1405e6750	partial	Lazy-create refcounted 0x398 header sub-object at +0x50 and return shared ptr; GetOrCreate right, 'SysInfoHdr'/VrSettings not provable.
+0x1405e68a0	partial	Text formatter: header plus 2 string fields; role FormatText right, VRHardwareSettingsRecord not provable.
+0x1405e6eb0	partial	Assigns std::string from C-string into field at this+0x60; setter role right, 'SystemInfo' class not provable.
+0x1405e7180	partial	Assigns std::string from C-string into field at this+0x80; setter role right, 'SystemInfo' class not provable.
+0x1405e7450	agree	Ctor builds name string 'f1.proto.WeeklyEventEnteredRecord', sets vtable, zeroes fields; matches claimed Ctor.

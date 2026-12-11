@@ -1,0 +1,35 @@
+0x141dabff0	agree	Queries services via vtable+0x28 on param_2 and looks up SaveMgr and other system keys in a RobinHood map, stores each into this+0x8xx fields, bails with errno 0x16 if any missing.
+0x141dac6d0	agree	Calls BindContainerNodes then RebuildSettingsListVm, then under feature flag builds a visibility component (BuildMasks) and sets bool nodes; list rebuild plus visibility is visible.
+0x141db1e30	partial	Compares event name to two strings, adds an option id to a list via vtable+0x28, dispatches a UI event and sets buttons active; Yes/confirm plausible but no actual save call visible.
+0x141dbd290	agree	Calls Game_SettingsFilter_ApplyBlock on this+0xbc0 then copies two node handles from a resolved object into its sub-object (sync nodes); returns whether block exists.
+0x141dbfad0	partial	If event name equals a string, calls vtable+0xe0(1), sets flag 0xd97=1 and dispatches a named UI event; new-profile role plausible but only inferred from flag and event string.
+0x141dc8bf0	partial	Gated log of a value change with a node name, but then also resolves binding chain, reads an int != -1 and calls a refresh function and vtable+0x10; more than logging.
+0x141dc8ef0	agree	If dirty flag set, iterates list elements, resolves int property per element, matches against this+0x198 and sets a UIDBRef property; else fills option value list; clears flags.
+0x141dc9c70	partial	Gated log message on button press, but then takes a lock, copies state into globals and displays a UI message and registers listener handles; extra beyond logging.
+0x141dce390	partial	Gets list item widget, frees old object, sends a named string event via vtable+0x80 and calls CreateTilesViewAndLobbySummary; race style selection only inferred from the callee name.
+0x141dd75a0	agree	Iterates tile entries, strncmp 0x16 chars on a name, resolves setting by name hash, sets string text node and a visible bool, then ApplyFilterBlock; refresh tile labels fits.
+0x141dd82b0	agree	Calls base bind then looks up Live_EntrantsSystemKey and two other keys in a RobinHood map storing to this+0x848/850/858; errno 0x16 if missing.
+0x141dd8500	agree	Allocates a 0x31c0 row container for 12 driver slots, builds the view model, binds each row, subscribes three bus messages and creates helper objects; frees old container.
+0x141dd9460	agree	Loops over 12 rows (stride 0x410) and subscribes or unsubscribes four node handlers per row by param_2 flag via BusMessage_SubscribeHandlerUnique.
+0x141dd9970	agree	Bus handler: if flag set, takes index from message+0x10, binds that driver row (stride 0x410/200) and updates selected row and dirty call.
+0x141dd9b10	agree	Loops over all 12 rows binding each driver row, updates selection when index matches, calls dirty func; return 0.
+0x141dd9bb0	agree	Unsubscribes three bus handlers, unsubscribes row nodes, resets 12 row handle pairs to -1, releases node refs and frees the rows container and extra object.
+0x141dda780	agree	Sets dirty bit 1 at +0x628, calls another func if bit 2 set, dispatches a named UI event and releases the resulting refcounted value.
+0x141dda950	partial	Reads team and driver index from event binding chain, validates index <12, builds a 6-byte record and calls Ent_AiEntrants_Sync; sync role fits but FrontendLobbyVM class is only inferred (uses same +0xaa0 layout).
+0x141ddaf60	agree	Hash-dispatches UI messages: unregisters AI entrants (RequestUnregisterAIEntrant), calls Ent_AiEntrants_Sync, plus navigation/back vtable calls and string events; matches AiEntrants and Nav.
+0x141ddbad0	agree	Per-row bind: if slot id==0x3fff hides row via bool node, else shows row, looks up driver record by team/index, sets name string, number node and fills two driver row subviews.
+0x141de0cb0	agree	Calls base bind, gets a service via vtable+0x28, looks up two keys incl. k_Game_SaveMgrSystemKey in a RobinHood map into this+0x8b8/8c0/8a8; errno 0x16 on failure.
+0x141de3280	agree	Calls base hide, finds selected entry index in 0x128-stride list, releases all list nodes, and if dirty flag set calls Game_SaveMgr_RequestProfileSave_Thunk then clears flag.
+0x141de33f0	agree	Calls BindContainerNodes, allocates a 0x68-byte tab state object with node-bound refs, replaces old one, then calls vtable+0x108 continuation.
+0x141de3500	agree	Calls base teardown then frees the owned object at +0xae8 via its virtual dtor and allocator free; nothing else.
+0x141de3760	agree	Switch on message hash (0x105f0b69, 0x493fe92b, 0x7e04b2ce, 0x53a20745...) finding selected save entry and raising confirm messages (delete, load confirm, rename, overwrite) plus generic fallback hash cases.
+0x141de3e70	agree	Resolves selected save entry in list, shows a name-entry message with callback Ui_CarSetup_OnNameEntryChanged and string enter_save_name, assigns listener and sets entry name.
+0x141de40d0	agree	If event name matches, finds selected saved entry, bounds-checks against saved lobby options vector (0x238 stride) and calls Game_GameSessionSeasonDocument_SetupFromSavedLobbyOptions then dispatches a UI event.
+0x141df3650	agree	Fills two layer style blocks (colors 0xff0000ff etc, none string, flags) and loads texture/color values from the badge object at +0x11a0 via FindTextureNodeByKey; badge layer style init.
+0x141df5740	partial	Calls SocialHubBase vslot, looks up one key in RobinHood map into +0x1190, errno 0x16 otherwise; bind-args-or-EINVAL fits but BlockedPlayersTab class is not provable from the body.
+0x141df5900	agree	Sets dirty bit, dispatches a UI event, reinits elements/player card, sets flag, calls Game_Show_UiMessageForTeamHq and assigns listener handle.
+0x141df5a40	agree	Unregisters listener, hides context menu, clears two red-black trees, resets flags and dispatches a UI event; clear listeners and trees fits.
+0x141df5af0	agree	Dispatches on message hash: builds context menu entries for selection, clears button force highlight, toggles menu-open flag at +0x11f8, shows TeamHq message; context menu and focus handling.
+0x141df7430	agree	Iterates vector at +0x1400..+0x1408 with 0x88-byte elements, releases three refcounted strings and a std::function per element, resets end pointer = begin; clears entry vector.
+0x141df75b0	agree	Updates divider colour, populates player entries via Game_SocialHubList_PopulatePlayerEntries, sets count and a bool node when list non-empty; populate list and empty flags.
+0x141df77a0	agree	Computes counts from entry vector size and page value, sets two bool nodes (empty and has-previous) and appends empty entry tiles; paging bools and empty state.

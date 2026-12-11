@@ -1,0 +1,27 @@
+0x140574e50	partial	FormatText of a record: emits '{NL NL', base-ctx header via vtable, int fields at 0x60/0x64 and a vector (0x68..0x70) of sub-objects formatted via vtable+0x20; role right, RaceWeekendSessionDriverChoices qualifier not provable from body.
+0x140575fa0	partial	JSON writer: begins object, writes base ctx via Game_Analytics_WriteBaseCtx, then WriteBool(+0x60) and WriteFloat(+0x64); role analytics write is right, 'WorkstationCutscene' not provable (strings are opaque).
+0x140577cd0	partial	Record FormatText: '{NL NL', base-ctx header, string at +0x60, ints at 0x80..0x98 each printed if non-zero; role right, RankedSearch qualifier not provable from body.
+0x14057a290	agree	Generic analytics record FormatText: '{NL NL', base ctx, fields at 0x60/0x68/0x70 and a vector 0x78..0x80 formatted via vtable+0x20; generic name with address suffix matches.
+0x14057da90	agree	Ctor: builds string 'f1.proto.RivalryCompletedRecord' (little-endian constants), passes to base ctor, sets vtable, zero-inits fields incl. two std::strings; matches RivalryCompleted ctor.
+0x14057dfa0	partial	Protobuf serialize: writes base ctx fields 1 and 2 as message fields, varint ints at 0x60,0x64,0x68,0x6c, strings at 0x70/0x90, tags 9/10; role right, RivalryCompleted class only inferable from sibling ctor.
+0x14057e660	partial	Lazy-creates 400-byte base context object (refcounted, Ne_Proto_BaseContext_Construct, cached at +0x50/+0x58) and returns shared ptr; role right, class qualifier generic/identical across records.
+0x14057e7c0	partial	FormatText: '{NL NL', base ctx, ints 0x60..0x6c, strings at 0x70 and 0x90, ints 0xb0/0xb4 printed if non-zero; field layout matches RivalryCompleted ctor, but class name not visible in body.
+0x14057f630	partial	Assigns std::string member at +0x90 (param_1+0x12 qwords) from a C string (strlen, SSO/heap alloc, frees old); role SetStr90FromCStr right, RivalryCompletedRecord qualifier not provable in body.
+0x14057f910	agree	Ctor: builds string 'f1.proto.RivalryIntensityChangedRecord' from constants, base ctor, vtable, zero-inits two strings; matches RivalryIntensityChanged ctor.
+0x14057fe10	partial	Protobuf serialize: base ctx fields 1/2, varints at 0x60,0x64,0x68,0x6c, strings 0x70/0x90, tag 9 at 0xb0; role right, RivalryIntensityChanged class only inferable from sibling ctor.
+0x140580450	partial	Lazy-creates 400-byte refcounted base context, caches at +0x50/+0x58, returns shared ptr; identical to other records' GetOrCreateBaseContext, class qualifier not provable.
+0x1405805b0	partial	FormatText: '{NL NL', base ctx, ints 0x60..0x6c, strings 0x70/0x90, int 0xb0 printed if non-zero; role right, RivalryIntensityChanged class not visible in body (layout matches sibling ctor).
+0x1405813f0	partial	Assigns std::string member at +0x90 from a C string (strlen, SSO/heap alloc, frees old buffer); role SetStr90FromCStr right, RivalryIntensityChangedRecord qualifier not provable from body.
+0x1405816d0	agree	Ctor: builds 'f1.proto.RivalryRewardIssuedRecord' from constants, base ctor, sets vtable, zero-inits string(s); matches name.
+0x140581b60	partial	Protobuf serialize: base ctx fields 1/2, string at +0x60 (tag 3), int 0x80, floats 0x84/0x8c (fixed32), int 0x88; role right, RivalryRewardIssued class only inferable from sibling ctor.
+0x1405820e0	partial	Lazy-creates 400-byte refcounted base context cached at +0x50/+0x58 and returns shared ptr; identical across records, RivalryRewardIssued qualifier not provable.
+0x140583040	agree	Ctor: builds 'f1.proto.RivalryStartedRecord' from constants, base ctor, vtable, zero-inits fields; matches RivalryStarted ctor.
+0x1405834c0	partial	Protobuf serialize: base ctx fields 1/2, varints 0x60/0x64/0x68/0x6c, string 0x70, int 0x90 (tag 8); role right, RivalryStarted class only inferable from sibling ctor.
+0x140583a90	partial	Lazy-creates 400-byte refcounted base context cached at +0x50/+0x58, returns shared ptr; generic, RivalryStartedRecord qualifier not provable.
+0x140583bf0	partial	Text formatter identical in shape to FormatText ('{NL NL', base ctx, ints 0x60..0x6c, string 0x70, int 0x90, closing '}'); 'DebugFormat' wording and RivalryStarted class not provable from body.
+0x1405849f0	agree	Ctor: builds 'f1.proto.RnDChallenge' from constants, base ctor, vtable, zero-inits a string; matches RnDChallenge ctor.
+0x1405864f0	agree	Ctor: builds 'f1.proto.RnDUpgradeAdaptationCancelledRecord' from constants, base ctor, vtable, zero-inits; matches RnDUpgradeAdaptationCancelled ctor.
+0x140586ff0	partial	Lazy-creates 400-byte refcounted base context at +0x50/+0x58 and returns shared ptr (getter); role Ctx_Get right, RndAdaptCancelled qualifier not provable from body.
+0x140587150	partial	Lazy-creates 0x138-byte refcounted sub-object at +0x60/+0x68 via RnDUpgradeInfo_Ctor and returns shared ptr; supports GetUpgrade, but RnDUpgradeAdaptationCancelledRecord class not provable.
+0x1405872a0	partial	FormatText: '{NL NL', base ctx at +0x50, then sub-message at +0x60 formatted via vtable+0x20, closing '}'; role right, RnDUpgradeAdaptationCancelled class not provable from body.
+0x140588c20	partial	Lazy-creates 400-byte refcounted base context at +0x50/+0x58 and returns shared ptr (getter); role Ctx_Get right, RndAdapted qualifier not provable from body.

@@ -1,0 +1,25 @@
+0x1406cb450	agree	Releases a global object via vtable, registers fatal-flag handler, sets unhandled-exception filter or callback to ShutdownAndExit, deletes temp file by module name+PID.
+0x1406cc290	agree	GetModuleFileNameW, formats command line with hash/PID/TID, sets a busy flag, CreateProcessW on own exe, WaitForSingleObject, clears flag: launches crash-reporter child process.
+0x1406cdb80	agree	OutputDebugString, deletes temp file, Dbox shutdown, FFB shutdown, TerminateProcess(self); returns 1 (exception filter shape).
+0x1406cdc30	agree	Calls vtable dtor/shutdown on param, same cleanup as filter (Dbox, Ffb shutdown), then TerminateProcess(GetCurrentProcess,0).
+0x1406d2920	partial	Builds a decline-friend-request object (Game_EadpSDK_MakeDeclineFriendRequest) with refcounted callback, logs; role right, the 'Queue' (async queue) part not evident in body.
+0x1406d5770	partial	Vsnprintf-style append into a buffer struct with write-ok flag and cursor advance; format string not visible, so the unicode-escape specificity is unproven.
+0x1406d5810	agree	Converts a time value (param_3) to y-m-d h:m:s string via snprintf into 128 byte buf, then calls Json_WriteStringField: timestamp field writer.
+0x1406fd500	agree	Clears log gate, tears down two list/pool objects, clears fields, posts telemetry stamp, calls Analytics_UnregisterMessageHandlers: analytics shutdown.
+0x140718010	partial	Only forwards (param, constant string) to a common emit function and returns 0; event name rests on the string constant, not visible here.
+0x140718030	partial	Only forwards (param, constant string) to a common emit function and returns 0; event name rests on the string constant, not visible here.
+0x140718050	partial	Only forwards (param, constant string) to a common emit function and returns 0; event name rests on the string constant, not visible here.
+0x140718070	partial	Only forwards (param, constant string) to a common emit function and returns 0; event name rests on the string constant, not visible here.
+0x140725bd0	agree	Allocates PressInterviewQuestionResult record, fills strings/ids from param_2, fills session context, builds GUID id, pushes into a bounded (0x40) record vector and queues reporter event.
+0x140762100	agree	Checks event filter hash set, calls vtable serialise(record,buffer); if bytes written, appends record ptr to a growable vector queue (selected by param_5) and returns size.
+0x14077d360	agree	Allocates 0x80 DynamicBandwidthRecord, calls its Ctor, fills fields from param_1 (ids, flag-dependent value, config value, float*1/65536), stores into *param_2.
+0x140797130	agree	Looks up object by g_Game_JoinRequestOwnerKey in registry (vtable+0x28), stores at +0x10 and global, sets errno EINVAL if missing; returns 0/0x16.
+0x1407998f0	agree	If state==1 compares QPC elapsed/freq against limit; when exceeded logs, checks EA-account entitlements, posts a message, sets state 2: time limit expiry check.
+0x14079a0b0	agree	If not locked, with param_2==0 clears limit (state 2) else stores QPC start, limit and state 1; logs; time-limit setter.
+0x1407a6900	agree	Computes frame delta from QPC, records frame-time stats/min/max/histogram, FPS text via VM node, takes screenshots, benchmark state flags: benchmark mode update.
+0x1407b2140	agree	Switch on event type (1,5,3); on 3 iterates rounds and calls Championship_RebuildSessionGroupResults, then sets text/bool VM nodes; matches handle-session-event/rebuild-results.
+0x1407b4e90	partial	Does mode-setup after selection (option restrictions registered, interaction report, setup contract refresh, advance championship event, subscribe bus handler); 'on select' trigger itself not provable from body.
+0x1407c33f0	partial	Notifies two object lists with param_2, if param_2==1 posts closed-message and stops online components; 'network cable' meaning of value 1 vs sibling OnLost (0) not provable.
+0x1407c3520	partial	Notifies two object lists, if param_2==0 posts closed-message and stops online components; connection-lost role plausible, qualifier unproven from body.
+0x1407c39c0	partial	Walks type-hierarchy checks on object at +0xf08 and list at +0x238 but has no effects and always returns 0; 'check setup object types' fits the type tests, handler role only by name.
+0x1407d2820	agree	Builds championship-type game mode object from GDB row (ModeBase ctor, ChampionshipSaveData, RoundInfoVm, VM nodes via Gdb fields) plus components (practice, telemetry, save slot, options, replay); returns the new mode.

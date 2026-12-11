@@ -1,0 +1,36 @@
+0x140526010	partial	Protobuf serialize: header ctx (field1+2), common-data msg (3), string tag 0x22 (4); role right, VIPPurchased qualifier not provable from body
+0x140526120	partial	Protobuf parse loop: ctx(0x12), CommonData via PaddockPassRecordCommonData_Construct (0x1a), string (0x22); PaddockPass supported, VIPPurchased/HdrStr qualifier not provable
+0x1405265f0	partial	Lazily creates shared base-context object (+0x50/+0x58 refcount) and returns shared_ptr copy; generic, PaddockPassVip qualifier not provable
+0x1405268a0	partial	Text-format ('{' newline ... '}') of record: header ctx, common data, string field via VaListForward; role right, VIPPurchased qualifier not provable
+0x1405279d0	agree	Ctor builds type string 'f1.proto.PaddockPassXPUpdatedRecord' and installs vtable, zero-inits fields
+0x140527bd0	partial	JSON writer: base ctx object, common-data object, 4 int64 fields; role right, PaddockPassXpUpdated qualifier only inferable from sibling record layout
+0x140527ef0	partial	Protobuf serialize: ctx fields 1/2, msg 3, four int fields (varints); role right, XPUpdated qualifier not in body
+0x140528030	partial	Protobuf parse of fields 1-3 (ctx, common data) and four varint fields 0x20/0x28/0x30/0x38; role right, XPUpdated qualifier not provable from body
+0x1405285a0	partial	Same generic get-or-create shared base context at +0x50/+0x58 as sibling records; PaddockPassXp qualifier not provable
+0x14052d170	partial	Protobuf serialize: ctx msg 1/2, int field 3, varint tag 0x20; role right, PlayerBreachedCostCap qualifier not provable
+0x14052d270	partial	Protobuf parse: ctx (0x12), varint 0x18 into +0x60, varint 0x20 into +0x64; role right, record name not provable
+0x14052d6f0	partial	Text-format builder with braces: header ctx then two int fields via VaListForward; role right, CostCap record qualifier not provable
+0x14052e650	partial	Protobuf serialize: ctx 1/2, int fields 3..10 and two final varints; role right, PlayerChangedWorkforceCap qualifier not provable
+0x1405321a0	partial	JSON write: base ctx object then two int64 fields at +0x60/+0x64; role right, PlayerFormChanged qualifier not provable
+0x140532360	partial	Protobuf serialize: ctx 1/2 then two varint fields tags 0x18/0x20; role right, PlayerFormChanged qualifier not provable
+0x1405328e0	partial	Text-format with braces: ctx then two int fields via VaListForward; role right, PlayerFormChanged qualifier not provable
+0x140534650	agree	Ctor builds type string 'f1.proto.PlayerHubOpenedRecord', installs vtable, zero-inits fields incl. std::string
+0x140534850	partial	JSON write: base ctx object plus one string field via Json_WriteStringField; role right, PlayerHubOpened qualifier not provable
+0x140534a10	partial	Protobuf serialize: ctx 1/2 and string field 3 (tag 0x1a); role right, PlayerHubOpened qualifier not provable
+0x140534b00	partial	Protobuf parse: ctx (0x12) and string (0x1a) at +0x60; role right, PlayerHubOpened qualifier not provable
+0x140534f50	partial	Text-format with braces: ctx then string field via VaListForward; role right, PlayerHubOpened qualifier not provable
+0x140539af0	agree	Scalar deleting dtor: derived vtable 145626310, frees std::string at +0x68, releases shared_ptr +0x58, resets common base vtable 145623f60, frees base string, deletes this if flag; generic name, record type not claimed
+0x140539dd0	agree	Scalar deleting dtor: derived vtable 1456263b0, frees std::string at +0x60, releases shared_ptr +0x58, resets common base vtable 145623f60, frees base string, deletes this if flag; generic name, record type not claimed
+0x14053a0a0	agree	Scalar deleting dtor: derived vtable 145626450, no extra members, releases shared_ptr +0x58, resets common base vtable 145623f60, frees base string, deletes this if flag; generic name, record type not claimed
+0x14053a630	agree	Scalar deleting dtor: derived vtable 145626610, frees std::string at +0x70, releases shared_ptr +0x58, resets common base vtable 145623f60, frees base string, deletes this if flag; generic name, record type not claimed
+0x14053aad0	agree	Scalar deleting dtor: derived vtable 145626780, frees std::string at +0x70, releases shared_ptr +0x58, resets common base vtable 145623f60, frees base string, deletes this if flag; generic name, record type not claimed
+0x14053adb0	agree	Scalar deleting dtor: derived vtable 145626890, no extra members, releases shared_ptr +0x58, resets common base vtable 145623f60, frees base string, deletes this if flag; generic name, record type not claimed
+0x14053afa0	agree	Scalar deleting dtor: derived vtable 145626910, frees std::string at +0x60, releases shared_ptr +0x58, resets common base vtable 145623f60, frees base string, deletes this if flag; generic name, record type not claimed
+0x14053b270	agree	Scalar deleting dtor: derived vtable 1456269a0, no extra members, releases shared_ptr +0x58, resets common base vtable 145623f60, frees base string, deletes this if flag; generic name, record type not claimed
+0x14053b460	agree	Scalar deleting dtor: derived vtable 145626b00, releases two shared_ptrs +0x68, releases shared_ptr +0x58, resets common base vtable 145623f60, frees base string, deletes this if flag; generic name, record type not claimed
+0x14053b670	agree	Scalar deleting dtor: derived vtable 145626b50, frees std::string at +0x60, releases shared_ptr +0x58, resets common base vtable 145623f60, frees base string, deletes this if flag; generic name, record type not claimed
+0x14053b940	agree	Scalar deleting dtor: derived vtable 145626bc0, no extra members, releases shared_ptr +0x58, resets common base vtable 145623f60, frees base string, deletes this if flag; generic name, record type not claimed
+0x14053bb30	agree	Scalar deleting dtor: derived vtable 145626cb0, frees std::string at +0x60, releases shared_ptr +0x58, resets common base vtable 145623f60, frees base string, deletes this if flag; generic name, record type not claimed
+0x14053be00	agree	Scalar deleting dtor: derived vtable 145626d40, frees std::string at +0x60, releases shared_ptr +0x58, resets common base vtable 145623f60, frees base string, deletes this if flag; generic name, record type not claimed
+0x14053c0d0	agree	Scalar deleting dtor: derived vtable 145626de0, frees std::string at +0x60, releases shared_ptr +0x58, resets common base vtable 145623f60, frees base string, deletes this if flag; generic name, record type not claimed
+0x14053d2b0	agree	Scalar deleting dtor: derived vtable 1456271c0, no extra members, releases shared_ptr +0x58, resets common base vtable 145623f60, frees base string, deletes this if flag; generic name, record type not claimed

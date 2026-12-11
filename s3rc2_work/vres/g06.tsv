@@ -1,0 +1,29 @@
+0x1405a8b90	partial	Builds a '{\n ... }' debug text for a record: base header/ctx, one string field (+0x60) and one bool (+0x80); role is DebugFormat but 'ShowTutorial' event name not provable from body (string constants anonymous).
+0x1405a9af0	partial	JSON writer: BeginObject, WriteBaseCtx, then one string field at +0x60; role Write is right, event name SimulateSessionTriggered unprovable (strings anonymous).
+0x1405a9cb0	partial	Protobuf serializer: field1 header msg, field2 ctx msg, field3 (tag 0x1a) string at +0x60; Serialize role right, record name SimulateSessionTriggered not provable from body.
+0x1405a9da0	partial	Protobuf ParseFields: tags 10/0x12 (header, BaseContext 400-byte obj), 0x1a string into +0x60; parse role right, SimulateSessionTriggered qualifier not provable.
+0x1405aa1f0	partial	Debug text formatter '{\n..}' with base header and one string field at +0x60; same shape as sibling DebugFormat; record name not provable from body.
+0x1405ab140	partial	JSON writer: BeginObject, WriteBaseCtx, two string fields (+0x60, +0x80); Write role right, 'SessionSkipped' event name unprovable (also differs from SkipSessionTriggered sibling naming).
+0x1405ab350	partial	Protobuf serializer: header msg field1, ctx field2, string fields 3 (+0x60) and 4 (+0x80); role right, SkipSessionTriggered name unprovable.
+0x1405ab460	partial	Protobuf parser switch on tags 10,0x12,0x1a,0x22: header, BaseContext, two strings (+0x60,+0x80); role right, SkipSessionTriggered qualifier unprovable.
+0x1405ab920	partial	Debug text formatter with base header and two optional string fields (+0x60,+0x80); role right, record name SkipSessionTriggered unprovable.
+0x1405ac970	agree	Constructor: builds std::string 'f1.proto.SpecialistInfo' (bytes decode to it), calls base ctor with it, sets vtable, zero-inits two strings and a bool at +0x90.
+0x1405acd90	agree	Debug text formatter '{\n' + two optional strings (+0x50,+0x70) and bool (+0x90) matching the SpecialistInfo layout from its ctor; closes with '}'.
+0x1405ad540	agree	Constructor: builds string 'f1.proto.SpecialistsGoalEndedStatus' (bytes decode to it, len 0x23), base ctor, sets vtable, zero-inits string fields and int at +0x90.
+0x1405ad750	partial	JSON writer: base ctx, nested SpecialistInfo object (2 strings + bool from +0x60 ptr), string field at +0x70, enum +0x90 mapped to string; Write role right, exact event name 'GoalEnded' not provable.
+0x1405adb80	partial	Protobuf parse of record: tag10 header, 0x12 ctx, 0x1a SpecialistInfo sub-msg (ctor called), 0x22 string, 0x28 varint32 at +0x90; layout also fits a GoalEnded record, 'SpecialistInfoRecord' name only partly supported.
+0x1405ae210	agree	Lazy getter: if +0x60 null allocates 0xa8 shared obj and runs Game_ProtoSpecialistInfo_Construct, stores ptr/ctrl block, returns shared_ptr copy (refcount++).
+0x1405ae360	agree	Debug text formatter: '{\n', header and ctx via vtable+0x20, nested SpecialistInfo-like object (+0x60), string (+0x70), int (+0x90), closes '}'; generic FormatText name fits (no event claimed).
+0x1405af4c0	agree	Constructor: builds string 'f1.proto.SpecialistsRelationshipChanged' (bytes decode to it, len 0x27), base ctor, sets vtable, zero-inits fields.
+0x1405af6c0	partial	JSON writer: base ctx, nested SpecialistInfo object (2 strings+bool), two int fields (+0x70,+0x74); layout matches the RelationshipChanged ctor/parse but event name itself not provable from this body.
+0x1405afaa0	partial	Protobuf parser: tags 10 header, 0x12 ctx, 0x1a SpecialistInfo sub-msg, 0x20 and 0x28 varints (+0x70,+0x74); role right, 'SpecialistsRelationshipChanged' qualifier only inferred from layout.
+0x1405affb0	agree	Lazy getter: if +0x50 null allocates 400-byte shared obj, Ne_Proto_BaseContext_Construct, stores ptr/ctrl at +0x50/+0x58, returns shared_ptr copy (refcount++).
+0x1405b0110	agree	Lazy getter: if +0x60 null allocates 0xa8 shared obj, Game_ProtoSpecialistInfo_Construct, stores at +0x60/+0x68, returns shared_ptr copy with refcount++.
+0x1405b0260	agree	Debug text formatter: '{\n', header/ctx via vtable+0x20, SpecialistInfo-like sub-object (+0x60), ints at +0x70/+0x74, closes '}'; generic FormatText name fits.
+0x1405b28c0	partial	JSON writer: base ctx, int (+0x60), string (+0x68), int (+0x88); Write role right, StoryChoiceDriverSelected event name unprovable (anonymous strings).
+0x1405b2ad0	partial	Protobuf serializer: field1 header, field2 ctx, varint field3 (+0x60), string field4 (+0x68), varint field5 (+0x88); role right, record name StoryChoiceDriverSelected unprovable.
+0x1405b2bf0	partial	Protobuf parser: tags 10, 0x12, 0x18 varint (+0x60), 0x22 string (+0x68), 0x28 varint (+0x88); role right, record name unprovable from body.
+0x1405b30d0	partial	Debug text formatter with header, ctx, optional int (+0x60), string (+0x68), int (+0x88); role is text format, StoryChoiceDriverSelected qualifier unprovable.
+0x1405b9780	agree	Constructor: builds string 'f1.proto.StoryHubNewsInteractionCompleteRecord' (bytes decode to it, len 0x2e), base ctor, vtable, zero-init fields and bool at +0x68.
+0x1405b9990	partial	JSON writer: base ctx, two ints (+0x60,+0x64), bool (+0x68); identical layout to the StoryHubNewsInteractionComplete record, so event name 'NewsSelected' is not supported by the body.
+0x1405b9b80	partial	Protobuf serializer: header field1, ctx field2, varints 3 (+0x60) and 4 (+0x64), bool field5 (+0x68); layout matches InteractionComplete ctor but is shared with other record (NewsSelected writer), name only inferred.
