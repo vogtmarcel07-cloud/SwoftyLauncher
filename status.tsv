@@ -24,3 +24,4 @@ S5F	done	10b500ba11c4c257a389e52d9a9bd7c43c77570c	-	2026-12-11T13:37:59Z	996 row
 S5I	done	4cd8c2b221b45f07a1502af68e61190171100a70	-	2026-12-11T13:38:11Z	965 rows to L2 (776 raise + 189 rename); no demote; kb_lint --structural 0 err/121 warn; binding.py check 0 err; pytest db_unique+bindgen 96 ok 1 skip
 S5J	done	3b8c984957a2a5cdc745a3525a42c25c1f31366d	-	2026-12-11T13:38:20Z	969 rows to L2 (701 raise + 260 rename in functions.tsv, 8 record files); no demote; kb_lint --structural 0 err/121 warn; binding.py check 0 err; pytest db_unique+bindgen 96 ok 1 skip
 P5B	claimed	-	-	2026-12-11T13:42:16Z	cloud: rows via apply_cli.py + demote
+S5P	done	8a478e85643cc9357a671c10e060a82a6a1f5528	-	2026-12-11T13:57:34Z	fast-forward to the merged shard head 8a478e85 (s5pb, which contains s5p c1dbd585 and s5pc); apply re-set 16 rows unchanged, nothing new; kb_lint --structural 0 err/121 warn; binding.py check 0 err; pytest db_unique+bindgen 96 ok 1 skip
