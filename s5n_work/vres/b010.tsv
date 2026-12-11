@@ -1,0 +1,11 @@
+0x14515c380	agree	Computes negated copy via FeSub(const, x) into temp then constant-time mask-select between x and negated per limb using param_2 mask; conditional negate.
+0x14515c4c0	agree	Cross-multiplies coordinate pairs (Y1*X2 and Y2*X1 in 64-byte-spaced fe slots) and constant-time compares via FeEqual_Ct; curve448 point equality.
+0x14515c540	agree	Deserializes u-coordinate, constant-time Montgomery ladder over bits starting at 447 with scalar clamp (&0xfc, top 0xff), constant 0x98a9=39081 (a24), inversion via invsqrt pow chain, serializes; X448 scalar mult ladder.
+0x14515cc70	agree	Scalar decode, adds fixed-base comb entries (memset+select with FeCondNegate, niels add via AddNielsToPoint / PointAdd_Precomp) over comb rounds; Ed448 base-point comb scalar mult, wipes temporaries.
+0x14515cf90	agree	Builds recoded windows for both scalars (FUN_14515ece0), precompute window table for point (3-bit), loops with variable-time table indexing (>>1 index) and AddNielsToPoint / PointAdd_Precomp doubles; double scalar mult with base point, non-constant-time.
+0x14515d320	agree	Zeroes 256 bytes: byte loop to 8-byte alignment, qword stores, byte tail; plain memset(ptr,0,0x100).
+0x14515d5e0	agree	Strict fe deserialize of y from 57 bytes, computes x via ratio and FeInvSqrt pow chain with 0x98a9 constant, picks x sign by top bit with CondNegate, builds extended coordinates (A,B,C,D) with Fe add/sub/mul; Ed448 point decode.
+0x14515d8d0	agree	Clamps private key (&0xfffffffc), scalar decode 56 bytes, comb scalar mult base, converts to Montgomery u via invsqrt chain and mul, serializes; X448 public key derive.
+0x14515dae0	agree	Single-input doubling: squares X,Y, (X+Y)^2, doubles squares with bias, FeSubBiasN, outputs X,Y,Z and T only when param_3==0 (extended); header shows old PointAdd_Precomp but body is point doubling.
+0x14515e130	agree	Adds niels point (3 fe at +0,+0x40,+0x80) to extended point: sub/add with bias, FeMul with niels coords, FeSubBias2, optional T computation via param_3; add niels to point.
+0x14515eeb0	agree	Builds table of odd multiples: doubles base via PointAdd_Precomp, converts each to niels form (FeSub/FeAdd/FeMulWord 0x13154, 2*Z), loops 1<<param_3 times with AddNielsToPoint; window precompute table, wipes stack.

@@ -1,0 +1,12 @@
+0x1451aa450	agree	8-lane, 8-samples-per-iteration SIMD kernel: transposes state/coef arrays, runs a cascaded recurrence (IIR-like) per 8-sample block, writes back via 8 output pointers and updates state.
+0x1451baf60	agree	Bottom-up merge sort of byte array (ping-pong buffers), comparing u16 table[(char)byte] keys; copies result back to param_1 if needed.
+0x1451c2770	agree	State machine on FourCC command (abrt, extp, host, intp, ldur, port, spam, macr, disc, desc, aprt, dprt, gadr, gapt, gprt, gvar, sdsc) building UPnP SOAP requests; header name AddPortMapping is only one branch.
+0x1451c35d0	agree	Sets flags at +0xac0/+0xae0, clears 0x4000-byte response buffer and sends 'keep' (0x6b656570) notification to owner.
+0x1451c36f0	agree	Formats service/action name into request buffer at +0xb24, stores request length, copies action name into +0xae4, notifies 'apnd'.
+0x1451c37e0	agree	Appends formatted text using action name at +0xae4 into request buffer at +0xb24 (size 0x800) and advances length at +0xab8.
+0x1451c38f0	agree	Checks reply, queries 'code' status; if 500 finds XML error-code element by path and stores code at +0xac4, returns -1 for non-200.
+0x1451c3990	agree	Walks XML device description by paths: base URL, device type match, friendly info strings, then service list copying control/event URLs (up to 5 services, stride 0x1c0).
+0x1451c4610	agree	Calls AddLimbs then compares result with modulus (param_4) from top limb; if greater calls SignedSub: modular addition.
+0x1451c4720	agree	Sign-magnitude subtract: equal signs compare magnitudes and SubWordsWithBorrow in right order setting sign, else AddLimbs; trims leading zero limbs.
+0x1451c4b00	agree	Bit-serial multiplication: scans bits of param_2 from MSB, doubles accumulator and conditionally adds/subtracts param_3 (AddLimbs/SignedSub), sign=xor of operands.
+0x1451c4cb0	agree	Bit-serial long division on 65-limb numbers producing remainder and quotient; adjusts remainder for negative dividend (modulus - r), outputs to param_3/param_4.

@@ -1,0 +1,17 @@
+0x14517d7d0	agree	Sets params via Param_Locate: block size 0x80, digest size 0x40 (BLAKE2b-512), two bool flags; error on failure; returns 1.
+0x14517d850	agree	Builds a default param block on stack via helper then calls Ne_Blake2b_InitDefault(ctx,params); stack cookie check.
+0x14517d8a0	agree	Thin wrapper calling Ne_Blake2b_InitFromParam and returning 1.
+0x14517d8c0	agree	Calls InitFromParam, copies key (len at param_2+1) into zeroed 128-byte block, absorbs it into 128-byte buffer (0x80 block, buf at +0x60, len at +0xe0), wipes block; keyed init.
+0x14517da10	agree	Buffered update: 128-byte block (buf +0x60, count +0xe0), flushes full blocks via compress FUN_14517de00, keeps remainder; returns 1.
+0x14517daf0	agree	Final: sets final flag (-1 at +0x50), zero-pads buffer, compresses, copies outlen (+0xe8) bytes of state words to output, wipes ctx 0xf0.
+0x14517dc40	agree	Memcpy of personal into param block at +0x30 then zero-pads up to 16 bytes (inlined memset); BLAKE2b personal offset 48.
+0x14517dc90	agree	Memcpy of salt into param block at +0x20 then zero-pads to 16 bytes (inlined memset); BLAKE2b salt offset 32.
+0x14517dce0	agree	Memsets buffer area, loads the BLAKE2b IV constants (6a09e667f3bcc908...), XORs param words into h[0..7], stores digest length byte.
+0x145180150	agree	Like Blake2b keyed init but 64-byte block (buf +0x30, count +0x70): init from param, key (len param_2+1) copied into zeroed block and absorbed; BLAKE2s.
+0x145180270	agree	Buffered update with 0x40 block, buf +0x30, count +0x70, compress FUN_1451805d0; returns 1.
+0x145180350	agree	Final: sets final flag 0xffffffff, zero-pads, compresses, copies outlen (+0x78) bytes of 32-bit state words, wipes ctx 0x80.
+0x145180480	agree	Memcpy of personal into param block at +0x18 and zero pad to 8 bytes; BLAKE2s personal offset 24 (8 bytes).
+0x1451804d0	agree	Memcpy of salt into param block at +0x10 and zero pad to 8 bytes; BLAKE2s salt offset 16 (8 bytes).
+0x145181fc0	partial	Generic 8-byte-block buffered update (count at +0, buf at +4, block fn FUN_145182110); role fits MDC2 but nothing in body proves MDC2 specifically.
+0x145182360	agree	64-byte block hash update with 64-bit bit counter split in two words, calls Ne_Openssl_Ripemd160_BlockDataOrder, buffers tail.
+0x1451824a0	agree	Final: 0x80 pad, pad to 0x38, appends bit length, block call, writes 5 state words little-endian (20-byte digest), wipes buffer.

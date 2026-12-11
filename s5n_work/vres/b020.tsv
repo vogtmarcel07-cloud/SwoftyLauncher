@@ -1,0 +1,14 @@
+0x1451899f0	agree	Unpacks scrypt params (salt, N, r, p via asn1_string_get_uint64), checks keylen, calls Ne_Openssl_EVP_PBE_scrypt_ex twice (limit check then derive), then cipher init with key; PKCS5 v2 scrypt keyivgen_ex.
+0x145189ce0	agree	Registers a conf module (name string, create callback Ne_Ossl_Asn1Moid_DoCreate, finish fn) via Ne_Ossl_Conf_ModuleAddInternal; oid_section module add.
+0x145189d10	agree	Gets named conf section, iterates entries, splits value at ',' into short/long name, calls OBJ_create(oid,short,long); errors 0xab/0xac (oid section parse).
+0x145189f90	agree	Registers conf module with Ne_Openssl_Asn1Mstbl_DoTcreate and finish callback via Ne_Ossl_Conf_ModuleAddInternal; stbl module add.
+0x145189fc0	agree	Iterates section entries, looks up NID, parses options (min/max numbers, flags, mask utf8only/default) and calls Ne_Openssl_Asn1StringTable_Add; string-table creator.
+0x14518a380	agree	Registers conf module with callback Ne_Openssl_Evp_AlgModuleInit via Ne_Ossl_Conf_ModuleAddInternal; alg_section module add.
+0x14518a3b0	agree	Iterates conf section: key fips_mode (bool) merges default properties via evp_default_properties_merge; key default_properties sets default properties; else error unknown param.
+0x14518ab40	agree	Zallocs 0x10-byte struct, creates thread lock stored at +0, returns struct or frees on failure; matches provider conf global (lock + provider stack) given Free body.
+0x14518abb0	agree	Pop-frees stack at +8 with Ne_Ossl_Provider_Free, frees lock at +0, frees struct (inlined CRYPTO_free); counterpart of ProviderConf_New.
+0x14518ac00	agree	Registers conf module with callback Ne_Openssl_provider_conf_init via Ne_Ossl_Conf_ModuleAddInternal; providers section module add.
+0x14518ac30	agree	Recursively walks conf sections building dotted name prefix (0x200 buffer), at leaves adds name/value pair to provider or info slot; params recursion.
+0x14518adb0	agree	Parses provider section (module path, activate, identity), looks up/creates provider in store, sets module path, recurses params, activates, adds to store under lock; else builds provider info and adds to store.
+0x14518b2c0	agree	Gets providers conf section and loops each entry calling Ne_Openssl_provider_conf_load(libctx,name,value,conf); returns 0 on first failure.
+0x14518b680	agree	Schoolbook bignum multiply: picks longer operand, first row via Ne_Ossl_BnMulWords then rows with Ne_Bn_MulAddWords, unrolled by 4 (bn_mul_normal).

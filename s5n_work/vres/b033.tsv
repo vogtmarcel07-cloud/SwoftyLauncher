@@ -1,0 +1,18 @@
+0x1451e9270	agree	Parses 2-byte length list of supported groups (even length, nonempty), saves u16 list into ssl ext field unless resumption TLS<1.3
+0x1451e9400	agree	Calls session-ticket callback pointer at ssl+0xae0 if set; fatal alert if it returns 0, else 1
+0x1451e9480	agree	Parses length-prefixed sig-alg list, saves via SaveSigAlgs with cert flag=1 (not on resumption)
+0x1451e9570	agree	Same as sig_algs_cert but SaveSigAlgs cert flag=0
+0x1451e9660	agree	Parses status_request: type byte, responder ids (len-prefixed), request extensions d2i; stores in ssl fields
+0x1451e9ad0	agree	Parses ALPN list: 2-byte length, each 1-byte-length protocol validated, memdup stored (skipped if already handshake-set)
+0x1451e9d40	agree	Parses use_srtp: profile list matched against ssl srtp profiles by id, then len-prefixed MKI must be empty-consumed
+0x1451e9fa0	agree	Parses key_share list: group id, key exchange data; matches supported groups, generates param group, sets peer pub key
+0x1451ea350	agree	Parses cookie: length check, HMAC verify (32 bytes), version/group/time checks, app callback, builds synthetic message_hash+HelloRetryRequest transcript
+0x1451eadb0	agree	Extended master secret ext: errors if data present, else sets flag bit 0x200 unless disabled
+0x1451eae30	agree	Parses 1-byte-length psk key exchange modes: mode 1 sets DHE flag bit 2, mode 0 sets psk_ke flag bit 1 if allowed
+0x1451eaf10	agree	Parses PSK identities+binders: psk find-session callback, session cache/ticket decrypt, binder length check, tls_psk_do_binder
+0x1451eb720	agree	Post handshake auth ext: errors if data present, else sets pha state field = 2
+0x1451eb790	agree	Server-to-client renegotiate ext: writes 0xff01, len, client+server finished verify data; returns 2 if not secure reneg
+0x1451eb8a0	agree	Server SNI echo: writes type 0 len 0 ext if servername accepted and TLS version allows, else 2
+0x1451eb980	agree	Early data stoc: writes ext 0x2a, with max_early_data uint32 for NewSessionTicket case, or empty for ServerHello accepted
+0x1451ebaa0	agree	Max fragment length ext: writes ext id 1 with session mfl byte if in 1..4, else 2
+0x1451ebb90	agree	EC point formats ext (id 0xb): writes list when cipher uses EC and peer sent formats, else 2

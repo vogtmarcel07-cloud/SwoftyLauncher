@@ -1,0 +1,20 @@
+0x1451d3cf0	agree	Randomizes projective Z (rand loop, nonzero) and applies Z-based blinding of ladder start points using field mul/sqr/add with group a/b: ladder_pre; error line 0x2de/0x2ed.
+0x1451d3f30	agree	Lopez-Dahab Montgomery ladder step: sequence of field mul/sqr/add (vtable 0xf8 mul,0x100 sqr) on X/Z of two points with x(P); standard Madd+Mdouble.
+0x1451d4160	agree	Ladder post: handles Z==0 (copy/infinity), else recovers affine/projective result via field mul/inv-free formulas, sets Z=1 and Z_is_one; errors with line 0x32e/0x332/0x33d.
+0x1451d4560	agree	points_mul: if n<=1 uses single ladder scalar mul, for scalar+point sums does two ladder muls and PointAdd, else falls back to wNAF mul; error line 0x38c.
+0x1451d4740	agree	Calls blinded GF2m field inverse with group poly (+0x40); on failure raises error (line 0x3a7) and returns 0.
+0x1451d47c0	agree	Computes y from x via x^3+ax+b, ModSqrt, checks sqrt errors, picks y by y_bit parity, sets affine coords (GFp set_compressed_coordinates; sqrt error codes, Kronecker).
+0x1451d4be0	agree	Point to octet string: form checks, infinity -> single 0 byte, affine coords, compressed/uncompressed/hybrid prefix, zero-pad X and Y to field byte length.
+0x1451d4f30	agree	Octet string to point: parses form byte (2/3/4/6/7), length check vs field size, Bin2Bn X/Y, range check < p, compressed path or SetAffine; infinity for single 0 byte.
+0x1451d52e0	agree	GF2m: reduces x mod poly, if x==0 y=sqrt(b), else solves y^2+xy=x^3+ax^2+b via mod_solve_quad_arr, picks root by y_bit, sets affine coordinates.
+0x1451d5580	agree	GF2m point2oct: same octet encoding as GFp but with GetDegree for field size; hybrid/compressed bit from y/x via field mul (vtable 0x108 div).
+0x1451d5900	agree	GF2m oct2point: parse form byte, GetDegree length check, Bin2Bn, numbits <= degree check, compressed via set_compressed_coordinates, hybrid check via y/x parity, SetAffine.
+0x1451d5d30	agree	Calls Obj18_New and stores result through out pointer; returns nonzero if allocated.
+0x1451d5d60	agree	Calls Obj18_NewFlagged and stores result through out pointer; returns success bool.
+0x1451d5d90	agree	If *p non-null: BN_clear_free when flag bit0 at +0x20 of second arg is set, else BN_free; then null the pointer.
+0x1451d5de0	agree	Returns DER INTEGER content length of BN (bytes, +1 if top bit of byte set needing 0x00 pad); writes pad byte and big-endian bytes if buffer given; -1 for null BN.
+0x1451d5e70	agree	Allocates BN via Obj18_New if *p null, BN_bin2bn from buffer/len; on failure frees (clear_free by flag) and nulls; returns 1/0.
+0x1451d5f20	agree	Like BnField_FromBin but allocates flagged BN and after success sets flag 4 (consttime) via BN_set_flags.
+0x1451d5fe0	agree	BN_print to BIO then BIO_puts of a constant (newline) string; returns true if both succeed.
+0x1451d9c60	agree	Removes element at index from 16-bit-element array: memmove tail down by 2 bytes, decrements count (param_1[1]).
+0x1451e0b60	agree	EVP_SignFinal_ex: digest final (copying md ctx via new ctx if needed), then creates pkey ctx, sign_init, set signature md, EVP_PKEY_sign into output, stores siglen.

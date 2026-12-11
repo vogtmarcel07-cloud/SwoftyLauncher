@@ -1,0 +1,16 @@
+0x14514eb50	agree	Converts a CEK-alg OID object to text (Obj2Txt), fetches KDF, builds params digest name, secret, optional ukm, cekalg text, derives via EvpKdfDerive; X9.42 ASN1 KDF with OID.
+0x14514ed90	agree	Same KDF flow as OID variant but cekalg is passed directly as UTF8 string param (no Obj2Txt): fetch KDF, set digest/secret/ukm/cekalg, EvpKdfDerive; X942 ASN1 derive.
+0x14514efb0	agree	Thin wrapper forwarding args to ffc_validate_LN-like gen_verify (FUN_14514f070) with mode constant 1; callee branches show mode!=0 = generate path, so Generate wrap fits.
+0x14514f070	agree	FIPS186-4 FFC p/q/g gen-or-verify: digest fetch, L/N checks, q from seed digest, p generation loop (FUN_1451504d0), generator g via hash with 'ggen' + index, seed/counter stored in params, gencb calls; mode flag selects generate vs verify.
+0x14514fc10	agree	FIPS186-2 FFC gen/verify: default SHA1 (160), L>=512, q via Fips186_2_Loop, p loop with (L-1)/160 blocks, generator check, seed/counter stored; header shows older name FfcDigestName_Select but body is whole gen_verify.
+0x145150850	agree	Hashes seed (optionally random), truncates/pads to N bytes, sets top and low bit, Bin2Bn, Miller-Rabin check, gencb progress, loops until prime; FIPS186-4 q generation from seed digest.
+0x145150a10	agree	Copies seed, increments seed copy, hashes both, XORs digests, sets top/low bit, Bin2Bn, MR test, gencb loop; classic FIPS186-2 q generation loop.
+0x145150ce0	partial	EVP_PKEY_CTX ctrl-style setter: checks ctx op (2 or 4) and DSA keytype 0x74, builds uint64 param with name constant at 0x14549e058 and calls SetGetParamsToCtrl; role right but pbits vs qbits rests on unseen param-name string.
+0x145150df0	partial	Identical flow to DsaCtrl_Pbits (DSA type 0x74 check, uint64 param, SetGetParamsToCtrl) differing only by name string 0x14549e0cc; qbits identity cannot be proven from body.
+0x145150f00	agree	Calls EVP_PKEY_CTX_ctrl(ctx, 0x74 DSA, op 2 paramgen, 0x1003 = DSA_PARAMGEN_MD, 0, md); sets paramgen digest on DSA ctx.
+0x145150f40	agree	DSA key generation: dispatches to method keygen if set, else builtin: BN_CTX, validates ffc params, random private key in [1,q), pub = g^priv mod p, DsaSig-based pairwise self-test, bumps counter at +0xc0; header label PkeyPairwiseCheck is old name.
+0x145151010	agree	DSA builtin keygen with param_2 selecting pairwise test: private key gen, pub=g^x mod p, self-test via sign/verify (DsaSig_Free), dirty counter bump; header says RsaPairwise but body uses DSA ffc params and DsaSig.
+0x1451512b0	agree	EVP_PKEY_CTX_ctrl(ctx, 0x198 EC (or 0x494), op 6 paramgen|keygen, 0x1001 = EC_PARAMGEN_CURVE_NID) with nid; sets paramgen curve nid.
+0x145151300	agree	EVP_PKEY_CTX_ctrl(ctx, 0x198 EC, op 6, 0x1002 = EC_PARAM_ENC) with int value; sets EC param encoding.
+0x145151340	agree	Requires ctx op 0x800 (derive) and EC key type 0x198, accepts mode -1..1, builds int param (cofactor mode name) and EVP_PKEY_CTX_set_params; ECDH cofactor mode setter.
+0x145151490	agree	EVP_PKEY_CTX_ctrl(ctx, 0x198 EC, op 0x800 derive, 0x1005 = EC_KDF_MD, md); sets ECDH KDF digest.

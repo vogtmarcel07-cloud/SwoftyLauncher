@@ -1,0 +1,25 @@
+0x1451e64c0	agree	v2i: allocs struct, per conf name (4 keys) creates UTF8 string slot and sets value; error on unknown key
+0x1451e67b0	agree	i2r: prints up to four optional UTF8 strings with labels, newline separated; null check error
+0x1451e6950	agree	Wrapper: calls generate-v3 internal, if error code set raises error via ERR with lib 0xd
+0x1451e69c0	agree	Zeroes flags, calls conf parse list with '|' separator and ASN1 apply-flags callback
+0x1451e6a00	agree	ASN1 generate_v3 core: parse modifiers (tag/class/wrap/bitstr/seq/set), build type, i2d, wrap headers, d2i result
+0x1451e6e60	agree	Parse numeric bit position from list element, ASN1_BIT_STRING_set_bit, errors on negative/failure
+0x1451e6f50	agree	Parse modifier token (name before ':'), table lookup, handles IMPLICIT/EXPLICIT/OCTWRAP/SEQWRAP/SETWRAP/FORMAT cases
+0x1451e7290	agree	Appends tag/class/constructed entry to exp stack (max 0x14), errors on too many or implicit conflict
+0x1451e7380	agree	Parses tag number and class letter A/C/P/U (0x40/0x80/0xc0/0), errors on invalid
+0x1451e74d0	agree	Builds ASN1_TYPE from string by type: boolean, integer, null, OID, strings, times, bit/octet string hex/bitlist
+0x1451e79e0	agree	Linear search of 0x31-entry name table by length and strncasecmp, returns value or -1
+0x1451e7a90	agree	List callback: looks up flag name in table, ORs into flags; special 3-char case sets 0x2906
+0x1451e7b40	agree	Zalloc 0x50 struct, creates algor and octet string, frees partially built on failure
+0x1451e7c20	agree	Frees algor, octet string, EVP key, optional buffer, then struct
+0x1451e7cd0	agree	Reads params (type, data, name, description) from provider load data, builds STORE_INFO as name/key/cert/crl/pkcs12 via try chain
+0x1451e80f0	agree	Try to decode key: keymgmt fetch/import or decoder from data, legacy fallback, creates INFO_new PKEY/PARAMS/PUBKEY
+0x1451e8420	agree	Tries d2i PKCS12, verify MAC with empty/null/prompted password, parse, builds STORE_INFO list of key and certs
+0x1451e87c0	agree	Legacy key decode: tries pubkey d2i, then encrypted PKCS8 with passphrase callback, then PKCS8 private key to EVP_PKEY
+0x1451e8a00	agree	Packet get length-prefixed (2-byte big endian) sub-packet, bounds checked, advances source
+0x1451e8a80	agree	Parses 1-byte length prefixed renegotiate data, compares with stored value via memcmp, sets flag, fatal alert on mismatch
+0x1451e8b90	agree	Parses SNI ext: list length, type 0, host name length checks, <0x100 and no NUL, stores/compares servername
+0x1451e8e60	agree	Parses 1-byte max fragment length value 1-4, compares/stores in session, alert on invalid
+0x1451e8f50	agree	Parses 1-byte length-prefixed SRP user id, rejects embedded NUL, strndup into SSL srp field
+0x1451e9090	agree	Early data ctos: errors if ext has data remaining or if flag set, else return 1 (basically accept)
+0x1451e9120	agree	Parses EC point formats (1-byte length list), non-empty, copies to session ec_point_format list unless resumption

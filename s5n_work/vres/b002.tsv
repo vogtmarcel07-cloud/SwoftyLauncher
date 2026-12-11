@@ -1,0 +1,29 @@
+0x1450babf0	agree	PKCS8_set0_pbe: i2d+encrypts the PKCS8 item via item_i2d_encrypt_ex, zallocs 0x10 X509_SIG-like struct storing alg and encrypted octet string; errors 0x67/0xc0100.
+0x1450bbaa0	agree	UI result set: clears flag bit0, for string types 1/2 checks min/max length (errors 0x65/0x64), memcpy into result buffer and stores length; type 3 (boolean) maps char to ok/cancel string chars.
+0x1450bbaf0	agree	Same body as UI_set_result_ex: length checks vs min/max, memcpy into result buffer with NUL, boolean branch uses ok/cancel char sets.
+0x1450bc1f0	agree	Public key check: no ctx pkey -> error 0x9a; tries provided check, else legacy method slot +0xe8 (public_check); error 0x96 otherwise.
+0x1450bc210	agree	Parameter check: same flow as public check but legacy slot +0xf0 (param_check), error lines 0x61/0x7a.
+0x1450bc230	agree	If key has provider ctx (+0x20), exports key to provider and dispatches provided check; else returns -1; errors 0x86.
+0x1450bc2e0	agree	Public check combined: provided check first then legacy method slot +0xe8; same as EVP_PKEY_public_check.
+0x1450bc3d0	agree	Param check combined: provided check first then legacy method slot +0xf0.
+0x1450bc4c0	agree	Converts signed 64-bit to decimal string handling INT64_MIN and negatives, assigns into std::string object.
+0x1450bc610	agree	Converts unsigned 64-bit to decimal chars (div by 10 loop) and assigns into std::string.
+0x1450bc6c0	agree	Thin wrapper calling JsonDouble_Format with precision 17 (0x11) and flag 0.
+0x1450bc6e0	agree	Formats double with snprintf-style format, replaces ',' with '.', appends ".0" if no '.'/'e'; NaN/inf handled with fixed strings (JsonCpp valueToString).
+0x1450bc9b0	agree	std::string reserve-like: if size<=requested and cap<requested grows; if requested<16 and cap>=16 shrinks back to SSO buffer and frees heap.
+0x1450bca60	agree	MSVC deque tidy: zeroes size/offset, releases each block (0x10 bytes = 2 pointers), releases map array, resets map and frees proxy; element blocks of 2 pointers.
+0x1450bcb50	agree	Deque _Growmap: doubles map size (min 8), allocates new map, copies wrapped halves, frees old map, updates map size.
+0x1450bcd30	agree	Deque push_back: grows map when needed, block index via (off+size)>>1, allocs 0x10 block when null, stores pointer at slot &1, size++.
+0x1450bce30	agree	Scalar deleting dtor: sets vtable 14552c780 and frees object (8 bytes) if flag bit0.
+0x1450bce60	agree	Scalar deleting dtor: sets vtable 14552c798 and frees object (8 bytes) if flag bit0.
+0x1450bd130	agree	Sets 10 option keys to defaults (bools 1,1,0,0,0,0; int 1000; 0,0,0) matching CharReaderBuilder::setDefaults.
+0x1450bd340	agree	Deleting dtor: sets vtable, destroys embedded Json value at +8, restores base vtable, frees 0x30 object if flag bit0.
+0x1450bd540	agree	Reader::parse: sets begin/end/current, clears error/stack, pushes root, readValue, skips comments; messages 'A valid JSON document must be either an array or an object value.' and 'Extra non-whitespace after JSON value.'.
+0x1450be140	agree	Frees heap string buffer at +0x18 if cap>15, sets size 0, cap 15, NUL char; tidy to empty std::string member.
+0x1450be1a0	agree	Skips whitespace, switch on char: '"' string, '{' '}' '[' ']' ',' ':' , digits/'-' numbers, t/f/n literals, '/' comment, NaN/Infinity; sets token type/start/end.
+0x1450be6f0	agree	Handles '/*...*/' and '//' comments, advances reader, optionally normalizes newlines for comment collection; returns success.
+0x1450be950	agree	Reads token (skipping comments), checks stack depth with 'Exceeded stackLimit', switch on token to object/array/string/number/true/false/null/NaN/Inf, errors 'Syntax error: value, object or array expected.'.
+0x1450bf400	agree	Parses object members: key string/number, expects ':' ('Missing ':' after object member name'), duplicate key check ('Duplicate key'), readValue, ',' or '}' handling.
+0x1450bff80	agree	Parses array: pushes array value, empty check for ']', loop reading values by index, handles ',' / ']', error 'Missing ',' or ']' in array declaration'.
+0x1450c0370	agree	Decodes integer token: accumulates digits with overflow checks vs 2^63/2^64 bounds, falls back to double decode, builds int/uint Json value.
+0x1450c0480	agree	Decodes escaped string token into std::string, builds JSON string value, sets it as current node and records start/limit offsets.

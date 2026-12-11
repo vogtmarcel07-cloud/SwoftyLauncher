@@ -1,0 +1,13 @@
+0x1451f1e10	agree	Builds PBKDF2-params: random or given salt (default 8 bytes), iter default 0x800, optional keylen, optional PRF nid (omitted if 0xa3 sha1), packs into X509_ALGOR with nid 0x45 (PBKDF2); libctx used for rand
+0x1451f2010	agree	Switch on UI string type (1 prompt, 2 verify with strcmp of two entries and mismatch message, 3 boolean prompt+action text); prints prompt then calls ReadStringFromConsole
+0x1451f21f0	agree	Under write lock opens console FILE handles (two fopen-style calls with fallback to std stream) and GetConsoleMode on stdin to detect real console; sets globals
+0x1451f2330	agree	Installs signal handlers, clears echo flag, ReadConsoleW/A or fgets, strips CRLF, optional newline cut, UiResult_SetStr, restores console mode and signals, wipes buffer, cookie check
+0x1451f27b0	agree	Builds sum/difference polynomials from LPC coeffs, finds roots via PolyRoots_NewtonDeflate (negative returns -1), sorts and acos() of each root into LSP array interleaved
+0x1451f3210	agree	Converts float coeffs to double; per root Horner p,p',p''; update n*p/(G+-sqrt((n-1)((n-1)p'^2-n p p''))) = Laguerre step, 1e-11 convergence, then synthetic deflation; neg discriminant returns -1
+0x1451f4850	agree	16x16 forward DCT: two passes (rows x4, second pass (x+1)>>2 rounding), 0x2d41 cos(pi/4) etc Q14 constants, 16-point butterflies, int32 out; libvpx fdct16x16 shape
+0x1451f5730	agree	8x8 forward DCT from int16 input, two passes with Q14 constants (0x2d41,0x3b21,0x187e...), final int32 outputs divided by 2 (fdct8x8 shape)
+0x1451f94e0	partial	In-place 16 vectors x4 int32 lanes (pmuldq), Q16 rounding (+0x8000>>16), 16-point ADST butterfly with sign-negated outputs; ADST16 4-lane Q16 confirmed but inverse-vs-forward direction not provable
+0x1452074e0	agree	Thin wrapper calling Ne_Video_IntraD135Pred_U16 with block size 0x10 (16x16) and forwarding other args
+0x145207510	agree	Thin wrapper calling Ne_Video_IntraD135Pred_U16 with block size 0x20 (32x32)
+0x145207540	agree	Thin wrapper calling Ne_Video_IntraD135Pred_U16 with block size 8 (8x8)
+0x145208760	agree	u16 D135 intra pred: filters edge samples (a+2b+c+2)>>2 into edge array from left-bottom through corner to above-right, then copies shifted rows (offset -1 per row) into dst with uint16 stride

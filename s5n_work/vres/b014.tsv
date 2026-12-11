@@ -1,0 +1,20 @@
+0x14516a140	agree	CFB with variable bit width (<=64): Des_Encrypt3 on IV, xor with input, bit-shift IV update, IV writeback (ede3 cfb)
+0x14516a9a0	agree	OFB64: when num==0 refills keystream via Des_Encrypt3 with three key schedules, xors input bytes, writes IV/num back
+0x14516abb0	agree	CBC with extra 8-byte whitening values xored around Des_EncryptBlock (in/out whitening, IV writeback): DESX-CBC
+0x14516b2a0	agree	IDEA key expansion: 8 16-bit words from 16 key bytes then repeated 25-bit rotations (<<9 	 >>7) filling 52 subkeys
+0x14516b430	agree	IDEA decrypt key: multiplicative inverse mod 0x10001 via extended Euclid, additive negation mod 0x10000, reordered
+0x14516b580	agree	CBC over 8-byte blocks, big-endian load/store, Idea_CryptBlock for both enc/dec (key schedule passed), tail handling, IV writeback
+0x14516ba80	agree	IDEA rounds: mul mod 65537 with zero special-case, add mod 65536, xor MA structure, 8 rounds + output transform using 52 subkeys
+0x14516c510	agree	OFB64 with num index, refill via Idea_CryptBlock, big-endian IV bytes, xors keystream; returns early if num<0
+0x14516c950	agree	Loads 8 bytes LE, flag 0 -> Rc2_DecryptBlock else Rc2_EncryptBlock, stores 8 bytes (ecb wrapper)
+0x14516ca30	agree	RC2 encrypt: 16-bit word mixing rounds with rotates 1,2,3,5, mash steps after round 5 and 11 indexing key table &0x3f
+0x14516cb80	agree	RC2 decrypt: inverse of mixing (rotate right 5,3,2,1) and reverse mash steps over key table
+0x14516cce0	agree	CBC LE over 8-byte blocks: flag==0 decrypt via Rc2_DecryptBlock with prev-cipher xor, else xor-then-Rc2_EncryptBlock; IV writeback
+0x14516d1e0	agree	CFB64 with byte index num&7, refill via Rc2_EncryptBlock, enc/dec feedback paths
+0x14516d410	agree	OFB64: refill via Rc2_EncryptBlock when num==0, xor keystream byte, writes IV/num
+0x14516d940	agree	Loads 8 bytes BE, flag 0 -> decrypt (FUN_14516dec0) else Blowfish_EncryptBlock, stores BE (BF_ecb_encrypt)
+0x14516da00	agree	Blowfish: 16 Feistel rounds with P-array xor and four S-boxes (F=(S0+S1^S2)+S3), final swap and P16/P17 xor
+0x14516e380	agree	BE CBC over 8-byte blocks with Blowfish encrypt/decrypt blocks, tail switch, IV writeback
+0x14516e880	agree	CFB64 with num&7, refill via Blowfish_EncryptBlock BE, enc/dec feedback
+0x14516eaa0	agree	OFB64 with num, refill via Blowfish_EncryptBlock, BE IV bytes, xor and writeback
+0x145170420	agree	Loads 8 bytes BE, flag 0 -> FUN_1451709c0 (decrypt) else Cast5_EncryptBlock, stores BE (CAST_ecb_encrypt)

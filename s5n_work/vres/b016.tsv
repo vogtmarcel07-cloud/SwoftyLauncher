@@ -1,0 +1,18 @@
+0x145173ae0	agree	GCM finish: encodes AAD/text bit lengths big-endian, pads partial block, ghash via fn ptr, xors with EK0, copies up to 16 tag bytes to output (inlined memcpy switch)
+0x145173c40	agree	CCM set nonce: checks len >= 14-L (L=flags&7), clears/places length bytes, sets last byte, clears AAD flag bit 0x40, memcpy nonce to byte 1
+0x145173cf0	agree	CCM AAD: sets 0x40 flag, encrypts block0, encodes length prefix (2/6/10 bytes), xors AAD into CBC-MAC block and re-encrypts per 16 bytes
+0x145173e80	agree	CCM encrypt: CBC-MAC xor of plaintext, CTR keystream via block fn, counter increment, tail handling, final tag xor with S0; 2^61 block limit check
+0x1451741d0	agree	CCM decrypt: CTR keystream xor to get plaintext, plaintext xored into MAC block, encrypt MAC, tag finalization with S0
+0x1451743b0	agree	CCM encrypt using ccm64 stream function pointer for bulk blocks (counter 64-bit), manual MAC carry add, tail via block fn
+0x145174740	agree	CCM decrypt using ccm64 stream function pointer for bulk blocks, tail bytes decrypted and MAC'd, final tag xor
+0x1451749b0	agree	XTS128 with enc flag (param_6): tweak encrypt, GF(2^128) doubling with 0x87, per-block xor/crypt/xor, ciphertext stealing for tail; body labeled Cipher but enc/dec selectable
+0x145174c40	agree	AES key wrap (RFC3394 raw): default IV A6A6..., 6 rounds, per-8-byte block encrypt of A		R with counter xor into A; len multiple of 8 and >=16
+0x145174db0	agree	Key unwrap: calls UnwrapRaw, then constant-time compare of recovered IV with default/provided IV (8 bytes), cleanse output on mismatch
+0x145174e50	agree	RFC5649 wrap with padding: AIV 0xA65959A6		len BE, zero-pad to 8, single-block path encrypt else raw wrap loop
+0x145175070	agree	RFC5649 unwrap: len==16 single-block decrypt path else UnwrapRaw, checks AIV prefix, MLI range, padding zero check, cleanse on failure
+0x1451751e0	agree	Key unwrap raw: 6 rounds reverse, decrypt A xor counter with block fn per 8 byte R, counter decrement, outputs IV in first 8 bytes
+0x145175350	agree	OCB128 init: memset ctx, malloc 0x50 L table, encrypt zero block for L_*, derive L_$ and L_0..L_3 by GF doubling (0x87), error on alloc failure
+0x145175520	agree	OCB128 ctx copy: copies struct fields, optionally overrides key pointers, mallocs and copies L table ((max_l_index+1)*16), error on alloc failure
+0x145175640	agree	OCB128 set IV: nonce len 1..15 and taglen 1..16, builds nonce block with tag-len byte, bottom 6 bits split, Ktop via block fn, Stretch xor, shifted offset into ctx
+0x145175820	agree	OCB128 AAD: per-block ntz index, ExpandOffsets for L table, offset xor, block fn, sum accumulation; partial tail padded with 0x80
+0x1451759b0	agree	OCB128 encrypt: per-block offset/checksum with block fn, optional bulk stream function path, partial tail via pad-encrypt and checksum with 0x80 padding

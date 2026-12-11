@@ -1,0 +1,26 @@
+0x1451eede0	agree	Client key_share ext (0x33): picks group, generates keypair, writes group id and encoded public key
+0x1451ef0e0	agree	Client psk_key_exchange_modes ext (0x2d): writes psk_dhe_ke and optionally psk_ke, sets kex mode flags
+0x1451ef210	agree	Client cookie ext (0x2c): echoes stored HRR cookie, then frees it
+0x1451ef320	agree	Client padding ext (0x15): computes padding to reach 512-byte ClientHello, zero fills
+0x1451ef4d0	agree	Client pre_shared_key ext (0x29): writes identities with obfuscated ticket age, placeholder binders, computes binders via psk_do_binder
+0x1451efa80	agree	Client post_handshake_auth ext (0x31): empty ext when enabled, sets flag
+0x1451efb40	agree	Parses server renegotiate ext: checks length byte, compares client and server finished verify data, sets secure reneg flag
+0x1451efda0	agree	Parses server server_name ext: must be empty, dups hostname into session if not resuming
+0x1451eff20	agree	Parses server early_data ext: 4-byte max_early_data in NewSessionTicket, empty in EncryptedExtensions, sets accepted state
+0x1451f0060	agree	Parses server max_fragment_length: 1 byte in 1..4 and must equal requested, stores in session
+0x1451f0140	agree	Parses server ec_point_formats: length-prefixed list, must be nonempty, stores copy unless resuming
+0x1451f02d0	agree	Parses server session_ticket ext: callback check, must be empty, sets ticket expected flag
+0x1451f03e0	agree	Parses server status_request: empty in TLS1.2, in TLS1.3 parses cert status body (type 1, 3-byte length, ocsp response copy)
+0x1451f04f0	agree	Parses server SCT ext: stores raw SCT bytes or dispatches to custom ext parse
+0x1451f06d0	agree	Parses server NPN ext: validates length-prefixed list, calls select callback, stores selected protocol
+0x1451f08e0	agree	Parses server ALPN ext: list length and single protocol length checks, stores selected protocol and compares to session
+0x1451f0b50	agree	Parses server use_srtp ext: profile list of one, empty MKI, matches against configured profiles
+0x1451f0de0	agree	Parses server supported_versions: 2-byte version must be 0x304, sets version except for HRR
+0x1451f0ec0	agree	Parses server key_share: HRR group selection or ServerHello group check, KEM decapsulate or PKEY copy params, set peer key, derive secret
+0x1451f13e0	agree	Parses server cookie ext: length-prefixed cookie, frees old, memdup new
+0x1451f1510	agree	Parses server pre_shared_key ext: 2-byte identity index checked against count, selects session for resumption
+0x1451f16f0	agree	use_ecc: checks if any enabled cipher needs ECC (or TLS1.3), then any supported group is usable; returns 1 if so
+0x1451f1810	agree	Thin wrapper calling ASN1 item embed free on a stack-passed argument; body consistent with wrap, semantics of callee not verifiable
+0x1451f1840	agree	PKCS5_pbe_set0_algor_ex: builds PBEPARAM with default iter 2048, salt (random or given, default 8), packs and sets algor
+0x1451f1a40	agree	PKCS5_pbe_set_ex: allocates X509_ALGOR, calls pbe_set0_algor_ex, frees on failure
+0x1451f1b60	agree	PKCS5_pbe2_set_iv_ex: builds PBE2PARAM with cipher/IV, calls pbkdf2_set_ex for KDF, sets algor OID NID 161 (pbes2)

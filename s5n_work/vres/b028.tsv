@@ -1,0 +1,32 @@
+0x1451d0950	agree	Reciprocal division: if |a|<|m| quotient 0 rem a; computes/caches Nr=2^k/m (set bit, BN_div), then q=(a>>shift)*Nr>>.., r=a-q*m, correct up to 3 subtractions, sets signs (BN_div_recp).
+0x1451d1b10	partial	Does SubWords(param_4,param_1), derives borrow mask and selects per-word between two buffers with mask (const-time); role is constant-time conditional subtract/select, 'SelectWords' only describes part.
+0x1451d1bb0	agree	Packs little-endian bytes into 52-bit digits (13 bytes -> two digits, masks 0xfffffffffffff), handles tails, zero-fills rest (RSAZ 52-bit conversion).
+0x1451d1d10	agree	Inverse of BytesToDigits52: memset output then writes two 52-bit digits into 13 bytes per group, with tail handling.
+0x1451d23c0	agree	Frees old mont ctx/field_data2, creates BN_MONT_CTX and sets it from modulus p, computes RR-like value, stores at +0x78/+0x80, then calls simple_group_set_curve; frees on failure.
+0x1451d2550	agree	Frees BN_MONT_CTX (+0x78), BN (+0x80), then field(+0x40), a(+0x60), b(+0x68) bignums incl. inline BN free flags (group_finish without clear).
+0x1451d25a0	agree	Same as finish but uses clear-free variants (BN_clear_free, secure clear free) for mont ctx, +0x80, +0x40, +0x60, +0x68 (group_clear_finish).
+0x1451d27a0	agree	Requires mont ctx at +0x78; computes p-2 and ModExpMont(a^(p-2)) as field inverse, errors if result zero.
+0x1451d28e0	agree	Errors if no mont ctx, else calls BN_mod_mul_montgomery with RR: encodes element into Montgomery form.
+0x1451d2950	agree	Errors if no mont ctx; copies input to temp then BN_from_montgomery with ctx: decode from Montgomery form.
+0x1451d2a40	agree	Allocates three BNs stored at +0x40,+0x60,+0x68 (field,a,b); frees all on any failure, returns 1 on success.
+0x1451d2ab0	agree	Frees BNs at +0x40 and +0x60 and the inline BN struct at +0x68 with data free depending on flags (group finish of three bignums).
+0x1451d2b40	agree	Copies field(+0x40), a(+0x60), b(+0x68) BNs and poly array (+0x48..0x5c), expands a and b to field word count (GF2m group_copy).
+0x1451d2c30	agree	Copies field poly, converts to array (Poly2Arr) requiring 3 or 5 terms else error, reduces a and b mod poly into +0x60/+0x68 (GF2m set_curve).
+0x1451d2d60	agree	Copies group +0x40, +0x60, +0x68 BNs to optional output pointers; returns 0 on copy failure (get_curve).
+0x1451d2df0	agree	Returns BN_num_bits(field poly at +0x40) - 1 = GF(2^m) degree.
+0x1451d2e10	agree	Computes b mod poly (BN_GF2m_mod_arr) and returns 1 if nonzero (b != 0 discriminant check), allocates ctx if needed.
+0x1451d2ef0	agree	Allocates three BNs at +0x10,+0x18,+0x20 (X,Y,Z) of point, frees all on failure.
+0x1451d2f60	agree	Frees BNs at +0x10 and +0x18 and inline BN at +0x20 (point X,Y,Z free).
+0x1451d2fe0	agree	Copies three BNs at +0x10,+0x18,+0x20 plus ints at +0x28 and +8 (point_copy); returns 0 on failure.
+0x1451d3090	agree	Copies given x and y into point X/Y (clearing flags), sets Z=1, Z_is_one=1; null args -> error.
+0x1451d3170	agree	If point is infinity error; requires Z==1 (Z_is_one else error), copies X and Y to outputs.
+0x1451d3290	agree	Point add (header name PointCopyChecked is old): handles infinity operands by copy, gets affine coords of both, x1==x2 case (doubling/infinity), else GF2m lambda formulas via field div/mul/sqr, sets affine result.
+0x1451d36b0	agree	Thin thunk forwarding to the point add routine, passing in_R9 on the stack.
+0x1451d36d0	agree	If point not infinity and Y!=0: make_affine via vtable slot 0xd0, then Y = X xor Y (negation in GF(2^m)).
+0x1451d3790	agree	Checks y^2+xy = x^3+a*x^2+b via field mul/sqr/add and compares result to zero; infinity returns 1.
+0x1451d3910	agree	Compares two points: infinity handling, both Z=1 compare X,Y directly, else get affine coords and compare; returns 0 if equal, 1 if not, -1 on error.
+0x1451d3ab0	agree	If point not Z=1 and not infinity: gets affine coords, stores X,Y, sets Z=1 and flag (make_affine).
+0x1451d3bd0	agree	Loops over n points, calls vtable slot 0xd0 (make_affine) on each; returns 0 on first failure, 1 otherwise.
+0x1451d3c60	agree	GF(2^m) mod-mul: if a==b calls sqr, else word-wise carryless multiply (2x2 helper) into temp of size la+lb+4 then BN_GF2m_mod_arr with poly at group+0x48.
+0x1451d3c90	agree	Squares in GF(2) polynomial: spreads each 64-bit word bits into two words (bit interleave with zeros), then mod_arr by poly.
+0x1451d3cc0	agree	Gets temp BN, computes inverse of b (Gf2mFieldInvBlinded) then mod_mul(a, inv): GF(2^m) division.

@@ -1,0 +1,7 @@
+0x14515f150	agree	Tries rsa method table slots +0x70 and +0x68 (jump if non-null), else falls to built-in keygen (FIPS186-4 gen_prob_primes, e=0x10001 default, CRT params, 2^d check); dispatch to custom keygen vs default. Decompile merges following code.
+0x14515f220	agree	Multi-prime RSA keygen: rejects bits<0x200 (err line 0x5a), checks exponent, splits bits across primes (param_3), BN_generate_prime_ex2 per prime with gencb 2/3, mod_inverse for d/CRT, rsa_multip_info_new stack for extra primes.
+0x14515fe00	agree	If method table slot +0x60 non-null tail-calls it, else forwards args to ossl_rsa_verify; RSA verify dispatch.
+0x145160630	agree	MGF1: counter bytes big-endian, loop DigestInit/Update(seed)/Update(counter)/Final into output, truncated final block via temp buffer and memcpy, cleanse 0x40; PKCS1 MGF1.
+0x1451607d0	agree	Thin wrapper: zeroes two extra args and forwards to RSA_padding_check_PKCS1_OAEP_mgf1; OAEP padding check wrapper (no logic itself).
+0x145160820	agree	Thin wrapper forwarding args with leading 0 to ossl_rsa_padding_add_PKCS1_OAEP_mgf1_ex; OAEP pad (add) wrapper.
+0x145160880	agree	OAEP decode: md size, mallocs, MGF1 seed mask and DB mask with XOR loops, Evp_Digest of label, constant-time compare/mask logic, error code 0x79 (oaep decoding error), cleanse and free; padding_check_PKCS1_OAEP_mgf1.

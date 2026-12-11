@@ -1,0 +1,23 @@
+0x1451e0d10	agree	PKCS7_dataInit: switch on content NID 0x15-0x19, digest BIOs, cipher init, random key, per-recipient EVP_PKEY_encrypt of key
+0x1451e1440	agree	PKCS7_dataFinal: per NID, digest final, signer-info signing/DoSignedAttrib, set octet string content from mem BIO
+0x1451e1a00	agree	Returns content octet string: data NID returns ptr at +0x20, else for non-pkcs7 types an ASN1 type 4 value
+0x1451e1a90	agree	Add-or-replace attribute by NID in stack at param_1+0x18 (signerinfo auth_attr offset), replace existing or push new
+0x1451e1ab0	agree	Same logic on a stack pointer arg: replace attribute with matching NID else push new attribute
+0x1451e1bc0	agree	Creates digest BIO, fetches EVP_MD by obj2txt name, BIO_set_md ctrl 0x6f, pushes onto chain
+0x1451e1d80	agree	Walks BIO chain for type 0x208 (md), gets md, compares NID with param, returns matching BIO or errors
+0x1451e1e90	agree	Adds signing time if missing, digest final, adds message digest attr, DER-encodes attrs, digest-sign and set signature
+0x1451e21e0	agree	Connect BIO write: ensures connected state, WSASetLastError, send(), retry flags
+0x1451e2270	agree	Connect BIO read: ensures connected, recv(), EOF flag / retry handling
+0x1451e2320	agree	Connect BIO puts: strlen then send() with state check and retry flags
+0x1451e23d0	agree	Connect BIO ctrl switch: hostname/port set/get, close, nbio, conn state, callbacks
+0x1451e2840	agree	Allocates 0x38 BIO_CONNECT struct, sets state 1, family 0x100, stores at bio+0x40
+0x1451e28e0	agree	Frees BIO_CONNECT: shutdown/close socket, frees host/port strings, addrinfo, struct
+0x1451e29d0	agree	Connect state machine: lookup, socket, connect, wait-for-connect, SO_ERROR, states 1-7 with callback
+0x1451e2f10	agree	v2i bit string: new BIT_STRING, for each conf value match name in table (param_1+0x60), set bit, error on unknown
+0x1451e30c0	agree	i2v bit string: iterate bit-name table, if bit set add string value to list
+0x1451e3140	agree	v2i EKU: new stack, each conf value txt2obj (name or value), push, error on bad OID
+0x1451e3270	agree	For each ASN1 object in stack obj2txt (0x50 buf) and add as string value to list; matches i2v_EKU
+0x1451e3400	agree	SXNET print: zone integer then each id (integer to string) and user text via BIO printf
+0x1451e3530	agree	Loops conf values: s2i integer id, user length <=64, creates SXNET if null, dup check, adds id/user - v2i_SXNET with add_id inlined
+0x1451e3790	agree	Iterates SXNET ids comparing integers, returns user value on match else 0
+0x1451e3810	agree	Allocs len+1, memcpy IA5 string data, NUL terminate, returns C string

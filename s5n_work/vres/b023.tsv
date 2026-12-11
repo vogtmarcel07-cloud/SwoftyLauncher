@@ -1,0 +1,19 @@
+0x14518e8b0	agree	Calls DH_check_params with flags local, then emits ERR entries for each flag bit (1,8,0x80,0x100) and returns flags==0; _ex error-queue variant.
+0x14518e9d0	agree	Calls DH_check, then raises distinct errors for each flag bit (8,0x10,0x20,0x40,4,1,2,0x80,0x100) and returns flags==0; DH_check_ex.
+0x14518ebf0	agree	Calls Ne_Openssl_DH_check_pub_key_Impl on params at +8, then raises errors for flags 1,2,4 (pub key too small/large/invalid) and returns flags==0.
+0x14518ece0	agree	New BN_CTX, flags: p not odd (1), g<=1 or g>=p-1 (8), p bits <512 (0x80), p bits >10000 (0x100); sets *ret flags; DH_check_params semantics.
+0x14518ee40	agree	Checks p prime via BnMrRoundsForBits (flag 1), g^q mod p ==1 (0x20?), q prime (0x10), p mod q (0x20), j vs q (0x40), safe prime when q null (flag 2); DH_check semantics.
+0x14518f020	agree	Public key y: requires y>1 and y<p-1 (flags 1,2), and if q present checks y^q mod p == 1 (flag 4); full range+subgroup validate (header shows old name).
+0x14518f040	agree	Same as RangeSubgroup variant but only the y>1 and y<p-1 range checks with flags 1/2, no q-subgroup exponentiation; matches 'Partial' public key check.
+0x14518f250	agree	Computes a1^p1 * a2^p2 mod m with Montgomery: window sizes from bit lengths, precomputed tables via mod_mul_montgomery, interleaved square-and-multiply, from_montgomery; error if m even.
+0x14518f930	agree	Constant-time binary GCD: lshift both, count common low zero bits, loop of swap/add/rshift1 with consttime swaps for 3*max bits+4 iterations, result shifted back; BN_gcd.
+0x14518fc30	agree	Wrapper: creates BN_CTX if null, calls Ne_Openssl_Bn_IntModInverse with noinv flag, raises error 0x6c (no inverse) if flag set, frees ctx; BN_mod_inverse.
+0x14518fd20	agree	int_bn_mod_inverse: handles n==1/zero, consttime flag path (tail call), binary algorithm when n odd and <=2048 bits else Euclidean with sign tracking, nnmod result, sets noinv.
+0x14519034a	agree	Tiny 42-byte cold fragment inside IntModInverse that just tail-calls Ne_OsslBn_IntModInverse; consistent with name.
+0x145190380	agree	Euclidean modular inverse with no binary branch (division loop with quotient, sign flag, BN_nnmod at end), writes noinv flag; matches bn_mod_inverse_no_branch used for consttime.
+0x145190ad0	agree	Calls Ne_Openssl_Ecdsa_DoSignEx to get ECDSA_SIG, DER-encodes with Ne_Sm2_SigAsn1Encode (i2d) to output and length, frees sig, returns 1 or 0 on failure; ECDSA_sign_ex DER wrapper.
+0x145190b50	agree	Loads sign_sig method pointer from key->meth (+0x180 via ptr at +0x18); if null raises error 0xaa, else tail-calls it; dispatch to method.
+0x1451917c0	agree	ECDSA sign setup: random nonce k (or generate_dsa_nonce with digest/priv), computes R=kG affine x mod order -> r, retries if zero, k^-1 via Fermat order inverse, returns kinv/r.
+0x145191ca0	agree	Writes DER definite length: <0x80 one byte, 0x80-0xff 0x81+byte, 0x100-0xffff 0x82+two bytes, else fail; WPACKET put_bytes calls (LenPrefixed qualifier is just the length encoding).
+0x145191d60	agree	Writes DER INTEGER for non-negative BN: tag 2, length (bits/8+1), BN2BinPad into allocated bytes via WPACKET.
+0x145191e40	agree	Writes DER SEQUENCE 0x30 with length then two INTEGERs (r and s) via WpacketBn_Put, with sub-packet/length precompute; ECDSA_SIG DER encode via WPACKET.

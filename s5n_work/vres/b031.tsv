@@ -1,0 +1,24 @@
+0x1451e38d0	agree	s2i IA5String: null check, new IA5 string, set from C string with strlen
+0x1451e39b0	agree	Octet string to hex with ':' separators (len*3 buffer, upper hex table, trailing colon replaced by NUL); also inlined zalloc tail
+0x1451e39d0	agree	s2i subject key id: 'none'/hex/'hash' handling; hash computes SHA1-style digest of pubkey into octet string
+0x1451e3c60	agree	Hashes X509 pubkey encoding with fetched EVP_MD, stores digest in new octet string, returns it
+0x1451e3dd0	agree	i2v authority key id: keyid hex string value, issuer general names, serial hex string added to value list
+0x1451e3ff0	agree	v2i authority key id: parses keyid/issuer option strings (always/none), builds keyid from subject key ext or pubkey hash, issuer name+serial
+0x1451e4460	agree	s2i ASN1_INTEGER: optional '-', hex (0x) or decimal to BIGNUM, convert to ASN1 integer, set negative flag
+0x1451e4480	agree	ENUMERATED to string: looks up value in name table (param+0x60) and strdups, else decimal string of integer
+0x1451e4500	agree	Prints three optional fields (text, integer, generalized time) with BIO printf - OCSP crlID style print
+0x1451e4660	agree	Prints prefix via BIO printf then ASN1 generalized time to BIO
+0x1451e46d0	agree	Prints prefix then ASN1 object via i2a_ASN1_OBJECT to BIO
+0x1451e47b0	agree	d2i for nonce: alloc/reuse octet string, set from buffer, advance input pointer; error lib 0x27 (OCSP)
+0x1451e4930	agree	Prints issuer name then each access description: method OID, separator, location name
+0x1451e4b20	agree	r2i proxy cert info: parse conf list, process language/pathlen/policy values, error on missing, builds PROXY_CERT_INFO_EXTENSION
+0x1451e4e20	agree	Processes one pci value: language OID, pathlen, policy with hex:/file:/text: prefixes appended to octet string
+0x1451e5460	agree	v2i policy mappings: per conf value txt2obj of name and value, new mapping struct with issuer/subject domain policy
+0x1451e5660	agree	i2v policy mappings: obj2txt both OIDs of each mapping, add as string value pair
+0x1451e57a0	agree	Extension print callback: calls SignedCertTimestamp print with indent, returns 1
+0x1451e5920	agree	i2v TLS feature: for each integer, match against 2-entry name table else integer string, add to values
+0x1451e59e0	agree	v2i TLS feature: per value case-insensitive match against 2-name table or numeric <=0xffff, builds stack of ASN1 integers
+0x1451e5c50	agree	Prints admissions: admission authority, per-admissions naming authority, professionInfos (items, registration number, OIDs)
+0x1451e60d0	agree	Prints naming authority fields: id OID (long name), URL, text via BIO printf
+0x1451e62c0	agree	i2s UTF8String: malloc len+1, memcpy, NUL-terminate, error if empty
+0x1451e63a0	agree	s2i UTF8String: new UTF8 string, set from C string, error handling

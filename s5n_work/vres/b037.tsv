@@ -1,0 +1,26 @@
+0x14520e4e0	agree	8-tap vertical AVX2 filter over 7 interleaved rows, round +0x40 >>7, pack unsigned, min-clip to (1<<param_7)-1 on 16-bit pixels
+0x14520f190	agree	8-tap horizontal AVX2 filter, +0x40 >>7, clip to (1<<bd)-1, then vpavgw with existing dst (averaging) on 16-bit pixels
+0x145222bf0	agree	4x4 inverse transform add on 16-bit pixels, rounding +8>>4, clamps result to 0..(1<<bd)-1 (param_4 bit depth); 8-bit path uses packed ops
+0x1452358a0	agree	DC-only quantize: memset two output arrays by count param_2<<2, abs+round, clamp to int16, *scale>>16, sets eob flag; clamped and sized-count
+0x145235980	agree	DC-only quantize: fixed 0x1000-byte memsets, rounded (x+1>>1), clamp int16, >>15, dequant /2, eob flag
+0x145235a60	agree	DC-only quantize with count-sized memsets, no int16 clamp, 64-bit mul >>16, eob flag
+0x145235b20	agree	DC-only quantize with fixed 0x1000 memsets, rounded input, >>15, dequant /2, eob flag; no clamp
+0x1452384c0	agree	DC-only 4x4 inverse WHT added to dst, clip per bit depth 8/10/12 (0xff/0x3ff/0xfff) on 16-bit pixels
+0x1452386d0	agree	DC-only 4x4 inverse WHT added to 8-bit dst with clamp 0..255
+0x14523f0c0	agree	computes 64-aligned padded dims and calls ExtendBorder (or Border16 when high-bitdepth flag) for Y, U, V planes
+0x14523f290	agree	per-row memset left edge, memcpy row, memset right edge; then replicates top and bottom rows (8-bit)
+0x14523f420	agree	same border extension on 16-bit samples (word fill, size*2 copies)
+0x14523fa50	agree	memsets above/left entropy context arrays with ctx value over block width, clipping by frame edge (zero beyond edge)
+0x145240870	agree	body is exactly: Ne_Video_BlockCopy_ByModeTable then Ne_Video_ForEachBlockCb with a callback
+0x145240d00	agree	picks tx size (param_7 1..3), sums DC of block, calls QuantizeDcOnly variants (Clamped/SizedCount/Rounded) by high-bitdepth flag
+0x145243290	partial	tile encoder setup: free/alloc tile data, CreateThreads, copy per-thread ctx, InitWorkerData; role proven, the _B variant suffix is unprovable (twin of SetupTiles with mode 0 and different worker fn)
+0x145243600	agree	allocs array of CRITICAL_SECTIONs (0x28 each), condition variables, int array; inits them; row-mt sync allocation
+0x145243740	agree	DeleteCriticalSection loop, frees the three arrays and zeroes pointers; counterpart of the alloc
+0x1452437c0	agree	tile encoder setup: free/alloc tile data, create threads, copy ctx, set worker fn and launch workers via vtable
+0x145243bc0	agree	allocs 0x30 thread descriptors and 0x118 worker data, per-thread aligned data, calls thread-vtable create/start
+0x145243de0	agree	assigns worker fn/arg/data per thread descriptor, sets thread index, vtable init/launch calls
+0x1452446a0	agree	wrapper: sets flag=1, calls ForEachBlockCb with callback and local struct, returns flag; address-suffixed generic name
+0x145244700	agree	same wrapper with flag initialised to 0 and a different callback; returns flag
+0x145244850	agree	thin wrapper computing nonzero-coef flag from per-plane coef count and calling SetEntropyCtxAboveLeft
+0x1452448d0	agree	loops over scan positions, emits token/extra-bits records, updates band/context counts, EOB token 0xb, then sets entropy ctx
+0x145244e20	agree	runs mode search (AllModes10 or alt), PickBestMode, computes rate from tables and RD cost = rate shifted + dist scaled; sets 0x7fffffff if over budget

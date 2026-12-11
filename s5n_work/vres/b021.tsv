@@ -1,0 +1,1 @@
+0x14518b7b0	agree	Karatsuba bn_mul_recursive: n==8 inlined comba 8x8 base, n<16 falls to BnMulNormal, else compares/subtracts halves (SubPartWords), three recursive calls on n/2, AddWords/SubWords combine and carry propagate.

@@ -1,0 +1,33 @@
+0x145175bf0	agree	OCB128 decrypt: per-block offset update, block fn (decrypt fn ptr at +8) xor offset, plaintext checksum, bulk stream path, tail via pad-encrypt and checksum
+0x145175e30	agree	OCB tag verify: finalizes tag (checksum^offset^L_dollar, encrypt, xor with sum) with constant arg 0 selecting CRYPTO_memcmp compare against supplied tag; len 1..16
+0x145175e50	agree	OCB tag get: same finalization with constant arg 1 selecting memcpy of tag to output; len 1..16
+0x145175e70	agree	OCB ctx free: clear-frees L table (max_l*16 bytes) then cleanses 0xb0-byte ctx
+0x145175ec0	agree	Shifts a 16-byte block left by n bits (byte-wise carry from next byte) into destination
+0x145176080	agree	XOR of two buffers into output with overlap check, 64-byte and 8-byte unrolled loops and byte tail
+0x1451761f0	agree	OCB L-table growth: returns table[idx] if present, reallocs table (rounded to multiple of 4) and fills new entries by GF doubling with 0x87
+0x145176300	agree	OCB finalize tag: checksum^offset^L_dollar encrypted and xored with auth sum; flag param_4 selects memcpy (get) or constant-time compare (verify)
+0x145177310	agree	ARIA block crypt: round count 12/14/16 check, byte-swapped load, S-box table lookups and diffusion layer, final substitution and BE store using round key array
+0x145177a30	agree	Camellia key setup wrapper: null checks, key bits must be 128/192/256 (rejects 320), calls key schedule and stores grand rounds at +0x110
+0x145177a90	partial	Byte-swaps 4 input words, calls an external block fn, byte-swaps back to output; BSWAP wrapper shape is clear but the Camellia qualifier is unprovable (decompile header says Aria, callee unnamed)
+0x145177ac0	partial	Twin of previous wrapper calling a different external block fn (the other direction); bswap-wrapper role clear, Camellia qualifier unprovable from body (header says Aria)
+0x145177b00	agree	Poly1305 init: loads 4 nonce words from key+0x10, derives r via helper, zeroes leftover count, selects blocks/emit function pointers
+0x145177c10	agree	Poly1305 update: fills leftover buffer to 16, processes full blocks via function pointer, stores remainder
+0x145177d10	agree	Poly1305 final: pads leftover with 0x01, last block with pad flag 0, emits tag via fn ptr, zeroes 0xf8-byte ctx
+0x14517a600	agree	Generic 128-bit CBC with enc flag: encrypt selects xor-then-block-fn chain, decrypt calls block fn then xor with previous ciphertext (in-place and out-of-place), IV writeback
+0x14517c5d0	agree	MD4 update: bit-count with carry, buffer fill to 64, full blocks via Md4_BlockDataOrder, remainder stored
+0x14517c710	agree	MD-style final (little-endian length, 0x80 pad, 0x38 boundary) calling Md4_BlockDataOrder, writes 4 LE state words (16 bytes); header calls it Md5 but calls the MD4 block fn
+0x14517c870	agree	MD4 block transform: round constants 0x5a827999 and 0x6ed9eba1, shift pattern 3/7/11/19 and 3/5/9/13 and 3/9/11/15, per-block loop adding to state
+0x14517d0c0	agree	MD5+SHA1 init: calls MD5 init helper, zeros state, loads SHA1 IV (67452301 EFCDAB89 98BADCFE 10325476 C3D2E1F0) at +0x5c
+0x14517d0f0	agree	MD5+SHA1 update: MD5 update on first half, then inlined SHA1-style update (bit count, 64-byte buffer) at +0x5c
+0x14517d150	agree	MD5+SHA1 final: MD5 final then inlined SHA1 final (0x80 pad, BE length, 5 BE output words) written after the 16 MD5 bytes
+0x14517d1a0	agree	Ctrl handler: cmd 0x1d (SSL3 master secret) with len 0x30; hashes master secret, 0x36 and 0x5c pads (48 MD5 / 40 SHA1), nested md5+sha1 finalization, cleanses temps
+0x14517d400	agree	Allocates and zeroes 0x80-byte BLAKE2s context (matches 32+8+8+64+8+8) after a gate check
+0x14517d440	agree	Cleanses 0x80 bytes and frees BLAKE2s ctx (null-safe), size matches ctx
+0x14517d470	agree	Allocates 0x80 bytes and copies the BLAKE2s ctx field by field
+0x14517d500	agree	BLAKE2s-256 final: requires outbuf size >= 32, calls Blake2s_FinalOutput, sets out length 0x20
+0x14517d570	agree	Digest GetParams: sets blocksize 0x40, size 0x20, xof 0, algid-absent 0 with error raises on failure
+0x14517d5a0	agree	Gate check, builds default params block via helper, calls Blake2b_InitDefault; generic Blake2 label but callee is the b variant
+0x14517d620	agree	Allocates and zeroes 0xf0-byte BLAKE2b context (64+16+16+128+8+8) after a gate check
+0x14517d660	agree	Cleanses 0xf0 bytes and frees BLAKE2b ctx (null-safe)
+0x14517d690	agree	Allocates 0xf0 bytes and copies the BLAKE2b ctx field by field
+0x14517d760	agree	BLAKE2b-512 final: requires outbuf size >= 64, calls Blake2b_FinalOutput, sets out length 0x40

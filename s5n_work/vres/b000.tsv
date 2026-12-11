@@ -1,0 +1,43 @@
+0x1450b46d0	agree	EVP_MAC_final: null checks, gets mac size via helper, size-only query when out==NULL, params set then calls vtable final (+0x58), writes outl.
+0x1450b48f0	agree	Builds uint64 OSSL_PARAM, calls get_ctx_params (+0x80 or fallback +0x78) and returns the size value.
+0x1450b49d0	agree	Zallocs 0x18 struct and creates a stack at +0x10; frees on failure; matches OSSL_PARAM_BLD_new.
+0x1450b4a40	agree	Counts params, allocs (n+1)*0x28 array, secure alloc, ConvertParams, then frees builder list; OSSL_PARAM_BLD_to_param.
+0x1450b4bb0	agree	Iterates stack freeing each element, frees stack and the builder itself.
+0x1450b4c30	disagree	Pushes 4-byte entry with type field = 1 (OSSL_PARAM_INTEGER, signed), value stored at +0x30; type 2 would be unsigned, so name PushUInt32 contradicts.
+0x1450b4c80	disagree	Pushes 4-byte entry with type field = 2 (unsigned integer, as BN push uses 2); claimed Int32 (signed) contradicts; looks like push_uint32.
+0x1450b4cd0	disagree	Same body as the type=1 push (signed integer, 4 bytes); claim says Uint32, type 1 is signed integer.
+0x1450b4d20	agree	Computes BN byte size from NumBits, rejects negative BN, pushes unsigned entry (type 2) and stores BN pointer at +0x20.
+0x1450b4eb0	agree	Same as PushBn but takes explicit padded size param_4 (>= BN byte size); stores BN pointer; push_BN_pad.
+0x1450b5290	agree	Loops the param stack freeing each element with Crypto_Free; does not free stack itself.
+0x1450b52f0	agree	Walks builder list, fills OSSL_PARAM array entries and copies values/BN (ToBinPad) into data buffers, terminates with end marker.
+0x1450b55b0	agree	Atomic refcount decrement; at zero frees name, provider, lock and the object (EVP_KDF free).
+0x1450b5620	agree	Zallocs 0x88 EVP_KDF, lock, dup name up to colon, switch over dispatch ids 1..0xb filling fn slots, checks required ones, uprefs provider.
+0x1450b5a80	agree	EVP_KDF_CTX_dup: needs kdf dupctx fn (+0x38), mallocs 0x10 ctx, uprefs kdf, calls dupctx, cleans up on failure.
+0x1450b5be0	agree	Builds uint64 size param and calls kdf get_ctx_params (+0x78/+0x70), returns the size.
+0x1450b5d40	agree	SSL_CONF-style wrapper: if SSL (+0x20) dispatch ctrl else SSL_CTX ctrl with cmd 0x62, returns >0.
+0x1450b5d90	agree	Same wrapper with ctrl cmd 0x66.
+0x1450b5de0	agree	Same wrapper with ctrl cmd 0x5c.
+0x1450b5e30	agree	Identical wrapper with ctrl cmd 0x5c (twin).
+0x1450b5e80	partial	Handles special strcasecmp/strcmp value matches then strstr, else ctrl 0x5c; 'auto' meaning plausible but exact strings not visible, so ParseAutoMode only partly provable.
+0x1450b5f70	agree	Calls SSL_CTX_set_cipher_list and SSL_set_cipher_list depending on which is present.
+0x1450b5fd0	agree	Calls Ssl_UpdateCipherList on the ctx slot and SslCtx_UpdateCipherList on the ssl slot; pair update.
+0x1450b6030	agree	Sets table pointer/count 9 in conf and parses comma list (0x2c) with ParamTable_SetByName callback.
+0x1450b6180	agree	Calls SSL_CTX_use_certificate_file / SSL_use_certificate_file and remembers strdup of the filename per cert slot.
+0x1450b6270	agree	Calls SSL_CTX_use_PrivateKey_file / SSL_use_PrivateKey_file (type 1), returns 0xfffffffe if flags missing.
+0x1450b62f0	agree	Calls SSL_CTX_use_serverinfo_file on ctx.
+0x1450b6330	agree	Gets cert store slot +0x1c8 (creates X509_STORE if null) and adds dir lookup.
+0x1450b63c0	agree	Slot +0x1c8 store, creates if null, adds file lookup with libctx/propq.
+0x1450b6480	agree	Slot +0x1c8 store, creates if null, adds store (URI) lookup with libctx/propq.
+0x1450b6540	agree	Same as dir lookup but slot +0x1d0.
+0x1450b65d0	agree	Same as file lookup but slot +0x1d0.
+0x1450b6690	agree	Same as store lookup but slot +0x1d0.
+0x1450b6750	agree	Ensures CA name stack at +0xa8, opens file BIO, reads PEM certs, dup subject names and pushes if not present.
+0x1450b67b0	agree	Identical body: file BIO, reads PEM certificates, adds unique subject names to stack at +0xa8.
+0x1450b6810	agree	Iterates directory (LpFindFile), builds path, stat check, reads PEM certs and adds unique subject names to stack.
+0x1450b6870	agree	Identical to dir cert subjects loop (twin): directory iteration, PEM read, subject names to +0xa8 stack.
+0x1450b68d0	agree	Ensures stack at +0xa8 and collects X509 names from a store URI into it (StoreX509Names_Collect).
+0x1450b6930	agree	Identical twin of the previous: ensure stack and collect X509 names from store.
+0x1450b6990	agree	Opens file BIO, decoder ctx for pkey, reads DH params and sets tmp_dh_pkey on ctx and ssl.
+0x1450b6c30	agree	Allocates and zeroes an 0xb0-byte object (SSL_CONF_CTX_new style, with +0xa8 CA list field used elsewhere).
+0x1450b6c60	agree	Finish: loads pending private keys for each cert slot (9) and sets/replaces the collected CA list, clears it; SSL_CONF_CTX_finish.
+0x1450b6ec0	agree	Null check, skip prefix, find command, dispatch to handler or apply flag bits, error codes 0x180-0x182; SSL_CONF_cmd.

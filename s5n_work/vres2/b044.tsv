@@ -1,0 +1,6 @@
+0x1452640a0	agree	Dispatch-table scan: finds entries id 1 (new), 10 (free), 0x28 (import); calls new(provctx), then import(ctx,sel,params); on failure calls free; returns ctx or 0
+0x1452640f0	partial	DH DER encoder via DhKey_Encode, KeyToTypeSpecificDerBio type 0x1c (DH), line 0x5b1; DH role clear, PKCS3-vs-DH structure qualifier not provable from body
+0x1452642d0	agree	Dispatch-table scan: finds entries id 1 (new), 10 (free), 0x28 (import); calls new(provctx), then import(ctx,sel,params); on failure calls free; returns ctx or 0
+0x145264320	partial	DH PEM writer via Asn1WriteBio(DhKey_Encode), line 0x5b2; DH role clear, PKCS3 structure qualifier not provable (same table as DH twin)
+0x145264510	agree	Dispatch-table scan: finds entries id 1 (new), 10 (free), 0x28 (import); calls new(provctx), then import(ctx,sel,params); on failure calls free; returns ctx or 0
+0x145264560	partial	DHX DER encoder, type 0x398 (DHX), line 0x5b3, DHX table; DHX role clear, X9_42-vs-DHX structure qualifier not provable from body

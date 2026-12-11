@@ -1,0 +1,39 @@
+0x1450b46d0	RAISE	Ne_Openssl_evp_mac_final	0x15939a43c	Checks ctx and provider final fn (+0x58), gets mac size via EvpMac_GetMacSizeParam, errors on NULL/short buffer with ERR_set_debug line numbers (0x8a,0x8e,0x95,0x9c,0xa4), builds params, calls provider final; matches evp_mac_final.
+0x1450b48f0	RAISE	Ne_Openssl_EvpMac_GetMacSizeParam	0x15939a448	Zeroes OSSL_PARAM array, builds uint64 param (Param_ConstructUint64), calls provider get_ctx_params (vtable +0x80, else +0x78), returns the size value; caller evp_mac_final (0x1450b46d0).
+0x1450b49d0	RAISE	Ne_Openssl_ParamBld_New	0x15939a454	Zalloc 0x18 plus Sk_NewNull stored at +0x10, frees on failure (param_build.c lines 0x5d/0x62): OSSL_PARAM_BLD_new.
+0x1450b4a40	RAISE	Ne_Openssl_OSSL_PARAM_BLD_to_param	0x15939a460	Counts def stack, allocates params array of (n+1)*0x28 and data buffer via secure malloc (param_build.c 0x170/0x176), calls ParamBld_ConvertParams then FreeAllParams; OSSL_PARAM_BLD_to_param.
+0x1450b4bb0	RAISE	Ne_Openssl_ParamBld_Free	0x15939a46c,0x145def2f8,0x145def308	Frees each stack element via Crypto_Free (line 0x6e), Sk_Free of the stack, then frees builder (line 0x77): OSSL_PARAM_BLD_free.
+0x1450b4c30	RAISE	Ne_ParamBld_PushUInt32	0x15939a490	Local param descriptor type=1, calls OsslParamBld_Push(bld,key,4) and stores the 32-bit value at result+0x30; twin of the int variant (type 2) and the 0x1450b4cd0 copy.
+0x1450b4c80	RENAME	Ne_OsslParamBld_PushInt32	0x15939a49c	Same as the unsigned push but descriptor type is 2 (signed int) with size 4; pushes through OsslParamBld_Push and stores the value at +0x30, so it is the signed int push, not the unsigned one.
+0x1450b4cd0	RENAME	Ne_OsslParamBld_PushUint32_Copy	0x15939a4a8	Body identical to Ne_ParamBld_PushUInt32 (descriptor type 1, size 4, value stored at result+0x30); no Dh-specific data is touched, the Dh class guess only came from a caller.
+0x1450b4d20	RENAME	Ne_Openssl_ParamBld_PushBn	0x15939a4b4	Computes size from BN bit count (NumBits+7)/8, rejects negative BN and bad size with param_build.c error lines 0xd0/0xd7/0xdb, pushes with size derived from the BN itself (no caller size argument), unlike the explicit-size push_BN_pad twin 0x1450b4eb0.
+0x1450b4eb0	RAISE	Ne_ParamBld_PushBnPad	0x15939a4c0	Same checks as push_BN but takes explicit size param_4 (error if size < needed bytes, 0 becomes 1), pushes the padded BN and stores BN ptr at +0x20: OSSL_PARAM_BLD_push_BN_pad.
+0x1450b5290	RAISE	Ne_Openssl_ParamBld_FreeAllParams	0x15939a4f0,0x145def3ac,0x145def3bc	Loops over def stack at bld+0x10 and frees each element with Crypto_Free (line 0x6e); caller to_param 0x1450b4a40.
+0x1450b52f0	RAISE	Ne_Openssl_ParamBld_ConvertParams	0x15939a514,0x145def3e8,0x145def3f8	Iterates def list filling 0x28-byte OSSL_PARAM entries (key, type, size), copies ints/strings via Memcpy/Memset, BN via OsslBn_ToBinPad, then terminating end entry; caller to_param.
+0x1450b55b0	RAISE	Ne_Openssl_KdfMeth_Free	0x15939a55c	Atomic refcount decrement at +0x20; at zero frees name (+0x10), provider, lock, and object (kdf_meth.c lines 0x28/0x2b).
+0x1450b5620	RAISE	Ne_Openssl_evp_kdf_from_algorithm	0x15939a568	Zallocs 0x88, creates lock, dup name until colon, stores dispatch fns by id (cases 1-0xb) counting required ones, ups provider ref; error lines 0x44/0x96: evp_kdf_from_algorithm.
+0x1450b5a80	RAISE	Ne_Openssl_EVP_KDF_CTX_dup	0x15939a5bc,0x145def4ac,0x145def4c0,0x145def4d4	Malloc 0x10, copies ctx fields, calls kdf dup via vtable +0x38, frees on failure (kdf_lib.c lines 0x3e-0x47): EVP_KDF_CTX_dup.
+0x1450b5be0	RAISE	Ne_Openssl_KdfGetSize	0x15939a5f8	Builds uint64 size param, calls kdf get_ctx_params (+0x78 with ctx, else +0x70) and returns the value; EVP_KDF_CTX_get_kdf_size shape.
+0x1450b5d40	RAISE	Ne_Ossl_SslCtrlCmd62	0x15939a61c	Wrapper: if obj+0x20 set calls SslCtrl_Dispatch else SslCtxCtrl(obj+0x18,0x62,0,arg); returns result > 0.
+0x1450b5d90	RAISE	Ne_Ossl_SslCtrlCmd66	0x15939a628	Wrapper: SslCtrl_Dispatch on obj+0x20 or SslCtxCtrl(obj+0x18,0x66,0,arg); returns result > 0.
+0x1450b5de0	RAISE	Ne_Ossl_SslCtrlCmd5C_A	0x15939a634	Wrapper: cmd 0x5c via SslCtxCtrl on obj+0x18 or Dispatch on obj+0x20; twin of 5C_B with identical body.
+0x1450b5e30	RAISE	Ne_Ossl_SslCtrlCmd5C_B	0x15939a640	Wrapper: cmd 0x5c via SslCtxCtrl on obj+0x18 or Dispatch on obj+0x20; twin of 5C_A with identical body.
+0x1450b5e80	RAISE	Ne_Ossl_SslCtx_ParseAutoMode	0x15939a64c	Case-insensitive compares against auto-mode strings, strcmp for flag 1, strstr guard, then SslCtxCtrl/Dispatch with cmd 0x5c.
+0x1450b5f70	RAISE	Ne_Ossl_SetCipherList	0x15939a658	Calls SSL_CTX_set_cipher_list on obj+0x18 and SSL_set_cipher_list on obj+0x20; returns result > 0.
+0x1450b5fd0	RAISE	Ne_Openssl_SslPair_UpdateCipherList	0x15939a664	Calls Ssl_UpdateCipherList on +0x18 and SslCtx_UpdateCipherList on +0x20; returns result > 0.
+0x1450b6030	RAISE	Ne_ParamTable_SetFromCommaList	0x15939a670	Sets obj+0xa0=9 and obj+0x98=param table, then Conf_ParseList(str,',',1,Ne_ParamTable_SetByName).
+0x1450b6180	RENAME	Ne_Openssl_SslConf_UseCertificateFile	0x15939a6ac	Calls SSL_CTX_use_certificate_file on +0x18 and SSL_use_certificate_file on +0x20; then, if flag 0x40 set, frees and strdups the file path (ssl_conf.c lines 0x1bb/0x1bc) into the per-cert slot; name StoreValue hid the certificate loading.
+0x1450b6270	RAISE	Ne_Ossl_LoadPrivateKeyFiles	0x15939a6b8	Checks flag byte, calls SSL_CTX_use_PrivateKey_file on +0x18 and SSL_use_PrivateKey_file(,,1) on +0x20; returns result > 0 or 0xfffffffe if flag missing.
+0x1450b62f0	RAISE	Ne_SslCtx_UseServerInfo	0x15939a6c4	Calls SSL_CTX_use_serverinfo_file on +0x18; returns result > 0.
+0x1450b6330	RAISE	Ne_Openssl_X509_AddDirLookup_Slot1c8	0x15939a6d0	Get-or-create X509_STORE at (ctx store)+0x1c8, then StoreAddDirLookup(store,path).
+0x1450b63c0	RAISE	Ne_Openssl_X509_AddFileLookup_Slot1c8	0x15939a6dc	Get-or-create X509_STORE at +0x1c8, then StoreAddFileLookup(store,path,libctx,propq).
+0x1450b6480	RAISE	Ne_Openssl_X509_AddStoreLookup_Slot1c8	0x15939a6e8	Get-or-create X509_STORE at +0x1c8, then StoreAddStoreLookup(store,uri,libctx,propq).
+0x1450b6540	RAISE	Ne_Openssl_X509_AddDirLookup_Slot1d0	0x15939a6f4	Get-or-create X509_STORE at +0x1d0, then StoreAddDirLookup.
+0x1450b65d0	RAISE	Ne_Openssl_X509_AddFileLookup_Slot1d0	0x15939a700	Get-or-create X509_STORE at +0x1d0, then StoreAddFileLookup.
+0x1450b6690	RAISE	Ne_Openssl_X509_AddStoreLookup_Slot1d0	0x15939a70c	Get-or-create X509_STORE at +0x1d0, then StoreAddStoreLookup.
+0x1450b6750	RAISE	Ne_Openssl_SslCtx_AddFileCertSubjects	0x15939a718	Lazily Sk_NewNull at +0xa8, opens file BIO, reads PEM certs in a loop and adds distinct dup'd X509 names (Sk_Find/Sk_Push); SSL_add_file_cert_subjects_to_stack shape. Body spliced with the tail of the loader.
+0x1450b67b0	RAISE	Ne_Ossl_CertSubjects_Add	0x15939a724	Lazily creates stack at +0xa8 then runs the same file-BIO PEM cert-name collection loop as the 0x1450b6750 loader (identical decompile).
+0x1450b6810	RAISE	Ne_Openssl_SslCtx_AddDirCertSubjects	0x15939a730	Lazily creates stack at +0xa8, enumerates directory (LpFindFile, 0x400 path buffer, GetLastError error path), loads each PEM file and adds distinct cert subject names.
+0x1450b6870	RENAME	Ne_Ssl_AddDirCertSubjects_Twin	0x15939a73c	Body is identical to the dir cert-subject loader 0x1450b6810: lazy stack at +0xa8, directory enumeration via LpFindFile, per-file PEM read, distinct X509 name add; nothing about ensuring a CA list.
+0x1450b68d0	RAISE	Ne_Ossl_StoreNames_CollectToStack_B	0x15939a748	Lazily creates stack at +0xa8, calls StoreX509Names_Collect(stack,arg,1) between spliced helper calls; twin of 0x1450b6930.
+0x1450b6930	RAISE	Ne_Ossl_StoreNames_CollectToStack_A	0x15939a754	Lazily creates stack at +0xa8, calls StoreX509Names_Collect(stack,arg,1); twin of 0x1450b68d0.

@@ -1,0 +1,31 @@
+0x1451ebc90	agree	Server supported_groups ext (0xa): writes groups usable for TLS1.2 only filter, skips if no group; error on write fail
+0x1451ebee0	agree	Server session_ticket ext (0x23) empty; skipped and flag cleared if ticket callback says no
+0x1451ebfb0	agree	Server status_request ext (0x5): empty for TLS1.2, cert status body for TLS1.3 when ocsp requested
+0x1451ec120	agree	Server NPN ext 0x3374: calls npn_advertised callback, writes returned protocol list
+0x1451ec220	agree	Server ALPN ext (0x10): writes selected protocol in nested length-prefixed packet
+0x1451ec320	agree	Server use_srtp ext (0xe): writes selected profile id and empty MKI
+0x1451ec420	agree	Server encrypt_then_mac ext (0x16): empty ext unless cipher is AEAD/stream, else clears flag
+0x1451ec520	agree	Server extended_master_secret ext (0x17): empty ext if EMS flag set
+0x1451ec5d0	agree	Server supported_versions ext (0x2b): writes selected version, TLS1.3 only
+0x1451ec6b0	agree	Server key_share ext (0x33): HRR group only, or generates keypair/encapsulates and writes share, derives secret
+0x1451ecba0	agree	Server cookie ext (0x2c) in HRR: builds cookie with version, group, time, handshake hash, app cookie, HMAC-SHA256
+0x1451ed0f0	agree	Server CryptoPro bug ext (0xfde8) with fixed OID blob, only for GOST ciphers with bug flag
+0x1451ed200	agree	Server pre_shared_key ext (0x29): writes selected identity index
+0x1451ed2d0	agree	PACKET copy bytes: bounds check, memcpy, advance pointer and reduce remaining
+0x1451ed330	agree	Client renegotiate ext (0xff01): writes previous client finished data when secure reneg
+0x1451ed410	agree	Client server_name ext (0): writes host_name type and hostname string
+0x1451ed540	agree	Client max_fragment_length ext (1): writes mfl byte
+0x1451ed610	agree	Client SRP ext (0xc): writes srp_username as 1-byte length-prefixed string
+0x1451ed740	agree	Client ec_point_formats ext (0xb): writes list when EC groups present, else skip
+0x1451ed890	agree	Client supported_groups ext (0xa): writes filtered groups, errors if no TLS1.3 group when max is 1.3
+0x1451edbb0	agree	Client early data/PSK session setup: uses psk_use_session/find callbacks, builds SSL_SESSION, writes early_data ext 0x2a
+0x1451ee0f0	agree	Client session_ticket ext (0x23): writes stored ticket or ticket ext data
+0x1451ee2c0	agree	Client signature_algorithms ext (0xd): writes supported sigalgs, version gated for DTLS/TLS
+0x1451ee400	agree	Client status_request ext (5): OCSP type, responder ids DER list and request extensions
+0x1451ee6a0	agree	Client NPN ext 0x3374: empty ext if NPN callback set and not resuming/ALPN
+0x1451ee770	agree	Client ALPN ext (0x10): writes configured protocol list, sets flag
+0x1451ee880	agree	Client use_srtp ext (0xe): writes SRTP profile ids, empty MKI
+0x1451eea30	agree	Client encrypt_then_mac ext (0x16): empty ext unless disabled by option bit
+0x1451eeaf0	agree	Client SCT ext (0x12): empty ext if CT enabled and not resuming
+0x1451eebb0	agree	Client extended_master_secret ext (0x17): empty ext unless disabled by option bit
+0x1451eec60	agree	Client supported_versions ext (0x2b): lists versions from max down to min, TLS1.3 only

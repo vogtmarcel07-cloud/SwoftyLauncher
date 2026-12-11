@@ -1,0 +1,17 @@
+0x145182620	agree	Full body: 5-word state, 64-byte blocks, rotl 11/14/15 etc, RIPEMD-160 constants (5a827999, 6ed9eba1, 8f1bbcdc, a953fd4e, 50a28be6, 5c4dd124, 6d703ef3, 7a6d76e9); two parallel lines combined at end.
+0x145183fe0	agree	Memsets 0xa8-byte ctx to zero and returns 1 (Whirlpool context size 0xa8 consistent with Update/Final).
+0x145184010	agree	Bit-length counter in ctx (+0x88..+0xa8 with carry), 64-byte buffer at +0x40, bit-count at +0x80, block function on full blocks; handles non-byte-aligned bits; Whirlpool-style update.
+0x145184550	agree	Pads with 0x80, zero-pads to 32 then writes 256-bit big-endian bit length at end, block call, copies 64 bytes state to output, wipes ctx 0xa8.
+0x145184710	agree	Bit counter (+0x20/+0x24), 64-byte buffer (+0x28, fill +0x68), calls Ne_Sha256_BlockDataOrder; standard MD-style update.
+0x145184850	agree	0x80 pad to 56 bytes, big-endian 64-bit bit length, Ne_Sha256_BlockDataOrder, writes 8 state words big-endian (32 bytes).
+0x1451888a0	agree	Thunk that zeroes two extra args and tail-calls Ne_Openssl_PKCS12_PBE_keyivgen_ex (non-ex wrapper with NULL libctx/propq).
+0x1451888f0	agree	Unpacks PBE params (salt/iter), PKCS12_key_gen_utf8_ex with id 1 (key) and id 2 (iv), then EVP cipher init with key/iv, wipes buffers; PKCS12 PBE keyivgen.
+0x145188b90	agree	Thunk zeroing two args and calling Ne_Openssl_PKCS5_PBE_keyivgen_ex.
+0x145188be0	agree	Checks param type 0x10 (SEQUENCE), unpacks salt/iter, key<=16 iv<=0x40 limits, fetches KDF, derives key+iv, EVP cipher init; legacy PKCS5 PBE keyivgen.
+0x145189010	agree	Thunk zeroing two args and calling Ne_Ossl_Pbkdf2_Derive; matches PKCS5_PBKDF2_HMAC wrapper around the ex derive.
+0x145189070	agree	Thunk zeroing two args and calling Ne_Openssl_PKCS5_v2_PBE_keyivgen_ex.
+0x1451890c0	agree	Unpacks PBE2 params, gets keyfunc NID, cipher name from OID text, fetches cipher, cipher init, CipherAsn1ToParam, then calls key-derivation callback; PKCS5 v2 PBE.
+0x145189370	agree	Fetches KDF, builds params (pass, salt, iter, digest name), runs Ne_Ossl_EvpKdfDerive, frees ctx; PBKDF2-style derive (note fixed KDF string not visible).
+0x1451895c0	agree	Thunk zeroing two args and calling Ne_Openssl_PKCS5_v2_PBKDF2_keyivgen_ex.
+0x145189610	agree	Gets PBKDF2 params (salt,iter,keylen,prf default nid 0xa3), looks up PRF digest, calls Ne_Ossl_Pbkdf2_Derive, then cipher init with derived key; keylen<=0x40 check.
+0x1451899a0	agree	Thunk zeroing two args and calling Ne_Openssl_PKCS5_v2_scrypt_keyivgen_ex.

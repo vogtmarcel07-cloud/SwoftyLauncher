@@ -1,0 +1,28 @@
+0x1450c52b0	RAISE	Ne_Std_WstringAppendNarrow	0x15939b390	Appends a narrow-char range widened to 16-bit into a growing wide string buffer, throws length error on overflow; same widening append as the sibling helper.
+0x1450c5ca0	RENAME	Ne_Vorbis_Floor1_Fit	0x15939b438	Libvorbis floor1 fit: accumulates per-point fit via the accumulate helper, runs a weighted linear fit clamped to 1023, uses -200 sentinels for unused posts and sets the 0x8000 flag bit on results.
+0x1450ca630	RAISE	Ne_Vorbis_Residue01_Inverse	0x15939b750	Matches libvorbis res0 _01inverse: per-channel partition classification, codebook decode and residue vector accumulation.
+0x1450cf0f0	RAISE	Ne_Video_SumBlock16x16_Shift1	0x15939b8f4	Sums a 16x16 block of 16-bit coefficients in column accumulators and stores the total shifted right by 1.
+0x1450d6a70	RAISE	Ne_Video_SumBlock32x32_Shift3	0x15939b90c	Sums a 32x32 block of 16-bit coefficients (8 passes of 4 rows, 8 column accumulators) and stores the total shifted right by 3.
+0x1450eeaf0	RENAME	Ne_Video_BlockVariance64x32_Strips	0x15939bd44	lane: video dsp. Not a constructor: calls a block sum helper four times on 0x40 x 0x20 strips at +0x20 offsets, combines the sums, stores a normalised energy through the out pointer and returns max(0, energy - mean squared >> 11), a variance-style metric.
+0x1450f0e70	RAISE	Ne_Dsp_Bilinear2Pass4x4_F	0x15939bed0	Two-pass 2-tap bilinear filter on 16-bit samples (weights table, +0x40 >> 7), half-pel average pass, then tail helper store of a 4x4 block.
+0x1450f1160	RAISE	Ne_Dsp_Bilinear2Pass4x8_F	0x15939bedc	Two-pass bilinear filter, 9 rows horizontal then 8 rows vertical, half-pel average, tail helper store of a 4x8 block.
+0x1450f1450	RAISE	Ne_Dsp_Bilinear2Pass4x4_C	0x15939bee8	Two-pass 2-tap bilinear filter (5 rows horizontal, 4x4 vertical) on 16-bit samples, then tail helper store.
+0x1450f1670	RAISE	Ne_Dsp_Bilinear2Pass4x8_C	0x15939bef4	Two-pass 2-tap bilinear filter (9 rows horizontal, 8x4 vertical) on 16-bit samples, then tail helper store.
+0x1450f2150	RAISE	Ne_Dsp_Bilinear2Pass4x4_E	0x15939bf54	Two-pass bilinear filter with half-pel average on 16-bit samples producing a 4x4 block, tail helper store.
+0x1450f2440	RAISE	Ne_Dsp_Bilinear2Pass4x8_E	0x15939bf60	Two-pass bilinear filter with half-pel average producing a 4x8 block, tail helper store.
+0x1450f2730	RAISE	Ne_Dsp_Bilinear2Pass4x4_B	0x15939bf6c	Two-pass 2-tap bilinear filter on 16-bit samples producing a 4x4 block, tail helper store.
+0x1450f2950	RAISE	Ne_Dsp_Bilinear2Pass4x8_B	0x15939bf78	Two-pass 2-tap bilinear filter on 16-bit samples producing a 4x8 block, tail helper store.
+0x1450f31c0	RAISE	Ne_Dsp_Bilinear2Pass4x4_D	0x15939bfd8	Two-pass bilinear filter with half-pel average on 16-bit samples producing a 4x4 block, tail helper store.
+0x1450f34b0	RAISE	Ne_Dsp_Bilinear2Pass4x8_D	0x15939bfe4	Two-pass bilinear filter with half-pel average producing a 4x8 block, tail helper store.
+0x1450f37a0	RAISE	Ne_Dsp_Bilinear2Pass4x4_A	0x15939bff0	Two-pass bilinear filter on 16-bit samples: weights from byte table, round 0x40, shift 7, 5 rows horizontal then 4x4 vertical, tail helper store.
+0x1450f39c0	RAISE	Ne_Dsp_Bilinear2Pass4x8_A	0x15939bffc	Two-pass bilinear filter: 9 rows horizontal then 8x4 vertical with 2-tap weights, tail helper store.
+0x1450f4050	RAISE	Ne_Video_Hadamard16x16_B	0x15939c074	Four 8x8 blocks transformed via the 8-point pass helper, columns butterflied, then a final shift-by-1 butterfly across blocks: 16x16 Hadamard.
+0x1450f42b0	RAISE	Ne_Video_Hadamard16x16	0x15939c080	Calls the 8x8 Hadamard on four sub-blocks per row then butterflies with shift 1, later pass with shift 2: 16x16 Hadamard transform.
+0x1450f4470	RAISE	Ne_Video_Hadamard8x8	0x15939c08c	Eight 8-point passes then add/subtract butterflies across the columns and a 0x100-byte copy out: 8x8 Hadamard.
+0x1450f4790	RAISE	Ne_Video_Hadamard8Pass	0x15939c0c8	8-point add/subtract butterfly over 16-bit samples with a stride, writing eight 32-bit outputs.
+0x1450f49f0	RAISE	Ne_Video_BlockAbsDiffSum4	0x15939c0e0	Averages the reference into a temp block, then accumulates absolute differences of 16-bit samples (SIMD pabsd) over a 4-wide block.
+0x1450f4cd0	RAISE	Ne_Video_BlockAbsDiffSum8	0x15939c0f8	Averages the reference into a temp block, then accumulates absolute differences of 16-bit samples (SIMD pabsd) over an 8-wide block.
+0x1450fa2f0	RAISE	Ne_Vp9_CopyBlockRows	0x15939c518	Copies the three planes of a frame buffer row by row with strides (doubled sizes for the 16-bit flag), then extends plane borders.
+0x1450fa4c0	RAISE	Ne_Vp9_CopyPlaneRows	0x15939c524	Copies one plane row by row with strides, doubling sizes when the 16-bit flag bit is set.
+0x1450fa570	RAISE	Ne_Vp9_ExtendPlaneBorders	0x15939c530,0x145df2ea8,0x145df2eb8	Replicates edge pixels: memset left and right borders per row, then memcpy the first and last rows into top and bottom borders.
+0x1450fa700	RAISE	Ne_Vp9_ExtendPlaneBorders_Hbd	0x15939c554	Same border extension for a 16-bit-sample plane: replicates first and last pixel per row and copies top and bottom rows.

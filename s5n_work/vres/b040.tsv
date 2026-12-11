@@ -1,0 +1,14 @@
+0x145259ab0	agree	Miller-Rabin: n-1=2^a*m, Montgomery ctx, random witness, modexp, repeated squaring, gcd check, trial count by bit size, progress callback; returns prime/composite status.
+0x145259fa0	agree	Random odd candidate of given bits, residues vs small-prime table, delta sieve loop with bounds by bit size, add delta, retry if bit length changes.
+0x14525a220	agree	Candidate generation with add and rem (stack params): random, subtract mod add, add rem or 1/3 for safe, small-prime sieve delta loop; matches DH add/rem probable prime.
+0x14525a590	agree	Checks n>1, even/small cases, trial division by small primes table, progress callback, creates BN ctx, calls Miller-Rabin, returns int result (==3 means prime).
+0x14525a790	agree	Decodes arbitrary-length little-endian bytes into 56-byte Curve448 scalar via 56-byte chunks, multiply by constants and add (Horner), zeroizes temps; zero length gives 0.
+0x14525b040	agree	Zeroes 0x38 (56) bytes: byte loop to 8-align, qword loop, tail byte loop.
+0x14525bbd0	agree	Carry-propagates 16 28-bit limbs with subtract of p limbs (0xfffffff, 0xffffffe), conditional add-back mask; strong canonical reduction of GF(2^448-2^224-1).
+0x14525bf70	agree	16-limb element add (with aliasing branch) then 28-bit carry propagation with wraparound into limb 8 (448/224 structure).
+0x14525c030	agree	16-limb subtract plus bias 0x1ffffffe (0x1ffffffc at limb 8) then 28-bit carry reduce.
+0x14525c140	agree	Long squaring/multiply chain (loops of 4,8,0x12,0x37,0x6f squarings) computing x^((p-3)/4)-style power, then compares against constant, strong reduce, ORs limbs for validity flag.
+0x14525c5a0	agree	Subtracts two field elements with bias, strong reduces, ORs all limbs into a constant-time zero test.
+0x14525c710	agree	Strong-reduces 16x28-bit limbs and packs into 56 output bytes via bit accumulator.
+0x14525c9e0	partial	Unpacks 56 bytes into 16 28-bit limbs (top byte masked by param_4), borrow chain vs p, optionally doubles+strong reduces and returns parity mask; deserialize right, Strict qualifier not clearly proven.
+0x14525d090	agree	Field multiply of 16x28-bit limbs: Karatsuba-style (a_lo+a_hi) partial products, 8x8 schoolbook with AVX512 vpmullq, 0xfffffff carry masking and fold at limb 8.

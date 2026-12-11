@@ -1,0 +1,18 @@
+0x1451066c0	agree	Ring of 0xb8-byte slots: advances index with wrap, compares size to current frame, reallocs via ResetRealloc if too small, extends borders, stores user data; acquire next buffer.
+0x145106960	agree	Rate control init: sets min/max q from config, buffer levels, gf interval bounds clamped 4..16 from framerate*0.125 and 0.75, zero-init state; matches rc init.
+0x14510caf0	agree	Encodes a first-pass frame, fills a 0xd0-byte stats packet, accumulates totals, updates ref-slot refcounts and frame counter.
+0x14510e0b0	agree	Zeroes then loads total stats from pointer, computes normalization and per-frame error sums over 0xd0-byte stat packets, sets bits-left; second-pass init.
+0x145113e10	agree	Allocates temp count array, counts blocks across lookahead frames with nonzero/non-static motion, writes per-pixel static map and percent; frees temp.
+0x145114020	agree	Diamond search with step-site table, 4-way SAD callback, mv cost via tables, bounds checks and best-index tracking; diamond SAD search.
+0x1451146a0	agree	Builds search-site offset table for step sizes 1024 halving down, 8 neighbour offsets per step with stride; init of search sites.
+0x145125740	agree	Shifts mv components left by 3 (to 1/8 pel) and calls SubpelErrorEval with computed buffer offset.
+0x1451263d0	agree	Inter-predicts block (8-bit or high-bitdepth path), averages with second predictor if present (PixelsAvg/AvgRound), then passes result to callback; compound prediction.
+0x145128ae0	agree	Exhaustive grid search over mv range with step; SAD via callback (x4 variant for step<2), mv cost, keeps best; full range search.
+0x14512b090	partial	Selects shift 0/2/4 from level, multiplies a table value by 20 and shifts; level scaling is clear, but 'Cost' meaning is only inferred.
+0x14512c7e0	agree	Fills speed-feature struct with cascading settings for each speed level (>0,>1,...>8) depending on encoder state; set speed features.
+0x14512d2f0	partial	Initializes per-layer/context state arrays and allocates/memsets a few aligned buffers (and a frame buffer); mostly initialization rather than allocation, 'Lc' unproven.
+0x14512e0e0	agree	Loops over layer count, sets current index and calls InitContext for each, stores index; init all contexts.
+0x145133480	agree	Allocates and zeroes table of count*0x2b0 entries then allocates per-entry buffers of frame-size; alloc of entry table.
+0x145135210	agree	Allocates tile-data array (0x860 bytes each, rows*cols from log2 counts), initializes defaults, computes tile dims and per-tile pointers.
+0x14513ba70	agree	Recursive partition encode: derives partition type from context tables, encodes leaf blocks per partition or recurses into 4 quadrants, updates partition context.
+0x145140900	agree	Saves plane contexts, dispatches RD mode search by block size/speed flags (sub8x8 vs larger), restores contexts and copies result; RD inter-mode search for blocks.

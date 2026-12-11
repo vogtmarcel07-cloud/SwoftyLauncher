@@ -1,0 +1,43 @@
+0x14525fcf0	agree	Table {1,2,0x84}; selection 0 returns 1; first matching mask returns mask&1, i.e. 1 only when first hit is the private-key bit; key2any check_selection private.
+0x14525fd50	agree	Keymgmt lookup body (ids 1,10,0x28) on table 0x145585fb0: new(provctx), import(ctx,sel,params), free-on-failure.
+0x14525fda0	agree	Private bit required, p8info_to_encp8 with NID 0x40a (X25519), Pem_WriteEncPrivKey; encrypted PKCS8 PEM for X25519.
+0x14525fef0	agree	Same private-mask body: table {1,2,0x84}, returns first-match mask&1, 1 on selection 0.
+0x14525ff50	agree	Keymgmt lookup body (ids 1,10,0x28) on table 0x145585fb0: new, import, free-on-failure.
+0x14525ffa0	agree	Private bit required, Key2Any_EncodePrivKeyInfo with NID 0x40a and ecx_pki_priv_to_der; DER PrivateKeyInfo for X25519.
+0x1452600e0	agree	Same private-mask body: table {1,2,0x84}, returns first-match mask&1, 1 on selection 0.
+0x145260140	agree	Keymgmt lookup body (ids 1,10,0x28) on table 0x145585fb0: new, import, free-on-failure.
+0x145260190	agree	Private bit required, WritePkcs8PrivateKey with NID 0x40a and ecx_pki_priv_to_der; PEM PrivateKeyInfo for X25519.
+0x1452602d0	agree	Same private-mask body: table {1,2,0x84}, returns first-match mask&1, 1 on selection 0.
+0x145260330	agree	Keymgmt lookup body (ids 1,10,0x28) on table 0x145585fb0: new, import, free-on-failure.
+0x145260380	agree	Public bit (2) required, key_to_pubkey NID 0x40a with ecx_spki_pub_to_der, Asn1I2dBio DER; X25519 SubjectPublicKeyInfo DER.
+0x1452604d0	agree	Table {1,2,0x84}; selection 0 returns 1; first matching mask returns (mask>>1)&1, i.e. public-key bit first hit; key2any check_selection public.
+0x145260530	agree	Keymgmt lookup body (ids 1,10,0x28) on table 0x145585fb0: new, import, free-on-failure.
+0x145260580	agree	Public bit required, key_to_pubkey NID 0x40a, ecx_spki_pub_to_der, PublicKeyPem_Write; X25519 SPKI PEM.
+0x1452606d0	agree	Same public-mask body: table {1,2,0x84}, returns (first-match mask>>1)&1, 1 on selection 0.
+0x145260730	agree	Keymgmt lookup body (ids 1,10,0x28) on table 0x145586100: new, import, free-on-failure.
+0x145260780	agree	Private bit required, p8info_to_encp8 with NID 0x40b (X448), Asn1I2dBio DER write; encrypted PKCS8 DER for X448.
+0x1452608d0	agree	Same private-mask body: table {1,2,0x84}, returns first-match mask&1, 1 on selection 0.
+0x145260930	agree	Keymgmt lookup body (ids 1,10,0x28) on table 0x145586100: new, import, free-on-failure.
+0x145260980	agree	Private bit required, p8info_to_encp8 NID 0x40b, Pem_WriteEncPrivKey; encrypted PKCS8 PEM for X448.
+0x145260ad0	agree	Same private-mask body: table {1,2,0x84}, returns first-match mask&1, 1 on selection 0.
+0x145260b30	agree	Keymgmt lookup body (ids 1,10,0x28) on table 0x145586100: new, import, free-on-failure.
+0x145260b80	agree	Private bit required, Key2Any_EncodePrivKeyInfo with NID 0x40b and ecx_pki_priv_to_der; DER PrivateKeyInfo for X448.
+0x145260cc0	agree	Same private-mask body: table {1,2,0x84}, returns first-match mask&1, 1 on selection 0.
+0x145260d20	agree	Keymgmt lookup body (ids 1,10,0x28) on table 0x145586100: new, import, free-on-failure.
+0x145260d70	agree	Private bit required, WritePkcs8PrivateKey with NID 0x40b and ecx_pki_priv_to_der; PEM PrivateKeyInfo for X448.
+0x145260eb0	agree	Same private-mask body: table {1,2,0x84}, returns first-match mask&1, 1 on selection 0.
+0x145260f10	agree	Keymgmt lookup body (ids 1,10,0x28) on table 0x145586100: new, import, free-on-failure.
+0x145260f60	agree	Public bit required, key_to_pubkey NID 0x40b with ecx_spki_pub_to_der, Asn1I2dBio DER; X448 SubjectPublicKeyInfo DER.
+0x1452610b0	agree	Same public-mask body: table {1,2,0x84}, returns (first-match mask>>1)&1, 1 on selection 0.
+0x145261110	agree	Keymgmt lookup body (ids 1,10,0x28) on table 0x145586100: new, import, free-on-failure.
+0x145261160	agree	Public bit required, key_to_pubkey NID 0x40b, ecx_spki_pub_to_der, PublicKeyPem_Write; X448 SPKI PEM.
+0x1452612b0	agree	Same public-mask body: table {1,2,0x84}, returns (first-match mask>>1)&1, 1 on selection 0.
+0x145261310	agree	Keymgmt lookup body (ids 1,10,0x28) on table 0x145585200: new, import, free-on-failure.
+0x145261360	agree	Private selection: RsaDer_Encode (type-specific), public selection: RsaDerEncodeItem, both written to a BIO as DER; rejects other selections; RSA type-specific DER encoder.
+0x1452615e0	agree	Table {1,2,0x84}; selection 0 returns true; returns (first-match mask&3)!=0, i.e. true when first hit is private or public bit.
+0x145261650	agree	Keymgmt lookup body (ids 1,10,0x28) on table 0x145585200: new, import, free-on-failure.
+0x1452616a0	agree	Private selection: PEM Asn1WriteBio with RsaDer_Encode; public selection: PEM with RsaDerEncodeItem; else error; RSA type-specific PEM encoder.
+0x1452618e0	agree	Same private-or-public mask body: first-match (mask&3)!=0, true on selection 0.
+0x145261950	agree	Keymgmt lookup body (ids 1,10,0x28) on table 0x1455846e0: new, import, free-on-failure.
+0x1452619a0	agree	Requires params selection (0x84), KeyToTypeSpecificDerBio with DhKey_Encode and type 0x1c (DH); DH type-specific DER encoder.
+0x145261b10	agree	Table {1,2,0x84}; selection 0 returns true; returns (first-match mask&0x84)!=0, i.e. true only when first hit is the parameters mask.

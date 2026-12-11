@@ -1,0 +1,18 @@
+0x1451c5240	agree	Binary extended Euclid on 65-limb bignums: strips common factors of 2, halves with coefficient adjust (add/sub modulus), subtract larger from smaller, final DivMod; negative input handled via recursion and modulus-x.
+0x1451c6be0	agree	Limb-wise add with carry over max(len) limbs into dest, bounded by 0x41 limbs, updates length at +0x208.
+0x1451c6cc0	agree	Limb-wise subtract with borrow (a-b) over max length, writes result limbs and updates length.
+0x1451c6f00	agree	Sets ChaCha state counter/nonce; with tag ptr: derives poly key via Chacha20Block, ComputeTag over data, XorKeystream decrypt, memcmp tag; without tag just XorKeystream.
+0x1451c7570	agree	Poly1305 update: fills 16-byte buffer, processes full blocks with 26-bit limb multiply mod 2^130-5, bulk via helper, buffers remainder.
+0x1451c7920	agree	Poly1305 finalize: pad partial block with 1, process, carry-propagate/compare with p, add s key, write 16-byte tag little-endian.
+0x1451c7b80	agree	Builds length block (aad len, data len), Poly1305 init, updates AAD, pad to 16, data, pad, lengths, finishes tag (AEAD tag computation).
+0x1451c7eb0	agree	Runs 10 ChaCha double rounds with counter zeroed, outputs 32 bytes: first 4 words masked with poly1305 clamp (0x0ffffffc/0x0fffffff), next words as s; restores counter.
+0x1451c8100	agree	ChaCha20 block function (10 double rounds), increments counter with carry into word 13, XORs 64-byte keystream into output with word/byte tail handling, loops over length.
+0x1451cae30	agree	Scans input for any table-listed BEGIN header (3-word entries), finds matching end label via Pem_MatchLabel, skips whitespace, returns body span and type; fallback returns whole buffer.
+0x1451cb8b0	agree	Locates PEM body via CheckBegin then base64-decodes (4-char groups ignoring whitespace, '=' padding, table lookup), writes up to param_4 bytes, returns length.
+0x1451cb900	agree	PEM private key parser: finds Proc-Type/DEK-Info, picks cipher (AES128/256/3DES style), derives key from password+IV via digest loop, decrypts, checks PKCS padding, then dispatches RSA/PKCS8/EC key parsing.
+0x1451cc440	agree	RSASSA-PSS encode: random salt, H=hash(0^8||mHash||salt), DB=PS||01||salt, MGF mask XOR, clear top bit, append H and 0xBC.
+0x1451cc830	agree	Bounded substring search for NUL-terminated label in buffer via strncmp; returns pointer or null.
+0x1451ccc60	agree	PBKDF2 block: U1=HMAC(pw, salt||BE32(i)), then iterates U_k=HMAC(U_{k-1}) alternating buffers XOR-accumulating into output.
+0x1451cd4a0	agree	Parses DER: SEQUENCE, INTEGER version, algorithm SEQUENCE/OID check, OCTET STRING, inner SEQUENCE, then 8 INTEGERs (n,e,d,p,q,dp,dq,qinv) into struct; returns negative step codes.
+0x1451ce060	agree	Walks XML text matching a '.'-separated element path with '%*' wildcard, skipping <? and <! and closing tags; returns pointer after matching element start.
+0x1451ce260	agree	Advances to next '<' then iterates subsequent elements comparing tag-name chars to the original tag; returns when a sibling with the same name is found (void-typed in decompile).

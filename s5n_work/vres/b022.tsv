@@ -1,0 +1,28 @@
+0x14518bcb0	agree	Karatsuba for unequal part lengths (n, tna, tnb): sub-part-words cmp/sub, recursion into Ne_Ossl_Bn_MulRecursive or itself, memsets to zero high parts, then AddWords/SubWords combine (bn_mul_part_recursive); decompile header shows old name only.
+0x14518c240	agree	Calls Ne_Ossl_Bn_SubWords on first n words then handles remaining cl words with borrow (cl<0 negate path, cl>0 copy/borrow path), unrolled by 4; bn_sub_part_words.
+0x14518c460	agree	Frees four BIGNUMs at +0..+0x18, lock at +0x40, then the 0x48-byte struct (CRYPTO_free) if non-null; BN_BLINDING free.
+0x14518c4c0	agree	Requires A and Ai non-null; counter at +0x24 (-1 first call), every 32 calls recreates via Ne_Openssl_BnBlinding_New when mod non-null, else squares A and Ai with mod mul (or Montgomery).
+0x14518c610	agree	Checks A/Ai exist, calls BN_BLINDING_update unless counter -1, optionally copies Ai to param_2, then r = n*A mod m via mont mul or ModMul; BN_BLINDING_convert_ex.
+0x14518c6f0	agree	If no Ai arg uses blinding->Ai; with mont ctx does constant-time masking/truncation then Ne_Openssl_BnMulMontFixedTop, else ModMul(n,Ai) mod m; BN_BLINDING_invert_ex.
+0x14518c960	agree	Compares thread id stored at +0x20 with value from current-thread helper FUN_144c83730 and returns equality; BN_BLINDING_is_current_thread.
+0x14518c9b0	partial	Takes lock object at *(param_1+0x40), AcquireSRWLockExclusive, sets flag +8=1; this is a write lock on a struct lock field (BN_BLINDING lock offset), the 'Ctx' qualifier is not provable from body.
+0x14518c9d0	partial	Reads lock object at *(param_1+0x40); if flag +8 set clears and ReleaseSRWLockExclusive else ReleaseSRWLockShared; unlock of struct lock, 'Ctx' qualifier unproven.
+0x14518c9f0	agree	Zallocs 0x48 struct when null, creates lock at +0x40, thread id at +0x20, dups mod to +0x18, sets counter -1, makes A/Ai BNs, random A, inverse Ai, A=A^e mod m; BN_BLINDING_create_param.
+0x14518cdd0	agree	Body: BN_add(r,a,b) then BN_div for remainder and if r negative adds or subs modulus to make non-negative (BN_nnmod); this is BN_mod_add semantics.
+0x14518ce60	agree	Body: BN_sub(r,a,b) then nnmod via same div/fix-up with m; BN_mod_sub semantics.
+0x14518ceb0	agree	BN_sub(r,a,b); if result negative adds m (unsigned add when signs equal, else compare/usub): quick mod sub assuming inputs already reduced.
+0x14518d0b0	agree	Copies a to r if different, loops shifting left (by min(shift, bits-gap) using lshift1/lshift) and subtracting m when r>=m; BN_mod_lshift_quick; error if a>=m bits.
+0x14518d1b0	agree	Constant-time add a+b limb by limb with masks for different sizes, compare/subtract m via SubWords and select by mask, result fixed top = m->top; bn_mod_add_fixed_top.
+0x14518d3e0	agree	Constant-time limb subtract a-b with borrow using size masks, then conditional add of m twice using borrow mask, fixed top = m->top; bn_mod_sub_fixed_top.
+0x14518d5a0	agree	Checks len<=tlen-11, writes 00 01, fills 0xFF padding, 00 separator, copies data; PKCS1 type 1 add.
+0x14518d660	agree	Checks 00 01 header, scans FF padding counting >=8, 00 separator, copies payload; errors for bad block type/padding; PKCS1 type 1 check.
+0x14518d830	agree	Constant-time checks of 00 02 header, nonzero padding run >=8, locates 0 separator with masks, shifts payload and copies out limited by tlen; PKCS1 type 2 check.
+0x14518dbf0	agree	Constant-time PKCS1 type 2 check for TLS: min lengths 0x3b/0x30, fills 0x30 random bytes, checks 00 02 header, non-zero padding, version bytes, selects premaster or random via mask.
+0x14518df00	agree	Checks size, writes 00 02, random nonzero padding bytes (regenerating zero bytes), 00 separator, copies message; PKCS1 type 2 add with libctx RAND.
+0x14518e050	agree	Errors if flen>tlen or flen<tlen, otherwise memcpy to output; RSA_NO_PADDING add.
+0x14518e0f0	agree	Copies FFC params, validates p/q sizes via ffc_validate_LN or digest-name select (flag bit 4), sets error and frees copy; simple (no primality) param validation.
+0x14518e2b0	agree	Same L/N validation as simple validate, then primality checks of p and q via Ne_Openssl_BnMrRoundsForBits with distinct errors; full validate.
+0x14518e570	agree	Returns 0 if params/p/q null else gets NumBits(p),NumBits(q) and calls Ne_Openssl_ffc_validate_LN; thin wrapper.
+0x14518e610	agree	If p/q missing sets *out=0x800 returns 0, else NumBits(p),NumBits(q) then Ne_Openssl_FfcDigestName_Select; digest selection for L,N.
+0x14518e6c0	agree	Checks g>1 and g<p then computes g^q mod p with ModExpMont and requires ==1, else sets error flag bit 8 (not suitable generator).
+0x14518e780	agree	Header shows old name; body: qbits=NumBits(q), defaults/checks N,s ranges (s>=2N, s<=bits), builds upper=1<<s, loops BnRand range, sub 1, until < max; FFC private key range generation plausible.

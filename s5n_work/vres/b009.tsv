@@ -1,0 +1,16 @@
+0x145155a60	agree	Addition chain of squarings (1,4,9,19,10,49,99) and multiplies ending with two squarings and a multiply by input: z^((p-5)/8)=z^(2^252-3) for 10-limb field element.
+0x145155cd0	agree	Inverts Z (+0x50) via PowChain, multiplies X and Y by 1/Z, FeToBytes of y, sign bit of x XORed into top byte; Ed25519 point encode.
+0x1451560b0	agree	Outputs YplusX, YminusX, copies Z (memcpy 0x28), and multiplies T by constant d2 (UNK_14553b2b0, inlined FeMul): ge_p3_to_cached.
+0x1451564a0	agree	P3 + precomp to P1P1: X=Y+X, Y=Y-X, Z=X*q[0], Y*=q[+0x28], T=q[+0x50]*T, t0=2*Z, then Z=t0+T, T=t0-T; ge_madd (add precomp).
+0x145156870	agree	Same shape as madd but Z=X*q[+0x28] (yminusx) and Y*=q[0] (yplusx) swapped and final Z=t0-T, T=t0+T: ge_msub (precomp subtraction).
+0x145156c40	agree	P3 + cached to P1P1: X=Y+X,Y=Y-X; Z=X*q[0], Y*=q[+0x28], T=q[+0x78]*T, X=Z*q[+0x50] times 2, final Z=t0+T, T=t0-T; ge_add.
+0x145157010	agree	Cached subtraction: like ge_add with q yplusx/yminusx swapped in the multiplies and final Z=t0-T, T=t0+T: ge_sub.
+0x145157590	agree	Constant-time select among 8 precomputed 120-byte entries by index 1..8 (xor-compare masks), starts from identity, then conditional negate by sign of param_3; ge_precomp select.
+0x1451577a0	agree	Splits scalar into signed radix-16 digits, adds odd digits via PrecompTableSelect+GeMadd+P1P1ToP3, four doublings, then even digits; fixed-base Ed25519 scalar mult.
+0x14515b520	agree	Fetches SHAKE256, hashes 57-byte private key to 57 bytes XOF, clamps (&0xfc, top bit 0x80), scalar decode, times 4, ScalarMultBase_Comb, encode point; Ed448 public key from private (header EcxShake256Hash).
+0x14515b7b0	agree	Ed448 sign: Shake256 of private -> clamp, scalar; r=H(dom4||prefix||msg) mod L; R=rB encoded; k=H(dom4||R||A||msg); S=r+k*a; writes R(57)||S(57).
+0x14515bb80	agree	Ed448 verify: S range check vs group order, decode R and A points, compute k=H(dom4||R||A||msg) via SHAKE256, double scalar mul (non-secure), compare points.
+0x14515bdc0	agree	Fetches SHAKE256, init, update with input, FinalXOF into output of given length, returns -1 on success, 0 on failure; one-shot shake256 digest.
+0x14515be90	agree	Init digest SHAKE256 with prefix string 'SigEd448' (0x3834346445676953), 2-byte header (phflag/context len), then context bytes: Ed448 dom4 hash init.
+0x14515c120	agree	Field subtraction on 16x28-bit limbs a-b with bias 0x1ffffffe (0x1ffffffc at limb 8, i.e. 2p), then carry propagation; X448 fe sub with bias 2.
+0x14515c230	agree	Limb-wise subtraction with bias param_4 * 0xfffffff (0xffffffe at limb 8), carry reduce only when bias factor >= 2; X448 fe sub with variable bias N.

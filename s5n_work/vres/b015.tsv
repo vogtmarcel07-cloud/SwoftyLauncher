@@ -1,0 +1,16 @@
+0x1451704e0	agree	CAST5 encrypt: 4 S-box lookups (+,-,^ mix variants), masking/rotate keys from schedule, 12 or 16 rounds selected by param_2[0x20]
+0x145170ea0	agree	BE CBC over 8-byte blocks: Cast5_EncryptBlock for encrypt, FUN_1451709c0 (decrypt) otherwise, tail switch, IV writeback
+0x1451713a0	agree	CFB64 with byte index &7, refill via Cast5_EncryptBlock (BE), enc/dec feedback paths
+0x1451715c0	agree	OFB64 with num index, keystream via Cast5_EncryptBlock BE, xor, IV writeback
+0x1451717a0	agree	Generic 128-bit CBC encrypt: xor 16-byte chunk with previous, call block function pointer, tail padding copy, IV copy back
+0x145171970	agree	Generic 128-bit CBC decrypt: block fn into temp, xor with previous ciphertext, in-place and out-of-place variants, IV update
+0x145171c30	agree	Generic OFB128: num<0 check, drains leftover keystream, block fn on IV in place, xor 16-byte chunks, stores num
+0x145171db0	agree	Generic CFB128 encrypt/decrypt (flag): leftover bytes, block fn on IV, feedback of ciphertext, num index &0xf
+0x145172110	agree	Bitwise CFB-1: for each bit builds 1-byte input from MSB, calls CfbrEncryptBlock with 1 bit, writes bit to output
+0x145172220	agree	CFB with r bits: block fn on IV, xor first bytes, shift IV left by bits (byte+bit shifts) using saved copy, enc/dec flag
+0x145172940	agree	GCM set IV: 12-byte IV fast path (Y0=IV		1), else GHASH of IV with length block via function pointer, encrypts counter block EK0
+0x145172b10	agree	GCM AAD: length overflow checks (2^61), xor into running hash block, call gmult/ghash fn for full 16-byte blocks, partial remainder
+0x145172c50	agree	GCM encrypt using per-block cipher fn ptr (block(Yi,EKi), big-endian counter increment, xor, ghash of ciphertext in 0xc00 chunks); no ctr32 stream fn
+0x145172fe0	agree	GCM decrypt with per-block cipher fn: ghash ciphertext first (0xc00 chunks) then CTR xor; length checks
+0x145173380	agree	GCM encrypt using ctr32 stream function pointer for 0xc00 byte chunks and tail blocks, then ghash of output
+0x1451736a0	agree	GCM decrypt using ctr32 function: ghash of input then ctr32 decrypt, counter low word big-endian update

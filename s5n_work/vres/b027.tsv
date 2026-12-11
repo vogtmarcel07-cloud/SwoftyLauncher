@@ -1,0 +1,11 @@
+0x1451cef20	agree	Schoolbook square: cross products via BnMulWords/MulAddWords rows, doubles via AddWords(r,r), then adds a[i]^2 terms with carry (bn_sqr_normal).
+0x1451cf030	agree	Karatsuba squaring: unrolled base cases n=4 and n=8, <16 schoolbook, else compares halves, |a0-a1|, three recursive calls, combines with Add/SubWords.
+0x1451cf210	agree	Validates EC group: null/flag checks, discriminant check, generator exists and is on curve, order*G is infinity via method; pushes error codes; allocates ctx if none.
+0x1451cf4a0	agree	Gets curve NID from params via CurveNidFromParams (allocates BN_CTX if needed); optionally requires NID in known-curve table; returns nid.
+0x1451cf590	agree	Prints EC parameters (named curve via Nid2Sn or explicit: field type, prime/poly, A, B, generator hex, order, cofactor, seed) with indent; error on failure.
+0x1451cfbb0	agree	Prints label then buffer as hex bytes, 15 per line with indent and ':' separators, via BIO (print_bin-style helper).
+0x1451cff20	agree	Thin wrapper: calls rsa_validate_keypair_multiprime and returns result > 0.
+0x1451cff50	agree	Validates RSA key: required components present, multiprime prime count, primality of p,q,extras, n==p*q*..., d*e mod lcm(p-1,q-1)==1, dmp1/dmq1/iqmp CRT checks with error codes.
+0x1451d07d0	agree	Frees N and Nr bignums (at +0 and +0x18) and the struct itself if its owned flag bit0 is set (BN_RECP_CTX_free).
+0x1451d0820	agree	BN_copy N, zero Nr, num_bits=BN_num_bits(d), shift=0: matches BN_RECP_CTX_set (header shows old name BnCopyBits).
+0x1451d0880	agree	Ctx start/get temp; computes a*b (or square if a==b) then BN_div_recp with reciprocal: BN_mod_mul_reciprocal.

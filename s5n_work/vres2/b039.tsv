@@ -1,0 +1,9 @@
+0x14524f7f0	agree	mode 0xd (NEWMV) evaluation: single-ref motion search or joint search for compound, MV bit cost, then loop over 3 interp filters (uVar22<3) with ModelRdForSb, keeps best, final 2-pass mode cost
+0x145250a20	partial	scales RD cost by min(cap, |a-b|*100/b) percent from two block metrics (FUN_145134920 on pred vs src); relative-difference penalty proven, that the metric is block activity is not provable from body
+0x1452523c0	agree	loops 3 candidates (bVar5<3), sets a mode field, evaluates via ForEachBlockCb, computes rd cost with table rate, keeps lowest of the three
+0x145254ce0	agree	VP9 sub8x8 inter pick: per ref sets up pre planes/find best ref mvs, loops sub-block idx, modes 10..13 with motion search + MvBitCost + ModelRdForBlockVariance, keeps best per sub-block
+0x145255f00	agree	sets mv search limits, runs motion search (Ne_Unk_145125d20), computes MvBitCost, then subpel refine via function pointer and recomputes MV rate
+0x145257100	agree	computes block variance/SSE via fn ptr, derives skip/flags, calls Ne_Av1_ModelRdFromVarLapndz for rate and dist from variance (model RD)
+0x1452594b0	agree	matches BN_GENCB_call: NULL cb returns 1; ver 1 calls cb_1(a,b,arg) if set, ver 2 returns cb_2(a,b,cb); else 0
+0x145259520	agree	BN_generate_prime_ex2: bits<2 and safe/small-bits error paths with BN error codes, ctx start/get, candidate loop with sieve/add-rem, Miller-Rabin rounds 64/128, safe-prime Rshift1 path, gencb calls
+0x145259a50	partial	computes rounds 0x40 if NumBits<0x801 else 0x80 but also calls Ne_Openssl_Bn_IsPrimeInt with them (runs the test); name suggests only a rounds getter

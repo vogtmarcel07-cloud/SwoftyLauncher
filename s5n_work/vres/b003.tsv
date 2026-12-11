@@ -1,0 +1,29 @@
+0x1450c0610	agree	Decodes quoted JSON string: handles \" \/ \ \b \f \n \r \t and \u via unicode decode, errors 'Empty escape sequence in string' / 'Bad escape sequence in string'.
+0x1450c0b50	agree	Converts number token text to double (copies <=32 chars, fixes locale decimal point, sscanf-style with %lf), error '... is not a number.' on failure.
+0x1450c0f50	agree	Decodes \uXXXX with surrogate pair handling (checks 0xd800 range, requires following \u, combines high/low); errors for missing surrogate pair.
+0x1450c11e0	agree	Parses exactly 4 hex digits from input (0-9, a-f, A-F) into int; errors 'Bad unicode escape sequence in string: four digits expected' / hexadecimal digit expected.
+0x1450c13e0	agree	Copies token info and message string into an error record and inserts into error deque (+0x28) with extra pointer; push-error.
+0x1450c14c0	agree	Loops reading tokens until the skip-until type or end, truncating the error deque back (resize) on failure paths; recoverFromError.
+0x1450c1630	agree	Counts line breaks (\r, \n, \r\n) up to location, builds 'Line %d, Column %d' string.
+0x1450c1710	agree	Copies range converting \r and \r\n to \n, then stores/append string into comment slot; normalizeEOL.
+0x1450c1890	agree	Deque resize: pushes zero-initialized 0x40-byte nodes (one per block, string member cap 0xf) up to count, or tidies and pops back down.
+0x1450c19c0	agree	Deque push_back: grows map if needed, allocs 0x40 block, copies POD fields, copy-constructs std::string at +0x18, copies tail.
+0x1450c1aa0	agree	Deque map growth: doubles map size (min 8), reallocs pointer array, copies wrapped halves, frees old map.
+0x1450c1c80	agree	Pops/tidies all elements (String_TidyToEmpty), frees each 0x40-byte block, frees map and zeroes map fields.
+0x1450c1d70	agree	Resets two strings (+0x98,+0x50), clears the error deque (+0x28), clears the node pointer deque (+8 map blocks 0x10) and frees proxy; reader tidy.
+0x1450c1fe0	agree	Deleting dtor: sets vtable, resets optional at +8, frees 0x20-byte object if flag bit0.
+0x1450c2050	agree	Converts signed 32-bit int to decimal string with sign handling and assigns to std::string.
+0x1450c2130	agree	Converts unsigned 32-bit int to decimal string and assigns to std::string.
+0x1450c42f0	agree	Worker loop while running flag: locks mutex, pops task from deque (moving unique ptr), unlocks, sleeps in ~10ms xtime steps when idle else runs task via virtual call.
+0x1450c4bc0	agree	Deque push_back of a moved pointer (source nulled), growing map when needed, block size 2 pointers (0x10).
+0x1450c4c90	agree	Calls virtual deleting dtor on each element, frees blocks (0x10) and map, releases proxy; deque destroy.
+0x1450c4e20	agree	Deque map growth: doubles size (min 8), allocs new map, copies two halves, zeros rest, frees old map.
+0x1450c5000	agree	Deleting dtor wrapper: calls destructor function then frees 200 (0xC8) byte object if flag bit0.
+0x1450c5100	agree	Appends each narrow char widened to 16-bit into wstring with grow logic (cap>>1 growth), NUL terminates.
+0x1450c52b0	agree	Identical to the previous: appends narrow chars widened to wchar_t (16-bit) with growth.
+0x1450c5ca0	agree	Floor1 fit: -200 sentinels, accumulate fit per segment, weighted linear fit clamp 1023, hi/lo neighbour logic, post-quantization; matches libvorbis floor1_fit.
+0x1450ca630	agree	Residue type 0/1 inverse: per partition class decode via codebook, stages loop, calls decode-part function pointer (param_5) per channel; _01inverse.
+0x1450cf0f0	agree	SIMD-style sum of 16x16 block of 16-bit samples (2 iterations of 8 rows x 16 cols) then >>1 stored to int.
+0x1450d6a70	agree	Sums 32x32 block of 16-bit samples (8 iterations of 4 rows x 32 cols) and shifts right by 3.
+0x1450eeaf0	agree	Four strip calls (0x20-byte steps, 64x32 block) accumulating sums and squares; result = sumsq - sum^2>>11 (2048 = 64*32 px) i.e. block variance; sum of squares stored via param_7.
+0x1450f0e70	partial	First pass bilinear (5 rows x4, 7-bit weights +0x40), second pass vertical, then averages with a second buffer ((a+b+1)>>1) and calls a follow-up routine; bilinear 2-pass 4x4 is right but avg/variance step and '_F' suffix not reflected.

@@ -1,0 +1,35 @@
+0x1450b7170	agree	Strips optional +/- prefix, matches name (case-insens, length-checked) against a flagged table of 3-qword entries and applies entry value with enable/disable flag.
+0x1450b7250	agree	Searches 8-entry name table by strcmp (16-byte stride) and on hit calls a setter with index from table; returns 0 if negative; name-table lookup+apply.
+0x1450b7300	agree	Skips command prefix: with flag1 requires leading '-', else compares configured prefix (strncmp / strncasecmp) and advances pointer by prefix length.
+0x1450b73e0	agree	Scans 0x36 command table entries (0x20 stride) filtered by flag bits, matches short name (strcmp) or long name (strcasecmp), returns entry.
+0x1450b74e0	agree	Linear search of a global table (0x18 stride) by strcmp of name, returns index via out param.
+0x1450b7590	agree	Registers module (name string, init=ssl_module_init, free=ssl_module_free) via Conf_ModuleAddInternal.
+0x1450b75c0	agree	Frees the global ssl module table: per-entry name, per-command name/value strings, arrays, then table; resets globals.
+0x1450b7700	agree	Reads config section list, allocs 0x18 per entry, strdup names, per-command key (after last '.') and value strings; frees on failure.
+0x1450b79f0	agree	Zallocs HMAC ctx, calls HmacCtx_Reset, frees the three md ctxs and ctx on failure (HMAC_CTX_new).
+0x1450b7a90	agree	Resets three EVP_MD_CTXs, clears md field, reallocs md ctxs; resets again on failure (HMAC_CTX_reset).
+0x1450b7b10	agree	Resets and frees the three md ctxs and the HMAC ctx itself if non-null.
+0x1450b7b80	agree	HMAC_Init_ex: key hashed if longer than block size, padded to 0x90, XOR 0x36 / 0x5c pads into i_ctx/o_ctx via DigestInit/Update, copy to md_ctx.
+0x1450b7e80	agree	Returns 0 if md not set, then inlined EVP_DigestUpdate on md ctx (provider vs legacy update paths); tail indirect jumps not fully recovered but visible part is digest update.
+0x1450b7eb0	agree	DigestFinal on md ctx into temp, copies o_ctx into md ctx, updates with inner digest, DigestFinal to output.
+0x1450b7f60	agree	Allocs md ctxs of dest and copies all three EVP_MD_CTX (i, o, md), copies md pointer; reset on failure.
+0x1450b8050	agree	Lazily creates three EVP_MD_CTX in the HMAC ctx slots (+0x10, +0x18, +8).
+0x1450b8160	agree	Server key: tmp = v^u mod N; tmp = A*tmp mod N; result = tmp^b mod N (ModExp/ModMul/ModExp); matches SRP_Calc_server_key.
+0x1450b8280	agree	B = (k*v + g^b) mod N: ModExp g^b, k via Srp_ComputeU, ModMul k*v, AddMod; matches SRP_Calc_B_ex.
+0x1450b8400	agree	nnmod(A, N) then checks result is non-zero (BN_is_zero == 0); A mod N != 0 verification.
+0x1450b84c0	agree	SRP x: SHA-style digest of user ':' password (20 bytes), then digest of padded salt BN + inner hash, Bin2Bn; SRP_Calc_x.
+0x1450b87a0	agree	Client key: x*..., u via ComputeU, (B - k*g^x) mod N, exponent a + u*x, ModExp; matches SRP_Calc_client_key.
+0x1450b89f0	agree	nnmod(B, N) then non-zero check; SRP_Verify_B_mod_N.
+0x1450b8aa0	agree	Fetches digest, pads two BNs to N size, hashes concatenation (20-byte result) and Bin2Bn; used for u and k.
+0x1450b8c90	agree	Calls db_meth get_section function pointer (+0x28 table slot +8) with db (+0x30), else raises error 0x94 (operation not defined); X509V3_get_section.
+0x1450b8d30	agree	Replay-window check on record seq: compares seq (win +0x1be8), if not newer rejects when >=32 back or bit already set, otherwise records it; DTLS record replay check.
+0x1450b9550	agree	Base64 decode update: 0x40-char line buffer, '=' padding count, EOF marker 0xf2, whitespace skip, calls block decode when full; EVP_DecodeUpdate.
+0x1450b9a90	agree	ADB lookup: flag 0x300 check, selector callback, gets integer or NID, matches against table entries (stride 40) else default; error 0xa4 on unknown.
+0x1450b9d80	agree	Copies saved encoding (enc ptr,len) into output buffer and advances, if not modified; asn1_enc_restore.
+0x1450b9e20	agree	Frees old saved encoding, mallocs len bytes, memcpy, stores len and clears modified flag; asn1_enc_save.
+0x1450ba150	partial	Funclet that only calls Asn1_ItemEmbedFree on a stack area of a parent frame; the PolicyCacheNew parent context cannot be proven from this body.
+0x1450ba2c0	agree	Thin wrapper forwarding its args to PKCS12_pbe_crypt_ex with null libctx/propq slots.
+0x1450ba320	agree	Cipher ctx new, EVP_PBE_CipherInit_ex, AEAD tag ctrl handling, malloc, update + final, returns buffer and length; PKCS12_pbe_crypt_ex.
+0x1450ba700	agree	Decrypts via pbe_crypt_ex then d2i of the plaintext via ASN1 item, cleanses plaintext if requested, error 0x65 on d2i fail.
+0x1450ba820	agree	i2d item into buffer, creates octet string, encrypts with pbe_crypt_ex into it, cleanses plain buffer; error codes 0x66/0x67.
+0x1450ba9f0	agree	Chooses PBES2 or PBE set (PKCS5_pbe2_set_iv_ex / pbe_set_ex) by NID lookup, then PKCS8_set0_pbe_ex; error 0x8000d/0xc0102.

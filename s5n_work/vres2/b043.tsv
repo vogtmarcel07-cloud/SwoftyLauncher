@@ -1,0 +1,29 @@
+0x145261b80	agree	Dispatch-table scan: finds entries id 1 (new), 10 (free), 0x28 (import); calls new(provctx), then import(ctx,sel,params); on failure calls free; returns ctx or 0
+0x145261bd0	partial	PEM-writes DH key via DhKey_Encode with DH ASN1 table (file line 0x59a), selection check; DH key role clear, but DH-vs-PKCS3 structure qualifier not provable (same body/table as PKCS3 twin)
+0x145261d50	agree	Checks selection against table {1,2,0x84}; 0 returns true; first matching bit decides result = (bit & 0x84)!=0, i.e. parameters-only mask test (key2any check_selection shape)
+0x145261dc0	agree	Dispatch-table scan: finds entries id 1 (new), 10 (free), 0x28 (import); calls new(provctx), then import(ctx,sel,params); on failure calls free; returns ctx or 0
+0x145261e10	partial	DER-encodes via DhKey_Encode and KeyToTypeSpecificDerBio with type 0x398 (DHX) and DHX table (line 0x59b); DHX role clear, structure qualifier DHX-vs-X9_42 not provable
+0x145261f80	agree	Identical to the check_selection ParametersMask pattern: table {1,2,0x84}, first matching bit, returns (bit&0x84)!=0; 0 selection true
+0x145261ff0	agree	Dispatch-table scan: finds entries id 1 (new), 10 (free), 0x28 (import); calls new(provctx), then import(ctx,sel,params); on failure calls free; returns ctx or 0
+0x145262040	partial	PEM-writes DHX key via DhKey_Encode with DHX table 0x1454c7ff8 (line 0x59c); DHX role clear, structure qualifier DHX-vs-X9_42 not provable
+0x1452621c0	agree	Same table {1,2,0x84} first-match selection test returning (bit&0x84)!=0; 0 selection returns true
+0x145262230	agree	Dispatch-table scan: finds entries id 1 (new), 10 (free), 0x28 (import); calls new(provctx), then import(ctx,sel,params); on failure calls free; returns ctx or 0
+0x145262280	agree	DSA DER encoder (type 0x74 = DSA, line 0x59f): selection private -> Dsa_DerEncode, public -> DsaDer_EncodeItem, params -> i2d_DSAparams via type-specific DER BIO; passphrase cb set, writes out buffer
+0x145262570	agree	Dispatch-table scan: finds entries id 1 (new), 10 (free), 0x28 (import); calls new(provctx), then import(ctx,sel,params); on failure calls free; returns ctx or 0
+0x1452625c0	agree	DSA PEM writer (line 0x5a0): private -> Asn1WriteBio(Dsa_DerEncode) with passphrase cb, public -> DsaDer_EncodeItem, params -> i2d_DSAparams; error otherwise
+0x1452628e0	agree	Dispatch-table scan: finds entries id 1 (new), 10 (free), 0x28 (import); calls new(provctx), then import(ctx,sel,params); on failure calls free; returns ctx or 0
+0x145262930	agree	EC DER encoder (line 0x5a3): private bit -> i2d_ECPrivateKey with passphrase cb; params bits -> EcParams_I2d via type-specific DER BIO with type 0x198 (EC); public not handled
+0x145262bc0	agree	Dispatch-table scan: finds entries id 1 (new), 10 (free), 0x28 (import); calls new(provctx), then import(ctx,sel,params); on failure calls free; returns ctx or 0
+0x145262c10	agree	EC PEM writer (line 0x5a4): private -> Asn1WriteBio(i2d_ECPrivateKey) with passphrase cb; params -> Asn1WriteBio(EcParams_I2d); else error
+0x145262e70	agree	Dispatch-table scan: finds entries id 1 (new), 10 (free), 0x28 (import); calls new(provctx), then import(ctx,sel,params); on failure calls free; returns ctx or 0
+0x145262ec0	agree	SM2 DER encoder (line 0x5a6): private -> i2d_ECPrivateKey; params -> EcParams_I2d via type-specific DER BIO with type 0x494 (SM2)
+0x145263150	agree	Dispatch-table scan: finds entries id 1 (new), 10 (free), 0x28 (import); calls new(provctx), then import(ctx,sel,params); on failure calls free; returns ctx or 0
+0x1452631a0	agree	SM2 PEM writer (line 0x5a7): private -> Asn1WriteBio(i2d_ECPrivateKey), params -> Asn1WriteBio(EcParams_I2d) with SM2 tables; passphrase cb
+0x145263400	agree	Dispatch-table scan: finds entries id 1 (new), 10 (free), 0x28 (import); calls new(provctx), then import(ctx,sel,params); on failure calls free; returns ctx or 0
+0x145263450	agree	RSA PKCS1 DER encoder (line 0x5ac): rejects keys whose type flag (&0xf000) is nonzero (non-PSS); private -> RsaDer_Encode, public -> RsaDerEncodeItem, writes buffer, frees
+0x145263740	agree	Dispatch-table scan: finds entries id 1 (new), 10 (free), 0x28 (import); calls new(provctx), then import(ctx,sel,params); on failure calls free; returns ctx or 0
+0x145263790	agree	RSA PKCS1 PEM writer (line 0x5ad): rejects PSS-type keys; private -> Asn1WriteBio(RsaDer_Encode) with passphrase cb, public -> RsaDerEncodeItem
+0x145263a40	agree	Dispatch-table scan: finds entries id 1 (new), 10 (free), 0x28 (import); calls new(provctx), then import(ctx,sel,params); on failure calls free; returns ctx or 0
+0x145263a90	agree	RSA-PSS key DER encoder (line 0x5ae): requires type flag (&0xf000)==0x1000 (PSS); private -> RsaDer_Encode, public -> RsaDerEncodeItem; PKCS1 structure
+0x145263d90	agree	Dispatch-table scan: finds entries id 1 (new), 10 (free), 0x28 (import); calls new(provctx), then import(ctx,sel,params); on failure calls free; returns ctx or 0
+0x145263de0	agree	RSA-PSS PEM writer (line 0x5af): requires (&0xf000)==0x1000; private -> Asn1WriteBio(RsaDer_Encode) with passphrase cb, public -> RsaDerEncodeItem

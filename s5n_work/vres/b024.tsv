@@ -1,0 +1,27 @@
+0x145191f70	agree	DER length parser: short form <0x80, 0x81 and 0x82 long forms, bounds-checked, returns slice ptr/len.
+0x145192060	agree	Reads tag 0x02 (INTEGER), calls Der_ReadLength, rejects non-minimal encodings, then Bn_Bin2Bn.
+0x1451920f0	agree	Expects tag 0x30 SEQUENCE, reads length, decodes two INTEGERs to BNs (r,s) and requires no trailing bytes.
+0x145192430	agree	Thin wrapper: shuffles stack args and calls Ne_Asn1_PrintValue with offset 0.
+0x1451924a0	agree	Recursive ASN.1 dumper: get_object, PrintTag, handles constructed/primitive, OID, BOOLEAN, OCTET STRING, INTEGER, ENUMERATED, hex dump (asn1_parse style).
+0x145192d50	agree	Formats offset/hl/length/depth into a line via BIO ctrl indent, prints universal tag name table or class strings.
+0x145193630	agree	Decodes chars from 1/2/4-byte BE (0x1001/0x1002/0x1004) or UTF-8 helper, invokes callback per code point (ASN1 mbstring decode).
+0x145193740	agree	Refines a string-type mask for one code point: clears bits for non-printable, >0x7f, >0xff, >0xffff, surrogates/>0x10ffff; -1 if mask empty.
+0x1451938c0	agree	Loops over error queue (GetErrorValues), formats hex code+error string+file/line into 4K buffer and calls user callback (ERR_print_errors_cb).
+0x145193ad0	partial	Same body as ErrPrintErrorsCb but callback fixed to FUN_145193af0 with param_1 as u; role right (print error queue), 'Cb' naming ambiguous vs twin.
+0x145193b20	agree	Looks up ext method by NID, d2i, then uses i2s/i2v/i2r or falls back to ASN1 parse/hexdump per flags (X509V3_EXT_print).
+0x145193e80	agree	Iterates extension stack, prints OID, ' critical' marker, calls X509V3_PrintValue, falls back to safe text; skips non-SAN/AKI per flag.
+0x14519afe0	agree	Deleting dtor: sets vtable, frees two members, base dtor, if flag&1 releases object with size 0xa0.
+0x14519db00	agree	Allocates n+1 bytes, memcpy n bytes, NUL terminates (strndup-like) with overflow check.
+0x14519df80	agree	fread-like wrapper (1,count,stream); returns 0 on count<1, error code 0xffffff80 if zero read and not EOF.
+0x14519dfe0	agree	fseek-style: whence 0/1/2 (set/cur via fgetpos, end via length), overflow-checked, then fsetpos.
+0x14519e080	agree	fgetpos wrapper returning position or -1 on failure.
+0x14519e8b0	agree	Binary-search 16-byte entry in sorted vector; if refcount<2 conditionally swaps/releases pointer via vcall 0x290, removes entry (memcpy shift), else decrements refcount.
+0x14519e9d0	agree	FindPtr on vector at +0xf8; refcount<2 releases ptr and removes entry (shift, count--), else decrements refcount; returns 1.
+0x14519f120	agree	Binary search over array of 16-byte records keyed by first u64; returns record ptr or null.
+0x14519f530	agree	Takes shared lock on global table, snapshots all entries w/ refcount inc, unlocks, calls FUN_144d1dac0(entry,msg fields) on each, releases refs (virtual release at zero).
+0x1451a0d30	agree	Thread body: CoInitializeEx, loops waiting on event (50ms), locks, queries frame counts, copies from ring buffer into 12 channel buffers, per-voice 3D gain/ring copy, zero-fills, CoUninitialize.
+0x1451a27e0	agree	Thread entry: calls the CoInitializeEx mixer loop and returns 0.
+0x1451a35b0	agree	Builds per-channel input/output pointer tables (stride from ushort), builds lane pointer array (SSE4 vectorised), calls FUN_1451a3be0, updates max count at +0x12; variant B with extra arrays.
+0x1451a3900	agree	Builds lane pointer array base+i*stride*4 (SIMD loop), then calls FUN_1451a3be0 with 1 channel.
+0x1451a86a0	agree	Loops 8 lanes at a time via FilterBlock8_Lanes8, remainder 1..7 dispatched by switch to specific kernels.
+0x1451a8a50	agree	Sums stage counts, builds 8 lane ptr tables, per block of 8 runs filter dispatch for each stage (or single), then calls Snd_Mix_RampGainChannels_Avx2.

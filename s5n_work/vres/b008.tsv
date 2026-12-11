@@ -1,0 +1,18 @@
+0x1451516a0	agree	Prints bytes to BIO, indent at start of each 15-byte line, per-byte format with separator and none after last, newline at end; ASN1 hex dump printer.
+0x1451517b0	agree	Prints BIGNUM: sign prefix, small values (<=64 bits) in decimal+hex format, larger as hex bytes 15 per line with indent via Bn_ToBinNoPad; ASN1 bn print.
+0x145151a80	agree	Zallocs 0x70 ECX key, creates lock, copies type/flags/lens, strdup propq, selection bits copy pubkey bytes and alloc/memcpy private data; ossl_ecx_key_dup.
+0x145151c40	agree	Creates ECX key from raw bytes: validates length per type (0x40a=X25519/0x43f Ed25519 32, 0x40b X448 56...), alloc key, either memcpy pub, or copy/generate priv (clamp bits) then public_from_private; ossl_ecx_key_op.
+0x145151f60	agree	Switch on key type 0..3: X25519 public from private, X448 Curve448 derive, Ed25519 ExpandSecret, Ed448 Shake256 hash; errors on failure; ossl_ecx_public_from_private.
+0x145152060	agree	Looks up pub and priv params, reads priv octet string into key (size check vs key len), derives public from private if pub missing else reads pub into key, sets have-key flag bit; ecx key from params.
+0x145152190	agree	Calls Pkcs8_PkeyGet0 to extract algorithm and private key octets, d2i octet string, then ossl_ecx_key_op(..., priv=1); header label KeyOpWrap is old name, body matches ecx key from PKCS8 private key info.
+0x1451522a0	agree	Clamps 32-byte scalar (&0xf8, &0x3f|0x40), Ed25519 GeScalarmultBase, converts edwards to montgomery u=(Z+Y)/(Z-Y) with Invert chain and FeMul, FeToBytes; X25519 public from private.
+0x145152420	agree	Fetches digest, hashes 32-byte seed, clamps low half, GeScalarmultBase, inverts Z, encodes y with x sign bit into 32-byte pubkey, cleanse; matches Ed25519 public key from seed (header: ExpandSecret).
+0x145152580	agree	Ed25519 sign: hash seed and clamp, r=H(prefix||msg) reduced, R=rB encoded, k=H(R||A||msg) reduced, S computed via scalar mul-add (FUN_145159790), writes R||S, cleanse.
+0x1451527f0	agree	Ed25519 verify: S range check against group order bytes 5cf5d3ed..., decode pubkey point (negate), k=H(R||A||msg), double scalarmult, encode and compare with R.
+0x145152ad0	agree	Fixed addition chain of squarings/multiplies (5,10,20,50,100 runs) computing z^(p-2) on 32-byte field element: field inversion; A/B variant label (different fe repr) not provable but role is Fe25519 invert.
+0x1451535c0	agree	Same z^(p-2) addition chain on 40-byte (10-limb) field element using other fe helpers: Fe25519 invert; A/B distinction not provable from body.
+0x145153850	agree	X25519 scalar mult: clamp scalar, Montgomery ladder over 255 bits with constant-time swaps on 5-limb fe, inverts Z via Invert_A, FromLimbs to bytes; fallback FUN_145152d60 path when feature check set.
+0x145154180	agree	Reduces 10 limbs (26/25-bit) with carry chain and *19 fold, packs into 32 bytes little-endian; fe_tobytes.
+0x145154430	agree	10x10 limb schoolbook multiply with *19 and *2 factors, carry rounding with 0x2000000/0x1000000 and masks (25.5-bit limbs); fe_mul.
+0x145154d10	agree	Squaring of 10-limb field element using doubled/*38/*19 coefficients, carry reduce; fe_sq.
+0x145155270	agree	Calls FeSquare/FeMul with square runs of 1,5,10,20,50,100 etc. and final 5 squarings times z^11: computes z^(p-2) inversion for 10-limb field element (header PowChain).

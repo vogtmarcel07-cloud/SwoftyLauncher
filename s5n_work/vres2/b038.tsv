@@ -1,0 +1,8 @@
+0x1452450e0	agree	loops over 0x1e mode/ref-frame combos with mode masks, calls ref-predictor setup, RdPickBestCandidate/NewMv eval, tracks min RD cost and best-mode state, copies result to output; inter-mode RD search for a block
+0x145246d20	partial	evaluates one fixed candidate (mode byte 0xc, mvs zero, refs 1/-1) incl. interp filter choice loop 0..2, RD cost = rate*scale>>9, updates counters and copies mode info if below limit; generic EvalRefFrameModeCost name does not say it is the fixed zero-mv mode
+0x145248fe0	partial	swaps four per-plane pointers/qwords between two buffer sets for index range [param_5,param_6) via temp; swap role proven, BlockInfo/ByIndex semantics only inferred
+0x14524a910	agree	zeroes ctx, picks table by tx size/mode, calls Ne_Video_ForEachBlockCb with callback FUN_14524a340, outputs cost/dist/skip or 0x7fffffff on failure
+0x14524c460	agree	loop over 10 modes (bVar3<10) with skip rules for modes 5-8 vs best, evaluates each via block-cb or PickBestCandidate, keeps best RD cost and returns it
+0x14524cac0	agree	calls Ne_Codec_EvalModeCost2Pass then adds mode rate from table, returns (dist<<shift)+(rate*mult+0x100>>9) RD cost
+0x14524cbb0	agree	for modes 10..13: NEAREST/NEAR copies mv from lists, NEW calls Ne_Vp9_MvBitCost (twice for compound), zero otherwise; fills mode-info mv and returns mode rate + mv bits
+0x14524d570	agree	predicate for inter modes 10..12 using ref-frame stats thresholds; returns 0 to reject (prune) else 1; allowed-or-not role supported

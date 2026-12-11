@@ -1,0 +1,30 @@
+0x1451610f0	agree	RSA OAEP padding: leading 0, Evp_Digest of label, PS/0x01/msg, rand seed, MGF1 mask of DB then seed with xor loops, OpenSSL error codes
+0x1451624a0	partial	Fills name/version/buildinfo/status params via SetUtf8; role right but Default qualifier only from a literal pointer, body identical to Base/Null/Legacy twins
+0x145162690	partial	Provider init: imports core dispatch, stores handles, allocs provider ctx+core BIO meth, returns dispatch table; Default-ness not provable from body (twin of Base init plus one extra call)
+0x1451627d0	partial	Same GetParams body as Default/Null/Legacy twins differing only in one string pointer; Base qualifier unprovable
+0x145162910	partial	Provider init twin: dispatch import, ctx alloc, core bio meth, sets dispatch table; Base qualifier not provable from body
+0x145162a30	partial	GetParams twin with distinct name string pointer; Null qualifier not provable from body
+0x145162b40	partial	GetParams twin with distinct name string pointer; Legacy qualifier not provable from body
+0x145162c80	agree	Allocs provider ctx, creates own LibCtx, stores it and core handle, returns dispatch; on failure frees libctx and ctx
+0x145162d40	agree	Frees lock, two lhash tables (DoAllNodes PropertyString_Free then Lhash_Free), then the store struct
+0x145162de0	agree	Zalloc store, thread lock new, two lh_new with str hash/strcmp, cleans up on failure
+0x145163000	agree	Rotate/multiply string hash over NUL-terminated char* read via pointer-to-pointer key
+0x145163020	agree	strcmp of two char* read through pointer indirection, word-at-a-time compare
+0x145163040	partial	Body is just an inlined CRYPTO_free (HeapFree wrapper); PropertyString qualifier only from caller use as DoAll callback
+0x145163270	agree	Gets libctx data idx 3, readlock, lhash DoAll over name or value table (param_1 selects), unlock, returns result; err on lock failure
+0x145163350	agree	Allocates and zeroes a 0x20 byte struct via Crypto_Malloc line 0x3c (sparse array object)
+0x1451633d0	agree	Null check then Sa_DoAll(param_1, callback param_2)
+0x145163490	agree	Grows radix-16 levels by index magnitude, walks/creates 0x80 nodes, sets or clears leaf, updates count and max
+0x1451636f0	partial	Body is only an inlined CRYPTO_free HeapFree wrapper; SparseArray qualifier not visible
+0x145163770	agree	Zalloc 0x38 lhash with 0x80 bucket array, default cmp StrcmpDeref and hash HashCstr_B, sizes 8/0x10/0x200/0x100
+0x1451637a0	agree	Gets libctx data, read-locks, lh_retrieve with key on stack, unlocks
+0x1451639b0	agree	Same string hash as HashCstr_A over *param_1 char string
+0x1451639d0	agree	strcmp of two strings read via pointer-to-pointer
+0x1451639f0	partial	Frees member at +8 then inlined CRYPTO_free of struct; DefnCache role plausible but name part unprovable
+0x145163a30	agree	Mallocs 0x30 object and calls init vfunc at +0x10 of method; frees and returns 0 on fail (conf def new)
+0x145163b30	agree	If non-null calls ConfTable_Free then Crypto_Free; returns 1/0
+0x145163b80	agree	Returns 0 if null else ConfTable_Free and returns 1
+0x145163bb0	agree	BIO_new_file, err 0xb3/0xb5 codes on failure, then ConfDef_LoadBio and BIO free
+0x145163c90	agree	Config file parser: BOM skip, line reading, [section], key=value, .include/pathlen handling, directory file iteration, line continuation, error codes (OpenSSL def_load_bio)
+0x145164d70	agree	Calls LHash_DoAll on table at +0x10 with fixed callback, returns 1
+0x145164de0	agree	Scans ctype-table flagged alnum/escape chars, returns end pointer (eat_alpha_numeric)

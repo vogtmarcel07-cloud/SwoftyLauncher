@@ -1,0 +1,14 @@
+0x145165020	agree	BUF_MEM output, handles quotes/escapes (\n \r \b \t), $var / ${var} / $(var) / section::var expansion via Conf_GetString, size limit 0x10000 (OpenSSL str_copy)
+0x145165580	agree	Iterates directory entries, accepts names ending .pem/.cnf-style suffix via strcasecmp, joins dir+sep+name, BIO_new_file; closes dir at end (get_next_file)
+0x145165750	agree	strcasecmp against yes/true/on style strings sets *param_2=1, no/false/off sets 0, else error 0x7a
+0x145165870	agree	DES CBC over 8-byte blocks: IV xor, Des_EncryptBlock (enc/dec flag), tail partial block switch, IV written back (ncbc); decompile's old CFB name is wrong
+0x145165d80	agree	Single-block DES: IP permutation, 16 table-driven rounds with 32-word key schedule, flag selects ks order, final permutation
+0x1451682c0	agree	DES IP, three key-schedule passes (enc,dec,enc via FUN_145167070 flags 1,0,1), FP: triple-DES encrypt of one block
+0x145168440	agree	Same IP/FP as Encrypt3 but passes ks3 flag0, ks2 flag1, ks1 flag0: triple-DES decrypt of one block (decompile name InitialPerm is old)
+0x1451685c0	agree	3DES CBC over 8-byte blocks with three key schedules: Encrypt3 on encrypt path, this Decrypt3 on decrypt path, IV xor/writeback, tail handling
+0x145168ae0	agree	CFB with variable bit width (numbits 1..64): encrypts IV block, xors with input bytes, shifts IV by n bits, writes IV back
+0x1451692c0	agree	DES key schedule: PC1 perm via bit swaps, 16-round shift table, SP table lookups producing 32 words of subkeys
+0x145169930	agree	DES CFB64 with byte index num (&7), refills keystream by EncryptBlock when num==0, enc/dec flag path, updates IV bytes
+0x145169b60	agree	DES OFB64: keystream via EncryptBlock when num==0, xors input to output without ciphertext feedback, writes IV/num back
+0x145169dd0	agree	One 8-byte block: flag 0 calls decrypt3 routine, else Encrypt3 with 3 key schedules, byte-wise load/store (DES_ecb3_encrypt)
+0x145169ec0	agree	3DES CFB64 with num index; refills via Des_Encrypt3 on IV, encrypt vs decrypt feedback paths

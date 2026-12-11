@@ -1,0 +1,18 @@
+0x145141ff0	agree	Recursive VP9 partition search: per-partition-type calls to RdSearchSubBlockInterModes, RdPickInterPartition_Recurse, self-recursion over 4 quadrants, cost accumulation with INT_MAX sentinels, EncodePartitionTree at end.
+0x145143bb0	partial	Callocs an array (count*12) when frame size changes and toggles a flag/counter at +0xb3578; nothing shows a source-diff buffer specifically; role is conditional buffer alloc only.
+0x145143ca0	agree	Calls Ne_Encoder_AllocTileData then double loop over tile rows (1<<log2) x cols calling FUN_145135500 per tile serially; matches RunTilesSerial_ViaTileFunc135500.
+0x145145c20	partial	Callocs ((cols+7>>3)+1)*0x186 ints and fills all with 0x20 into param_2+0x858; table init is clear but tile-specific meaning not provable from body.
+0x145145d00	agree	Frees buffer, DeleteCriticalSection per tile, frees tile mutexes, frees per-tile (+0x858) allocations over tile rows x cols; consistent with FreeTileData.
+0x145148f90	agree	ushort (highbd) pixel squared differences, 3x3 neighbourhood sum, rounding shift by bit depth, weight (16-x)*strength accumulated into count/accumulator arrays: temporal filter apply highbd.
+0x1451494a0	partial	Reallocs frame buffers, sets up tile thread workers, then serial loop over tiles calling FUN_145149780 per tile (half-res coords). Setup+run tiles visible; temporal-filter identity depends on unnamed callee (header shows old name ReallocAltRefBuffer).
+0x14514a120	agree	Builds inter predictors for 3 planes (Y,U,V) via Ne_Video_InterPredictorScaled or McBlockDispatch (highbd branch doubling pointers); matches BuildInterPredictors_Yuv.
+0x14514ad40	partial	AllocTileData then serial loop over tile rows/cols calling FUN_145149780 per half-res tile range; same callee as sibling temporal filter fn, but callee unnamed so Vp9/TemporalFilter qualifier only inferred.
+0x14514b740	agree	Constant-time SSL3/TLS CBC digest of record: EvpMd_IsA chain MD5/SHA1/SHA224/256/384/512, ipad/opad xor, block-data-order calls, constant-time masking, final EVP digest; matches ssl3_cbc_digest_record.
+0x14514c4f0	agree	Constant-time copy of MAC out of record (rotation via masks, <=64 bytes, random MAC on alloc when not already allocated); matches ssl3_cbc_copy_mac.
+0x14514c7d0	agree	Reads last byte as padding length, constant-time bounds mask, reduces length, then tail-calls Ssl3CbcCopyMac_CT; matches ssl3_cbc_remove_padding.
+0x14514c8b0	agree	Constant-time TLS CBC padding check: loop over last 256 bytes comparing to pad byte with masks, length reduced, then calls Ssl3CbcCopyMac_CT; matches tls1_cbc_remove_padding.
+0x14514ca40	agree	Multiply-add word loop with 128-bit products and carry, 4x unrolled plus tail; matches bn_mul_add_words.
+0x14514e5b0	agree	Computes square of 4 64-bit limbs into 8 limbs using 128-bit multiplies and carry chains (comba); matches bn_sqr_comba4.
+0x14514e7b0	agree	If method vtable (+0xb8 +0x40) generate_params set jumps to it, else builtin: pbits 512..10000 checks, generator 2/5 with BN_set_word, BN_generate_prime_ex2, gencb call, set g; DH_generate_parameters_ex.
+0x14514e7e0	partial	Dispatches on param_2==1 to FUN_14514f000 else FfcValidateLn_Wrap(libctx,params+8,...) and on success increments counter at +200 (dirty count). Dirty bump supported; callee named Validate not Generate so generate role unproven.
+0x14514e8a0	agree	Standalone builtin DH param generation: size range checks (512..10000), generator 2 or 5 or other, BN_generate_prime_ex2 safe-prime, gencb, sets g, bumps count at +200; dh_builtin_genparams.

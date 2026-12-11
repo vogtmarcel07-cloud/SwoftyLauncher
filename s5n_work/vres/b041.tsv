@@ -1,0 +1,32 @@
+0x14525d720	agree	Multiplies 16x28-bit limb element by a 32-bit word with 28-bit carry chain and folds top carry into limbs 0 and 8 (448/224 structure).
+0x14525d950	agree	Computes |p-q| (BN sub, sign cleared), returns 0 if zero, else q-1 and returns whether bit length > nbits/2-100; -1 on BN failure.
+0x14525db00	agree	Checks n (+0x28) and e (+0x30) present, n odd, e range helper, gcd(n, const)==1, Miller-Rabin on n must say composite-ish (status 2 or status 1 if <512 bits); sets RSA error codes.
+0x14525dd40	agree	Key-gen loop: security bits, DRBG check, default e=0x10001, fips186_4 gen_prob_primes, swap so p>q, compute CRT params, then pairwise test 2^e^d mod n == 2 inlined.
+0x14525df70	agree	From p,q computes d (helper), dups e, d inverse via mod_inverse, checks bits > nbits/2, n=p*q, dmp1/dmq1 via div, iqmp=q^-1 mod p; frees on failure, bumps counter.
+0x14525e2b0	agree	Requires nbits>=0x800 and valid e, derives p then q via Rsa_Fips186DerivePrimes, checks prime difference bits both orders, retries; sets +0xd8 counter on success.
+0x14525e590	agree	Looks up dispatch-table entries id 1 (new), 10 (free), 0x28 (import) in table at 0x145586250; calls new(provctx), import(ctx,sel,params), frees on failure; matches keymgmt NEW/IMPORT/FREE.
+0x14525e5e0	agree	Selection bit1 (private) required, passphrase cb, p8info_to_encp8 with NID 0x43f (Ed25519), Pem_WriteEncPrivKey; ed25519 encrypted PKCS8 PEM encoder.
+0x14525e790	agree	Same keymgmt lookup body (ids 1,10,0x28) on table 0x145586250: new, import, free-on-failure.
+0x14525e7e0	agree	Selection private bit required, passphrase cb, Key2Any_EncodePrivKeyInfo with NID 0x43f (Ed25519) and ecx_pki_priv_to_der; DER PrivateKeyInfo.
+0x14525e980	agree	Same keymgmt lookup body (ids 1,10,0x28) on table 0x145586250: new, import, free-on-failure.
+0x14525e9d0	agree	Selection private bit required, passphrase cb, WritePkcs8PrivateKey with NID 0x43f and ecx_pki_priv_to_der; PEM PrivateKeyInfo for Ed25519.
+0x14525eb70	agree	Same keymgmt lookup body (ids 1,10,0x28) on table 0x145586250: new, import, free-on-failure.
+0x14525ebc0	agree	Selection public bit (2) required, key_to_pubkey with NID 0x43f and ecx_spki_pub_to_der, Asn1 i2d bio write (DER); Ed25519 SubjectPublicKeyInfo DER.
+0x14525ed70	agree	Same keymgmt lookup body (ids 1,10,0x28) on table 0x145586250: new, import, free-on-failure.
+0x14525edc0	agree	Selection public bit required, key_to_pubkey NID 0x43f, ecx_spki_pub_to_der, PublicKeyPem_Write; Ed25519 SPKI PEM.
+0x14525ef70	agree	Same keymgmt lookup body (ids 1,10,0x28) on table 0x1455863a0: new, import, free-on-failure.
+0x14525efc0	agree	Private bit required, p8info_to_encp8 with NID 0x440 (Ed448), Asn1I2dBio (DER) write; encrypted PKCS8 DER for Ed448.
+0x14525f170	agree	Same keymgmt lookup body (ids 1,10,0x28) on table 0x1455863a0: new, import, free-on-failure.
+0x14525f1c0	agree	Private bit required, p8info_to_encp8 NID 0x440, Pem_WriteEncPrivKey; encrypted PKCS8 PEM for Ed448.
+0x14525f370	agree	Same keymgmt lookup body (ids 1,10,0x28) on table 0x1455863a0: new, import, free-on-failure.
+0x14525f3c0	agree	Private bit required, Key2Any_EncodePrivKeyInfo with NID 0x440 and ecx_pki_priv_to_der; DER PrivateKeyInfo for Ed448.
+0x14525f560	agree	Same keymgmt lookup body (ids 1,10,0x28) on table 0x1455863a0: new, import, free-on-failure.
+0x14525f5b0	agree	Private bit required, WritePkcs8PrivateKey with NID 0x440 and ecx_pki_priv_to_der; PEM PrivateKeyInfo for Ed448.
+0x14525f750	agree	Same keymgmt lookup body (ids 1,10,0x28) on table 0x1455863a0: new, import, free-on-failure.
+0x14525f7a0	agree	Public bit required, key_to_pubkey NID 0x440 and ecx_spki_pub_to_der, Asn1I2dBio (DER); Ed448 SPKI DER.
+0x14525f8f0	agree	Table {1,2,0x84}; selection 0 returns 1; first matching mask returns (mask>>1)&1, i.e. 1 only when the first hit is the public-key bit; plausible key2any check_selection for public output.
+0x14525f950	agree	Same keymgmt lookup body (ids 1,10,0x28) on table 0x1455863a0: new, import, free-on-failure.
+0x14525f9a0	agree	Public bit required, key_to_pubkey NID 0x440, ecx_spki_pub_to_der, PublicKeyPem_Write; Ed448 SPKI PEM.
+0x14525faf0	agree	Identical to the 525f8f0 body: table {1,2,0x84}, returns 1 if selection 0 or first matching mask is the public bit; check_selection public mask.
+0x14525fb50	agree	Same keymgmt lookup body (ids 1,10,0x28) on table 0x145585fb0: new, import, free-on-failure.
+0x14525fba0	agree	Private bit required, p8info_to_encp8 NID 0x40a (X25519), Asn1I2dBio DER write; encrypted PKCS8 DER for X25519.
