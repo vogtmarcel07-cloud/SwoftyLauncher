@@ -1,0 +1,2 @@
+0x1448d27e0	agree	Lazily gets maxp (0x6d617870) numGlyphs, fetches table tag 0x6d6f7274 ('mort') via get_table callback, refcounts blob, runs sanitizer FUN_1448d2d30 with retry-on-edit (make writable, re-sanitize), returns blob or empty; standard hb_sanitize reference_table<mort>.
+0x1448d6b10	agree	Switch on chain subtable type byte: 0 rearrangement, 1 contextual, 2 ligature, 4 noncontextual (glyph lookup), 5 insertion; big-endian state-table walk over hb_buffer with mort 16-bit glyph arrays and maxp glyph count; matches AAT mort chain subtable apply (full body visible).

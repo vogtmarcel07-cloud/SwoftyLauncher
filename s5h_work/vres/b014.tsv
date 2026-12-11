@@ -1,0 +1,84 @@
+0x144998c80	agree	FNV-1a hash of string key, find node, unlink from bucket/list, destroy value, release 0x58 node; table at +0xd0
+0x1449999b0	agree	Frees string at +8, releases 0x30 if flag
+0x14499ad70	agree	Allocs 0x28, sets vtable, copies field and Vector32 via CopyInit at +0x10
+0x14499c2f0	agree	Deleting dtor: calls release-refs callee on +8, frees 0x28 if flag
+0x14499c470	agree	Moves pointer out of param, calls EadpAsync_Complete on this+8
+0x14499c4c0	agree	Deleting dtor: calls release-refs callee on +8, frees 0x28 if flag
+0x14499c670	agree	Deleting dtor: calls release-refs callee on +8, frees 0x28 if flag
+0x14499c8c0	agree	Deleting dtor: calls release-refs callee on +8, frees 0x28 if flag
+0x14499ca70	agree	Deleting dtor: calls release-refs callee on +8, frees 0x28 if flag
+0x14499cab0	agree	Recursive rb-tree node copy (0x40 node, string copy at +0x20, color), left/right
+0x14499cd00	agree	Deleting dtor: calls release-refs callee on +8, frees 0x28 if flag
+0x14499d290	agree	Deleting dtor: destroys std::function at +0x48, drops shared refcount at +8, frees 0x50 if flag
+0x14499d310	agree	Deleting dtor: destroys std::function at +0x48, drops shared refcount at +8, frees 0x50 if flag
+0x14499d390	agree	Deleting dtor: destroys std::function at +0x48, drops shared refcount at +8, frees 0x50 if flag
+0x14499d410	agree	Deleting dtor: destroys std::function at +0x48, drops shared refcount at +8, frees 0x50 if flag
+0x14499d490	agree	Deleting dtor: destroys std::function at +0x48, drops shared refcount at +8, frees 0x50 if flag
+0x14499d510	agree	Deleting dtor: destroys std::function at +0x48, drops shared refcount at +8, frees 0x50 if flag
+0x14499d590	agree	Deleting dtor: destroys std::function at +0x48, drops shared refcount at +8, frees 0x50 if flag
+0x14499d720	agree	Moves 0x50 holder into SBO buffer or heap alloc(0x50), sets manager fn/vtable ptr
+0x14499d7c0	agree	Moves 0x50 holder into SBO buffer or heap alloc(0x50), sets manager fn/vtable ptr
+0x14499d860	agree	Moves 0x50 holder into SBO buffer or heap alloc(0x50), sets manager fn/vtable ptr
+0x14499d900	agree	Moves 0x50 holder into SBO buffer or heap alloc(0x50), sets manager fn/vtable ptr
+0x14499d9a0	agree	Moves 0x50 holder into SBO buffer or heap alloc(0x50), sets manager fn/vtable ptr
+0x14499da40	agree	Moves 0x50 holder into SBO buffer or heap alloc(0x50), sets manager fn/vtable ptr
+0x14499dae0	partial	Wraps 0x50 holder into std::function small buffer or heap (move); body shows buffer move only, Eadp qualifier not provable (callees named ManagedHolder)
+0x14499dbb0	agree	Dtor: destroys std::function at +0x48, drops refcount at +8, then releases self via allocator
+0x14499dc50	agree	Dtor: destroys std::function at +0x48, drops refcount at +8, then releases self via allocator
+0x14499dcf0	agree	Dtor: destroys std::function at +0x48, drops refcount at +8, then releases self via allocator
+0x14499dd90	agree	Dtor: destroys std::function at +0x48, drops refcount at +8, then releases self via allocator
+0x14499de30	agree	Dtor: destroys std::function at +0x48, drops refcount at +8, then releases self via allocator
+0x14499ded0	agree	Dtor: destroys std::function at +0x48, drops refcount at +8, then releases self via allocator
+0x14499df70	agree	Dtor: destroys std::function at +0x48, drops refcount at +8, then releases self via allocator
+0x14499e050	agree	Init std::function with 1-byte functor, SBO or heap alloc(1), sets manager ptr
+0x14499e0c0	agree	Init std::function with 1-byte functor, SBO or heap alloc(1), sets manager ptr
+0x14499e130	agree	Init std::function with 1-byte functor, SBO or heap alloc(1), sets manager ptr
+0x14499e1a0	agree	Init std::function with 1-byte functor, SBO or heap alloc(1), sets manager ptr
+0x14499e210	agree	Init std::function with 1-byte functor, SBO or heap alloc(1), sets manager ptr
+0x14499e280	agree	Init std::function with 1-byte functor, SBO or heap alloc(1), sets manager ptr
+0x14499e450	agree	std::function manager op switch: 0 move, 2/3 destroy via ManagedHolder_Dtor
+0x14499e650	agree	std::function manager op switch: 0 move, 2/3 destroy via ManagedHolder_Dtor
+0x14499e850	agree	std::function manager op switch: 0 move, 2/3 destroy via ManagedHolder_Dtor
+0x14499ea50	agree	std::function manager op switch: 0 move, 2/3 destroy via ManagedHolder_Dtor
+0x14499ec50	agree	std::function manager op switch: 0 move, 2/3 destroy via ManagedHolder_Dtor
+0x14499ee50	agree	std::function manager op switch: 0 move, 2/3 destroy via ManagedHolder_Dtor
+0x14499f050	agree	std::function manager op switch: 0 move, 2/3 destroy via ManagedHolder_Dtor
+0x14499f0f0	agree	Aligns object in 0x50 buffer, calls LockAndDispatch callee, then invokes manager op 3 (destroy); letter suffix is only a disambiguator
+0x14499f270	agree	Aligns in buffer, calls PostCallbackIfAlive, then manager destroy
+0x14499f3f0	agree	Aligns object in 0x50 buffer, calls LockAndDispatch callee, then invokes manager op 3 (destroy); letter suffix is only a disambiguator
+0x14499f570	agree	Aligns object in 0x50 buffer, calls LockAndDispatch callee, then invokes manager op 3 (destroy); letter suffix is only a disambiguator
+0x14499f6f0	agree	Aligns object in 0x50 buffer, calls LockAndDispatch callee, then invokes manager op 3 (destroy); letter suffix is only a disambiguator
+0x14499f870	agree	Aligns object in 0x50 buffer, calls LockAndDispatch callee, then invokes manager op 3 (destroy); letter suffix is only a disambiguator
+0x14499f9f0	agree	Aligns object in 0x50 buffer, calls LockAndDispatch callee, then invokes manager op 3 (destroy); letter suffix is only a disambiguator
+0x14499fec0	agree	std::function manager op switch (0 clone via InitByteFunctor, 2 typeinfo)
+0x14499ffe0	agree	std::function manager op switch (0 clone via InitByteFunctor, 2 typeinfo)
+0x1449a0100	agree	std::function manager op switch (0 clone via InitByteFunctor, 2 typeinfo)
+0x1449a0220	agree	std::function manager op switch (0 clone via InitByteFunctor, 2 typeinfo)
+0x1449a0340	agree	std::function manager op switch (0 clone via InitByteFunctor, 2 typeinfo)
+0x1449a0460	agree	std::function manager op switch (0 clone via InitByteFunctor, 2 typeinfo)
+0x1449a0c40	agree	Calls virtual dtor slot 0 on global ptr then nulls it
+0x1449a0e00	agree	Appends n copies of char (memset, NUL), SSO-aware, grows via helper
+0x1449a1290	agree	Deleting dtor: frees MSVC std::string at +0x50 (SSO check), calls DestroySubThenString, releases 0x70
+0x1449a20c0	agree	Deleting dtor: frees MSVC std::string at +0x50 (SSO check), calls DestroySubThenString, releases 0x70
+0x1449a2570	agree	Deleting dtor: frees MSVC std::string at +0x50 (SSO check), calls DestroySubThenString, releases 0x70
+0x1449a2a00	agree	Deleting dtor: frees MSVC std::string at +0x50 (SSO check), calls DestroySubThenString, releases 0x70
+0x1449a2d80	agree	Deleting dtor: frees MSVC std::string at +0x50 (SSO check), calls DestroySubThenString, releases 0x70
+0x1449a3160	agree	Calls DestroySubThenString, releases object if flag (size matches name)
+0x1449a34a0	agree	Deleting dtor: frees MSVC std::string at +0x50 (SSO check), calls DestroySubThenString, releases 0x70
+0x1449a3950	agree	Deleting dtor: frees MSVC std::string at +0x50 (SSO check), calls DestroySubThenString, releases 0x70
+0x1449a3de0	agree	Frees strings at +0x70 and +0x50, DestroySubThenString, releases 0x90
+0x1449a45a0	agree	Calls DestroySubThenString, releases object if flag (size matches name)
+0x1449a48e0	agree	Calls DestroySubThenString, releases object if flag (size matches name)
+0x1449a4c30	agree	Calls DestroySubThenString, releases object if flag (size matches name)
+0x1449a54a0	agree	Calls DestroySubThenString, releases object if flag (size matches name)
+0x1449a57e0	agree	Calls DestroySubThenString, releases object if flag (size matches name)
+0x1449a6630	agree	Frees vector at +0x50 (4-byte aligned size calc), DestroySubThenString, releases 0x70
+0x1449a9d50	agree	Allocs 0x60 node, moves 32B key at +0x20 incl string, copies string value at +0x40, memcmp-descends tree, rebalance insert
+0x1449aa050	agree	Frees two std::strings (+0x20 and +0x00), releases 0x40 if flag
+0x1449aafc0	agree	Swaps two std::function-like objects with SBO (clone/move via vtable +8, destroy +0x20) at +0x38
+0x1449ab150	agree	Deleting dtor: std::function at +0x58, shared refcount at +0x10, releases 0x60
+0x1449abc60	agree	Only releases 0x20 object if flag
+0x1449ac1d0	agree	Swaps two std::function-like objects with SBO (clone/move via vtable +8, destroy +0x20) at +0x38
+0x1449ac3e0	agree	Deleting dtor: std::function at +0x58, shared refcount at +0x10, releases 0x60
+0x1449ac460	agree	Releases shared ptr at +0x70, std::function at +0x60, refcount at +0x18, releases 0x78
+0x1449ac520	agree	Destroys elements, frees buffer, size from stride 0x68, zeroes begin/end/cap

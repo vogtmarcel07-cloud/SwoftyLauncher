@@ -1,0 +1,38 @@
+0x14498dda0	agree	Recursive destroy: if flag bits set, move-constructs state twice, calls Eadp LockAndDispatch, then recurses; releases vtable obj at +0x48 and refcount at +8.
+0x14498df40	agree	FNV-1a string hash, find, else alloc 0x38 node, copy-construct key string, 8-byte value zeroed at +0x30, rehash/link; returns (node,inserted). Matches str->u64 get-or-add-zero.
+0x14498e1a0	agree	Same as GetOrAdd but key string is moved (source reset to empty), 8-byte value zeroed; FNV-1a find/insert.
+0x14498e420	agree	FNV-1a string key find/insert, node 0x38, 4-byte value zeroed (undefined4 at +0x30), key copy-constructed.
+0x14498e680	agree	FNV-1a find/insert with moved key string, 4-byte value zeroed; node 0x38.
+0x14498e900	partial	Weak-ptr lock via CAS on refcount+8, vtable call +0x40, builds shared holder and invokes std::function at param_1[9]; role fits LockAndDispatch, Eadp qualifier not provable from body.
+0x14498eb50	partial	Move-constructor of a struct: moves two ptrs at 0/8 and a std::function SBO (inline at +0x10, ptr at +0x48). Move role right; Eadp qualifier not provable from body.
+0x14498ee80	partial	Releases two refcounted pointers (at +0x18 with use/weak counts, at +8 weak count); role ReleaseRefs fine, Eadp part not provable.
+0x14498ef40	agree	Twin of DestroyState: move-construct, call Eadp LockAndDispatch (14498e900), recurse, release function and refs; callees carry Eadp names.
+0x14498f170	agree	Recursive RB-tree subtree erase: recurses on right (+0x10), loops left, releases shared_ptr control block at node+0x30, frees 0x38 node; checks sentinel at +0x19.
+0x14498f400	agree	FNV-1a string key find/insert, node 0x40, key moved, two 8-byte values zeroed at +0x30/+0x38 (pair of 64-bit).
+0x14498f9c0	agree	vector<pair<string,string>>::assign(range) with element stride 0x40 (two 0x20 strings): realloc, assign, copy-construct, destroy tail; callee StringPair_DeletingDtor.
+0x144990750	agree	Swaps two std::function-like objects with small buffer: vtable clone (+0) into stack buffers, +8 move-to-buffer, +0x20 destroy, pointer at +0x38 vs inline self.
+0x144990ee0	agree	Moves Eadp state into stack temps then wraps into function buffer: inline if aligned buffer fits 0x50 else heap alloc 0x50, sets manager/ops pointers, flags |=1; Eadp MoveConstruct callees.
+0x144991650	agree	Bucket lookup: bucket at (mask&hash)*0x10, walks nodes comparing length then memcmp of std::string key at +0x20; returns (end/iter,found).
+0x144992160	agree	Identical bucket scan with string key compare (len + memcmp); find in hash bucket.
+0x144992230	agree	Bucket-range find for std::string key: len check then Ne_Crt_Memcmp; returns iterator pair.
+0x144992300	agree	Bucket-range find for string key with length+memcmp compare; returns matching node or end.
+0x1449923d0	agree	Same bucket string-key find loop (len + memcmp).
+0x1449924b0	agree	Wrap into function buffer: MoveState temps, inline-or-heap(0x50) storage, manager ptrs at +8/+0x10, flag at +0x18; Eadp MoveState callee.
+0x1449926e0	agree	Same wrap-in-function-buffer pattern using Eadp MoveConstruct 14498c560, alloc 0x50 or inline, ManagedHolder manager.
+0x144992910	agree	Same pattern with 16-byte alignment variant, manager at +0x10/+0x18, flag at +0x20; Eadp MoveConstruct 14498cc60.
+0x144992ee0	agree	Same function-buffer wrapping, 16-byte variant, Eadp MoveConstruct 14498d360.
+0x144993110	agree	Same function-buffer wrapping, 8-byte variant, Eadp MoveConstruct 14498da90, alloc 0x50 or inline.
+0x144993840	agree	Same function-buffer wrapping with Eadp MoveConstruct 14498eb50, alloc 0x50 or inline, flags |=1.
+0x144993eb0	partial	Frees vector buffer at +0x28..+0x38 (big-alloc header handling) then frees node via allocator vtable; Tree vs list node not provable from body.
+0x144993f20	agree	Hash bucket scan with std::string key compare (length + memcmp).
+0x144994870	disagree	Copy-assigns n elements of stride 0xc0 but assigns SIX strings per element (offsets 0,0x20,0x40,0x60,0x80,0xa0), not five.
+0x1449949a0	agree	Loop over [begin,end) with stride 0xc0 calling Struct6x32 Assign for each, returns dest end; copy range.
+0x144994df0	agree	vector insert-with-realloc: element size 0x60, max 0x2aaa..., growth 1.5x, constructs at insert pos, moves before/after, virtual dtor (+8) of old, frees old buffer.
+0x144995230	agree	Destroys std::string at node+0x10 (cap +0x28, SSO 0xf) then frees node via allocator vtable; list-node layout.
+0x1449952a0	agree	Twin: destroy string at +0x10 then free node via allocator.
+0x144995310	agree	Twin: destroy string at +0x10 then free node via allocator.
+0x1449955c0	partial	Destroys value member (call on +0x30), releases shared_ptr cnt at +0x28, and also frees key std::string at +0; does more than DestroyValue (key too); role destroy node contents.
+0x144995770	agree	std::string reallocate-grow-by: max 0x7fff.., growth 1.5x, 0x27 aligned alloc w/ header, memcpy prefix/inserted/suffix, frees old; throws string-too-long.
+0x1449961a0	agree	Deleting dtor: calls Eadp ReleaseRefs on this+8, frees 0x28 object if flag set.
+0x144996740	agree	Loop over range stride 0xc0 calling Struct6x32 Assign; returns dest end.
+0x144998860	agree	Hashes string key (FNV-1a), finds in table at +0x90, unlinks node from bucket and list, count--, destroys key, frees 0x58 node.

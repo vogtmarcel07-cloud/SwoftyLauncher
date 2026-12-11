@@ -1,0 +1,51 @@
+0x144a3dcf0	agree	std::function SBO swap via vtable +8 clone/+0x20 destroy on slot [7], stack buffers
+0x144a3def0	agree	same std::function small-buffer swap body
+0x144a3e1b0	agree	calls Live_MuteBatchVerify_ReleaseMembers then registry release size 0xa0 (160) if delete flag
+0x144a3e510	agree	same std::function small-buffer swap body
+0x144a3e710	agree	same std::function small-buffer swap body
+0x144a3e8a0	partial	releases two std::function slots (SBO check) and one shared refcount; role is callback release but Eadp/Rpc qualifier not provable from body
+0x144a3ebc0	agree	same std::function small-buffer swap body
+0x144a3edc0	agree	same std::function small-buffer swap body
+0x144a3f080	agree	calls Live_MuteListMuted_ReleaseMembers then registry release 0xa0 (160) if delete flag
+0x144a415e0	agree	resets vtable, destroys sub-objects, drops two shared refs, registry release 0xd8 (216)
+0x144a42260	agree	ReleaseCallbacks at +0x48, base dtor, registry release 0xe8 (232)
+0x144a428e0	agree	ReleaseCallbacks at +0x70, base dtor, registry release 0x110 (272)
+0x144a42960	agree	moves chain object, sets flags, MakeErasedHolder, DestroyChain, then releases consumed std::function param_3 slot
+0x144a42b10	partial	erases rbtree at +0x20, releases node 0x60, drops shared ref; member release OK but size 88 not visible in body
+0x144a435e0	agree	ReleaseCallbacks at +0x48, base dtor, registry release 0xe8 (232)
+0x144a43c60	agree	ReleaseCallbacks at +0x70, base dtor, registry release 0x110 (272)
+0x144a43ce0	agree	moves chain, flags, MakeErasedHolder, DestroyChain, releases consumed callback param_3
+0x144a43e90	partial	rbtree erase + shared release; Op88 size not provable from body
+0x144a44920	agree	Live_MuteBatchVerify_ReleaseMembers at +0x48, base dtor, registry release 0xe8 (232)
+0x144a44fa0	agree	Live_MuteBatchVerify_ReleaseMembers at +0x70, base dtor, registry release 0x110 (272)
+0x144a45020	agree	moves chain, flags, MakeErasedHolder, DestroyChain, releases consumed callback param_3
+0x144a451d0	partial	rbtree erase + shared release; Op88 size not provable from body
+0x144a45ce0	agree	ReleaseCallbacks at +0x48, base dtor, registry release 0xe8 (232)
+0x144a46360	agree	ReleaseCallbacks at +0x70, base dtor, registry release 0x110 (272)
+0x144a463e0	agree	moves chain, flags, MakeErasedHolder, DestroyChain, releases consumed callback param_3
+0x144a46590	partial	rbtree erase + shared release; Op88 size not provable from body
+0x144a47070	agree	Live_MuteListMuted_ReleaseMembers at +0x48, base dtor, registry release 0xe8 (232)
+0x144a476f0	agree	Live_MuteListMuted_ReleaseMembers at +0x70, base dtor, registry release 0x110 (272)
+0x144a49900	agree	allocs 0xe8 and calls Live_MuteService_ListMutedPlayersStreamingJob_Ctor with CopyConstruct of streaming request
+0x144a49a10	agree	allocs 0xf8, builds request object with vtable, copy-constructs ListMutedPlayersStreaming payload, shared ref handling
+0x144a49c10	agree	if connected builds 0xe8 operation holding streaming payload and submits via vtable, else invokes streaming response callbacks (complete)
+0x144a4a550	agree	weak lock (CAS refcount), allocs 0x28 control block, calls std::function at [9], throws bad_function_call if empty
+0x144a4a7a0	agree	move ctor: moves ptr+refcount pair and std::function SBO at [9]/+0x10
+0x144a4a9f0	agree	releases two shared refs at +0x18 and +8
+0x144a4aab0	agree	recursive destroy of continuation chain with LockAndDispatch, then releases function and shared ref
+0x144a4ac50	agree	allocs 0xe8 and calls Live_MuteService_ListMutedPlayersJob_Ctor with CopyConstruct of ListMutedPlayers
+0x144a4ad60	agree	allocs 0xf8 request, copy-constructs ListMutedPlayers payload, shared ref handling
+0x144a4af60	agree	if connected builds 0xe8 operation with ListMutedPlayers payload and submits via vtable, else dispatches completion callbacks
+0x144a4b8d0	agree	weak lock, allocs 0x28 control block, calls std::function at [9], bad_function_call if empty
+0x144a4bb20	agree	move ctor: ptr+refcount pair and std::function SBO at [9]
+0x144a4bd70	agree	releases two shared refs at +0x18 and +8
+0x144a4be30	agree	recursive destroy of continuation chain, same as sibling
+0x144a4bfd0	agree	allocs 0xe8 and calls Live_MuteService_BatchVerifyMutedPlayersJob_Ctor
+0x144a4c0e0	agree	allocs 0xf8 request, copy-constructs BatchVerifyMutedPlayersOp payload
+0x144a4c2e0	agree	if connected builds 0xe8 operation with BatchVerify payload and submits via vtable, else dispatches completion callbacks
+0x144a4cb60	partial	releases shared ref, two std::function slots and one shared ref (members at 0xb8,0xa0,0x60,0x18); size 200 not visible in body
+0x144a4cbd0	agree	weak lock, allocs 0x28 control block, calls std::function at [9], bad_function_call if empty
+0x144a4ce20	agree	move ctor: ptr+refcount pair and std::function SBO at [9]
+0x144a4d070	agree	releases two shared refs at +0x18 and +8
+0x144a4d130	agree	recursive destroy of continuation chain
+0x144a4d2d0	agree	allocs 0xe8 and calls Live_MuteService_UnmutePlayerJob_Ctor with UnmutePlayerOp copy

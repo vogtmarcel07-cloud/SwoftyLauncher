@@ -1,0 +1,28 @@
+0x1449e4700	agree	Provider path (+0x60 keymgmt) returns has-params()==0; else ameth+0x80 param_missing callback; matches EVP_PKEY_missing_parameters.
+0x1449e4760	agree	Legacy: compare type then ameth+0x90 param_cmp; provider path matches keymgmt/exports with selection 4 (domain params) via compare helper; parameter comparison.
+0x1449e47c0	agree	a==b ->1, null ->0; legacy type compare, param_cmp (0x90) then pub_cmp (0x30); provider path with selection 6/7 via shared match; key equality compare.
+0x1449e48c0	agree	Thin wrapper calling Ne_Ossl_PublicKey_PrintText(param_2,param_1,param_3,0x86) with constant 0x86 (public key + params selection), passes ameth+0x38 value.
+0x1449e4910	agree	No keymgmt: ameth+0xb0 pkey_ctrl(pkey,3,0,&nid); provider path builds digest name, fetches EVP_MD, maps name to nid via table; default md nid getter.
+0x1449e4970	agree	Creates MdCtx, calls Evp_SigverInitWrap(ctx,0,param_3,param_2,...), pops error mark, frees ctx, returns init result: init-then-discard probe.
+0x1449e4a10	agree	Provider path: octet-string param (encoded-pub-key style name) with param_2/param_3 then set_params dispatch; legacy: pkey_ctrl op 9 (set TLS encpt) with len<0x80000000.
+0x1449e4b30	agree	Legacy: ctrl op 10 (get TLS encpt); provider: get octet-string param size, malloc buffer, fetch octet string param, return length and buffer in *param_2.
+0x1449e4d00	agree	Wrapper sets stack arg 1 (is_priv) and tail-calls new_raw_key_int; args mostly implicit but constant 1 visible.
+0x1449e4d40	agree	Wrapper calling new_raw_key_int(0,0,0,type) with is_priv=0 and engine/key/len forwarded: public raw key by type only (no name).
+0x1449e4ea0	agree	Builds uint param for key name (param_2) with 0x800 stack buffer, gets params via keymgmt or legacy translate, converts result to BIGNUM into param_3, allocs/free-clear buffer.
+0x1449e5130	agree	Builds octet-string param named param_2, gets via keymgmt/legacy ctrl, on success writes returned size to out pointer; get octet string param.
+0x1449e5270	agree	Gets utf8 string param (point-format style) into 0x50 buffer, strcmp against three strings; legacy path calls EC getter; EC point conversion form.
+0x1449e5440	agree	Gets utf8 string param (field-type) into 0x50 buffer, two strcmp checks (prime/char-two style); legacy path EC group lookup; EC field type.
+0x1449e55f0	agree	Utf8 string param (group name key) fetched via keymgmt get_params/legacy translate; returns length via param_4, NUL-terminates buffer; group name getter.
+0x1449e5730	agree	Asn1Find(pkey type) compared with 0x40a (NID_X25519=1034); else error 0xdb; returns legacy key via GetLegacyKey.
+0x1449e5750	agree	Same template compared with 0x40b (NID_X448=1035); else error; returns legacy key.
+0x1449e5770	agree	Same template compared with 0x43f (NID_ED25519=1087); else error; returns legacy key.
+0x1449e5790	agree	Same template compared with 0x440 (NID_ED448=1088); else error; returns legacy key.
+0x1449e57b0	agree	evp_pkey_export_to_provider shape: keymgmt cache lookup (lock, find entry), export via ameth+0x120, push into keymgmt list, optional new keymgmt via default ctx.
+0x1449e5aa0	agree	Creates/reset target EVP_PKEY, sets type, imports provider key into legacy via ameth+0x128 using keymgmt export; error codes on failure; downgrade copy.
+0x1449e5ed0	agree	Clears legacy key: ameth lookup, calls ameth+0xa8 pkey_free, nulls pkey pointer, releases engines; legacy-key free.
+0x1449e5f70	agree	Loops 12-entry name table with strcasecmp returning type id; fallback OBJ lookup then Asn1Find pkey_id; name to pkey type.
+0x1449e6040	agree	Loops same 12-entry table matching type, returns name string; fallback nid to short name lookup; pkey type to name.
+0x1449e6090	agree	Requires type 0x1c (dhKeyAgreement) or 0x398 (dhpublicnumber) else error; returns legacy key, downgrading provider key via copy_downgraded under lock and caching; get0 DH.
+0x1449e60f0	agree	Clears ext stack, frees legacy key via ameth+0xa8, finishes engines, frees keymgmt and zeroes type: clears/resets EVP_PKEY contents.
+0x1449e61c0	agree	Three-arg compare: both provider -> keymgmt match; mixed checks IsA, exports to provider, then compares with selection param_3; compare-any shape.
+0x1449e6320	agree	Raw key creation: ameth find by type/name, fromdata with pub/priv octet param (is_priv selects name) or legacy ameth+0xf8/0x100 set_priv/pub_key callbacks.

@@ -1,0 +1,40 @@
+0x1449e6760	partial	Looks up asn1 method, compares pkey type to expected id (error path) then gets legacy key; ECX-specific part (and up_ref-like check) not provable from body.
+0x1449e6820	partial	Generic EVP_PKEY text printer: BIO indent ctrl, OSSL_ENCODER ctx for pkey, fallback callback or '%s' nid2ln; selection is a param so 'Public' qualifier not provable.
+0x1449e6a00	agree	If *cache==0 does OBJ nid lookup, falls back to second lookup, stores result; cached lookup callback.
+0x1449e6a40	agree	EVP_PKEY default digest nid: op==3 via ameth ctrl (+0xb0) or provider digest params, fetches md, namemap name2num, writes nid to out.
+0x1449e6be0	agree	Same default-digest-nid logic: ameth ctrl at +0xb0 if ameth present, else provider params + EVP_MD fetch + namemap to nid.
+0x1449e6d60	agree	Finds asn1 method by string; if unknown raises error, else stores name pointer into first/second free slot of param_2; tail is merged ERR pop-to-mark code.
+0x1449e6e20	agree	EVP_DigestSign one-shot: oneshot hook or DigestUpdate then DigestSignFinal(ctx,sig,siglen).
+0x1449e6fb0	agree	EVP_DigestVerify one-shot: mdctx type 0x100 verify hook or DigestUpdate then DigestVerifyFinal.
+0x1449e7130	agree	Wrapper calling Evp_DoSigverInit with ver flag 0 (sign) and forwarding args.
+0x1449e72c0	agree	EVP_DigestSignFinal: copies md ctx, DigestFinal_ex, PKEY_sign; sign-type 0x80 checks, error 0x86.
+0x1449e75d0	agree	Wrapper calling Evp_DoSigverInit with ver flag 1 (verify).
+0x1449e7760	agree	EVP_DigestVerifyFinal: ctx dup/copy, DigestFinal_ex then PKEY_verify; type 0x100; error 0x86.
+0x1449e7990	agree	Raises EVP error reason 0xb1 (only one-shot supported) and returns 0; no real update.
+0x1449e8324	agree	Splits ticks, loops Sleep(ms ceil of deadline diff) until now >= deadline (xtime).
+0x1449e84b0	agree	Reads registry path, verifies signer, LoadLibraryW then GetProcAddress for ~70 exports into globals; init critical section; Logitech signer check.
+0x1449ee4d0	agree	If flag byte set, walks two global pool lists resetting entries/arrays, then stores *param_1 in a global; else just stores id.
+0x1449f1cb0	agree	Appends a byte to small buffer (count at +0x20, cap +0x24), grows via GrowCapacity, returns success.
+0x1449f1d10	agree	Grows small-buffer capacity: inline buffer vs heap, allocate/realloc, copy contents, update capacity.
+0x1449f1f10	agree	Linear search of 24-byte elements by int key, memmove tail down, decrement count.
+0x1449f6790	agree	std::function swap with small-buffer-optimization (inline self buffer, clone/destroy via vtable).
+0x1449f6990	agree	std::function swap with SBO, same logic as twin.
+0x1449f6b20	agree	Destroys two std::function members (+0x98 inline +0x60, +0x58 inline +0x20) and releases refcount ctrl at +0x10.
+0x1449f6c50	agree	Copy-assign: shared ctrl at +0x10 inc/dec, copies +8 and +0x18, swaps two std::function at +0x20 and +0x60.
+0x1449f8680	partial	Builds two std::strings (message, global string), calls AdeptRpc MakeSharedRequest, frees strings, releases shared_ptr; 'Log' and 'Eadp' not clearly shown.
+0x1449f99d0	agree	Destroys two std::function members and releases weak/ctrl ref at +0x10; same as twin.
+0x1449f9d10	partial	Releases two shared ptrs (+0x90,+0x80) and frees three std::strings (SSO check); Eadp qualifier not provable.
+0x1449f9ed0	agree	shared_ptr copy-assign: copy ptr+ctrl, inc use count, release old ctrl.
+0x1449fa0c0	agree	Move-constructs std::function impl at +0x38 from src (clones if inline buffer, else steals pointer).
+0x1449fe010	partial	Destructor-like: releases std::function, three shared refs, two std::strings, sets vtable; 'Job' qualifier not provable.
+0x1449fe9d0	agree	Destroys two std::function members and releases ctrl ref at +0x10.
+0x1449ffd70	agree	Destroys two std::function members and releases ctrl ref at +0x10.
+0x144a00240	agree	Destroys two std::function members and releases ctrl ref at +0x10.
+0x144a00960	agree	Copy-assigns u64, u32 and two std::strings (SSO-aware) at +0x10 and +0x30.
+0x144a01a10	partial	Destructor-like: releases shared refs, two strings, one std::function, sets vtable; 'Job' qualifier not provable.
+0x144a06f90	agree	std::function swap with SBO, same logic as twin.
+0x144a0ca10	agree	Destroys two std::function members and releases ctrl ref at +0x10.
+0x144a0cad0	agree	Destroys two std::function members and releases ctrl ref at +0x10.
+0x144a0cb90	partial	weak_ptr lock via CAS on use count, then builds closure and invokes std::function at +0x48; role ok, EadpAsync qualifier unproven.
+0x144a0cde0	partial	Move-construct of ptr+ctrl pair and a std::function with SBO; role right, Eadp qualifier unproven.
+0x144a0d030	partial	Releases a shared ref at +0x18 and a weak ref at +8; role right, Eadp qualifier unproven.

@@ -1,0 +1,10 @@
+0x1448db700	agree	Gets maxp numGlyphs, fetches table tag 'trak' (0x7472616b), refs blob, runs sanitizer FUN_1448dbc50 with retry-on-edit via writable copy; returns sanitized blob.
+0x1448dbf50	agree	Lazy atomic-cached blob getter: builds sanitizer ctx, calls Ui_Harfbuzz_FeatTable_InitAccel, stores/releases blob; returns data ptr or null object if length < 0xc (12).
+0x1448dc7a0	agree	Lazy atomic-cached blob getter calling Ne_Harfbuzz_Os2Table_SanitizeBlob; returns data only if blob length >= 0x4e (78), else null object.
+0x1448dc8e0	agree	Gets maxp numGlyphs, fetches tag 'OS/2' (0x4f532f32), runs sanitizer FUN_1448dce30 with edit-retry; same sanitize-blob pattern.
+0x1448dcf00	agree	Lazy atomic-cached blob getter calling Ui_Harfbuzz_HeadTable_InitAccel; returns data only if length >= 0x36 (54). Min54 matches; head role from callee name.
+0x1448ddb90	agree	Fetches tag 'cmap' (0x636d6170), sanitizes, bsearches encoding records (3/10, 3/1, 0/x), picks subtable, sets format 4/12 lookup fn ptrs; uses OS/2 via Min78 for variation check.
+0x1448df530	agree	Lazy atomic-cached blob getter calling Ne_Harfbuzz_FvarTable_LoadSanitized; returns data only if length >= 0x10 (16).
+0x1448df670	agree	Gets maxp numGlyphs, fetches tag 'fvar' (0x66766172), runs sanitizer FUN_1448dfbc0 with edit-retry; returns sanitized blob.
+0x1448e6290	agree	Releases two refcounted blobs (param_1[0], [1]) with atomic dec, destroy on zero (user-data fini, critsec, free), nulls both pointers.
+0x1448e82c0	agree	Fetches tag 'post' (0x706f7374), sanitizes, reads version; for 0x20000 sets glyph-name index array and builds pascal-string offset table (up to 0xffff). Accelerator init.

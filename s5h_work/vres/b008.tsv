@@ -1,0 +1,29 @@
+0x1448fef10	agree	EVP_MD_CTX_copy_ex: NULL-in error, reset ctx, copies 9 qwords, dups md_data and pctx, calls digest copy cb; leading reset inlined.
+0x1448fefd0	agree	DigestFinalXOF: checks XOF flag and size<2^31, ctrl XOF_LEN(3), then final/cleanup; provider path builds xoflen uint64 param and calls dfinal.
+0x1448ff220	agree	Calls generic fetch wrapper with operation 1 and evp_md_from_algorithm / EvpMd_Free callbacks.
+0x1448ff2c0	agree	Zallocs 0x48 ctx, creates pkey ctx from libctx/pkey/id, sets it via SetPkeyCtx, error and cleanup path resets and frees.
+0x1448ff3d0	agree	Frees md_data/pctx pieces, DigestCtx_Reset, Engine_Finish, drops digest refcount unless keep flag; reset of MD ctx.
+0x1448ff4a0	agree	Zallocs 0xe8 EVP_MD, creates lock, refcount=1; evp_md_new allocator.
+0x1448ff510	agree	Calls digest cleanup cb if present and clear-frees ctx->md_data of digest ctx_size; evp_md_ctx_clear_digest style reset.
+0x1448ffe50	agree	Namemap doall callback: looks up name obj, gets nid, sets *nid or -1 on conflict (legacy nid update).
+0x1448ffea0	agree	evp_md_from_algorithm: allocs EVP_MD, namemap legacy nid, name dup, switch over dispatch table ids 1-13 filling fn ptrs, gets params blocksize/size/flags.
+0x144900430	agree	NULL check then atomic refcount decrement and FreeInt when it reaches zero; EVP_MD_free.
+0x144900470	agree	Allocs EVP_MD via EvpDigestCtx_New and stores type, pkey_type and origin=2 (meth); EVP_MD_meth_new.
+0x1449004b0	agree	If origin==2 frees method fields, provider, lock and the struct; EVP_MD_meth_free.
+0x144900720	agree	NULL arg raises error and returns -1, else returns field at +0x40 (block size).
+0x1449007b0	agree	Frees old pkey ctx unless flag 0x400 set, stores new ctx, sets/clears flag 0x400; EVP_MD_CTX_set_pkey_ctx.
+0x144900860	agree	Gets md name/id, namemap name2num for it and for param name, compares equal; EVP_MD_is_a.
+0x144900930	agree	Switch maps alias nids to canonical nid (5/0x61->5, 0x25/0x62/0xa6->0x25, etc.), fallback validates nid via Nid2Obj and returns nid or 0.
+0x144900c10	agree	Builds uint64 param (key length name) from ctx key_len, calls cipher ctx ctrl, returns -1 on failure else value.
+0x144900cd0	agree	Lazy iv_len: returns cached if >=0, else gets ivlen via param ctrl or legacy ctrl 0x25, caches at +0x6c.
+0x144900e20	agree	Constructs octet-ptr param (iv name, 16 bytes, ptr to ctx+0x28 iv area) and ctrl; returns pointer or 0.
+0x144900ef0	agree	Identical body to GetUpdatedIv twin (octet-ptr param, 0x10 bytes, ctx+0x28, ctrl, return ptr or 0); duplicate suffix consistent.
+0x144900fd0	agree	Builds uint32 param (num) from ctx field +0x58, calls ctrl, returns value or -1.
+0x144901090	agree	Builds uint32 param from arg, ctrl dispatch, on success stores into ctx field +0x58; returns success bool.
+0x1449012c0	agree	Decompile body is asn1_to_param: reads octetstring iv from ASN1_TYPE, mode switch, memcpy into ctx iv, or i2d to octet-string param and set params; error lines 0xea/0xec.
+0x1449012e0	agree	Gets iv octet ptr param (16 bytes) via ctrl, ivlen<=16 check, then param_to_asn1 into ASN1_TYPE; EVP_CIPHER_get_asn1_iv.
+0x144901400	agree	Gets ivlen, ASN1 get_octetstring into stack buffer, if size matches calls cipher init wrapper with iv; set_asn1_iv.
+0x1449014a0	agree	Checks ctx op type 2 or 4, name NULL->-1, builds utf8 param (group name) and calls set/get params-to-ctrl; else error -2.
+0x1449015a0	agree	evp_cipher_param_to_asn1_ex: legacy cb or mode switch, gets iv octet ptr, ivlen, param_to_asn1; provider path gets params via octet-string d2i; error lines 0xa3/0xa5.
+0x144901930	agree	evp_cipher_asn1_to_param_ex: legacy cb or mode switch, get octetstring iv, memcpy/init, i2d ASN1_TYPE into octet-string param and set params; error 0xea/0xec.
+0x144901c60	agree	Builds params (blocksize, ivlen, keylen, mode, aead, custom iv, cts, tls1multi, randkey), fetches and fills cipher fields/flag bits; evp_cipher_cache_constants style.

@@ -1,0 +1,67 @@
+0x144902420	agree	Pad byte 0x06 (SHA3 domain), rate = 800-2*digestlen derived, state memset; Keccak sponge init.
+0x144902460	agree	Buffered absorb: fills partial block at +0xd8, absorbs full rate blocks via helper, keeps remainder.
+0x1449024a0	agree	Pads with stored domain byte at +0x188, ORs 0x80 into last rate byte, absorbs, squeezes output.
+0x1449024d0	agree	Same as InitSha3 but domain/pad byte 0x1f (SHAKE).
+0x144902510	agree	Sha1 init consts, 0x36/0x5c pads x40 bytes, 48-byte key (0x30) inner/outer: SSL3 keyed hash setup.
+0x144902b00	agree	Mallocs 16-byte node (fn ptr + next), pushes on global list, error path on alloc fail; OPENSSL_atexit.
+0x144902b90	agree	Creates two thread locks, run-once init, sets flags; frees locks on failure.
+0x144902c40	agree	Runs atexit handlers, frees locks, calls many OpenSSL cleanup routines, clears init flag.
+0x144902d50	agree	Registers Ne_Ossl_CleanupAll with CRT onexit, stores success flag.
+0x144902da0	agree	Stores result of LoadAllStrings into a global (once-init body).
+0x144902dd0	agree	Calls EvpCipherNames_Register then sets done flag.
+0x144902e10	agree	Calls AddAllDigests then sets done flag.
+0x144902e50	agree	Calls LoadDefaultOnce(0) (null conf) and sets done flag.
+0x144902e80	agree	Calls LoadDefaultOnce with global value and sets done flag.
+0x1449065a0	agree	Lazy init returns object, then tail-calls its vtable slot 0 with the forwarded args.
+0x144911fc0	agree	Selects registry slot by lowest set bit, runs registered callbacks, collects handles, joins via JoinHandleArray.
+0x14491fb40	agree	Memcmp of std::string data (SSO check 0xf), length tie-break; returns sign bit/1 = less-than.
+0x1449212e0	agree	Releases 16-byte shared-ptr range, frees buffer (big-alloc header check), zeroes 3 vector pointers.
+0x144921350	agree	Frees old 16-byte elem buffer, adopts new begin/end(size*16)/cap(cap*16).
+0x144921410	agree	Frees vector (16-byte elems) at +0x50, destroys base, deletes size 0x68 if flag bit 0.
+0x1449215c0	agree	Builds string: copy param_3, append "{\n" (0x0a7b), copy again, append "}" - braced block.
+0x144921a60	agree	std::function SBO swap: vtable +8 clone-into, +0x20 destroy, member at +0x38, local buffers.
+0x144921c60	agree	Same std::function small-buffer swap structure (member +0x38, vtable +8/+0x20).
+0x144921df0	agree	Destroys std::function at +0x98 (SBO +0x60), at +0x58 (SBO +0x20), releases weak count at +0x10 shared block.
+0x144922a30	agree	Calls virtual (vt+8) returning C string, strlen loop, constructs std::string from ptr/len.
+0x144924040	agree	Erases rbtree at +0x20 and frees head node (0x60); releases shared ptr at +0x10.
+0x144924700	agree	Allocs 0x70 control block, moves string-like from param_3, copy-constructs string from param_5, moves two-qword ptr from param_6.
+0x144924f30	agree	std::function small-buffer swap (identical structure, member +0x38).
+0x1449275d0	agree	std::function small-buffer swap (identical structure, member +0x38).
+0x144929330	agree	Counts range [first,last) via tree increment, clears whole tree or erases each node with StringValue node destroy; returns count.
+0x144929930	agree	Erases two string-valued trees at qword 0x10 and 0xe (node size 0x40), releases shared ptrs, deletes size 0xa0.
+0x14492a440	agree	Allocs 0x18 control block holding raw ptr, ptr+ctrl stored, source pointer nulled (move).
+0x14492a5b0	agree	Allocs 0x18 node, moves pointer in, links before sentinel, size++ with max-size check (0xaaaaaaaaaaaaaaa).
+0x14492af80	agree	Frees old buffer, adopts new with elem size 0x18 for end/cap.
+0x14492b050	agree	std::string tidy at +8 (size +0x18, cap +0x20): frees heap buf if cap>15, resets to SSO empty.
+0x14492b290	agree	Equal-range on rbtree with std::string keys at node+0x20; lower and upper bound via memcmp.
+0x14492b450	agree	Identical std::string tidy at +8 body.
+0x14492b5a0	agree	Identical std::string tidy at +8 body.
+0x14492b600	agree	Identical std::string tidy at +8 body.
+0x14492b750	agree	Weak ptr lock by CAS on use count, calls vt+0x40, builds shared object and invokes std::function at +0x48*... (param_1[9]) or throws bad_function_call; releases refs.
+0x14492b9a0	agree	Moves weak/shared pair (words 0,1) and std::function with SBO (at +0x10, ptr at [9]) from src to dst.
+0x14492ba30	agree	If *param_3==0 delivers value via vt call, else weak-locks and delivers error code (+0x28); then deletes holder.
+0x14492bbf0	agree	Releases shared (strong at +8, dispose then weak) at +0x18 and weak ref at +8.
+0x14492be50	agree	Allocs 0xe8, copies args, calls Live_AdeptIngestionOp_Ctor, stores result in *param_2.
+0x14492bf60	partial	Allocs 0xf8 request object, sets vtables, copies strings and shared ptr; Eadp qualifier not provable from body (only layout/size).
+0x14492c160	agree	If handler present creates 0xe8 operation with copied fields and passes to virtual; else calls Live_EadpAsync_InvokeCompletionHandler_C.
+0x14492c370	agree	Constructs Live_PublishAdeptEnvelopesResponse, calls Game_EadpRpcResponse_ToString, frees temp string.
+0x14492c420	agree	Releases shared at +0xf0, callbacks at +0x48, base dtor, deletes size 0xf8 on flag bit 0.
+0x14492cb80	agree	Loops 16-byte elems, releases shared control block at +8 (strong then weak decrement).
+0x14492cd20	partial	If check fails: allocs 0xe8 object copying fields, passes to vt+0x30 of obj at +0x10, sets flag +8; role roughly forwarding new op, name detail not provable.
+0x14492cf40	agree	Releases string, two shared ptrs and callbacks, sets base vtable, deletes size 0xe8 on flag.
+0x14492d250	agree	Tidies string at node+0x20 and frees node via allocator vtable (+0xe0 check, +0x38 free).
+0x14492d2c0	agree	Compares typeinfo with fixed global, returns param_1+0x10 if equal else 0 (get_deleter).
+0x14492d930	agree	Descends rbtree comparing std::string keys by memcmp, returns insert parent and left/right flag.
+0x14492dec0	agree	Allocs 0x58, copies field +8, shared ptr (+0x10/+0x18, count++), copy-constructs map at +0x20.
+0x14492e440	agree	Move-constructs 16-byte pairs from [first,last) into dest, zeroing source, returns dest end (release of empty range).
+0x14492e920	agree	Allocs 0x30, copies qword +8, copy-constructs string at +0x10.
+0x14492e9f0	agree	Allocs 0x38, copies qword +8, string at +0x10, dword at +0x30.
+0x14492eaf0	agree	Allocs 0x30, copies qword +8, string at +0x10.
+0x14492eee0	partial	Moves pointer out of *param_2 and passes to Ne_Unk_14492ba30 at param_1+8; role is forwarding owned ptr, name detail not provable.
+0x14492ef30	agree	Releases refs at +8 via ReleaseRefs, deletes size 0x28 if flag.
+0x14492f280	agree	Size+0x27 overflow check (bad array new length), alloc, stores raw ptr before 32-aligned block.
+0x14492fc30	agree	Destroys std::function (SBO at +0x10, ptr +0x48), releases weak at +8, deletes size 0x50 on flag.
+0x144930210	agree	Same member destruction as deleting dtor, then frees object via allocator vtable.
+0x144930280	agree	Stores one-byte functor either in heap byte or inline, sets manager fn/ptr pair.
+0x144930450	agree	std::function manager: op 0 copy ptr/set manager, op 2/3 destroy holder via SboFunctionHolder_Destroy.
+0x1449306d0	agree	std::function manager for byte functor: op 0 init via InitByteFunctor, op 2 sets handlers, others trivial.

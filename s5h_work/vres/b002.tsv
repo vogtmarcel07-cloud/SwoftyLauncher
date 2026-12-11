@@ -1,0 +1,1 @@
+0x144883030	agree	Takes (script tag, language string, script_count/tags, language_count/tags): parses BCP47 string (x- private use, x-hbsc/x-hbot-like subtags, grandfathered/zh variants), bsearches OT language table, then maps script tag to OT script tags (e.g. Beng->bng2, Deva->dev2); matches HarfBuzz hb_ot_tags_from_script_and_language.

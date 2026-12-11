@@ -1,0 +1,40 @@
+0x144a771e0	partial	Builds continuation: move-constructs async state, wraps via WrapContinuation, flushes pending, frees callable; role plausible but Eadp qualifier not provable from body (generic std/shared_ptr code).
+0x144a77390	partial	Erases rbtree at +0x20, releases registry object, drops shared ref at +0x10; role ReleaseMembers fine but AsyncResponse class qualifier not provable from body.
+0x144a77400	partial	Weak_ptr lock (CAS refcount), allocs 0x28 shared block, invokes std::function at +0x48 (throws bad_function_call if empty), releases refs; LockAndDispatch role right, Eadp qualifier not provable.
+0x144a77650	partial	Move-constructs shared_ptr pair and std::function with small-buffer handling (clone if inline at +0x10); MoveConstruct role right, Eadp qualifier not provable.
+0x144a778a0	partial	Releases shared ref at +0x18 and weak/shared ref at +8 via atomic decrement and vtable dispose/destroy; ReleaseRefs role right, Eadp qualifier not provable.
+0x144a77960	partial	Checks flag bits at +0x50, move-constructs, calls LockAndDispatch, recurses to flush, releases function and refs; FlushPending role right, Eadp qualifier not provable.
+0x144a77b00	agree	Allocs 0xe8 op object and calls Live_GameInviteRevoke_Create with copy-constructed Revoke data; MakeShared for GameInviteRevoke supported.
+0x144a77c10	agree	Allocs 0xf8 request, sets vtable, copy-constructs Live_GameInviteRevoke data at +0x48, stores callbacks; GameInviteRevoke request MakeShared supported.
+0x144a77e10	agree	If connection valid allocs 0xe8 op with Live_GameInviteRevoke data and queues it; else invokes Live_GameInviteRevoke response callback; CreateOperation supported.
+0x144a78740	partial	Weak_ptr lock (CAS refcount), allocs 0x28 shared block, invokes std::function at +0x48 (throws bad_function_call if empty), releases refs; LockAndDispatch role right, Eadp qualifier not provable.
+0x144a78990	partial	Move-constructs shared_ptr pair and std::function with small-buffer handling (clone if inline at +0x10); MoveConstruct role right, Eadp qualifier not provable.
+0x144a78be0	partial	Releases shared ref at +0x18 and weak/shared ref at +8 via atomic decrement and vtable dispose/destroy; ReleaseRefs role right, Eadp qualifier not provable.
+0x144a78ca0	partial	Checks flag bits at +0x50, move-constructs, calls LockAndDispatch, recurses to flush, releases function and refs; FlushPending role right, Eadp qualifier not provable.
+0x144a78e40	agree	Allocs 0xe8 op and calls Live_GameInviteReject_Create with copy-constructed Reject data; supported.
+0x144a78f50	agree	Allocs 0xf8 request, copy-constructs Live_GameInviteReject data, stores callbacks; supported.
+0x144a79150	agree	Queues 0xe8 op holding Live_GameInviteReject data or else invokes Live_GameInviteReject response callback; supported.
+0x144a79a80	partial	Weak_ptr lock (CAS refcount), allocs 0x28 shared block, invokes std::function at +0x48 (throws bad_function_call if empty), releases refs; LockAndDispatch role right, Eadp qualifier not provable.
+0x144a79cd0	partial	Move-constructs shared_ptr pair and std::function with small-buffer handling (clone if inline at +0x10); MoveConstruct role right, Eadp qualifier not provable.
+0x144a79f20	partial	Releases shared ref at +0x18 and weak/shared ref at +8 via atomic decrement and vtable dispose/destroy; ReleaseRefs role right, Eadp qualifier not provable.
+0x144a79fe0	partial	Checks flag bits at +0x50, move-constructs, calls LockAndDispatch, recurses to flush, releases function and refs; FlushPending role right, Eadp qualifier not provable.
+0x144a7a180	agree	Allocs 0xe8 op and calls Live_GameInviteAccept_Create; supported.
+0x144a7a290	agree	Allocs 0xf8 request with Live_GameInviteAccept data and callbacks; supported.
+0x144a7a490	agree	Queues 0xe8 op with Live_GameInviteAccept data or invokes Live_GameInviteAccept response callback; supported.
+0x144a7adc0	partial	Weak_ptr lock (CAS refcount), allocs 0x28 shared block, invokes std::function at +0x48 (throws bad_function_call if empty), releases refs; LockAndDispatch role right, Eadp qualifier not provable.
+0x144a7b010	partial	Move-constructs shared_ptr pair and std::function with small-buffer handling (clone if inline at +0x10); MoveConstruct role right, Eadp qualifier not provable.
+0x144a7b260	partial	Releases shared ref at +0x18 and weak/shared ref at +8 via atomic decrement and vtable dispose/destroy; ReleaseRefs role right, Eadp qualifier not provable.
+0x144a7b320	partial	Checks flag bits at +0x50, move-constructs, calls LockAndDispatch, recurses to flush, releases function and refs; FlushPending role right, Eadp qualifier not provable.
+0x144a7b4c0	agree	Allocs 0xe8 op and calls Live_GameInviteTokens_Create (generic MakeShared Op0xe8 template); name matches size/role.
+0x144a7b5d0	agree	Allocs 0xf8 request, copy-constructs Live_GameInviteTokens data, callbacks; generic Request0xf8 MakeShared fits.
+0x144a7b7d0	agree	Queues op with Live_GameInviteTokens data or invokes its response callback; generic CreateOperation fits.
+0x144a7c130	agree	Allocs 0xe8 op and calls Live_GameInviteReceived_Create; generic Op0xe8 MakeShared fits.
+0x144a7c240	agree	Allocs 0xf8 request with Live_GameInviteReceived data; generic Request0xf8 MakeShared fits.
+0x144a7c440	agree	Queues 0xe8 op with Live_GameInviteReceived data; error path oddly calls Live_GameInviteSend_InvokeResponseCallback, but generic CreateOperation role holds.
+0x144a7cdb0	partial	Weak_ptr lock (CAS refcount), allocs 0x28 shared block, invokes std::function at +0x48 (throws bad_function_call if empty), releases refs; LockAndDispatch role right, Eadp qualifier not provable.
+0x144a7d000	partial	Move-constructs shared_ptr pair and std::function with small-buffer handling (clone if inline at +0x10); MoveConstruct role right, Eadp qualifier not provable.
+0x144a7d250	partial	Releases shared ref at +0x18 and weak/shared ref at +8 via atomic decrement and vtable dispose/destroy; ReleaseRefs role right, Eadp qualifier not provable.
+0x144a7d310	partial	Checks flag bits at +0x50, move-constructs, calls LockAndDispatch, recurses to flush, releases function and refs; FlushPending role right, Eadp qualifier not provable.
+0x144a7d4b0	agree	Allocs 0xe8 op and calls Live_GameInviteSend_Create; generic Op0xe8 MakeShared fits.
+0x144a7d5c0	agree	Allocs 0xf8 request with Live_GameInviteSend data; generic Request0xf8 MakeShared fits.
+0x144a7d7c0	agree	Queues op with Live_GameInviteSend data or invokes Live_EadpRpcResponse_InvokeCallback; generic CreateOperation fits.

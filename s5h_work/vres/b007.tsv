@@ -1,0 +1,14 @@
+0x1448f4290	agree	Lazy atomic-cached loader calling MvarTable_LoadSanitized (2nd table, offset -0x15 qword); returns blob data ptr or empty blob when length < 12 (MVAR header size).
+0x1448f43d0	agree	Loads maxp (0x6d617870) for numGlyphs, fetches MVAR (0x4d564152) blob, refcounts it, runs sanitizer FUN_1448f4920 with retry on edit-count, writes back or drops to empty blob on failure.
+0x1448f4f10	agree	Same lazy atomic-cache pattern calling VheaTable_InitAccel; returns data ptr or empty blob if length < 0x24 (36 = vhea table size). Table qualifier supported by callee name and size.
+0x1448f9650	agree	Reads FSE NCount header, builds decode table (FUN_1448f9270), then 2-state interleaved bitstream decode into dst with bounds checks; param_8 selects bmi2 vs plain path (duplicated code). Zstd FSE decompress with workspace.
+0x1448fbe40	agree	Static init: heap alloc 0x80, refcount-like fields set to 1/1, vtable ptr, ctor on obj at +0x10, stores obj ptr and control block in two globals, registers onexit dtor. Size 0x80 matches.
+0x1448fbeb0	agree	Same shared-object static init as Sz80 but alloc 0xb0, different vtable and ctor, own globals and onexit dtor. Size 0xb0 matches.
+0x1448fd020	agree	Constructs 12 global wstrings (0x20 stride) from wchar literals via WString_CtorFromWchar, then registers atexit dtor.
+0x1448fd1c0	agree	Constructs 2 global wstrings (0x14600ad00, 0x14600ad20) from wchar literals, registers atexit dtor.
+0x1448fe030	agree	One-time init: OsslThread_GetOnceValue, BaseInit_SortStaticTables, OPENSSL_atexit(handler), sets two init-done flags to 1. Matches OpenSSL base init.
+0x1448fe250	agree	Switch on cmd 2 (utf8 string param, default len 9999 = MICALG), 3 (uint64 = XOF len), 0x1d (octet string = SSL3 master secret); null ctx raises error; dispatches to provider set_ctx_params or legacy md_ctrl. Matches EVP_MD_CTX_ctrl.
+0x1448fe4d0	agree	Null check returns 1; frees pkey ctx, calls digest cleanup, clear-frees md_data (line 0x25), Engine_Finish, drops fetched md refcount, wipes ctx 0x48 bytes. This is EVP_MD_CTX_reset (reset_ex keep_fetched=0 inlined).
+0x1448fe4f0	agree	If ctx non-null: calls EvpMdCtx_ResetEx then CRYPTO_free(ctx, file, line 0x8d). Matches EVP_MD_CTX_free.
+0x1448fe530	agree	Null-in error (line 0x211), provider path via dupctx (0xb0) and legacy path copying ctx fields, md_data memcpy, EVP_PKEY_CTX_dup, md copy_ctx callback; error cleanup on failure. Matches EVP_MD_CTX_copy_ex.
+0x1448fea60	partial	Role is evp_md_init_internal (DigestInit_ex-like: sign/verify init dispatch, fetch md, alloc md_data, call md init). But body still does ENGINE lookup (GetDigestEngine/GetDigest); impl is just fixed NULL, so NoEngine qualifier is unproven.

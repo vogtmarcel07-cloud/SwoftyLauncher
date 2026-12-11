@@ -1,0 +1,19 @@
+0x144885f50	agree	Reads GSUB/GPOS feature lookup list (be16 swaps), bounds-checks index < lookupCount, appends {index,flags(4 bools),mask} 8-byte records to a growable array (add_lookups).
+0x144895d10	agree	Allocs 0x30 struct, binary-searches feature map for 'stch' and tags Arabic features, 'Arab' script check sets flags; arabic shape plan constructor.
+0x14489fb00	agree	Allocs data, finds 'rphf' feature mask, checks script tag against Arabic-joining script list (Arab/Syrc/Mand/Mong...), creates ArabicShapePlan, frees on failure.
+0x1448a4d50	agree	Pops object from serializer stack, hashes bytes+links (31x hash), dedups via hash map, else memcpy into buffer and pushes to object array; returns object index.
+0x1448a5760	agree	Open-addressing probe in map; key compare = byte range equality (memcmp) then link array (12-byte entries) memcmp; returns slot. Key is bytes plus links, name only covers bytes.
+0x1448a58c0	agree	Allocates new 16-byte-slot table sized from count, zeroes, reinserts old entries through FindBytesKey, frees old table; recursion-guarded rehash.
+0x1448a6c20	partial	Path-sink step: closes pending contour (line to start if differs, then close callback +0x30), clears state, stores new point; really move_to-like. 'Tracker/Stroke' not provable.
+0x1448a6d20	agree	If contour not started calls begin callback (+0x10) and marks started, then update callback (+0x18) with new point and stores last point; mode 0 calls Tracker_ApplyUpdateWithInit.
+0x1448a6fc0	agree	Adds optional offset (param_2[2]) to 3 points, scales by x/y factors at +0x38/+0x3c, calls curve emitter, stores last point at +0x1228; repeated for second cubic.
+0x1448a7f90	agree	Checks 'vasc' var tag, reads vhea (be16 at +6/+8), applies MVAR 'vdsc'/'vlgp' deltas scaled by font scale with rounding, writes extents; returns whether vhea present.
+0x1448ac810	agree	Loads maxp numGlyphs, 'hmtx' blob, 'HVAR' var table, head upem (+0x12), hhea numberOfHMetrics (+0x22); computes advance defaults (upem>>1 default advance).
+0x1448adb60	agree	Same shape with 'vmtx' (0x766d7478) and 'VVAR' (0x56564152) tags, vhea at +0xa8, default advance = upem; vertical metrics accelerator init.
+0x1448b7a60	agree	Switch on CFF dict operator: 0x11->[6],0x18->[8],0x124->[7],0x125->[9],0x107 slice append, 0x1d/0x1e number parsing; records op slice in 32-byte array (CFF2 top dict style).
+0x1448b8040	agree	Handles op 0x12 (Private: pops size and offset into [6],[7]), 0x1d/0x1e number ops, default to generic; then records operator slice; Font DICT Private handler.
+0x1448b81c0	agree	Large switch on CFF dict operators incl. 0x13 (Subrs offset ->[6]), 0x16 (vsindex ->[10]), 0x17 blend, 0x1d/0x1e numbers; appends 0x28-byte op record.
+0x1448bd950	agree	Appends 12-byte link record: objidx=param_3, position=param_2-head, width=2; skips if objidx 0 or error. Body identical to AddLink_B; A suffix is only a disambiguator.
+0x1448be700	agree	Appends 12-byte link record: objidx=param_3, position=param_2-head, width=2; byte-identical twin of AddLink_A; B suffix only disambiguator.
+0x1448cdfb0	partial	Loops strstr for 3-char token in [param_1,param_2) and accepts only if following char is non-alphanumeric; subtag-boundary search is plausible, LanguageTag context not provable from body.
+0x1448d1fe0	agree	Lazy atomic-cached load via Ltag table accelerator init, ref-count release on race, returns data pointer if blob size >= 12 else null object; C suffix is twin disambiguator.

@@ -1,0 +1,53 @@
+0x144a0d0f0	agree	Checks flag bits, move-constructs, LockAndDispatch, recursively releases self; then destroys std::function (+0x48) and shared ref (+8). Eadp part from callees
+0x144a0d290	partial	Allocs 0xe8 object, constructs via Live_HealthReq_Construct, returns in out ptr (make_shared); Eadp/Op qualifier not provable, callee is HealthReq
+0x144a0d3a0	partial	Allocs 0xf8, builds vtable'd object with copied callbacks and shared refs (make_shared-like); Eadp/Request qualifier not provable from body
+0x144a0d5a0	partial	Allocs 0xe8 callback-capturing object, hands it to vtable slot of param_2, else invokes completion handler; Eadp/Request/Operation qualifier unprovable
+0x144a0e270	agree	MSVC std::string grow-and-append-char: overflow checks, new capacity 1.5x, alloc, memcpy, append char and NUL, release old
+0x144a0e460	agree	Move-constructs async state, wraps it into 0x50-byte std::function SBO/heap storage with manager/vtable; Eadp part from callees
+0x144a113d0	agree	Move-constructs 0x50-byte payload into std::function SBO or heap, sets manager pointers, moves std::function member
+0x144a119d0	agree	std::function manager switch on op 0..3 (get/copy/destroy); header shows old Ctor name but body is manager op
+0x144a11a70	partial	Zeroes ptr and releases registered object; then dispatcher singleton vtable calls (+0xe0,+0x38) which are dead as ptr already 0; OnDispatcher part weakly supported
+0x144a11ac0	partial	Same body as B twin: release registered ptr, then guarded dispatcher singleton calls on already-zeroed ptr; OnDispatcher weakly supported
+0x144a12850	agree	Releases range of 16-byte shared_ptr elements, frees buffer (large-block header handling), zeroes begin/end/cap
+0x144a152f0	agree	Swaps two std::function SBO slots (clone to inline buffer, vtable +8 copy, +0x20 destroy), cookie check
+0x144a15780	agree	Protobuf parse: tag 10 length-delimited sub-message (entity id), tag 0x12 packed and tag 0x10 unpacked repeated u32 into vector at +0x60
+0x144a15a70	agree	Builds debug string: prefix, '{
+', nested message field via vtable (+0x50), repeated u32 list at +0x60, closing '}'
+0x144a19660	agree	Swaps two std::function SBO slots (clone to inline buffer, vtable +8 copy, +0x20 destroy), cookie check
+0x144a19860	agree	Swaps two std::function SBO slots (clone to inline buffer, vtable +8 copy, +0x20 destroy), cookie check
+0x144a199f0	agree	Destroys two std::function members (+0x98/+0x60, +0x58/+0x20) and atomically releases shared ref at +0x10
+0x144a1a4c0	agree	Deleting dtor: sets vtable at +0x30, runs member dtors, releases shared refs at +0x28/+0x18, frees 0xd8 (216) bytes if flag set
+0x144a1b850	agree	Destroys two std::function members (+0x98/+0x60, +0x58/+0x20) and atomically releases shared ref at +0x10
+0x144a1b8d0	agree	Copy-assigns shared ref (ptr at +8, ctrl block +0x10 with refcount inc/dec), copies int at +0x18, copies std::function at +0x20 via SBO swap
+0x144a1b940	partial	Releases two std::function members and one shared ref; Eadp/Rpc-op qualifier not provable from body
+0x144a1b9c0	partial	Releases two std::function members and one shared ref; Eadp/Rpc-op qualifier not provable from body
+0x144a1c860	agree	Vector destroy: releases shared_ptr16 range via callee, frees buffer, zeroes begin/end/cap
+0x144a1c8f0	agree	Scalar deleting dtor: destroys vector at +0x50, base dtor, frees 0x68 bytes if (flags&1)
+0x144a1d760	agree	Vector destroy: releases shared-ptr pair range via callee, frees buffer, zeroes begin/end/cap
+0x144a1d7f0	agree	Deleting dtor: destroys vector at +0x50, base dtor, frees 0x68 bytes if (flags&1)
+0x144a1da10	partial	Protobuf serialize: field 1 sub-message from +0x50, field 2 (tag 0x12) length-prefixed via vtable at +0x60; Eadp qualifier/Nested naming not provable
+0x144a1e460	agree	Deleting dtor: base dtor then frees 0x50 (80) bytes if (flags&1)
+0x144a1e6f0	partial	Protobuf serialize: field 1 and 2 sub-messages (+0x50,+0x60), field 3 varint int32 (+0x70); Eadp qualifier not provable
+0x144a1ee60	agree	Deleting dtor: releases shared refs at +0x68/+0x58, base dtor, frees 0x78 (120) bytes if (flags&1)
+0x144a1fc00	agree	Vector destroy: releases shared_ptr16 range via callee, frees buffer, zeroes begin/end/cap
+0x144a20980	agree	Swaps two std::function SBO slots (clone to inline buffer, vtable +8 copy, +0x20 destroy), cookie check
+0x144a20b80	agree	Swaps two std::function SBO slots (clone to inline buffer, vtable +8 copy, +0x20 destroy), cookie check
+0x144a20d10	agree	Destroys two std::function members (+0x98/+0x60, +0x58/+0x20) and atomically releases shared ref at +0x10
+0x144a210a0	agree	Swaps two std::function SBO slots (clone to inline buffer, vtable +8 copy, +0x20 destroy), cookie check
+0x144a212a0	agree	Swaps two std::function SBO slots (clone to inline buffer, vtable +8 copy, +0x20 destroy), cookie check
+0x144a217c0	agree	Swaps two std::function SBO slots (clone to inline buffer, vtable +8 copy, +0x20 destroy), cookie check
+0x144a219c0	agree	Swaps two std::function SBO slots (clone to inline buffer, vtable +8 copy, +0x20 destroy), cookie check
+0x144a21b50	agree	Destroys two std::function members (+0x98/+0x60, +0x58/+0x20) and atomically releases shared ref at +0x10
+0x144a21f20	agree	Swaps two std::function SBO slots (clone to inline buffer, vtable +8 copy, +0x20 destroy), cookie check
+0x144a22120	agree	Swaps two std::function SBO slots (clone to inline buffer, vtable +8 copy, +0x20 destroy), cookie check
+0x144a222b0	agree	Destroys two std::function members (+0x98/+0x60, +0x58/+0x20) and atomically releases shared ref at +0x10
+0x144a225d0	agree	Swaps two std::function SBO slots (clone to inline buffer, vtable +8 copy, +0x20 destroy), cookie check
+0x144a227d0	agree	Swaps two std::function SBO slots (clone to inline buffer, vtable +8 copy, +0x20 destroy), cookie check
+0x144a22960	agree	Destroys two std::function members (+0x98/+0x60, +0x58/+0x20) and atomically releases shared ref at +0x10
+0x144a24ff0	agree	Deleting dtor: sets vtable at +0x30, runs member dtors, releases shared refs at +0x28/+0x18, frees 0xd8 (216) bytes if flag set
+0x144a26350	partial	Clones continuation std::function from param_3 but only destroys it; move-constructs async state, flags, MakeErasedHolder, dispatch-pending; attach-continuation role not fully shown
+0x144a26500	agree	Erases rb-tree subtree at +0x20, frees header node 0x60, releases shared ref at +0x10
+0x144a26fd0	agree	Deleting dtor: destroys sub-object at +0x48, base dtor, frees 0xe8 (232) bytes if (flags&1)
+0x144a27650	agree	Deleting dtor: destroys sub-object at +0x70, base dtor, frees 0x110 (272) bytes if (flags&1)
+0x144a276d0	partial	Twin of 26350: clones continuation std::function but only destroys it; move-construct, MakeErasedHolder, dispatch-pending; attach-continuation role not fully shown
+0x144a27880	partial	Erases rb-tree at +0x20, frees header, releases shared ref +0x10; Eadp/Operation qualifier not provable from body

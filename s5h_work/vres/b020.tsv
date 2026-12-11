@@ -1,0 +1,43 @@
+0x144a28a60	partial	Moves holder, copies continuation functor (param_3+0x38), builds erased holder, dispatches pending and releases; continuation-attach role plausible but Eadp module part not provable from body.
+0x144a28c10	partial	Erases rb-tree at +0x20, releases object, drops shared-ptr refcounts at +0x10; destroy-members role right, Eadp/Operation qualifier not provable.
+0x144a29e20	partial	Twin of AttachContinuation: move-construct, erased holder, dispatch pending; role plausible, Eadp part unproven.
+0x144a29fd0	partial	Rb-tree erase plus shared-ptr release of members; destroy role right, Eadp/Operation class not provable.
+0x144a2bc80	agree	Vector dtor: range-release elements (16-byte shared ptrs), computes capacity, large-alloc aligned-ptr fixup, frees buffer, zeroes begin/end/cap.
+0x144a2c5a0	agree	Loops 16-byte elements, atomically decrements shared-ptr control block at +8 (dispose then destroy); range release of shared ptrs.
+0x144a2c620	agree	Allocs 0xe8 bytes and constructs Live_BlockService_ListBlockedPlayersStreamingJob with copied op, returns shared result; make-shared op of size 0xe8.
+0x144a2c730	agree	Allocs 0xf8 bytes, builds request object with vtable, copies ListBlockedPlayersStreamingOp, stores weak/shared owner at +0xe8; make-shared request 0xf8.
+0x144a2c930	partial	Checks scheduler at +0xe8, either wraps op in 0xe8 continuation job and queues via vtable, or dispatches completion; create/schedule role right, name generic.
+0x144a2d270	agree	Weak-ptr lock via CAS on use count, calls vtable+0x40, builds closure, invokes std::function at param_1[9] (throws bad_function_call if empty); lock and dispatch.
+0x144a2d4c0	agree	Move-constructs: steals ptr pair, nulls source, relocates small-buffer std::function (inline vs heap) at +0x48.
+0x144a2d710	agree	Releases two refcounted control blocks at +0x18 and +8 (dispose/destroy atomically).
+0x144a2d7d0	agree	If flag bit0 set and bit1 clear, moves state, clears flag, calls LockAndDispatch recursively, then frees std::function and releases ref.
+0x144a2d970	agree	Allocs 0xe8, constructs Live_BlockService ListBlockedPlayersJob via CopyCtor of op; make-shared op 0xe8.
+0x144a2da80	agree	Allocs 0xf8, builds request with ListBlockedPlayersOp copy at +0x48, owner at +0xe8; make-shared request 0xf8.
+0x144a2dc80	partial	Same create/schedule logic as sibling for ListBlockedPlayersOp: scheduler check, 0xe8 job or direct completion dispatch; name generic.
+0x144a2e5f0	agree	Weak lock CAS, vtable+0x40 call, closure construction, std::function invoke at param_1[9]; lock and dispatch.
+0x144a2e840	agree	Move constructor: steals pair, relocates inline-vs-heap std::function at +0x48.
+0x144a2ea90	agree	Releases refcounted blocks at +0x18 and +8.
+0x144a2eb50	agree	Flag-gated move, recursive LockAndDispatch call, releases function and ref.
+0x144a2ecf0	agree	Allocs 0xe8 and calls Live_BlockService_BatchVerifyBlockedPlayersJob_Ctor with copied BatchVerifyBlockedPlayersOp; name supported by callees.
+0x144a2ee00	agree	Allocs 0xf8, request object holding BatchVerifyBlockedPlayersOp copy; name from op copy ctor callee.
+0x144a2f000	agree	Schedule-or-complete for BatchVerifyBlockedPlayersOp: if scheduler ok builds 0xe8 job and queues, else dispatches completion; op type supports name, BlockSvc from sibling callee names.
+0x144a2f940	agree	Weak lock CAS, std::function invoke at param_1[9], bad_function_call throw; lock and dispatch.
+0x144a2fb90	agree	Move constructor with small-buffer function relocation.
+0x144a2fde0	agree	Releases two refcounted blocks (+0x18, +8).
+0x144a2fea0	agree	Flag-gated move then LockAndDispatch recursion and release.
+0x144a30040	agree	Allocs 0xe8 and calls Live_BlockService_UnblockPlayerJob_Ctor with UnblockPlayerOp copy.
+0x144a30150	agree	Allocs 0xf8, request with UnblockPlayerOp copy; name from op callee.
+0x144a30350	agree	Schedule-or-complete using UnblockPlayerOp copy; 0xe8 job queued or completion dispatched.
+0x144a30c80	agree	Weak lock CAS plus std::function invoke; lock and dispatch.
+0x144a30ed0	agree	Move constructor with inline/heap function relocation.
+0x144a31120	agree	Releases two refcounted blocks.
+0x144a311e0	agree	Flag-gated move, LockAndDispatch, release.
+0x144a31380	agree	Allocs 0xe8 and calls Live_BlockService_BlockPlayerJob_Ctor with BlockPlayerOp copy.
+0x144a31490	agree	Allocs 0xf8 request holding BlockPlayerOp copy.
+0x144a31690	agree	Schedule-or-complete using BlockPlayerOp copy: 0xe8 job queued or completion dispatched.
+0x144a31fc0	agree	16-byte stride loop releasing shared-ptr control blocks at +8.
+0x144a32040	partial	Identical loop releasing the shared ptr at +8 of each 16-byte element; range release right, Pair qualifier not provable.
+0x144a320c0	partial	Identical 16-byte-stride shared-ptr release loop; role right, Vector qualifier not visible in body (only a range).
+0x144a32140	agree	Allocs 0xe8 and calls Live_FriendsNotificationsService_StreamNotificationsJob_Ctor with FriendsNotificationsStreamOp copy.
+0x144a32250	agree	Allocs 0xf8 request holding FriendsNotificationsStreamOp copy.
+0x144a32450	partial	Schedule-or-complete for FriendsNotificationsStreamOp (0xe8 job or Live_EadpAsync_InvokeCompletionHandler); BlockSvc qualifier not supported, sibling job ctor says FriendsNotificationsService.

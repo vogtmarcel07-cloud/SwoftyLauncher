@@ -1,0 +1,20 @@
+0x144901f90	agree	MD5 IV 67452301/efcdab89/98badcfe/10325476 stored in ctx, state zeroed, returns 1.
+0x144901fb0	agree	Buffers into 64-byte block (ctx+0x18, fill at 0x58), bit count at 0x10/0x14, calls block fn on full blocks; MD5 ctx layout.
+0x144901ff0	agree	0x80 pad, zero to 0x38, length appended, final block, little-endian 16-byte output of 4 state words (MD5 style).
+0x144902030	agree	SHA-1 IV incl. c3d2e1f0 in 5-word state, ctx zeroed, returns 1.
+0x144902050	agree	64-byte block buffering, bit count, block fn on full blocks; SHA-1 ctx layout (count 0x14, num 0x5c).
+0x144902090	agree	0x80 pad to 0x38, big-endian length, final block, big-endian 20-byte output of 5 words (SHA-1).
+0x1449020c0	agree	SHA-224 IV (c1059ed8, 367cd507...) and md_len 0x1c stored.
+0x1449020e0	agree	64-byte block buffering with bit count at 0x20, calls block fn; SHA-256/224 ctx layout.
+0x144902120	agree	SHA-256 style pad, big-endian output selected by md_len 0x1c or 0x20 (else word loop); suffix _B is only twin disambiguation, body identical to the non-B twin.
+0x144902150	agree	SHA-256 IV (6a09e667...5be0cd19) and md_len 0x20.
+0x144902170	agree	Same SHA-256 update as the other twin (block 0x40, count 0x20, num 0x68); _B suffix not provable but role right.
+0x1449021b0	agree	SHA-256 final: pad, length, last block, output selected by md_len 0x1c/0x20 big-endian.
+0x1449021e0	agree	SHA-384 IV (cbbb9d5dc1059ed8...) 64-bit words, md_len 0x30.
+0x144902200	agree	128-byte block buffering with 128-bit count at 0x40/0x48, block fn on 128-byte chunks; SHA-512 family update. Suffix _C not provable.
+0x144902240	agree	SHA-512 final: pad to 0x70, length, last block, big-endian output by md_len 0x1c/0x20/0x30/0x40 (visible fully).
+0x1449022d0	agree	Same SHA-512 family final with md_len switch 0x1c/0x20/0x30/0x40; body read, twin of others.
+0x144902320	agree	SHA-512 family update, 128-byte block buffering, identical logic to the other twins.
+0x144902360	agree	SHA-512 family final: pad 0x80 to 0x70, length, last block, md_len switch for output; read through the 0x1c branch and pattern matches twins.
+0x1449023b0	agree	SHA-512 family update, 128-byte blocks, 128-bit bit count; same as twins.
+0x1449023f0	agree	SHA-512 family final with md_len output switch (0x1c/0x20/0x30/0x40); read start through 0x1c branch, same as twins.

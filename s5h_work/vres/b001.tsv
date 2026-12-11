@@ -1,0 +1,13 @@
+0x14485c100	agree	Rolling-hash scan finds split points; XXH64 of min-match bytes inserted into bucketed table (offset|hash high32, byte ring counter): LDM-style hash table fill
+0x144862040	agree	Protobuf-c style unpack: varint tag/wire-type parsing, field descriptor binary search, allocator vtable, scalar member parse, unknown-field list, error printfs
+0x144862c20	agree	Walks message descriptor fields and frees strings/bytes/arrays/sub-messages via allocator free at +8, recurses for message fields, frees unknown fields and the message itself
+0x14486c140	agree	Returns -1 if whence >= 3, else calls fseek-like with whence and normalizes result to 0/-1
+0x14486c170	agree	Fribidi-style paragraph embedding level resolution: run list with sentinel 0x80, explicit embedding/override/isolate stack, weak/neutral resolution, writes per-char levels, returns max level+1
+0x14486f330	agree	If buffer message callback (+0xc0) set calls Buffer_MessageVa, else returns true (hb_buffer_message semantics)
+0x1448730f0	agree	Allocates 0x30 blob with refcount 1, data/length/mode/user_data/destroy; duplicates data to owned copy when mode 0; cleanup on failure (hb_blob_create)
+0x144873460	agree	Reads up to 4 chars of C string, pads with spaces to 4, byte-swaps into big-endian u32 tag (hb_tag_from_string); 0 for null/empty
+0x1448754e0	partial	If active flag set and x,y differ from stored last, calls callback +0x18, then callback +0x30, clears accumulators; stores new x,y as last. Role fits but Input/Pointer qualifier not provable from body
+0x144875870	agree	Refs blob, sets sanitize ctx start/end/max_ops from length, runs sanitize, on edit-fail makes writable copy and retries, drops blob to empty on failure (hb sanitize_blob)
+0x144876120	agree	Atomic refcount dec, marks dead at zero, fini user data/critical section, releases members, calls destroy callback, HeapFree; Font_Destroy calls it on font face member (+0x20)
+0x144879f40	agree	Atomic refcount dec, on zero: destroy callback, recursively destroys parent font, destroys face object, frees user data array/critical section and HeapFree (hb_font_destroy)
+0x144881720	agree	Gets GSUB/GPOS table, follows big-endian offset (feature list), linearly searches 6-byte records for tag param_3, returns found flag and index

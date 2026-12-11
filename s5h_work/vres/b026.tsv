@@ -1,0 +1,15 @@
+0x144a7e0f0	partial	Allocs 0xe8, copies callbacks/shared ptr, calls Live_GameInviteSub_Create and returns result via out param: make-shared factory; Eadp and Op qualifier not provable from body
+0x144a7e200	partial	Allocs 0xf8, builds object with vtable, copies callbacks, shared-ptr refcount handling: make-shared style factory; Eadp/Request qualifier not provable from body
+0x144a7e400	agree	Allocs 0xe8 operation object from request fields, hands it to param_2 vtable; on failure invokes Live_EadpRpcResponse_InvokeCallback: creates operation from request
+0x144a7f0e0	agree	Recursive erase of RB-tree subtree: sentinel flag at +0x19, left/right recursion, destroy payload at +0x20, free node size 0x50
+0x144a7f160	agree	Loop over 16-byte elements, atomic decrement of shared-ptr control block at +8 and dispose/destroy calls: releases range of shared_ptr
+0x144a7f1e0	agree	Same body as shared_ptr range release: stride 0x10, atomic use/weak count decrement, virtual dispose and destroy
+0x144a80780	agree	Walks singly linked list nodes, per value: DeleteCriticalSection at +0x48, destroys vector at +8, frees 0x78 value and 0x20 node; linked-list free with critsec delete supported
+0x144a80810	agree	Move-constructs async state from helper, relocates std::function small-buffer/heap, stores into 0x50 holder with manager fn: wraps continuation; Eadp from callee name MoveConstruct
+0x144a80a40	agree	Twin of continuation wrapper: Eadp async MoveConstruct callee, std::function relocation, 0x50 functor holder with manager
+0x144a80c70	agree	Twin of continuation wrapper: Eadp async MoveConstruct callee, std::function relocation, 0x50 functor holder with manager
+0x144a80ea0	agree	Twin of continuation wrapper: Eadp async MoveConstruct callee, std::function relocation, 0x50 functor holder with manager
+0x144a810d0	agree	Twin of continuation wrapper: Eadp async MoveConstruct callee, std::function relocation, 0x50 functor holder with manager
+0x144a812f0	agree	Bucket lookup in unordered map: masks hash into bucket, walks nodes comparing string length and memcmp, returns iterator pair; string key at node+0x10 with SSO check
+0x144a81460	agree	FNV-1a 64-bit hash of string, find bucket, else alloc 0x40 node with string copy, load-factor rehash, link in: emplace for string-key unordered_map
+0x144a81a20	agree	Allocs 0x1b8, sets vtable, copy-constructs callback set from param_1+8: clone of callable box via new

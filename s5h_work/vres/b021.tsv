@@ -1,0 +1,69 @@
+0x144a32df0	agree	Loop stride 0x10, atomic dec of control block at +8, dispose/destroy vcalls: shared_ptr range release
+0x144a34010	agree	Allocs 0x110 control block, builds string eadp.friends.v1.PlayerPlatformDetails, make_shared
+0x144a341f0	agree	vector emplace realloc, 16-byte elems, shared ptr copy with refcount inc, MoveRange+RangeRelease
+0x144a343d0	agree	Move-constructs Eadp async object into std::function-like holder (SBO or heap 0x50), sets manager
+0x144a34600	agree	Move-constructs Eadp async object into std::function-like holder (SBO or heap 0x50), sets manager
+0x144a34830	agree	Move-constructs Eadp async object into std::function-like holder (SBO or heap 0x50), sets manager
+0x144a34a60	agree	Move-constructs Eadp async object into std::function-like holder (SBO or heap 0x50), sets manager
+0x144a351f0	partial	Vector insert-realloc with 4-byte elems and memcpy; U32 element type not provable (could be int/float)
+0x144a35390	agree	vector realloc insert of 16-byte shared_ptr elems, refcount inc, MoveRange, range release
+0x144a35c50	agree	Allocs 0x58, sets vtable, copies field, shared ptr copy with refcount inc, map copy-construct: clone
+0x144a35db0	agree	Allocs 0x58, sets vtable, copies field, shared ptr copy with refcount inc, map copy-construct: clone
+0x144a35f10	agree	Allocs 0x58, sets vtable, copies field, shared ptr copy with refcount inc, map copy-construct: clone
+0x144a36070	partial	Same clone of 0x58 body (shared ptr + map copy); CallbackObj qualifier not provable from body
+0x144a361c0	agree	Moves 16-byte shared ptr pairs zeroing source, then RangeRelease on empty range
+0x144a366d0	agree	Deleting dtor: EadpAsync ReleaseRefs on +8, frees 0x28 bytes if flag set
+0x144a36bb0	agree	Deleting dtor: EadpAsync ReleaseRefs on +8, frees 0x28 bytes if flag set
+0x144a37090	agree	Deleting dtor: EadpAsync ReleaseRefs on +8, frees 0x28 bytes if flag set
+0x144a37570	agree	Deleting dtor: EadpAsync ReleaseRefs on +8, frees 0x28 bytes if flag set
+0x144a378c0	agree	Moves 16-byte shared ptr pairs then RangeRelease on empty range
+0x144a379a0	agree	Moves 16-byte shared ptr pairs then ReleaseRange on empty range
+0x144a37ce0	agree	Deleting dtor: destroys member at +8, frees 200 bytes if flag set
+0x144a37d20	agree	Moves 16-byte shared ptr pairs then ReleaseSharedPtrElem16 on empty range
+0x144a383d0	agree	Deleting dtor: destroys function holder at +0x48 (SBO aware), releases weak ref at +8, frees 0x50
+0x144a38450	agree	Deleting dtor: destroys function holder at +0x48 (SBO aware), releases weak ref at +8, frees 0x50
+0x144a384d0	agree	Deleting dtor: destroys function holder at +0x48 (SBO aware), releases weak ref at +8, frees 0x50
+0x144a38550	agree	Deleting dtor: destroys function holder at +0x48 (SBO aware), releases weak ref at +8, frees 0x50
+0x144a38b10	partial	Move-constructs 0x50 holder (shared ptr + std::function at +0x10) in SBO or heap, sets manager; Eadp/Async qualifier not visible in body
+0x144a38bb0	partial	Move-constructs 0x50 holder (shared ptr + std::function at +0x10) in SBO or heap, sets manager; Eadp/Async qualifier not visible in body
+0x144a38c50	partial	Move-constructs 0x50 holder (shared ptr + std::function at +0x10) in SBO or heap, sets manager; Eadp/Async qualifier not visible in body
+0x144a38cf0	partial	Move-constructs 0x50 holder (shared ptr + std::function at +0x10) in SBO or heap, sets manager; Eadp/Async qualifier not visible in body
+0x144a38dc0	agree	Destroys function at +0x48, releases weak ref at +8, frees object via allocator vtable
+0x144a38e60	agree	Destroys function at +0x48, releases weak ref at +8, frees object via allocator vtable
+0x144a38f00	agree	Destroys function at +0x48, releases weak ref at +8, frees object via allocator vtable
+0x144a38fa0	agree	Destroys function at +0x48, releases weak ref at +8, frees object via allocator vtable
+0x144a39010	agree	Stores one byte functor in SBO or heap(1) and sets manager pointers
+0x144a39080	agree	Stores one byte functor in SBO or heap(1) and sets manager pointers
+0x144a390f0	agree	Stores one byte functor in SBO or heap(1) and sets manager pointers
+0x144a39160	agree	Stores one byte functor in SBO or heap(1) and sets manager pointers
+0x144a39330	agree	std::function manager switch: op0 move, op2/3 destroy via ManagedHolder_Dtor
+0x144a39530	agree	std::function manager switch: op0 move, op2/3 destroy via ManagedHolder_Dtor
+0x144a39730	agree	std::function manager switch: op0 move, op2/3 destroy via ManagedHolder_Dtor
+0x144a39930	agree	std::function manager switch: op0 move, op2/3 destroy via ManagedHolder_Dtor
+0x144a399d0	agree	Calls Eadp LockAndDispatch on the object then invokes manager op 3 (destroy) on param_3 holder
+0x144a39aa0	agree	Calls Eadp LockAndDispatch on the object then invokes manager op 3 (destroy) on param_3 holder
+0x144a39b50	agree	Calls Eadp LockAndDispatch on the object then invokes manager op 3 (destroy) on param_3 holder
+0x144a39c20	agree	Calls Eadp LockAndDispatch on the object then invokes manager op 3 (destroy) on param_3 holder
+0x144a39cd0	agree	Calls Eadp LockAndDispatch on the object then invokes manager op 3 (destroy) on param_3 holder
+0x144a39da0	agree	Calls Eadp LockAndDispatch on the object then invokes manager op 3 (destroy) on param_3 holder
+0x144a39e50	agree	Calls Eadp LockAndDispatch on the object then invokes manager op 3 (destroy) on param_3 holder
+0x144a39f20	agree	Calls Eadp LockAndDispatch on the object then invokes manager op 3 (destroy) on param_3 holder
+0x144a3a110	agree	Manager for byte functor: op0 re-inits via InitByteFunctor, op2 resets manager, others no-op
+0x144a3a190	agree	Manager for heap byte functor: op0 move, op2/3 ReleaseObjectIfRegistered(ptr,1)
+0x144a3a230	agree	Manager for byte functor: op0 re-inits via InitByteFunctor, op2 resets manager, others no-op
+0x144a3a2b0	agree	Manager for heap byte functor: op0 move, op2/3 ReleaseObjectIfRegistered(ptr,1)
+0x144a3a350	agree	Manager for byte functor: op0 re-inits via InitByteFunctor, op2 resets manager, others no-op
+0x144a3a3d0	agree	Manager for heap byte functor: op0 move, op2/3 ReleaseObjectIfRegistered(ptr,1)
+0x144a3a470	agree	Manager for byte functor: op0 re-inits via InitByteFunctor, op2 resets manager, others no-op
+0x144a3a4f0	agree	Manager for heap byte functor: op0 move, op2/3 ReleaseObjectIfRegistered(ptr,1)
+0x144a3b3a0	partial	Deleting dtor: resets vtable, destroys variant alternative by index at +0x50 (1 or 2), frees 0x68; Eadp qualifier not provable
+0x144a3b640	partial	Protobuf-style MergeFromStream: tag 10 sub-message and tag 0x12 Timestamp ctor; both fields parsed so TimestampField-only/message part not fully provable
+0x144a3bd00	agree	Builds string eadp.social.privacy.v1.MutedPlayer, allocs 0x80 make_shared
+0x144a3be40	agree	Builds string eadp.social.v1.EntityId, allocs 0x78 make_shared
+0x144a3ceb0	agree	Swaps std::function at +0x38 with another, handling small-buffer (self-pointer) cases
+0x144a3d0b0	agree	Swaps std::function at +0x38 with another, handling small-buffer (self-pointer) cases
+0x144a3d240	partial	Releases two std::function at +0x98/+0x58 and shared ref at +0x10; Rpc/Eadp op part not visible in body
+0x144a3d5d0	agree	Swaps std::function at +0x38 with another, handling small-buffer (self-pointer) cases
+0x144a3d7d0	agree	Swaps std::function at +0x38 with another, handling small-buffer (self-pointer) cases
+0x144a3d960	partial	Releases two std::function at +0x98/+0x58 and shared ref at +0x10; Rpc/Eadp op part not visible in body
+0x144a3dc80	agree	Moves function holder at +0x38 from param_2 to param_1 (SBO clone or pointer steal)

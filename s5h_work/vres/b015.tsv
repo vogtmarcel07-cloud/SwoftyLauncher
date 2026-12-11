@@ -1,0 +1,44 @@
+0x1449af870	partial	Builds default name "log" (opt. suffix), checks via vtable +0x10 on member; if absent gets string list and picks lexicographically greatest via memcmp, applies via vtable +0x48. Greatest-name role seen; "Provider"/"_B" not provable.
+0x1449b05e0	agree	Zeroes ptr pair, atomically decrements control block use count, calls dispose vfunc then decrements weak and calls destroy vfunc: shared_ptr reset.
+0x1449b06c0	agree	Scalar deleting dtor: if flag bit0 set, releases object with size 0x10, returns this.
+0x1449b0e00	agree	operator+(lhs const string, rhs rvalue string): prepends lhs to rhs (grow or in-place memmove/memcpy), then move-constructs result from rhs and resets rhs.
+0x1449b1370	agree	If *param_2==0: FNV-1a hash of key string, StrMap_Find, throws if missing, sets flag byte +0x30=1, loops all entries; if all flags set, calls vfunc, clears shared ptr/state at owner: mark key done, finish when all done.
+0x1449b3090	agree	Scalar deleting dtor: if bit0 set releases object with size 0x18.
+0x1449b30f0	agree	Calls virtual getter for an unsigned value, converts to decimal digits (div by 10 loop), builds and returns std::string.
+0x1449b6440	agree	Sets vtable, InitializeCriticalSectionAndSpinCount(+0x10, 0x100), HashMap default ctor at +0x38, zeroes +0x78: lock-protected hash map object ctor.
+0x1449b6a20	agree	Zero-inits fields, allocs 0x50 sentinel node self-linked (list), bucket vector init (16), max_load 1.0f (0x3f800000), mask 7 / 8 buckets: default-constructs unordered_map.
+0x1449b6a90	agree	Copies load factor, builds fresh empty map (sentinel, buckets) then swaps list head, size, bucket vector, mask fields with source and resets source to empty: move ctor.
+0x1449b6dc0	agree	Swap of two std::function with small-buffer storage: copies/moves impl via vfunc +8 into SBO or pointer swap, destroys via vfunc +0x20 with is-heap flag.
+0x1449b6fd0	agree	Deleting dtor: destroys std::function member at +0x58 (SBO +0x20), releases weak count of shared block at +0x10, deletes with size 0x60 if bit0 set.
+0x1449b7050	agree	Iterates elements with stride 0x60 calling virtual dtor (vfunc +8), frees buffer (capacity/0x60*0x60, aligned-alloc header check) and zeroes begin/end/cap.
+0x1449b7910	agree	Sets vtable 0x145395098, destroys std::function at [0x11] (SBO at +10), drops weak count of shared block [8], restores base vtable 0x145382d28: dtor body.
+0x1449b79d0	agree	Calls the dtor of the vt 0x145395098 class then if bit0 set releases object with size 0xe8 (232).
+0x1449b8290	agree	Sets derived vtable, if flag at 0x1f set calls libpng-style deflateEnd (Libpng_DeflateEndChecked) on +0x12, destroys two members, calls base dtor, deletes size 0x120 when bit0 set.
+0x1449b8c80	agree	Calls vfunc on param_1+0x10 object, lazily inits global allocator singleton (thread-safe static), then calls allocator vfunc +0x10 with size p2*p3 and alignment 0x10.
+0x1449c2dd0	agree	Frees vector buffer at +0x18 and zeroes its 3 ptrs, erases tree at +8 via recursive erase(root) helper, then frees head node via allocator: clears vector plus rb-tree.
+0x1449c45b0	agree	std::string tidy for string at offset 8 (data +8, size +0x18, cap +0x20): frees heap buffer if cap>15, then size=0, cap=15, first byte 0.
+0x1449c5b30	agree	Sets vtable, zeroes fields, calls Time_FillDateTimeNow(+0x18, 2, 1), zero tail: init datetime to now.
+0x1449cc530	agree	Sets flag byte [idx+0x90]=1, assigns string into slot +0x98+idx*0x20, and if flags 0 and 1 both set and callback exists calls its vfunc +0x10 with both slot strings: set slot and notify.
+0x1449cc7f0	agree	Bucket lookup in list-based hash map using mask & hash, compares key length then memcmp of std::string keys, returns (iterator, found-node) pair.
+0x1449ccb70	agree	Loops 16-byte elements, for each releases shared_ptr control block at +8 (atomic dec, dispose, weak dec, destroy).
+0x1449cd3d0	agree	vector<u8> insert-range: fast path with memmove inside capacity, else grows 1.5x, allocates (aligned for >=0x1000), copies prefix, range, suffix, frees old. Twin of 0x1449d33a0; "_B" suffix just disambiguates.
+0x1449cdb90	agree	vector of 16-byte shared_ptr: insert at pos with realloc growth 1.5x, copy-constructs element (atomic ++ at +8), moves ranges before/after, releases old and frees: emplace/insert realloc path.
+0x1449ce6b0	agree	Allocates 0x48 object with vtable, copies pointer, std::string copy ctor at +0x10, copies shared_ptr (ref++), copies byte flag: clone of std::function impl.
+0x1449cedd0	agree	Allocates 0x30 object with vtable, copies ptr at +8 and std::string at +0x10: clone of std::function impl.
+0x1449cf480	agree	Move-constructs 16-byte pairs from [first,last) to dest zeroing source, then calls ReleaseRange on empty tail range; returns dest end: shared_ptr range move.
+0x1449cf630	agree	Zeroes 32-byte std::string, size>15 allocs heap (aligned) else SSO, memset fill with char param, null-terminates: construct string of n copies of char (decompile old name AssignFill).
+0x1449d0070	agree	Computes size estimate rounded to 1024, makes fill string buffer, calls vsnprintf wrapper, resizes string to result length, retries with exact size if truncated; returns empty on error.
+0x1449d02b0	agree	Thin wrapper that forwards args to Ne_StdString_FormatVsnprintf and returns param_1.
+0x1449d05e0	agree	Calls Strlcpy_Char16FromUtf8 for length, builds 16-bit char string (SSO cap 7 or heap), second call fills contents from UTF-8 input.
+0x1449d0c00	agree	Splits text by '\n' (10) into lines, for each line finds ':' (0x3a) after first char, key=before, value=after trimmed with isspace both ends, pushes key/value string pair (0x40 stride) into output vector.
+0x1449d11f0	agree	For each entry (stride 0x40) with non-empty value copies name, ": " (0x203a), value, CRLF (0x0a0d) into caller buffer with size check; null terminates; returns 1 ok, 0 if buffer too small.
+0x1449d1450	agree	Sums needed size over header entries, allocs buffer object, writes name ": " value CRLF per entry with bounds check, null terminates and returns buffer/string result: allocating variant of header serialize.
+0x1449d1710	agree	Fills 16 random bytes (helper), sets version nibble 0x40 and variant bits 0x80, formats 16 bytes as hex string via vsprintf-style forwarder into std::string.
+0x1449d2310	partial	Ctor: sets vtable, stores param_2 and moves shared_ptr pair from param_3 (zeroing source then releasing it), allocs 0x18 control block (counts 1,1), copies fields. Move-shared and alloc-ctrl visible; "StreamJob" not provable from body.
+0x1449d2670	agree	Deleting dtor: releases shared ptr at [0x14], std::function at [0x12] (SBO +0xb*8), weak at [9], shared at [4], restores base vtable, releases object size 0xb0 (176) if bit0.
+0x1449d28f0	agree	Dtor body: frees vector at [0x216..0x218], releases shared at [0x14], std::function [0x12], weak [9], shared [6] and [4], resets base vtable; no delete of self.
+0x1449d33a0	agree	vector<u8> insert-range with in-capacity memmove path and realloc path (1.5x growth, aligned alloc >=0x1000), same body as 0x1449cd3d0.
+0x1449d448c	agree	libjpeg add_quant_table: state check 100 else error 0x15, index>3 error 0x20, allocs table if null, each of 64 entries = clamp((scale*basic+50)/100, 1..32767, optional force_baseline <=255).
+0x1449d5700	agree	For n rows: memcpy(dst_row_ptr[i], src_row_ptr[i], width) using two row-pointer tables with start offsets (jcopy_sample_rows pattern).
+0x1449d8cbc	agree	Row pass reads 12 rows of 12 bytes (offsets 0..0xb) via row-pointer table, outputs 8 coefficients per row; column pass takes 12 inputs per column over 8 columns: matches 12x12 forward DCT to 8x8 output.
+0x1449dbe30	disagree	Row pass reads only 8 bytes per row (offsets 0..7) for 16 rows (loop ends at 0x10); column pass combines 16 inputs over 8 columns: this is an 8-wide x 16-tall DCT (fdct_8x16), not 16x16.

@@ -1,0 +1,60 @@
+0x144a53e50	agree	std::function manager: op0 copies/installs self, op2/3 calls ManagedHolder dtor on stored object
+0x144a54050	agree	std::function manager: op0 copies/installs self, op2/3 calls ManagedHolder dtor on stored object
+0x144a54250	agree	std::function manager: op0 copies/installs self, op2/3 calls ManagedHolder dtor on stored object
+0x144a542f0	agree	Aligns ptr to 8, calls LockAndDispatch callee, then releases param_3 via vtable+8 op 3
+0x144a543c0	agree	Calls LockAndDispatch on *param_1 and param_3, then releases param_3 via vtable+8 op 3
+0x144a54470	agree	Aligns ptr to 8, calls LockAndDispatch callee, then releases param_3 via vtable+8 op 3
+0x144a54540	agree	Calls LockAndDispatch on *param_1 and param_3, then releases param_3 via vtable+8 op 3
+0x144a545f0	agree	Aligns ptr to 8, calls LockAndDispatch callee, then releases param_3 via vtable+8 op 3
+0x144a546c0	agree	Calls LockAndDispatch on *param_1 and param_3, then releases param_3 via vtable+8 op 3
+0x144a54770	agree	Aligns ptr to 8, calls LockAndDispatch callee, then releases param_3 via vtable+8 op 3
+0x144a54840	agree	Calls LockAndDispatch on *param_1 and param_3, then releases param_3 via vtable+8 op 3
+0x144a54a30	agree	std::function manager: op0 calls InitByteFunctor callee, op2 sets type info; no destroy work
+0x144a54ab0	agree	std::function manager: op2/3 releases held object via Registry_ReleaseObjectIfRegistered
+0x144a54b50	agree	std::function manager: op0 calls InitByteFunctor callee, op2 sets type info; no destroy work
+0x144a54bd0	agree	std::function manager: op2/3 releases held object via Registry_ReleaseObjectIfRegistered
+0x144a54c70	agree	std::function manager: op0 calls InitByteFunctor callee, op2 sets type info; no destroy work
+0x144a54cf0	agree	std::function manager: op2/3 releases held object via Registry_ReleaseObjectIfRegistered
+0x144a54d90	agree	std::function manager: op0 calls InitByteFunctor callee, op2 sets type info; no destroy work
+0x144a54e10	agree	std::function manager: op2/3 releases held object via Registry_ReleaseObjectIfRegistered
+0x144a561c0	agree	Protobuf-style parse loop with tags 0x0a string, 0x18 varint, 0x21 fixed64, 0x2a msg, 0x32 Duration into variant at +0x40..0x58 (oneof); reads from stream
+0x144a56b20	agree	Sets vtable, ClearValue on variant, base dtor, frees 0x78 bytes if flag&1
+0x144a5aa60	agree	Releases range of 16-byte shared ptrs then frees buffer (large-alloc header check), zeroes begin/end/cap
+0x144a5aad0	agree	Releases range of 16-byte shared ptrs then frees buffer, zeroes vector
+0x144a5ceb0	agree	Erases tree at +0x50, frees sentinel size 0x50, base dtor, frees 0x60 if flag&1; suffix _B not provable
+0x144a5e040	agree	Base destroy then frees 0x50 bytes if flag&1
+0x144a5e330	agree	Base destroy then frees 0x50 bytes if flag&1
+0x144a62cc0	agree	Base destroy then frees 0x50 bytes if flag&1
+0x144a637b0	agree	Releases three shared-ptr refs at +0x78,+0x68,+0x58, base dtor, frees 0x80 if flag&1
+0x144a64190	agree	If func at +0x58 set and weak/owner control block at +0x10 has nonzero count at +8, moves args and invokes; else just cleanup; throws bad_function_call if empty
+0x144a64570	agree	std::function SBO swap: clones callable from param_2+0x38 via vtable, swaps in-place/heap pointers at +0x38, stack cookie
+0x144a64770	agree	std::function SBO swap: clones callable from param_2+0x38 via vtable, swaps in-place/heap pointers at +0x38, stack cookie
+0x144a64e20	agree	std::function SBO swap: clones callable from param_2+0x38 via vtable, swaps in-place/heap pointers at +0x38, stack cookie
+0x144a65020	agree	std::function SBO swap: clones callable from param_2+0x38 via vtable, swaps in-place/heap pointers at +0x38, stack cookie
+0x144a65520	agree	Invokes callable at +0x38 via vtable+0x10, releases arg object and shared-ptr refcount, else ThrowBadFunctionCall
+0x144a65610	agree	std::function SBO swap: clones callable from param_2+0x38 via vtable, swaps in-place/heap pointers at +0x38, stack cookie
+0x144a65810	agree	std::function SBO swap: clones callable from param_2+0x38 via vtable, swaps in-place/heap pointers at +0x38, stack cookie
+0x144a65e10	agree	Invokes callable at +0x38 via vtable+0x10, releases arg object and shared-ptr refcount, else ThrowBadFunctionCall
+0x144a65f00	agree	std::function SBO swap: clones callable from param_2+0x38 via vtable, swaps in-place/heap pointers at +0x38, stack cookie
+0x144a66100	agree	std::function SBO swap: clones callable from param_2+0x38 via vtable, swaps in-place/heap pointers at +0x38, stack cookie
+0x144a66700	agree	Invokes callable at +0x38 via vtable+0x10, releases arg object and shared-ptr refcount, else ThrowBadFunctionCall
+0x144a667f0	agree	std::function SBO swap: clones callable from param_2+0x38 via vtable, swaps in-place/heap pointers at +0x38, stack cookie
+0x144a669f0	agree	std::function SBO swap: clones callable from param_2+0x38 via vtable, swaps in-place/heap pointers at +0x38, stack cookie
+0x144a66fb0	agree	Invokes callable at +0x38 via vtable+0x10, releases arg object and shared-ptr refcount, else ThrowBadFunctionCall
+0x144a670a0	agree	std::function SBO swap: clones callable from param_2+0x38 via vtable, swaps in-place/heap pointers at +0x38, stack cookie
+0x144a672a0	agree	std::function SBO swap: clones callable from param_2+0x38 via vtable, swaps in-place/heap pointers at +0x38, stack cookie
+0x144a67860	agree	Invokes callable at +0x38 via vtable+0x10, releases arg object and shared-ptr refcount, else ThrowBadFunctionCall
+0x144a67950	agree	std::function SBO swap: clones callable from param_2+0x38 via vtable, swaps in-place/heap pointers at +0x38, stack cookie
+0x144a67b50	agree	std::function SBO swap: clones callable from param_2+0x38 via vtable, swaps in-place/heap pointers at +0x38, stack cookie
+0x144a6cbe0	agree	Frees vector buffer at +0x18 then RbTree_FreeNodes at +8 and frees root via allocator
+0x144a6cfb0	agree	EnterCriticalSection, StringKey hash emplace, assigns shared ptr (copy+refcount) into value at +0x30, releases old, leaves CS
+0x144a6d060	agree	Locks, FNV-1a hash of string key, FindInBucket, returns found != end
+0x144a6d110	partial	Frees list nodes (0x40 each) and sentinel; no vector handled in this body, so WithVector part unproven
+0x144a6d820	agree	Frees vector buffer at +0x18 and list nodes/sentinel at +8
+0x144a71250	agree	Copies shared state, clones function from param_3+0x38, move-constructs async state, WrapContinuation and FlushPending callees
+0x144a73760	agree	Same pattern: clones function, move-constructs state, WrapContinuation/FlushPending; Eadp part via callee names
+0x144a73910	partial	Erases rbtree at +0x20 and releases shared ptr at +0x10; AsyncResponse class not provable from body
+0x144a74ae0	agree	Clones function from param_3+0x38 into continuation state, wraps and flushes; build-continuation role supported
+0x144a74c90	partial	Erases rbtree at +0x20 and releases shared ptr at +0x10; AsyncResponse class not provable from body
+0x144a75e60	agree	Clones function from param_3+0x38 into continuation state, wraps and flushes; build-continuation role supported
+0x144a76010	partial	Erases rbtree at +0x20 and releases shared ptr at +0x10; AsyncResponse class not provable from body

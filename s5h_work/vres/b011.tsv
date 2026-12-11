@@ -1,0 +1,53 @@
+0x144930750	agree	std::function manage op: op0 copies ptr and sets vtable ptrs, ops 2/3 release heap object with size 1 (heap 1-byte functor); matches name
+0x144930960	agree	Builds std::string (SSO 0xf, heap alloc) from two ptr+len pairs: memcpy of first then second, NUL terminator; concat of two ptr/len
+0x144931270	agree	shared_ptr copy-assign: atomic inc of new control block use count, store ptr/ctrl, dec+dispose/destroy of old ctrl
+0x144934320	agree	Reads LEB128 varint (7-bit groups, 0x80 continuation) from buffer {data,size,pos} into u32, returns success bool
+0x144934420	agree	Reads 4 bytes from buffer {data,size,pos} into u32 out, advances pos; returns false if fewer than 4 bytes remain
+0x1449345d0	partial	Body is a plain LEB128 varint u32 read from buffer; identical to DecodeU32. Protobuf (Pb) qualifier not provable from body
+0x144934650	partial	Reads varint then outputs value and its encoded byte length class (1/2/3/4/5 by thresholds 0x80/0x4000/0x200000/0x10000000); Pb qualifier not provable
+0x144934830	agree	Reads varint length, bounds-checks, constructs std::string from that many bytes, advances pos, push_back into vector (realloc path) - length-delimited string read
+0x144934c60	agree	Reads varint length, limits buffer end, loops reading varint64 values and push_back into 8-byte element vector, then restores limit - packed varint64 array
+0x1449370f0	agree	Moves std::function (SBO) at offset 0x38: if inline (ptr==self) calls vtable+8 move-clone then destroys source, else steals pointer
+0x144937610	agree	Swaps two std::function objects stored at +0x38 using SBO clone/destroy via vtable with temporaries
+0x144937e70	agree	Moves a shared buffer (ptr+ctrl) in, validates non-null/size, computes view start = base+offset, checks offset+len against buffer size, stores len; releases moved-from ctrl
+0x144938510	agree	Releases resource at +0x18 via ResourceMgr_ReleaseIfOwned, zeroes +0x14, drops shared_ptr control block at +8 (use/weak dec)
+0x14493e040	agree	Same std::function SBO swap template at offset 0x38 (vtable clone/destroy via temps); swap role confirmed
+0x14493e2d0	agree	shared_ptr move-assign: steals ptr/ctrl from source, zeros source, releases old control block of dest
+0x14493e5c0	agree	std::function SBO swap at +0x38, same structure as other twins; clone/destroy through vtable slots 0/8/0x20
+0x14493ea90	agree	std::function SBO swap at +0x38, same template; swap confirmed
+0x14493f730	agree	Copy-constructs 13 std::string members at stride 0x20 plus one byte flag at +0xe0; record of strings copied member-wise
+0x144940120	agree	Assigns 6 std::string members (offsets 0,4,8,0xc,0x10,0x14 qwords = 192 bytes) from source via String_Assign_PtrLen with SSO check
+0x1449419c0	agree	Scalar deleting destructor shape: if (flags&1) release object with size 8, return this
+0x1449419f0	agree	Scalar deleting destructor shape: if (flags&1) release object with size 8, return this
+0x144941a50	agree	shared_ptr copy-assign: inc new control block, assign ptr/ctrl, dec and dispose/destroy old
+0x144941ae0	partial	Body is a single shared_ptr move-assign (ptr + control block, source zeroed, old ctrl released); 'Pair' qualifier means ptr+ctrl at best, not provable
+0x144945280	agree	Allocates n*0xc0 bytes (limit n<0x155555555555556), uses aligned big-alloc path over 0x1000, sets begin/end/cap pointers; element size 192
+0x144945e50	agree	vector erase(first,last): move-assigns tail elements of 0x60 bytes (shared_ptr + int + std::function SBO) down, destroys trailing elements via vtable, sets end
+0x144947790	agree	Enter critical section, if level>=threshold formats message via AssignVFormat and calls LoggingService_CreateLogRecord, frees string, leave critical section
+0x144948f30	agree	Calls Ne_EaIo_MemoryStream_SetData(this,0,0,0,1,0) - sets empty data; trivial slot wrapper
+0x14494ed80	agree	shared_ptr move-assign: steal ptr/ctrl, zero source, release old control block
+0x14494f130	agree	Walks linked list of 0x58-byte nodes, destroys value at node+0x10 via helper, frees node, then frees bucket array through allocator vtable
+0x14494f560	agree	Frees vector buffer at +0x18..0x28 and resets pointers, then walks hash-map node list (0x58-byte nodes) destroying and freeing, then frees bucket array
+0x14494f5d0	agree	Walks node list (0x58 bytes), calls Ne_StrHashMap_Node_DestroyValue and frees node, then frees bucket array via allocator; key type string only via callee name
+0x14494fa00	agree	Vector buffer free (+0x18..0x28) plus hash-map node list teardown with StrHashMap_Node_DestroyValue, 0x58-byte nodes, bucket array freed
+0x14494fe80	agree	Under critical section: FNV-1a hash of string key, bucket lookup with memcmp, unlinks node from list and bucket, releases shared ptr string value, frees 0x40 node, count--
+0x144950c40	agree	Walks list of 0x40-byte nodes, releases shared_ptr string at node+0x10 via SharedPtrString_Release, frees node, then frees bucket array
+0x144952da0	agree	std::function SBO swap at +0x38, same template as others; clone/destroy via vtable
+0x14495a180	agree	Walks list of 0x40-byte nodes, calls element destructor on node+0x10, frees node, then frees bucket array; list/hash node teardown
+0x14495a430	agree	Hash-map clear: FNV-1a hash (0xcbf29ce484222325/0x100000001b3) of string keys, 0x40-byte nodes destroyed, count dec; small-size path erases per node else full list teardown and bucket reset
+0x14495a940	agree	Vector of 16-byte elements: for each, atomic dec of weak count at ctrl+0xc and dispose; then frees buffer (aligned big-alloc path); elements are shared_ptr pairs ptr+ctrl
+0x14495aa10	agree	Walks list of 0x40-byte nodes, calls element destructor FUN_144995430 on node+0x10, frees node, then frees bucket array
+0x14495b1d0	agree	Calls destroy-range on [begin,end), then frees buffer sized by (cap-begin) masked to 16-byte elements, zeroes pointers
+0x14495bf00	agree	Under critical section clears destination RB-tree, then iterates source tree at +0x50 (uint key at +0x20, shared_ptr at +0x28/0x30) inserting copies with add-ref; copy of locked map from tree
+0x14495c5f0	agree	RB-tree erase(first,last): if full range erases all subtrees, else iterates successor, releases shared_ptr value ctrl at node+0x30 and frees 0x38-byte node
+0x14495e940	agree	Vector of pointers: calls virtual deleting destructor (vtable[0], arg 1) on each non-null element then frees buffer
+0x14495f130	agree	Clears list of 0x18-byte nodes: calls virtual deleting destructor (vtable[0],1) on owned pointer at node+0x10, frees node, resets sentinel and size
+0x14495fa70	agree	Copy-constructs vector of 32-byte std::string elements: allocates n*0x20, loops Ne_StdString_CopyConstruct
+0x14495fb70	agree	Destroys string range via String_DestroyRange_Msvc32, then frees buffer (size masked to 32-byte elements), zeroes begin/end/cap
+0x1449601d0	partial	Weak-lock (CAS inc of use count), builds continuation object with vtables, invokes std::function at +0x48 with it, releases refs; async dispatch role plausible but Eadp qualifier not provable from body
+0x144960420	partial	Move-constructs {ptr,ctrl} shared_ptr plus std::function SBO at +0x48 (inline at +0x10) from source; role right, Eadp qualifier not provable
+0x1449604b0	partial	Releases shared_ptr strong at +0x18 (use dec, dispose, weak dec) and weak ref at +8; Ne_EadpAsync qualifier not provable from body
+0x144960570	partial	Recursive state destroy: if flag bit0 set and bit1 clear, moves state, dispatches via LockAndDispatch, recurses; then destroys std::function at +0x48 and releases weak ref at +8; Eadp not provable
+0x144963740	partial	Builds shared state copy with ref add, clones std::function at param_3+0x38, move-constructs states, sets flags, wraps in function buffer; continuation attach role plausible, Eadp qualifier not provable
+0x144963960	agree	std::function SBO swap at +0x38, same template as other twins
+0x144963c70	agree	Calls Ne_String_AppendN(param_1+8) and returns 1; trivial append wrapper

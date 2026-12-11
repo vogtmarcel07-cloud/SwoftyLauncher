@@ -1,0 +1,57 @@
+0x1449dda2c	agree	libjpeg initial_setup: validates dims (<=65500), precision 8, components<=10, computes max sampling, DCT scaled size, MCU counts.
+0x1449dde18	agree	libjpeg validate_script: checks scan comps, Ss/Se/Ah/Al progression, per-component coverage, error codes.
+0x1449ded0c	agree	libjpeg jcprepct create_context_buffer: allocs 5*rgroup row pointers per component, duplicates pointers for context rows.
+0x1449df688	agree	jdatadst empty_mem_output_buffer: allocs 2x buffer, memcpy old, frees old, updates next_output_byte/free_in_buffer, returns TRUE.
+0x1449e08d0	agree	CRT initialize_onexit_tables(mode): mode>1 -> invalid param; sets tables to -1 or inits via call; sets init flag.
+0x1449e095c	agree	Stores category, locks global CRITICAL_SECTION (0) or per-index mutex (<8); matches std::_Lockit ctor (paired with Dtor leave).
+0x1449e0998	agree	Releases lock by stored index: LeaveCriticalSection when 0, mutex unlock when <8; std::_Lockit dtor.
+0x1449e0aa0	agree	Under Lockit(2) finds free slot in std stream table (8 entries), sets _Index, increments open count; ios_base::_Addstd.
+0x1449e0c3c	agree	Allocs 16-byte node, next=global head, data=param, head=node: push to global list.
+0x1449e0c74	agree	Sets two name strings (old/new locale name) at +0x48/+0x58 from locale query, default "*", via strdup-assign; locale name setter.
+0x1449e0cfc	agree	If different, frees old, strlen+alloc+memcpy new copy into *param_1; string dup-assign.
+0x1449e0da4	agree	Lockit(0), loops facet array backwards calling virtual release on each non-null, frees array; locale impl facet cleanup.
+0x1449e1118	agree	Sets std exception vtable, zeroes fields, copies message via StdExceptionCopy from src+8: exception copy ctor.
+0x1449e1174	agree	Sets exception vtable, resets optional/message holder at +8, frees object (0x18) if flag&1: deleting dtor.
+0x1449e1208	agree	Identical body to other exception deleting dtors: vtable, OptionalReset(+8), release 0x18 if flag&1.
+0x1449e124c	agree	Free with big-alloc check (size>0xfff reads original ptr at -8, validates <=0x1f gap), then global allocator vtable +0xe0 check and +0x38 free.
+0x1449e128c	partial	Matches std::string tidy: if cap>15 free heap buffer (big-alloc adjust), size=0, buf[0]=0, cap=15; "At0" suffix is not provable from body.
+0x1449e164c	agree	Constructs exception object on stack and throws via CxxThrowException (type 145f6bd38), then trap; bad_alloc ctor not visible but plausible.
+0x1449e16d8	agree	Builds overflow_error-style exception from message param and throws; generic message-exception throw.
+0x1449e16fc	partial	Builds exception from message via FUN and throws; only caller near locale code suggests "locale name error", body itself shows no locale/name logic.
+0x1449e1790	agree	Same exception deleting dtor pattern: vtable, OptionalReset(+8), release 0x18 on flag&1.
+0x1449e1830	agree	Same exception deleting dtor pattern: vtable, OptionalReset(+8), release 0x18 on flag&1.
+0x1449e190c	agree	Same exception deleting dtor pattern: vtable, OptionalReset(+8), release 0x18 on flag&1.
+0x1449e19e8	agree	Same exception deleting dtor pattern: vtable, OptionalReset(+8), release 0x18 on flag&1.
+0x1449e1ac4	agree	Same exception deleting dtor pattern: vtable, OptionalReset(+8), release 0x18 on flag&1.
+0x1449e1b50	agree	Ctor: base exception vtable, copies message param via StdExceptionCopy, sets derived vtable 14539dba0 (overflow_error-like).
+0x1449e1be8	agree	Same exception deleting dtor pattern: vtable, OptionalReset(+8), release 0x18 on flag&1.
+0x1449e1c50	agree	Ctor: message from error-code lookup, copies to +8, derived vtable 14539dbb8, stores int code at +0x18: system_error-like ctor from error code.
+0x1449e1de0	agree	Exception deleting dtor with larger object size 0x20 (extra int field); vtable, OptionalReset(+8), release on flag&1.
+0x1449e1e24	agree	CRT strcoll: locale collate data, memcmp fallback when no locale, else CompareStringA with 0x1000, result iVar2-2, EINVAL on failure.
+0x1449e1f28	agree	CRT tolower_l: ASCII A-Z +0x20 without locale, else LCMapStringA with LCMAP_LOWERCASE (0x100), handles DBCS lead byte.
+0x1449e213c	agree	Decrements recursion count at +0x4c, on zero clears owner id (-1) and ReleaseSRWLockExclusive: recursive SRW mutex unlock.
+0x1449e215c	agree	Gets thread id; if owner differs acquires SRWLock (try/timeout via xtime compare loop), manages recursion count: timed lock of recursive mutex.
+0x1449e22c4	agree	CRT strxfrm: memcpy when C locale, else LCMapStringA with LCMAP_SORTKEY (0x400), returns needed length.
+0x1449e23c4	agree	CRT toupper_l: ASCII a-z -0x20 without locale, else LCMapStringA with LCMAP_UPPERCASE (0x200).
+0x1449e2e14	agree	GetDiskFreeSpaceExW; on error 0x10b opens path, GetFinalPathNameByHandleW, builds "\\?\GLOBALROOT" path, strips last component, retries.
+0x1449e3024	agree	GetLocaleInfoEx default lang then FormatMessageA (0x1300 alloc buffer flags), trims trailing whitespace chars: error code message formatter.
+0x1449e30c4	agree	Normalizes xtime nsec, subtracts second xtime, clamps at 0, returns ceil to milliseconds ((ns+999999)/1e6 + sec*1000).
+0x1449e31bc	agree	Gets ticks from XtimeGetTicks, sec=ticks/10^7, nsec=(ticks%10^7)*100.
+0x1449e3240	agree	OpenSSL EVP_PKEY_is_a-like: keymgmt present -> md/name compare; else resolve name via table/OBJ lookup -> asn1 pkey id and compare with *param_1; returns bool. Name is descriptive.
+0x1449e3350	agree	asn1 method find by id, returns ameth->pkey_base_id (or 0) and finishes engine: EVP_PKEY_type style id to base type.
+0x1449e3440	agree	Returns pkey cache security bits (+0x8c) or ameth+0x68 callback result, clamped to >=0: EVP_PKEY_get_security_bits.
+0x1449e3480	agree	Returns pkey size field (+0x90) or ameth+0x58 pkey_size callback, clamped to >=0: EVP_PKEY_get_size.
+0x1449e34c0	agree	Legacy: ameth base id RSA(6)/DSA(0x74)/EC/EdDSA nids and EC flag check returns can-sign; provider path: fetch signature algorithm, free, returns 1 if found.
+0x1449e35c0	agree	OpenSSL pkey_set_type(pkey,type): resets old key, asn1 find by type, error on fail (code 0x9c, line 0x612), stores ameth/type: EVP_PKEY_set_type.
+0x1449e36d0	agree	Same as set_type but looks up ameth by string+len (Asn1FindStr): set type by str, error 0x9c line 0x612.
+0x1449e37e0	agree	Iterates keymgmt names (NamesDoAll) to pick a name, then asn1 find-by-str and sets pkey keymgmt (+0x60 field), errors line 0x669: set_type_by_keymgmt.
+0x1449e39e0	agree	EVP_PKEY_assign: asn1 base id lookup, EC/SM2 type adjustment, SetType, store pkey ptr at +0x20, set legacy flag via per-type check.
+0x1449e3d30	agree	Type must be DSA (0x74) else error 0x81 line 0x34f; returns legacy key, downgrading via copy_downgraded under lock if cache empty: get0_DSA_int.
+0x1449e3d90	agree	Type check DSA (0x74) else error 0x81; gets legacy key then calls up-ref function on it and returns it: EVP_PKEY_get1_DSA.
+0x1449e3e00	agree	Derives DH vs DHX type (0x1c/0x398) from DH flags, sets pkey type, stores dh ptr at +0x20, then calls up-ref on dh: EVP_PKEY_set1_DH.
+0x1449e4010	agree	Type must be DH (0x1c) or DHX (0x398) else error 0x80 line 0x3b2; returns legacy key with downgrade copy under lock: get0_DH_int.
+0x1449e4070	agree	Type check DH/DHX else error 0x80; gets legacy key, up-refs it, returns: EVP_PKEY_get1_DH.
+0x1449e40f0	agree	Zalloc 0x98 bytes, refcount=1, lock_new, new ex_data (class 0x11); error handling frees on failure: EVP_PKEY_new.
+0x1449e4230	agree	Allocs new pkey; copies via keymgmt util copy or ameth copy callback (+0x130), dups ex_data and attributes, frees new on failure: EVP_PKEY_dup.
+0x1449e43d0	agree	Atomic decrement refcount at +0x30; when <2 resets key, frees ex_data, lock, attribute stack, memory: EVP_PKEY_free.
+0x1449e4440	agree	Copies params from src to dst: type compat checks, missing-params checks, keymgmt dup/copy or ameth copy_params (+0x88), error codes 0x65/0x67/0x99: EVP_PKEY_copy_parameters.

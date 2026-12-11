@@ -1,0 +1,1 @@
+0x1448ea110	agree	Full body (not truncated): parses big-endian table header, ScriptList/FeatureList/LookupList offsets, then per-lookup switch on types 1-8 (single, multiple, alternate, ligature, context, chain context, extension=7, reverse chain=8), bounds checks, and FeatureVariations when version > 0x10000; matches GSUB sanitizer parse.

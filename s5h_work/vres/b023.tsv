@@ -1,0 +1,68 @@
+0x144a4d3e0	agree	Allocs 0xf8, copies UnmutePlayerOp, shared_ptr control block setup; make_shared of request object.
+0x144a4d5e0	agree	Allocs 0xe8 op copying UnmutePlayerOp member and refs, hands to vtable slot; else dispatches completion; creates operation.
+0x144a4dea0	partial	Releases four members (+0xb8 refcount, +0xa0/+0x60 std::function storage, +0x18); size 200 and Op200 class not visible in body.
+0x144a4df10	partial	weak_ptr lock (CAS on refcount) then invokes std::function at +0x48 with boxed callable; role right, Eadp qualifier not provable.
+0x144a4e160	partial	Move-constructs {ptr,ctrl} pair and a std::function (small-buffer vs heap); generic, Eadp qualifier not provable from body.
+0x144a4e3b0	partial	Releases two refcounted pointers (+0x18 strong/weak, +8 weak); generic, Eadp qualifier unproven.
+0x144a4e470	agree	Recursive: if flag set, move-constructs, calls LockAndDispatch, recurses, then releases std::function and refcount; chain destroy.
+0x144a4e610	agree	Allocs 0xe8 and calls Live_MuteService_MutePlayerJob_Ctor with copied args; make_shared of op.
+0x144a4e720	agree	Allocs 0xf8, copies MutePlayerOp, shared_ptr setup; make_shared of request 0xf8.
+0x144a4e920	agree	Allocs 0xe8 op with MutePlayerOp copy, else DispatchCompletion; creates operation.
+0x144a4f1e0	partial	Identical to the Op200 ReleaseMembers pattern (+0xb8,+0xa0,+0x60,+0x18); Op200 not visible in body.
+0x144a4f470	agree	Deleting dtor: releases members, ReleaseCallbacks_144a3d240 (MutePlayerOp variant), resets vtable, frees 0xe8.
+0x144a4f760	agree	Deleting dtor with ReleaseCallbacks_144a3d960 (paired with UnmutePlayerOp), frees 0xe8.
+0x144a4fa50	agree	Deleting dtor calling Live_MuteBatchVerify_ReleaseMembers, frees 0xe8.
+0x144a4fd40	agree	Deleting dtor with ReleaseCallbacks_144a3e8a0, frees 0xe8; variant B suffix unprovable but role right.
+0x144a50030	agree	Deleting dtor calling Live_MuteListMuted_ReleaseMembers, frees 0xe8.
+0x144a50110	agree	Moves async object via Eadp MoveConstruct twice, stores in 0x50 heap/SBO holder with manager ptrs; erased std::function holder.
+0x144a50340	agree	Same erased-holder construction using Eadp MoveConstruct_144a4bb20, 0x50 holder.
+0x144a50570	agree	Same erased-holder construction using Eadp MoveConstruct_144a4ce20, 0x50 holder.
+0x144a507a0	agree	Same erased-holder construction using Eadp MoveConstruct_144a4e160, 0x50 holder.
+0x144a50bc0	agree	Calls Op88 ReleaseMembers at +8, frees 0x58 (88) if flag; deleting dtor.
+0x144a50d20	agree	Calls Op88 ReleaseMembers at +8, frees 0x58; deleting dtor.
+0x144a50e80	agree	Calls Op88 ReleaseMembers at +8, frees 0x58; deleting dtor.
+0x144a50fb0	agree	Boxes callable from param_2[7] in 0x48 holder, calls vtable slot 0x48 of target with boxed callback; Vt48 dispatch.
+0x144a51110	agree	Calls Op88 ReleaseMembers at +8, frees 0x58; deleting dtor.
+0x144a511b0	agree	Allocs 0xb8, copies refcounted ptr and Live_MuteListMutedPlayersStreaming copy-construct; clone.
+0x144a513d0	partial	Allocs 200, sets vtable, copies sub-object via unnamed FUN; create/clone role right, Eadp/Op200 variant only by size.
+0x144a51480	agree	Calls Live_EadpOperation ReleaseMembers at +8, frees 200; deleting dtor.
+0x144a51690	agree	Allocs 0xb8, copies refcounted ptr and Live_MuteListMutedPlayers copy-construct; clone.
+0x144a518b0	partial	Allocs 200, sets vtable, copies sub-object via unnamed FUN; create role right, Eadp qualifier unprovable.
+0x144a51960	agree	Calls Live_EadpOperation ReleaseMembers at +8, frees 200; deleting dtor.
+0x144a51b70	agree	Allocs 0xb8, copies refcounted ptr and Live_BatchVerifyMutedPlayersOp copy-construct; clone.
+0x144a51d90	partial	Allocs 200, sets vtable, copies sub-object via unnamed FUN; create role right, Eadp qualifier unprovable.
+0x144a51e40	agree	Calls Op200 ReleaseMembers at +8, frees 200; deleting dtor.
+0x144a52050	agree	Allocs 0xb8, copies refcounted ptr and Live_UnmutePlayerOp copy-construct; clone.
+0x144a52270	partial	Allocs 200, sets vtable, copies sub-object via unnamed FUN; create role right, Eadp qualifier unprovable.
+0x144a52320	agree	Calls Op200 ReleaseMembers at +8, frees 200; deleting dtor.
+0x144a52530	agree	Allocs 0xb8, copies refcounted ptr and Live_MutePlayerOp copy-construct; clone.
+0x144a52750	partial	Allocs 200, sets vtable, copies sub-object via unnamed FUN; copy-create role right, Eadp/Op200 only by size.
+0x144a52800	agree	Calls Callable48Op ReleaseMembers at +8, frees 200; deleting dtor.
+0x144a52840	agree	Boxes callable (0x48 holder), calls vtable slot 0x38 of *param_1 with callback holder; Vt38 dispatch.
+0x144a529d0	agree	Same pattern calling vtable slot 0x28; Vt28 dispatch.
+0x144a52b60	agree	Same pattern calling vtable slot 0x18; Vt18 dispatch.
+0x144a52cf0	agree	Releases std::function at +0x48 and refcount at +8, frees 0x50 if flag; deleting dtor of managed holder.
+0x144a52d70	agree	Same body: releases +0x48 function, +8 refcount, frees 0x50; deleting dtor.
+0x144a52df0	agree	Same body: releases +0x48 function, +8 refcount, frees 0x50; deleting dtor.
+0x144a52e70	agree	Same body: releases +0x48 function, +8 refcount, frees 0x50; deleting dtor.
+0x144a52f30	partial	Allocs 0x48, sets vtable, clones inner functor at +0x40; clone role right, Eadp/Callable48 qualifier not provable.
+0x144a53010	partial	Destroys functor at +0x40, frees 0x48; scalar deleting dtor role right, Eadp qualifier unprovable.
+0x144a53070	partial	Allocs 0x48, vtable, clones inner functor; clone role right, Eadp qualifier unprovable.
+0x144a53150	partial	Destroys functor at +0x40, frees 0x48; role right, Eadp qualifier unprovable.
+0x144a531b0	partial	Allocs 0x48, vtable, clones inner functor; clone role right, Eadp qualifier unprovable.
+0x144a53290	partial	Destroys functor at +0x40, frees 0x48; role right, Eadp qualifier unprovable.
+0x144a532f0	partial	Allocs 0x48, vtable, clones inner functor; clone role right, Eadp qualifier unprovable.
+0x144a533d0	partial	Destroys functor at +0x40, frees 0x48; role right, Eadp qualifier unprovable.
+0x144a53430	agree	Constructs erased holder (0x50 SBO or heap), moves {ptr,ctrl} and std::function member; MakeErasedHolder.
+0x144a534d0	agree	Same erased-holder construction with different manager pointers.
+0x144a53570	agree	Same erased-holder construction with different manager pointers.
+0x144a53610	agree	Same erased-holder construction with different manager pointers.
+0x144a536e0	agree	Releases std::function and refcount, then returns object to registry/allocator via vtable calls; managed holder dtor.
+0x144a53780	agree	Same managed holder dtor body as 536e0.
+0x144a53820	agree	Same managed holder dtor body.
+0x144a538c0	agree	Same managed holder dtor body.
+0x144a53930	agree	Stores 1-byte functor, SBO or heap alloc(1), sets manager ptrs; init byte functor.
+0x144a539a0	agree	Same one-byte functor init with different managers.
+0x144a53a10	agree	Same one-byte functor init with different managers.
+0x144a53a80	agree	Same one-byte functor init with different managers.
+0x144a53c50	agree	std::function manager switch: op0 get ptr, op2/3 destroy via ManagedHolder_Dtor_144a536e0, else null; managed holder manager.

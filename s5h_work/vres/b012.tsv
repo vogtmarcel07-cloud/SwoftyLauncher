@@ -1,0 +1,47 @@
+0x144964e80	agree	FNV-1a 64 of std::string key, find, else alloc 0x40 node, copy key, store shared_ptr (refcount +8 incremented), rehash, link into bucket list.
+0x144965600	agree	EnterCriticalSection, builds std::string from C string, inline FNV-1a 64 hash, walks bucket comparing size+memcmp, LeaveCriticalSection.
+0x14496a300	agree	Allocs 0x40 head node with self-links and 0x101 flags, then swaps root/size with param_2 (std::map move-construct idiom).
+0x14496c740	agree	Releases shared_ptrs, std::function (SBO check), two std::strings to SSO, then resets vtable to base; generic destructor body.
+0x14496cd90	agree	Releases shared_ptrs, std::function, erases a tree (map of string values), frees strings, resets vtable; destructor body.
+0x14496d4e0	agree	Releases several shared_ptrs, std::function, string, one owned member, resets vtable to base; destructor body.
+0x1449715f0	agree	Locks CRITICAL_SECTION at +0x30, string from C str, inline FNV-1a 64, bucket walk with memcmp, unlock.
+0x1449724b0	agree	Lock at +0x30, string from C str, calls Ne_HashMap_FindStrHashed on map at +0x58, frees string, unlock.
+0x1449725b0	agree	Lock at +0x30, string from C str, calls Ne_HashMap_FindStrHashedB on map at +0x98, frees string, unlock.
+0x144974370	agree	Zero-inits, list head node 0x38 self-linked, max_load 1.0f, mask 7, bucket count 8, calls bucket vector init with 16 entries.
+0x1449749f0	agree	Deque map growth: doubles capacity (min 8), 8-byte element slots, copies/rotates wrapped halves, zero-fills, frees old block.
+0x144975d30	agree	Same init as A with different this arg: list head 0x38, load factor 1.0, mask 7, 8 buckets, bucket vector init.
+0x144978870	agree	Swaps two std::function objects with small-buffer handling (clone via vtable+0/+8, destroy via +0x20 with SBO flag).
+0x144978bc0	agree	Copies shared state and std::function (param_3+0x38), moves via Ne_EadpAsync_MoveConstruct, sets flag bits, wraps into function buffer; Eadp part supported by callee names.
+0x144978d70	agree	std::string tidy at +8: frees heap buffer if cap>0xf (with aligned-alloc header check), size=0, cap=0xf, NUL.
+0x1449793d0	agree	Identical std::string free-to-SSO at offset 8 (size +0x18, cap +0x20).
+0x144979620	agree	Identical std::string free-to-SSO at offset 8.
+0x144979680	agree	Identical std::string free-to-SSO at offset 8.
+0x14497a1c0	agree	Loops elements stride 0x60 calling virtual dtor (vtable+8), frees buffer (aligned header handling), zeroes begin/end/cap.
+0x14497a680	agree	Same as other Elem96 vector destroy: stride 0x60 virtual dtor loop, free, zero pointers.
+0x14497b460	agree	Stores one u32 to *param_2, returns param_2+1; stack-overlap check logs/traps via Ne_Log_EmptyMessage (checked iterator copy).
+0x14497b4e0	agree	Stores one 8-byte pointer to *param_2, returns +1 element; same overlap check as the u32 variant.
+0x14497bdf0	agree	std::string free-to-SSO at offset 8 (size +0x18, cap +0x20).
+0x14497e1a0	agree	Ring buffer: index (start+count-1)&(cap-1) into pointer array, releases element +0x10 if owned, clears +0xc, count--, resets start when empty.
+0x144983c50	agree	Allocs 0x70 control block (refcounts 1/1, vtable), moves 32-byte string arg and calls Ne_Format_Entry_Ctor_MoveString (make_shared-like); returns ptr+block.
+0x144983d20	agree	Ring buffer pointer-array grow: doubling cap (min 8), copies wrapped segments into new block preserving order, zero-fills, frees old. Body header shows other name.
+0x144983f10	agree	Same make_shared-like construction as _B: 0x70 block, moves string, calls Ne_Format_Entry_Ctor_MoveString.
+0x1449848d0	partial	Decrements only the +0xc (weak) count of control block at [5] and frees string at [0]; role is release of string+weak/shared member, but it is not a full shared_ptr release.
+0x1449849c0	agree	FNV-1a 64 string key, find, else alloc 0x50 node, MOVE string key and two 16-byte members from param_4, rehash and link.
+0x144985c50	agree	If +0x70 empty: alloc 0xb0, bump shared refcount, call Ne_EncryptedReadStream_Construct, register via vtable+0x28; else error path.
+0x144987ac0	agree	Destructor body: std::function (SBO at 0x13), shared/weak ptrs, two std::strings to SSO, one more shared ptr, vtable reset.
+0x1449882a0	agree	Same destructor layout as 144987ac0 (std::function, shared ptrs, two strings, vtable reset).
+0x144988ae0	agree	FNV-1a string key, find, alloc 0x38 node, copy string key, atomic (LOCK) store of u32 value at +0x30, rehash, link.
+0x1449891b0	agree	std::string free-to-SSO at offset 8.
+0x1449894d0	agree	Same as AttachContinuation: shared state copy + std::function clone, Ne_EadpAsync move/wrap/destroy callees, flag bits.
+0x144989820	agree	std::string free-to-SSO at offset 8.
+0x1449898c0	agree	Same wrap-state-with-callback flow using Ne_EadpAsync_MoveState/WrapInFunctionBuffer/DestroyState callees.
+0x144989c10	agree	std::string free-to-SSO at offset 8.
+0x14498ae10	agree	FNV-1a string key, find, alloc 0x38 node, copy string key, copy 32-bit value to +0x30, rehash, link.
+0x14498b070	agree	FNV-1a string key, find, alloc 0x38 node, copy string key, copy 64-bit value to +0x30, rehash, link.
+0x14498d110	partial	Weak-lock (CAS inc of use count), builds 0x28 control block and functor, invokes std::function at +0x48 (throws bad_function_call if empty); Eadp qualifier not provable from body.
+0x14498d360	partial	Move-construct: moves two words, moves std::function with SBO (self at +0x10, ptr at +0x48); structure clear but Eadp/Async part not provable from body.
+0x14498d5e0	partial	Releases shared ptr (use+weak) at +0x18 and weak count at +8; role right, Eadp qualifier unprovable from body.
+0x14498d6a0	agree	If flag bit0 set and bit1 clear: move-constructs state via Ne_EadpAsync_MoveConstruct, dispatches via Ne_EadpAsync_LockAndDispatch, recursive destroy; releases function and weak ref.
+0x14498d840	partial	Twin of LockAndDispatch_14498d110: weak lock, 0x28 control block, invoke std::function, bad_function_call throw; Eadp qualifier not provable from body.
+0x14498da90	partial	Move-construct of two words plus std::function with SBO; Eadp/Async part not provable from body.
+0x14498dce0	partial	Releases shared ptr (use+weak) at +0x18 and weak count at +8; Eadp qualifier unprovable from body.
