@@ -20,3 +20,4 @@ S5O	claimed	-	-	2026-12-11T13:31:23Z	cloud: rows via apply_cli.py + demote
 R1	claimed	-	-	2026-12-11T13:31:44Z	cloud: rows via apply_cli.py + demote
 S5P	claimed	-	-	2026-12-11T13:33:20Z	cloud: rows via apply_cli.py + demote
 P5A	claimed	-	-	2026-12-11T13:34:55Z	cloud: rows via apply_add.py + demote
+S5F	done	10b500ba11c4c257a389e52d9a9bd7c43c77570c	-	2026-12-11T13:37:59Z	996 rows to L2 (497 raise + 459 rename in functions.tsv, 40 record files), 0x143f667d0 got DISPUTE(V) note (already L1, old name); kb_lint --structural 0 err/121 warn; binding.py check 0 err; pytest db_unique+bindgen 96 ok 1 skip
