@@ -17,3 +17,4 @@ S3RC2	failed	-	-	2026-12-11T12:58:27Z	not run: apply.py writes only verify rows 
 S5N	claimed	-	-	2026-12-11T13:15:47Z	cloud: rows via apply_cli.py + demote
 S5L	done	99dc597271a9684bae4ee4b76442781bae17a1d8	-	2026-12-11T13:21:05Z	383 rows to L2 (300 raise + 82 rename in functions.tsv, 1 record), 3 disagree rows got DISPUTE(V) note (already L1, old names); kb_lint --structural 0 err/121 warn; binding.py check 0 err; pytest 96 ok 1 skip
 S5O	claimed	-	-	2026-12-11T13:31:23Z	cloud: rows via apply_cli.py + demote
+R1	claimed	-	-	2026-12-11T13:31:44Z	cloud: rows via apply_cli.py + demote
