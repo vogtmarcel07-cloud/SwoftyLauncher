@@ -1,0 +1,42 @@
+0x145279bb0	RENAME	Ne_Openssl_Sha512_256_DupCtx_L5E	0x1593a9da8	Crypto_Malloc(0xd8,line 0x5e) and 0xd8-byte copy; cell 0x1593a9da8 directly precedes Ne_Sha512_256_FinalizeDigestSel (0x1593a9db4, 32-byte digest) and Sha512_256_GetParams (0x1593a9dc0), so it is the SHA-512/256 dupctx, not plain SHA-512.
+0x145279c80	RAISE	Ne_Sha512_256_FinalizeDigestSel	0x1593a9db4	Requires out size >= 0x20, calls Ne_Sha512_FinalToDigest(ctx,out), writes *outl = 0x20; sits in the SHA-512/256 table after the line-0x5e newctx/free/dup cells.
+0x145279cf0	RAISE	Ne_Openssl_Sha512_256_GetParams	0x1593a9dc0	Sets blocksize 0x80, size 0x20 and flag bits (xof 0, algid-absent 1); matches SHA-512/256.
+0x145279d20	RAISE	Ne_OsslShake_ClearChecked	0x1593a9dcc	Provider-state check, then Ne_OsslShakeCtx_Clear(ctx) and returns 1; digest init slot of the Keccak table (cell between SHA-512/256 GetParams and the xoflen init). Name follows the callee; class sharing with SHA3 not excluded.
+0x145279d60	RENAME	Ne_Ossl_Shake_InitSetXoflen	0x1593a9dd8	Provider check, Ne_OsslShakeCtx_Clear(ctx), returns 0 on null ctx, then looks up the xoflen param (0x1453800ec), reads a size_t into ctx+0xd0 via FUN_144c8c530, error pushed with sha3_prov.c line 0x126 on failure. Differs from Ne_Ossl_Shake_SetCtxParams (0x14527a080) by the leading clear, i.e. init-with-params.
+0x145279e10	RENAME	Ne_Openssl_Keccak_Update	0x1593a9de4	Buffered update: ctx+0xc8 block size, ctx+0xd8 pending byte count, ctx+0xe0 buffer; fills partial block with Ne_Crt_Memcpy, calls block function at ctx+0x190(ctx,data,len) which returns the unconsumed tail and copies that tail into the buffer. The Sha3/Shake NewCtx functions store a function pointer pair at ctx+0x190/0x198 and Ne_Openssl_Sha3_Absorb has that (state,data,len)->remainder shape.
+0x145279f90	RAISE	Ne_Openssl_Sha3_FreeCtx	0x1593a9dfc	Cleanses 0x1a0 bytes and frees via Crypto_Free with sha3_prov.c line 0x102 when ctx non-null; Keccak ctx size matches the NewCtx allocators.
+0x145279fc0	RAISE	Ne_Openssl_Sha3_DupCtx	0x1593a9e08	Crypto_Malloc(0x1a0, line 0x108) and copies 0x1a0 bytes (3x128 plus 32) from the source ctx.
+0x14527a080	RAISE	Ne_Ossl_Shake_SetCtxParams	0x1593a9e14	Null ctx returns 0; locates xoflen param (0x1453800ec) and reads size_t into ctx+0xd0, error with sha3_prov.c line 0x126 on failure; returns 1 otherwise.
+0x14527a120	RAISE	Ne_Openssl_Sha3_Absorb	0x1593a9e20	Complements lanes 1,2,8,12,17,20 of the 25-lane state, then while remaining >= rate (state[0x19]) XORs rate/8 qwords into the state and calls the Keccak permutation (func 0x14002f900), finally un-complements and returns the unconsumed byte count.
+0x14527a160	RAISE	Ne_Openssl_Sha3_224_NewCtx	0x1593a9e38	Zalloc 0x1a0 (sha3_prov.c line 0x13e), Ne_KeccakCtx_InitCommon(ctx,6,0xe0), stores two globals into ctx+0x190/0x198; pad byte 6 = SHA3, 0xe0 bits = 224.
+0x14527a1d0	RAISE	Ne_Openssl_Sha3_224_GetParams	0x1593a9e44	Sets blocksize 0x90 (rate 144), size 0x1c, flags 2; matches SHA3-224.
+0x14527a200	RAISE	Ne_Openssl_Sha3_256_NewCtx	0x1593a9e50	Zalloc 0x1a0 (line 0x140), Ne_KeccakCtx_InitCommon(ctx,6,0x100); SHA3-256.
+0x14527a270	RAISE	Ne_Openssl_Sha3_256_GetParams	0x1593a9e5c	Sets blocksize 0x88, size 0x20, flags 2; matches SHA3-256.
+0x14527a2a0	RAISE	Ne_Openssl_Sha3_384_NewCtx	0x1593a9e68	Zalloc 0x1a0 (line 0x142), Ne_KeccakCtx_InitCommon(ctx,6,0x180); SHA3-384.
+0x14527a310	RAISE	Ne_Openssl_Sha3_384_GetParams	0x1593a9e74	Sets blocksize 0x68, size 0x30, flags 2; matches SHA3-384.
+0x14527a340	RAISE	Ne_Openssl_Sha3_512_NewCtx	0x1593a9e80	Zalloc 0x1a0 (line 0x144), Ne_KeccakCtx_InitCommon(ctx,6,0x200); SHA3-512.
+0x14527a3b0	RAISE	Ne_Openssl_Sha3_512_GetParams	0x1593a9e8c	Sets blocksize 0x48, size 0x40, flags 2; matches SHA3-512.
+0x14527a3e0	RAISE	Ne_Openssl_Shake128_NewCtx	0x1593a9e98	Zalloc 0x1a0 (line 0x146), Ne_KeccakCtx_InitCommon(ctx,0x1f,0x80); pad 0x1f = SHAKE, 128-bit.
+0x14527a450	RAISE	Ne_Openssl_Shake128_GetParams	0x1593a9ea4	Sets blocksize 0xa8 (rate 168), size 0x10, flags 1 (xof set); matches SHAKE128.
+0x14527a480	RAISE	Ne_Openssl_Shake256_NewCtx	0x1593a9eb0	Zalloc 0x1a0 (line 0x148), Ne_KeccakCtx_InitCommon(ctx,0x1f,0x100); SHAKE256.
+0x14527a4f0	RAISE	Ne_Openssl_Shake256_GetParams	0x1593a9ebc	Sets blocksize 0x88, size 0x20, flags 1 (xof); matches SHAKE256.
+0x14527a520	RENAME	Ne_Openssl_Kmac128_NewCtx_L14A	0x1593a9ec8	Zalloc 0x1a0 (line 0x14a), Ne_KeccakCtx_InitBlockParams(ctx,4,0x80): pad byte 4 instead of SHAKE 0x1f, and the next table cell 0x1593a9ed4 is Ne_Openssl_Kmac128_GetParams (rate 0xa8, size 0x20), so this is the KMAC128 newctx, not a second SHAKE128.
+0x14527a590	RAISE	Ne_Openssl_Kmac128_GetParams	0x1593a9ed4	Sets blocksize 0xa8, size 0x20, flags 1; matches KMAC128 (follows the pad-4 128-bit newctx).
+0x14527a5c0	RENAME	Ne_Openssl_Kmac256_NewCtx_L14C	0x1593a9ee0	Zalloc 0x1a0 (line 0x14c), Ne_KeccakCtx_InitBlockParams(ctx,4,0x100): pad 4 (KMAC/cSHAKE), and the next cell 0x1593a9eec is Ne_Openssl_Kmac256_GetParams (rate 0x88, size 0x40), so KMAC256 newctx rather than SHAKE256.
+0x14527a630	RAISE	Ne_Openssl_Kmac256_GetParams	0x1593a9eec	Sets blocksize 0x88, size 0x40, flags 1; matches KMAC256.
+0x14527a6a0	RAISE	Ne_DigestMd5_NewCtx	0x1593a9f04	Provider check then zero-allocates 0x5c bytes (92 = MD5 ctx) with file string at 0x145576bb0 line 0x18; cell precedes MD5 final (0x10 bytes) and MD5 GetParams (size 0x10).
+0x14527a6e0	RAISE	Ne_DigestMd5_FreeCtx	0x1593a9f10	Cleanses 0x5c bytes and frees via Crypto_Free with line 0x18 when ctx non-null.
+0x14527a710	RAISE	Ne_DigestMd5_DupCtx	0x1593a9f1c	Crypto_Malloc(0x5c,line 0x18), copies 0x5c bytes (10 qwords, 1 qword, 1 dword).
+0x14527a7a0	RAISE	Ne_Openssl_Md5_FinalDispatch	0x1593a9f28	Requires out size >= 0x10, calls Ne_Md5_FinalCore(ctx,out), writes *outl = 0x10.
+0x14527a810	RAISE	Ne_Openssl_Md5_GetParams	0x1593a9f34	Sets blocksize 0x40, size 0x10, flags 0; matches MD5.
+0x14527a840	RAISE	Ne_Openssl_Md5Sha1_SetCtxParams_Ssl3Ms	0x1593a9f40	Locates octet-string param (type 5), requires size 0x30, runs Ne_Openssl_Md5Sha1_Update, 0x36-pad then Ne_Md5_FinalCore and Sha1 pad block, re-inits both halves (ctx and ctx+0x5c), 0x5c-pad pass, then wipes temporaries (0x10 and 0x14 bytes). SSL3 master-secret handling over the combined MD5+SHA1 ctx.
+0x14527a8c0	RENAME	Ne_Openssl_Md5Sha1_InitSsl3Ms	0x1593a9f4c	Provider check, init call Ne_Sha1_Init_14517d0c0(ctx), then optional octet-string param and Ne_Ossl_Ssl3FinalFinishMac(ctx,0x1d,size,ptr). Cell 0x1593a9f4c directly follows the Md5Sha1 SetCtxParams cell and precedes the Md5Sha1 NewCtx (0xbc) cell, i.e. it is the md5-sha1 digest init slot (twin of the Sha1 InitChecked at 0x145278ee0), not a plain SHA-1 one.
+0x14527a950	RAISE	Ne_DigestMd5Sha1_NewCtx	0x1593a9f58	Provider check then zero-allocates 0xbc bytes (0x5c MD5 + 0x60 SHA1 ctx) with file string 0x145576ce0 line 0x3d.
+0x14527a990	RAISE	Ne_DigestMd5Sha1_FreeCtx	0x1593a9f64	Cleanses 0xbc bytes and frees via Crypto_Free (line 0x3d) when ctx non-null.
+0x14527a9c0	RAISE	Ne_DigestMd5Sha1_DupCtx	0x1593a9f70	Crypto_Malloc(0xbc,line 0x3d) and copies 0xbc bytes (0x16 qwords plus 8-byte plus 4-byte tail).
+0x14527aa90	RAISE	Ne_Openssl_Md5Sha1_FinalDispatch	0x1593a9f7c	Requires out size >= 0x24, calls Ne_OsslSha1_FinalToDigest_Inline(ctx,out) and writes *outl = 0x24 (16+20 bytes).
+0x14527ab00	RAISE	Ne_Openssl_Md5Sha1_GetParams	0x1593a9f88	Sets blocksize 0x40, size 0x24, flags 0; matches MD5-SHA1.
+0x14527ab70	RAISE	Ne_DigestSm3_NewCtx	0x1593a9fa0	Provider check then zero-allocates 0x6c bytes with file string 0x145576db0 line 0x12; first cell of the SM3 table.
+0x14527abb0	RAISE	Ne_DigestSm3_FreeCtx	0x1593a9fac	Cleanses 0x6c bytes and frees via Crypto_Free with line 0x12 when ctx non-null.
+0x14527abe0	RAISE	Ne_DigestSm3_DupCtx	0x1593a9fb8	Crypto_Malloc(0x6c,line 0x12) and copies 0x6c bytes (12 qwords plus a dword at offset 0x68).
+0x14527ac70	RENAME	Ne_Openssl_Sm3_DigestFinal	0x1593a9fc4	Requires out size >= 0x20, calls Ne_Sha256_Final(ctx,out) (a different routine from the SHA-256 provider final Ne_Sha256_FinalizeToBigEndianDigest) and sets *outl = 0x20. Cell 0x1593a9fc4 directly follows the SM3 dupctx cell 0x1593a9fb8, so it is the SM3 final slot; the callee name Sha256_Final is likely a mislabel of the SM3 final core.

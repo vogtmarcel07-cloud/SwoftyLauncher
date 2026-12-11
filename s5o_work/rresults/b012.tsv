@@ -1,0 +1,53 @@
+0x14527c760	RAISE	Ne_Ossl_Cipher_AesCbcCtsGetCtxParams	0x1593aa510	getter: locates params (cipher name via lookup of ctx+0x38, ctx+0x20 size, ctx+0x3c bit0, iv at +0x74, updated iv at +0x94, ctx+0x70, ctx+0x18, ctx+0x48/0x58) and writes them out with Ne_Ossl_Param_Locate/SetUtf8String/SetOctetString; error lines 0x38/0x226.. fit cipher_aes_cts get_ctx_params; vtable cell.
+0x14527c810	RAISE	Ne_Ossl_Cipher_AesCbcCtsSetCtxParams	0x1593aa51c	setter: Ne_Ossl_Param_Locate for cts mode string, resolved via Ne_Openssl_CtsCipher_LookupName into ctx+0x38; then reads uint params into ctx+0x3c flag bits, +0x40, +0x58, +0x70; error 0x67/0x68 via Err_SetError; fits set_ctx_params.
+0x14527c8d0	RAISE	Ne_Openssl_CbcCtsGetParams_256	0x1593aa528	thunk: calls Ne_Openssl_ossl_cipher_generic_get_params(params,2,4,0x100) with 128-bit block/iv args on stack; CBC-CTS 256-bit key getter; vtable cell.
+0x14527c910	RAISE	Ne_Openssl_CbcCtsGetParams_192	0x1593aa534	thunk: calls Ne_Openssl_ossl_cipher_generic_get_params(params,2,4,0xc0); CBC-CTS 192-bit twin.
+0x14527c950	RAISE	Ne_Openssl_CbcCtsGetParams_128	0x1593aa540	thunk: calls Ne_Openssl_ossl_cipher_generic_get_params(params,2,4,0x80); CBC-CTS 128-bit twin.
+0x14527c990	RAISE	Ne_Openssl_AesXtsInit_Flag1	0x1593aa54c	wrapper: forwards its args to Ne_Openssl_AesXts_Init with extra dword 1 on stack (enc flag); twin of Flag0 at 0x14527c9d0.
+0x14527c9d0	RAISE	Ne_Openssl_AesXtsInit_Flag0	0x1593aa558	wrapper: forwards args to Ne_Openssl_AesXts_Init with extra dword 0; twin of Flag1.
+0x14527ca10	RAISE	Ne_Openssl_aes_xts_stream_update	0x1593aa564	XTS stream update: length checks (>=16 and <=0x1000000 bytes, errors 0x6a/0x94/0x66), requires key schedule at +0x2b0/+0x2b8, calls cipher fn at +0x2d0 or Ne_Openssl_CryptoXts128_Cipher with ctx+0x94 tweak; sets *outl=len.
+0x14527cbd0	RAISE	Ne_Openssl_AesXts_Cipher	0x1593aa57c	same XTS body as stream_update without the output-size check: len 16..0x1000000, calls ctx+0x2d0 callback or Ne_Openssl_CryptoXts128_Cipher(+0x2b0, tweak +0x94), sets *outl; fits aes_xts_cipher.
+0x14527ccf0	RAISE	Ne_Ossl_AesXtsCtx_Free	0x1593aa588	calls Ne_Ossl_CipherCtx_FreeKey then clear-free of 0x2d8-byte ctx (size matches XTS ctx alloc 0x2d8 used in NewCtx/dupctx) via the shared free path; free-ctx.
+0x14527cd30	RAISE	Ne_Openssl_aes_xts_dupctx	0x1593aa594,0x145e0b7e4,0x145e0b7f8,0x145e0b808	dupctx: key-schedule pointers at +0x2b0/+0x2b8 must be null or self-embedded (+0xc0/+0x1b8), mallocs 0x2d8, calls vtable fn (ptr at +0xa8 +0x10) to copy; allocation size equals XTS ctx size.
+0x14527ce20	RAISE	Ne_Ossl_AesXts_SetCtxParams	0x1593aa5c4	set_ctx_params: locates keylen param (UNK_145380224), reads size_t, returns whether equal to ctx+0x18; error 0x67 on read failure; fits XTS set_ctx_params.
+0x14527ced0	RAISE	Ne_Openssl_AesXts256_GetParams	0x1593aa5d0	thunk: Ne_Openssl_ossl_cipher_generic_get_params(params,0x10001,2,0x200); XTS 256 (2x256 bits... 0x200) getter.
+0x14527cf10	RAISE	Ne_Openssl_AesXts256_NewCtx	0x1593aa5dc	newctx: Zalloc 0x2d8 then Ne_Openssl_CipherGeneric_InitKey(ctx,0x200,8,0x80) with mode 0x10001; XTS-256 variant (twin 0x14527cfd0 with 0x100).
+0x14527cf90	RAISE	Ne_Openssl_AesXts128_GetParams	0x1593aa5e8	thunk: Ne_Openssl_ossl_cipher_generic_get_params(params,0x10001,2,0x100); XTS-128 getter.
+0x14527cfd0	RAISE	Ne_Openssl_AesXts128_NewCtx	0x1593aa5f4	newctx: Zalloc 0x2d8 then Ne_Openssl_CipherGeneric_InitKey(ctx,0x100,8,0x80), mode 0x10001; XTS-128 twin.
+0x14527d050	RAISE	Ne_Openssl_AesXts_Init	0x1593aa600	XTS init: sets enc flag bit at +0x3c, calls Ne_Ossl_CipherCommon_InitIv for iv, checks key len == ctx+0x18, rejects identical key halves (error 0x95 when halves equal, checked via helper), calls key-setup vfn **(+0xa8), then optional params keylen compare; called by Flag0/Flag1 wrappers.
+0x14527d1e0	RAISE	Ne_Openssl_AesOcbInit_Flag1	0x1593aa60c	wrapper: forwards args to Ne_Openssl_aes_ocb_init with extra dword 1 (enc); twin of Flag0.
+0x14527d220	RAISE	Ne_Openssl_AesOcbInit_Flag0	0x1593aa618	wrapper: forwards args to Ne_Openssl_aes_ocb_init with extra dword 0 (dec).
+0x14527d260	RAISE	Ne_Openssl_aes_ocb_block_update_internal	0x1593aa624,0x145e0b878,0x145e0b890,0x145e0b8bc	OCB block update: requires init flag ctx+0x364 bit0, Ne_Openssl_AesOcb_SetIvOnce, picks AadUpdate or CryptUpdate by output ptr, handles buffered partial block (0x10) via ossl_cipher_trailingdata, errors 0x6a/0x66 with cipher_aes_ocb lines 0xaf..0xc2; sets *outl.
+0x14527d520	RAISE	Ne_Openssl_AesOcb_CipherFinal	0x1593aa660	OCB final: SetIvOnce, flushes pending ctx+0x370 data via CryptUpdate, pending AAD ctx+0x378 via Ne_Openssl_Ocb128_Aad, then GetTag if encrypt bit (+0x3c&2) or VerifyTag if tag len set, sets state +0x360=3.
+0x14527d650	RAISE	Ne_AesOcb_Cipher	0x1593aa66c,0x145e0b8f4,0x145e0b904	OCB cipher: errors if out buffer smaller than input (line 0x1fa), Ocb128_Encrypt or _Decrypt by +0x3c bit1 on ctx+0x2b0, error line 0x1ff, sets *outl; fits aes_ocb_cipher.
+0x14527d750	RAISE	Ne_AesOcb_ProvCtxFree	0x1593aa690	freectx: if non-null Ne_Openssl_Ocb128_Free(+0x2b0), Ne_Ossl_CipherCtx_FreeKey, Ne_Ossl_CryptoClearFree(ctx,0x3b0,cipher_aes_ocb file,0x14a).
+0x14527d7a0	RAISE	Ne_Openssl_aes_ocb_dupctx	0x1593aa69c,0x145e0b928,0x145e0b93c	dupctx: Malloc 0x3b0 (error 0x158), memcpy of the 0x3b0 block in 16-qword steps, then Ne_Openssl_CRYPTO_ocb128_copy_ctx for the embedded ocb ctx (+0x2b0, +0xc0,+0x1b8); frees on failure.
+0x14527d8f0	RAISE	Ne_Openssl_aes_ocb_get_ctx_params	0x1593aa6c0,0x145e0b960,0x145e0b99c	get_ctx_params: writes keylen(+0x20), ivlen(+0x18), taglen(+0x368), iv (+0x74), updated iv (+0x94) and tag (+0x380, only when encrypt flag and len match) into OSSL params with size checks (error 0x6d/0x68/0x76); lines 0x19f..0x1ce.
+0x14527dc80	RAISE	Ne_Openssl_aes_ocb_set_ctx_params	0x1593aa6fc	set_ctx_params: tag param (octet type 5): length <=0x10 stored at +0x368 or compared/copied into +0x380 when non-null; keylen 1..15 into +0x20 (ivlen); keylen param must equal ctx+0x18; errors lines 0x16f..0x191.
+0x14527de90	RAISE	Ne_Openssl_AesOcb256_GetParams	0x1593aa708	thunk: Ne_Openssl_ossl_cipher_generic_get_params(params,0x10003,3,0x100); OCB 256 getter (IV 0x60 bits).
+0x14527ded0	RAISE	Ne_Openssl_AesOcb256Ctx_New	0x1593aa714	thunk: Ne_Openssl_AesOcbCtx_New(arg,0x100,0x80,0x60) mode 0x10003; OCB-256 newctx.
+0x14527df10	RAISE	Ne_Openssl_AesOcb192_GetParams	0x1593aa720	thunk: Ne_Openssl_ossl_cipher_generic_get_params(params,0x10003,3,0xc0); OCB 192 getter.
+0x14527df50	RAISE	Ne_Openssl_AesOcb192Ctx_New	0x1593aa72c	thunk: Ne_Openssl_AesOcbCtx_New(arg,0xc0,0x80,0x60); OCB-192 newctx.
+0x14527df90	RAISE	Ne_Openssl_AesOcb128_GetParams	0x1593aa738	thunk: Ne_Openssl_ossl_cipher_generic_get_params(params,0x10003,3,0x80); OCB 128 getter.
+0x14527dfd0	RAISE	Ne_Openssl_AesOcb128Ctx_New	0x1593aa744	thunk: Ne_Openssl_AesOcbCtx_New(arg,0x80,0x80,0x60); OCB-128 newctx.
+0x14527e010	RAISE	Ne_Openssl_AesOcb_CryptUpdate	0x1593aa750	chooses Ne_Openssl_Ocb128_Encrypt or _Decrypt on ctx+0x2b0 by flag bit1 at +0x3c; returns bool; used by block update and final.
+0x14527e060	RAISE	Ne_Openssl_aes_ocb_init	0x1593aa75c	OCB init: clears pending counters +0x370/+0x378, sets enc flag, validates ivlen 1..15 (error 0x6d), calls Ne_Ossl_CipherCommon_InitIv, state +0x360=1, key check vs +0x18 (error 0x69), key-setup vfn **(+0xa8), finally Ne_Openssl_aes_ocb_set_ctx_params; called by Flag0/Flag1.
+0x14527e1a0	RAISE	Ne_Openssl_AesOcb_AadUpdate	0x1593aa768	calls Ne_Openssl_Ocb128_Aad on ctx+0x2b0 and returns result==1; AAD callback used by block update.
+0x14527e1d0	RAISE	Ne_Openssl_AesOcb_SetIvOnce	0x1593aa774	state machine on +0x360: 0 or 3 fail; 1 -> Ne_Openssl_Ocb128_SetIvOffset(+0x2b0,iv +0x94,ivlen,taglen) then state 2; otherwise returns 1.
+0x14527e240	RAISE	Ne_Openssl_AesOcbCtx_New	0x1593aa780	newctx helper: Zalloc 0x3b0 with cipher_aes_ocb line 0x13a, Ne_Openssl_CipherGeneric_InitKey, sets +0x368 = 0x10 (default tag len); called by three key-size thunks.
+0x14527e300	RAISE	Ne_Openssl_AesGcmCtx_Free	0x1593aa78c	freectx: if non-null clear-frees 0x3c0 bytes (GCM ctx size matching the GCM Zalloc 0x3c0) via the shared free tail.
+0x14527e330	RAISE	Ne_Openssl_AesGcm128_GetParams	0x1593aa798	thunk: Ne_Openssl_ossl_cipher_generic_get_params(params,6,3,0x80); GCM-128 getter.
+0x14527e370	RAISE	Ne_Openssl_AesGcm128Ctx_New	0x1593aa7a4	inlined GcmCtx_New with key bits 0x80: Zalloc 0x3c0 then Ne_Openssl_GcmCtx_InitCommon; GCM-128 newctx.
+0x14527e390	RAISE	Ne_Openssl_AesGcm192_GetParams	0x1593aa7b0	thunk: Ne_Openssl_ossl_cipher_generic_get_params(params,6,3,0xc0); GCM-192 getter.
+0x14527e3d0	RAISE	Ne_Openssl_AesGcm192Ctx_New	0x1593aa7bc	inlined GcmCtx_New with key bits 0xc0: Zalloc 0x3c0 + Ne_Openssl_GcmCtx_InitCommon; GCM-192 newctx.
+0x14527e3f0	RAISE	Ne_Openssl_AesGcm256_GetParams	0x1593aa7c8	thunk: Ne_Openssl_ossl_cipher_generic_get_params(params,6,3,0x100); GCM-256 getter.
+0x14527e430	RAISE	Ne_Openssl_AesGcm256Ctx_New	0x1593aa7d4	inlined GcmCtx_New with key bits 0x100: Zalloc 0x3c0 + Ne_Openssl_GcmCtx_InitCommon; GCM-256 newctx.
+0x14527e450	RAISE	Ne_Openssl_AesGcmCtx_New	0x1593aa7e0	generic GCM newctx: Zalloc 0x3c0 (cipher_aes_gcm line 0x1e), Ne_Openssl_GcmCtx_InitCommon(arg,ctx,keybits,helper(keybits)); called conceptually by the three key-size variants.
+0x14527e4d0	RAISE	Ne_CipherAesCcm_FreeCtx	0x1593aa7ec	freectx: if non-null clear-frees 0x1a0 bytes (matches the CCM Zalloc 0x1a0 sibling newctx functions).
+0x14527e500	RAISE	Ne_Openssl_AesCcm128_GetParams	0x1593aa7f8	thunk: Ne_Openssl_ossl_cipher_generic_get_params(params,7,3,0x80); CCM-128 getter.
+0x14527e540	RAISE	Ne_CipherAesCcm_NewCtx_128	0x1593aa804	newctx: Zalloc 0x1a0 then helper(0x80) and init helper func_0x1452ee210(ctx,0x80,..); CCM-128.
+0x14527e5b0	RAISE	Ne_Openssl_AesCcm192_GetParams	0x1593aa810	thunk: Ne_Openssl_ossl_cipher_generic_get_params(params,7,3,0xc0); CCM-192 getter.
+0x14527e5f0	RAISE	Ne_CipherAesCcm_NewCtx_192	0x1593aa81c	newctx: Zalloc 0x1a0 + init with 0xc0; CCM-192 twin.
+0x14527e660	RAISE	Ne_Openssl_AesCcm256_GetParams	0x1593aa828	thunk: Ne_Openssl_ossl_cipher_generic_get_params(params,7,3,0x100); CCM-256 getter.
+0x14527e6a0	RAISE	Ne_CipherAesCcm_NewCtx_256	0x1593aa834	newctx: Zalloc 0x1a0 + init with 0x100; CCM-256 twin.
+0x14527e710	RAISE	Ne_Openssl_AesWrapInit_Flag1	0x1593aa840	wrapper: forwards args to Ne_Openssl_aes_wrap_init with extra dword 1 on stack; twin Flag0 elsewhere.
