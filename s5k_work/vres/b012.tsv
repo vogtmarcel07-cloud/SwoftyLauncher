@@ -1,0 +1,38 @@
+0x144da4ad0	agree	Zallocs 0x88 ctx, lock, strndup name, parses properties, switch over dispatch ids 1-6,0xa,0xb,0x14,0x15 (newctx/freectx/params/does_selection/encode/import/free_object), requires encode fn; encoder_new.
+0x144da4ec0	agree	Gets namemap, adds names, calls Encoder_New with algorithm entry; on failure sets flag bit at param_3+0x28.
+0x144da4f30	agree	Atomic refcount dec at +0x28; at zero frees name, props, provider, lock, struct; same layout/strings as encoder_new error path.
+0x144da4fb0	agree	Identical refcount-dec free body as sibling; same free sequence of encoder struct fields.
+0x144da5300	agree	NULL check then zero selection check with error codes, stores selection at ctx+0.
+0x144da5390	agree	Stores output type string at ctx+8 after NULL checks, else error.
+0x144da53f0	agree	Stores output structure string at ctx+0x10 after NULL checks, else error.
+0x144da5450	agree	Gets encoder provider ctx, calls newctx fn (+0x38), makes encoder instance, pushes to stack at ctx+0x18; cleanup via freectx on failure.
+0x144da5620	agree	Setter: stores construct callback at ctx+0x20; NULL ctx error.
+0x144da5680	agree	Setter: stores construct data at ctx+0x30; NULL ctx error.
+0x144da56e0	agree	Setter: stores cleanup callback at ctx+0x28; NULL ctx error.
+0x144da5740	agree	Builds stack encoder-process data with bio, checks instance stack at +0x18, runs Ne_Openssl_encoder_process, returns >0.
+0x144da57f0	agree	Creates memory BIO, calls to_bio, BIO_ctrl 0x73 gets buffer, copies/moves data into out buffer and length.
+0x144da5940	agree	Calls encoder freectx (+0x40) on instance data, frees encoder ref, frees instance (line 0xfa).
+0x144da59b0	agree	Recursive loop over instance stack, name/structure strcasecmp matching, calls construct callback, builds params (output-type, structure, data octet string) and encodes via encoder fn at +0x70, with passphrase cb.
+0x144da5e80	agree	Zallocs 0x20 instance, validates encoder, finds properties output-type/structure by name, stores in +0x10/+0x18, fills +0/+8 encoder and ctx.
+0x144da60f0	agree	Checks pkey keymgmt/legacy, creates encoder ctx, sets output type/structure/selection, CtxSetupForPkey, adds params (int from pkey+0x48) and returns ctx.
+0x144da6440	agree	If flag bit0 clear: set it, push item onto stack, clear flag if push succeeded; generic reentrancy-guarded stack push.
+0x144da6890	agree	Zallocs 0x70 ecx key, sets key length by type (0x20/0x38/0x39), refcount 1, strdup propq, thread lock new; error path frees.
+0x144da69e0	agree	Allocates zeroed private key buffer of size at +0x58, stores at +0x50 via hooked zero-alloc.
+0x144da6a20	agree	Atomic refcount dec at +100; at zero frees propq, secure-clears private key, frees lock and key.
+0x144da6ac0	agree	Lazy-creates keydata from keymgmt if null (error if fail), imports via EvpKeymgmt_Import, frees new keydata on import failure.
+0x144da6ba0	agree	EVP_PKEY_new, set_type_by_keymgmt, store keydata at +0x68, cache key size params; error 0xc0103 on failure.
+0x144da6c50	agree	Pkey export-to-provider cache: checks same keymgmt, read-locks, finds cached entry, else IsA check, imports via try_import, write-locks and inserts into op-cache stack.
+0x144da6ec0	agree	Linear scan of stack at pkey+0x78 matching keymgmt pointer and selection mask; returns entry or NULL.
+0x144da6f40	agree	Optionally write-locks, pops-and-frees stack at +0x78 with FreeWrap, sets NULL, unlocks; clears export cache.
+0x144da6fc0	agree	Allocs 0x18 entry (keymgmt, keydata, selection), up-refs keymgmt, pushes to stack at +0x78 (creates stack lazily), frees on failure.
+0x144da70a0	agree	Builds OSSL_PARAM array for three int params, keymgmt GetParams, stores results at pkey+0x88/0x8c/0x90 (bits/security bits/size cache).
+0x144da71f0	agree	Creates keydata, imports from data with selection, set_type_by_keymgmt on pkey, stores keydata at +0x68, caches size params.
+0x144da7300	agree	Compares two pkeys: handles null/different keymgmt, IsA checks, export via cache get, then calls keymgmt match with selection; returns 1/0/-1/-2 codes.
+0x144da7490	agree	Copies keydata between pkeys: dup or import via try_import, IsA check, sets type by keymgmt if empty, stores keydata and caches size params.
+0x144da7600	agree	Calls an assign dispatch to get keydata, then set_type_by_keymgmt, store at +0x68, cache size params, free on failure; same tail as FromData.
+0x144da76d0	agree	Builds two utf8-string params, keymgmt GetParams, picks the non-empty digest name else default string, copies into out buffer of given size.
+0x144da78d0	agree	Frees op-cache entry: slot38 free of keydata, KeyMgmt_Free, then inlined heap free of the entry; used as stack pop-free callback.
+0x144da79d0	agree	Param translate: default_check/fixup_args around, scans table at 0x14549bf40 (int, string pairs, stride 16) to translate int<->string by case.
+0x144da79f0	agree	Same translate routine using table at 0x14549bf70 (distinct table address).
+0x144da7a10	agree	Param translate for OID: converts obj to text (Obj2Txt) on get and txt2obj on set via fixup_args.
+0x144da7ad0	agree	Converts DH named-group nid to name string (lookup), error 0x3ef/0xde if not found, wraps fixup_args.

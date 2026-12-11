@@ -1,0 +1,24 @@
+0x144d9cd60	agree	Null-checks keymgmt, calls name-id equality helper (provider +0x18, id +4, name arg), returns 1/0: is_a check.
+0x144d9cda0	agree	Calls provided-method do_all with operation 10 using KeyMgmt_Free and keymgmt New (FromAlgorithm) callbacks.
+0x144d9cdf0	agree	Gets namemap, read-locks, counts/allocs names via lhash doall, unlocks, invokes callback per name for keymgmt id (+4); body partly inlined/mangled.
+0x144d9ce70	agree	Tail-calls function pointer at param_1+0x38 with param_2; matches Slot38 name.
+0x144d9ce90	agree	Returns 1 if slot +0x40 null else calls it; New() maps case 0xb (get_params) to +0x40.
+0x144d9cec0	partial	Slot +0x50 dispatch returning 1 when null; New() maps case 0xd (set_params) there, but object is keymgmt not generic EvpPkey.
+0x144d9cf50	agree	Slot +0x68 (New case 3 = gen_set_template) null->1 else call.
+0x144d9cf80	agree	Slot +0x70 (New case 4 = gen_set_params) null->return else call.
+0x144d9cfb0	agree	Slot +0x80 (New case 6 = gen) null->return else call with 3 args.
+0x144d9cff0	agree	Slot +0x88 (New case 7 = gen_cleanup) call if non-null.
+0x144d9d0b0	agree	Slot +0xa8 (New case 0x16 = validate) null->1 else call(selection,checktype).
+0x144d9d130	agree	Slot +0xb8 (New case 0x28 = import) null->return else call with 3 args.
+0x144d9d1b0	agree	Slot +0xd8 (New case 0x2c = dup) null->return else call.
+0x144d9d1e0	agree	Calls EvpPkeyOp_Fetch with operation id 10 and KeyMgmt_Free/New callbacks: keymgmt fetch.
+0x144d9d230	agree	Allocs 0xe0 struct, lock, name strndup, switch over dispatch ids filling slots, consistency checks, errors: keymgmt from algorithm.
+0x144d9d7d0	agree	Atomic refcount dec at +0x20, on last ref frees name, provider, lock, struct (signature object free).
+0x144d9d860	agree	Generic fetch wrapper with id 0xc and SignatureFree/Signature_New callbacks.
+0x144d9d8b0	agree	Generic sig init body with op code 0x10 (sign): fetch signature, export key, call slot 0x38/0x40.
+0x144d9d8d0	agree	Checks ctx op==0x10, size query when out null, buffer size check, calls sign slot (+0x40 provider / +0x48 legacy).
+0x144d9dad0	agree	Same generic signature-init body as evp_pkey_signature_init but with op code 0x20 (verify).
+0x144d9daf0	agree	Checks ctx op==0x20, calls verify slot +0x50 (provider) or legacy +0x58.
+0x144d9dbe0	agree	Calls EvpPkeyOp_Fetch with id 0xc and SignatureFree/Signature_New: signature fetch.
+0x144d9dc30	agree	Allocs 0xf8 struct, lock, name, switch over dispatch ids 1..0x19 filling slots, validity checks: signature from algorithm.
+0x144d9e680	agree	Takes op param_2, frees opdata, fetches signature (3 attempts), exports key, runs init slot per op 0x10/0x20/0x40.

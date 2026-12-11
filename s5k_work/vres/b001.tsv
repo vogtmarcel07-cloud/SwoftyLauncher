@@ -1,0 +1,60 @@
+0x144d144e0	agree	Sets two vtables, calls owner vfunc 0x38, spin-waits on counter at +0x74 with Sleep, enter/delete critical section, frees buffer, release size 0x78
+0x144d14740	agree	Wide-string build: dir copy, append backslash if missing, name, then up to 4 chars extension suffix, NUL terminate; decompile header shows old name DirName
+0x144d16060	agree	Walks global list matching two int fields (+0x28,+0x20) and calls entry release/remove (renamed Table32_ReleaseEntry) with param_3 on each match
+0x144d17741	agree	Tail fragment (34 bytes): calls a destroy helper then Snd_LEngine_ReleaseBuffersAndFeedback
+0x144d19790	agree	Binary search of 24-byte elements keyed by u32 + u64; found sets flag 1; else grows and inserts, initializing float at +0x10 to -FLT_MAX
+0x144d1a3a0	agree	Unlinks node from global doubly linked list (head/tail/count), resets vtable, release size 0x20 if delete flag
+0x144d1a5b0	agree	Linear search of 12-byte elements by first int, memmove remaining, decrement count
+0x144d1a630	agree	Frees buffer at +0x20, unlinks node from global list, release size 0x30 if delete flag
+0x144d1cbc0	agree	Calls member destroy helper then release size 0x18 if delete flag
+0x144d1e530	agree	Frees old blob pointer at +8, allocs param_3 bytes, memcpy source, stores header value; returns 0x34 on alloc failure
+0x144d1f500	agree	Frees two pointers at +0x38/+0x30, destroys sub-objects, release size 0x40 if delete flag
+0x144d20ac0	agree	Grows array of 32-byte elements by 1.5x: alloc new, copy 32 bytes each, free old (or realloc)
+0x144d23870	agree	MSVC thread-safe static init guard (tls epoch check, InitThreadHeader, Atexit) for guard at 145fbd858; returns static address 145f78358
+0x144d24de0	agree	Walks singly linked list, nodes with type byte (+0x16) 1 or 4 are unlinked and payload+node freed; resets head/tail, release size 0x18
+0x144d2b990	agree	Sets vtable, destroys member at +0xf0, frees two buffers, DeleteCriticalSection, member dtor, release size 0xF8
+0x144d2f0f0	agree	CreateEventW(0,0,0,0) stored at param_2+8; returns 1 on success else 2
+0x144d2f3d0	agree	Sets vtable, DeleteCriticalSection at +0x108, base cleanup, release size 0x158
+0x144d30000	agree	Grows small-buffer vector of u64: inline 8-byte buffer or heap alloc/realloc, copies elements, updates capacity by +param_2
+0x144d30370	agree	Removes item from pointer list at +0xe0 (find by id, memmove), vcall, refcount dec on manager at +0x24, release at zero
+0x144d34030	agree	Finds element via helper, memmoves following 16-byte elements down, decrements count
+0x144d34080	agree	Sets 4 vtables, releases sub-object via vcalls, frees buffer, base cleanup, release size 0x130 (304)
+0x144d34290	agree	Calls dtor helper then release size 0x38 if delete flag
+0x144d35eb0	agree	Enters CS, loops over pending event queue: dispatches each, for type 4 unlinks/destroys object, recycles node into free pool, until empty; leaves CS
+0x144d37a90	agree	Under CS lock, finds 48-byte entry matching int and pointer, memmoves tail, decrements count
+0x144d37f00	agree	Under CS lock, finds 24-byte entry with matching first int, memmoves tail, decrements count
+0x144d38880	agree	Grows u32 array by 1.5x (alloc+copy or realloc)
+0x144d38940	agree	Binary search of u32 array; found returns pointer; else grows and inserts sorted; decompile header shows old name SortedArray_Remove but body is find-or-insert
+0x144d3a360	agree	Sets vtable 1454886d0, release size 8 if delete flag
+0x144d3a390	agree	Sets vtable 1454886d0, release size 8 if delete flag
+0x144d3a6a0	agree	Sets vtable 1454886d0, release size 8 if delete flag
+0x144d3a720	agree	Sets vtable 1454886d0, release size 8 if delete flag
+0x144d3ab90	agree	Thread-safe static init guard at 145fbd9c0 (InitThreadHeader, Atexit), returns static 145f78370
+0x144d3ac00	agree	Thread-safe static init guard at 145fbd9c4 (InitThreadHeader, Atexit), returns static 145f78378
+0x144d3ac70	agree	Thread-safe static init guard at 145fbd9c8 (InitThreadHeader, Atexit), returns static 145f78380
+0x144d3ace0	agree	Thread-safe static init guard at 145fbd9cc (InitThreadHeader, Atexit), returns static 145f78388
+0x144d3ad50	agree	Thread-safe static init guard at 145fbd9d0 (InitThreadHeader, Atexit), returns static 145f78390
+0x144d3ae30	agree	Thread-safe static init guard at 145fbd9d8 (InitThreadHeader, Atexit), returns static 145f783a0
+0x144d3b260	agree	Destroys member at +0x10, sets vtable 14547d380, release size 0x38 if delete flag
+0x144d425f0	agree	Sets vtable 145489348, conditional unregister of member at +0x58, base dtor, release size 0x128
+0x144d427a0	agree	Sets inner vtable, conditional unregister of member at +0x60, base dtor at +8, sets outer vtable 145489318, release size 0x130
+0x144d4a2b0	agree	Loops over 0xA8-byte filter band entries setting params; uses pow(10,dB*0.05) gains and coefficient helpers; applies param block fields 0..5
+0x144d4ab50	agree	Loops over 0x4C-byte filter band entries setting params; pow(10,dB*0.05) gains and coefficient helpers from param block
+0x144d50290	agree	Converts dB to linear via pow(10,dB*0.05) (-0.01 bias if param_3<0) and writes the float to 8 table slots at +0x5c..+0xcc stride 0x10
+0x144d518a0	agree	EnterCriticalSection wrapper returning 1
+0x144d51ee0	agree	Calls dtor helper then release size 0x90 if delete flag
+0x144d52340	agree	If active flag at +0x12bc: lock, clear fields 8/10, flag, reset 2+2 blocks and 16x2 slots via helper, unlock
+0x144d52420	agree	Locks CS at +0x12c0, stores param_2 at +8 and param_3 at +0x10, unlocks
+0x144d52d20	agree	Calls dtor helper then release size 0x16F8 if delete flag
+0x144d53840	partial	Reads dir path from registry (RegOpenKeyEx/QueryValue, ExpandEnvStrings), builds 3 candidate paths, LoadLibraryW + GetProcAddress, emits trace records, stores results; role matches but Prot qualifier not provable from body alone
+0x144d53e50	agree	QueryPerformanceCounter plus RtlCaptureStackBackTrace(1 frame), fills record and calls BuildTraceRecordAndDispatch; record emit with qpc and backtrace
+0x144d54190	agree	Writes magic 0x47503258, rand-derived header, checksum, calls Prot_Block_Scramble on 0x38 bytes, time-based tag bytes, calls callback with encoded value
+0x144d543c0	agree	Walks global list releasing each 0x30-byte node and decrementing count
+0x144d5ed60	partial	SetupDiEnumDeviceInfo + SetupDiGetDeviceRegistryPropertyW (prop 0x24) into 0x2000 buffer, copies to output; device registry property role right but Hid qualifier not provable
+0x144d5f8f0	agree	Red-black tree set/map insert with wide-string key (SSO check size>7), compare loop, node size 0x48, returns pair(iterator,inserted); throws map too long
+0x144d61020	agree	Sets vtable 145492980, release size 0x18 if delete flag
+0x144d61b10	partial	Switch on unit (year, month, weeks, days, hours, minutes, seconds, ns) adds to time value with clamp at 0 and assert logging; DateTime AddTime role right, EaStdc library qualifier not provable from body
+0x144d61df0	agree	Lazy-init thread-safe statics, rdtsc or QPC counter scaled by factor plus base from GetSystemTimeAsFileTime epoch offset, returns nanoseconds
+0x144d620c0	agree	Calls wall-clock nanoseconds then divides by 1e9 via multiply-high constant
+0x144d62160	partial	Calls GetTimeZoneInformation and only logs on failure (-1); decompile returns void so bias extraction is not visible; role plausible, EaStdc qualifier unprovable
+0x144d624b0	agree	Maps tm struct (year+1900, mon+1, mday, hour, min, sec) to DateTime SetFromFields

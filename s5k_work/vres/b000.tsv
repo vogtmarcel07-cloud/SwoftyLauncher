@@ -1,0 +1,59 @@
+0x144ca2850	agree	Padlock digest select: for nid query returns list of digests (only SHA1 added via Sha1_GetDigestMeth), for nid 0x40 returns sha1 meth only
+0x144ca2940	agree	Opens BIO file, reads PEM via PemBio_CreateFixed, frees BIO, returns object
+0x144ca29c0	agree	Gets cipher keylen, memcpy of key into ctx cipher data, then copies/derives into ctx+0x10 (key copy at init)
+0x144ca2c50	agree	SHA1 update: bit-count at +0x14/+0x18, 64-byte buffer at +0x1c, block fn on full blocks, memcpy remainder
+0x144ca2c90	agree	SHA1 final: 0x80 pad, pad to 0x38, length bytes, last block, big-endian write of 5 state words (20 bytes)
+0x144ca3a70	agree	Loop of xstore-style calls (status 0x40 valid, count 8 or 1) filling output buffer with random bytes; padlock RNG
+0x144ca4d00	agree	AES key setup in 0x114 ctx: key bits from keylen, rounds (bits-128)/32+10, copies 128-bit key or expands 192/256 key; padlock-style ctx flags
+0x144ca4ea0	agree	Padlock AES ECB: aligns ctx to 16, requires 16-byte multiple length, calls xcrypt_ecb with chunking/bounce buffer
+0x144ca4f20	agree	Copies updated IV into aligned ctx buffer, calls cipher fn, on success copies IV back to ctx IV param
+0x144ca4fc0	agree	CFB128: handles partial num bytes with enc/dec branch via ctx flag, block part via helper, tail via encrypt-in-place of IV and XOR; IV written back
+0x144ca51c0	agree	Keystream XOR with IV bytes by num, block via helper, tail encrypts IV in place and XORs without counter increment (OFB-like), IV written back; decompile header shows old name Ctr128
+0x144ca5320	agree	Padlock CTR: xcrypt_ctr with big-endian counter increment at iv+12 across 1MB/chunk boundaries, bounce buffer handling
+0x144ca5360	agree	Wraps Ctr128EncryptCtr32 with PadlockAesCtrCipher as block callback, updates num; ctr32 wrap
+0x144ca55c4	agree	Tail fragment: BIO_new_file, on fail ErrRaise, else BioVPrintf and free: trace output tail
+0x144ca5ddc	agree	CertEnumCertificatesInStore loop, property 0xb (friendly name), Wide2Asc, strcmp, returns matching cert
+0x144ca65f0	agree	Reverses input bytes, CryptDecrypt with RSA key handle (stack elem), padding must be 1 (PKCS1), error paths, copies result
+0x144ca6774	agree	Fragment of RsaPrivDec: malloc, byte-reverse copy, CryptDecrypt, error or memcpy, cleanse and free
+0x144ca6fd9	agree	Loop over stack of key ctx: CryptDestroyKey, CryptReleaseContext, CertFreeCertificateContext, free; free X509s, stack free
+0x144ca7cc0	agree	Frees RSA and DSA meths, unloads error strings if loaded, resets globals
+0x144ca8515	agree	Tail: malloc then WideCharToMultiByte, on fail free and ErrRaise: wide-to-ascii conversion
+0x144ca8ab0	agree	Prints cert by flags: friendly name, d2i_X509, subject/issuer names, X509 print, provider info, PEM write
+0x144ca8c00	agree	Tail of cert print: provider name Wide2Asc prints, free, optional PEM write, X509_free
+0x144ca8dec	agree	Fragment: CryptAcquireContextW + CryptGetUserKey into key struct, error raising, free
+0x144ca9330	agree	Pop-free global stack with engine cleanup callback, then free global thread lock
+0x144ca9580	agree	Creates CRYPTO_THREAD lock into global, sets init flag
+0x144ca9670	agree	Chain calling ERR load strings for many modules (bn, rsa, evp, pem, x509, ...), returns success
+0x144cc7000	agree	RaiseException 0x406d1388 with {0x1000, name, threadid, flags}: SetThreadName exception
+0x144cc8700	agree	Reads up to n bytes from internal buffer (+0x60 ptr, +0x68 remaining) with refill via vfunc, memcpy and advance
+0x144cc9b70	agree	Sets vtable 14547d020, frees member at +0x80, base dtor, release object size 0xA8 if delete flag
+0x144cc9fc0	agree	Sets vtable 14547d168, releases object size 8 if delete flag
+0x144ccb7c0	agree	Sets vtable 14547d380, releases object size 0x10 if delete flag
+0x144ce7310	agree	Unlinks node from global doubly linked list (head/tail/count), resets vtable, release size 0x20
+0x144cf86e0	agree	Sets vtable 1453a0288, releases object size 0x10 if delete flag
+0x144cf8840	agree	Sets vtable 1453a0288, releases object size 0x18 if delete flag
+0x144cf88a0	agree	Sets vtable 1453a0288, releases object size 0x10 if delete flag
+0x144cf8910	agree	Sets vtable 1453a0288, releases object size 0x10 if delete flag
+0x144cf89a0	agree	Sets vtable 1453a0288, releases object size 0x10 if delete flag
+0x144cf8a90	agree	Sets vtable 1453a0288, releases object size 0x10 if delete flag
+0x144cf8d10	agree	Sets vtable 1453a0288, releases object size 0x10 if delete flag
+0x144cf8db0	agree	Sets vtable 1453a0288, releases object size 0x10 if delete flag
+0x144cf8e30	agree	Sets vtable 1453a0288, releases object size 0x10 if delete flag
+0x144cf8ec0	agree	Sets vtable 1453a0288, releases object size 0x10 if delete flag
+0x144cf9220	agree	Binary search on 16-byte elems with 3-uint key (12 bytes); found sets flag 1; else grows array (AkArray grow) and inserts at sorted position
+0x144cf9770	partial	Releases refcounted pointers (dec at +0x14, vfunc 0x18 at zero), frees array, then deleting-dtor release size 0x28; it is a dtor-like clear not only Clear
+0x144cf9d30	agree	Grows pointer-size array 1.5x with inline 8-byte small buffer: alloc, copy from small buffer, free old, store ptr and capacity
+0x144cfa140	agree	Removes item from sorted ptr list at +0xd0 (find by id, memmove), vcall, refcount dec on manager, release at zero
+0x144cfa3d0	agree	Calls Snd_LEngine_DestroyMembers then release size 0xE8 if delete flag
+0x144cfafd0	agree	Sets 4 vtable pointers, Snd_LEngine_DestroyMembers, release size 0xE8 if delete flag
+0x144cfb300	agree	Removes item from one of two lists (at +0xd0 or +0xe8) chosen by flag 0x40 at +0xcc, memmove, vcall, refcount dec
+0x144cfea40	agree	Calls Snd_LEngine_Destroy then release size 0x190 (400) if delete flag
+0x144d0d0a0	agree	Sets vtable 145487b90, releases size 8 if delete flag
+0x144d0d200	agree	Sets vtable 145487c00, releases size 8 if delete flag
+0x144d0d2f0	agree	Sets two vtables, calls two destroy helpers, releases size 0xA0 if delete flag
+0x144d0e2e0	agree	Sets vtable 145487b90, releases size 0x18 if delete flag
+0x144d0e520	agree	Finds entry in 0x20-byte-element table at +0x1a8, calls release; if entry fields all zero removes it via memmove; returns 0x34 if not found
+0x144d0fd00	agree	Sets vtable 145487d98, destroys member at +0x20, releases size 0x50 if delete flag
+0x144d0fda0	agree	Sets derived vtable, frees field at +0x50, restores base vtable 145487d98, destroys member, releases size 0x58
+0x144d130f0	agree	Sets vtable 145487d98, destroys member at +0x20, releases size 0x58 if delete flag
+0x144d136b0	agree	Decrements refcount at +0x68; at zero calls dtor then frees object

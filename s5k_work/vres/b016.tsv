@@ -1,0 +1,33 @@
+0x144dd7660	agree	Binary search u64 sorted array, sets found flag, else grows 1.5x and inserts sorted slot
+0x144dd7a90	agree	Loops 0x88-byte records, inserts unique u64 key (+0x70) into sorted vec, tracks min float (+0x30/+0x50) under flag
+0x144dd8500	agree	Resets emitter state, runs callback, scans keyed records, calls Snd_Ak_SetEmitterBuiltInParams with registry entry field
+0x144dd9690	agree	Binary search 16-byte entries by key at +8, inserts sorted slot if missing
+0x144ddbaf0	agree	AabbTree radius query, oriented rect closest point/distance per record, collects entries within radius
+0x144de62c0	agree	Calls member dtor then registry release size 0x1c0 when delete flag set; generic deleting dtor
+0x144de6c90	agree	Appends ptr to vector at +0x58 if absent, optionally mutual link on other, rollback on failure
+0x144de7920	agree	Grow sorted u64 array 1.5x (realloc/alloc+copy)
+0x144de79f0	agree	Binary search u64, insert sorted slot if missing, returns slot
+0x144de8020	agree	Sets vtable, releases member at +8, release size 0x30
+0x144df3740	agree	EnterCriticalSection, pops head of list at +0x50 under second lock, frees node, count-1; name specifics (pooled) not provable but role fits
+0x144df4f40	agree	Resets vtables and vector members, base dtor, registry release size 0x468
+0x144df6a50	agree	Arena alloc with align 4 then memcpy min(size, block header size)
+0x144df6ac0	agree	Arena alloc with given align then memcpy min(size, block header size)
+0x144df7cb0	agree	Void wrapper that just calls Ne_Heap_Realloc
+0x144dfa7d0	agree	Allocator realloc: size-class/page checks, reuse in place or alloc+memcpy+free
+0x144e02900	agree	Multi vtable reset, releases two refs (fields 8,9) via call, base dtor, size 0x68
+0x144e03160	agree	Sets multiple vtables, base dtor, registry release size 0xe0
+0x144e03f00	agree	Sets three vtable slots, base dtor, release size 0x80
+0x144e045f0	agree	Sets vtable, release size 0x20
+0x144e04690	agree	Member dtor at +0x20, vtable, release size 0x28
+0x144e046e0	agree	Sets vtable, release size 0x28
+0x144e08340	agree	Vtables, two member dtor calls at +0x118, base dtor, release size 0x128 (296)
+0x144e086e0	agree	CriticalSection, linear scan 0x38-byte entries by u32 key, memmove erase
+0x144e08860	agree	Sets vtable, release size 8
+0x144e08a60	agree	Sets vtable, release size 0x18
+0x144e08a90	agree	Moves pair from src, zeroes src, atomically releases old control block (use/weak counts)
+0x144e0f1b0	agree	Calls member dtor, registry release size 0xb0
+0x144e0fad0	agree	Releases shared-ptr pair range, frees buffer, zeroes begin/end/cap
+0x144e0fb60	agree	Vector destroy at +0x50, sub/string dtor, release size 0x68
+0x144e1a0d0	partial	Big TDF printer: appends prefix then ~25 members via vcall+0x20 with format strings; 'NucleusTokenInfo' not provable from body
+0x144e1bd00	agree	Releases shared-ptr pair range, frees buffer, zeroes vector
+0x144e1bd70	agree	Same, calling range release 144e4b950

@@ -1,0 +1,19 @@
+0x144d66f90	agree	GetLocaleInfoA(LOCALE_STIMEFORMAT 0x1003), rewrites %#I/%I/%#H/%H style specifiers, then calls Strptime with converted format.
+0x144d68150	agree	Decrements node refcount at +0x14 under semaphore, unlinks node from global list when it hits zero, decrements global count and calls AtExitCleanup at 1; OS-global list ref release (decompile header shows old name).
+0x144d68200	agree	Creates per-pid named mutex, reads/sets process env var holding global block pointer, allocs global list head with HeapAlloc, refcounts it; init of OS-global system.
+0x144d68440	agree	Decrements global refcount, frees global block via HeapFree and clears the per-pid env variable with SetEnvironmentVariableA(name,0).
+0x144d68550	agree	GetModuleFileNameA(NULL,buf,size) with size assert; returns length or 0.
+0x144d685c0	agree	GetModuleFileNameW(NULL,...) wide variant with size assert.
+0x144d68630	agree	GetModuleFileNameA then trims back to last slash/backslash leaving directory.
+0x144d686c0	agree	GetModuleFileNameA into 260 buffer, trims to directory, converts to char16 via Strlcpy_Char16FromUtf8 into param_1.
+0x144d687a0	agree	GetModuleFileNameW then trims to last / or \ giving directory.
+0x144d69640	agree	Parses a scanf conversion spec: %%, '*' suppress, width digits, length modifiers (hh,h,l,ll,j,z,t,L,I8/16/32/64), conversion char, builds scanset bitmap for [...]; fills spec struct.
+0x144d69d50	agree	Integer reading helper for scanf: sign, 0x/0 prefix, base digit accumulation via get-char callback, overflow flag, count of chars consumed.
+0x144d6a930	agree	Appends param_2 16-bit chars from src to dest buffer struct (ptr,len,cap) clamped to capacity; memcpy count*2.
+0x144d6a990	agree	printf core: walks format, emits literal runs via callback, parses specs, handles %c %s %d %x %n %f with padding, wide/narrow string helpers.
+0x144d6c800	agree	UTF-16 (surrogate pair decode) to UTF-8 encode with bounded dest, returns written bytes and consumed count.
+0x144d6ca40	agree	UTF-32 to UTF-8 encode with bounded dest, outputs written and consumed counts.
+0x144d6cdb0	agree	UTF-8 decode (length table, continuation checks) to UTF-16 with surrogate generation; char-to-wide (16-bit) conversion.
+0x144d6d010	agree	Returns number of decimal digits of a 64-bit value via threshold compares (recurses for >=1e12).
+0x144d6d0f0	agree	Formats unsigned 64-bit into string: optional '-', non-10 bases by divide loop and reverse, base 10 with 2-digit table; uses CountDecimalDigits.
+0x144d6f590	agree	Converts char16 string to UTF-8 chunks via Char16ToChar, emits with width/padding via output callback; sprintf %S/%ls style string helper.

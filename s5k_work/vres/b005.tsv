@@ -1,0 +1,37 @@
+0x144d792e0	agree	Wide string append-range with SSO (cap 0xb): grows via allocator vtable +0x10, copies old + new chars, NUL-terminates, updates length; decompile header shows AssignRange but body appends at end; byte-identical twin of 0x144d79fe0.
+0x144d794c0	agree	Erase(pos,count): clamps count to remaining length (SSO or heap) and calls EraseRange(begin+pos, begin+pos+count).
+0x144d79530	agree	Erase range: memmove tail (incl NUL) over [first,last), reduces length (heap len or SSO remaining byte); returns first.
+0x144d79970	agree	Builds set {space(0x20), tab(9)}, scans from end for last char not in set, erases from there+1 to end; trailing whitespace trim (decompile header TrimSpaceTab).
+0x144d79b00	agree	Assign range: memcpy over existing content if source longer then AppendRange the remainder, else copy and erase the tail; wide string assign.
+0x144d79ea0	agree	Wide string append n copies of a char16 with SSO growth, NUL-terminate, update length; body-identical twin of 0x144d791a0.
+0x144d79fe0	agree	Wide string append range [first,last): grow via allocator vtable +0x10 if needed, copy, NUL-terminate, update length.
+0x144d7a1c0	agree	Erase range: memmove tail incl NUL over [first,last) and shrink length; same body as 0x144d79530.
+0x144d7a2e0	agree	Copy ctor: init SSO empty, takes allocator ptr (+0x18) and tag (+0x20) from source, then AssignRange from source's begin/end (decompile header String_CopyConstruct).
+0x144d7a390	agree	Constructs wide string from (src,pos,count): default allocator, SSO empty, clamps count to remaining length, AssignRange of substring (header InitFromRange).
+0x144d7a460	agree	Scans wide path forward to next '' or '/' (or ':'), skips leading UNC '\', returns pointer past separator; end defaults to NUL terminator.
+0x144d7a590	agree	Scans backward from end to previous separator ('','/',':'), handles trailing slash and UNC prefix, returns component start pointer.
+0x144d7a6f0	agree	Narrow path: returns pointer to last component after final '' or '/' (or ':'); returns end if path ends with separator; UNC prefix handled.
+0x144d7a7d0	agree	Wide twin of GetFileName8: returns pointer to filename after last separator/colon.
+0x144d7a900	agree	Wide path: scans backward from end for '.', stopping at separator or ':'; returns pointer to '.' else end (UNC prefix skipped via FindComponentFwd).
+0x144d7a9f0	agree	Appends path piece to wide string: if piece not relative, clears destination first; else ensures '' separator at end of dest, then AppendRange.
+0x144d7abc0	agree	Narrow: returns 0 if a ':' appears before first separator or path starts with '' or '/', else 1.
+0x144d7ac70	agree	Wide twin of IsRelative8: 0 if ':' found before separator or leading ''/'/', else 1.
+0x144d7ad20	agree	Gets wide string length via helper, if empty or last char not '' or '/' and room for 2 more chars, appends '' and NUL; returns 1 if added.
+0x144d7ade0	agree	Runs EntryFindFirst then loops FindNextFileW, skips '.' and '..' per flags, appends entries (file/dir kind, name, times, size) to list node chain with count cap; decompile header Dir_FindFirstEntry.
+0x144d7b220	agree	Converts UTF-8 dir and pattern args to wide (limit 0x104) and calls EntryFindFirst if both fit.
+0x144d7b2e0	agree	Builds dir+pattern wide path (default '*'), allocates 0x680 entry struct if none given, FindFirstFileW, fills name/dir flag/times/size/handle, frees on failure.
+0x144d7b680	agree	FindNextFileW on entry handle at +0x638, updates name, dir flag, times (FILETIME/1e7 - epoch offset) and size (decompile header FindNextFileW_Wrapper).
+0x144d7b9a0	agree	GetFileAttributesExW on non-empty path; true only if call succeeds, attrs != INVALID and directory bit (0x10) clear; return value lost in decompile.
+0x144d7ba20	agree	Converts UTF-8 path to wide string object then calls Eaio_FindEntryByPath and returns its bool; path-exists check.
+0x144d7c150	agree	Calls FindFirstFileW with path; if handle valid calls FindClose; existence probe (return value lost in decompile).
+0x144d7c3b0	agree	GetFileAttributesExW then maps attributes (directory 0x10, readonly bit, archive 0x20) to engine flag bits; returns flags (lost in decompile).
+0x144d7cb10	agree	If flag false: trims trailing separator copy and RemoveDirectoryW; if true: copies path and calls a recursive-delete helper (FUN_144d7ec30).
+0x144d7cbc0	agree	Allocates temp wide buffer (stack or heap), calls GetSpecialDirectoryWide, converts result to UTF-8 into output.
+0x144d7ccf0	agree	Switch on special dir id: GetTempPathW, GetWindowsDirectoryW, process dir, others via SHGetFolderPathW with CSIDL table; ensures trailing separator.
+0x144d7d580	agree	Validates wide path by mode: strips \?\ prefixes, checks drive letter/UNC, rejects chars < > : " | * ? and control chars <0x20, over-length, and reserved device names via table at 0x145f7a250 per component (full body read).
+0x144d7eaa0	agree	Splits path with GetFileName16, runs EntryFindFirst on directory with stack entry, closes find handle and frees entry; probe-and-release existence lookup (decompile header FindEntryByPath).
+0x144d7eed0	agree	Copies wide string, lowercases, trims space/tab, strips from first '.', then compares against a table of 23 names at 0x145f7a250 returning 1 on match; name table content not visible, but logic matches reserved-device-name test (decompile header WString_ToLower).
+0x144d7f3b0	agree	Deleting dtor: invokes callback functor destroy at +0x50, releases ref at +0x28 via vtable +0x10, if flag&1 releases object with size 0x80; identical to twin 0x144d7f4b0.
+0x144d7f4b0	agree	Deleting dtor: invokes callback functor destroy at +0x50, releases ref at +0x28 via vtable +0x10, if flag&1 releases object with size 0x80; identical to twin 0x144d7f3b0.
+0x144d7f510	agree	Copies up to param_3 bytes (clamped to source size at vtable +0x38) in 0x800-byte chunks: reads via source vtable +0x60, writes via dest vtable +0x70.
+0x144d7f610	agree	Calls stream read vtable +0x60 for 1 byte and returns whether exactly 1 byte was read.

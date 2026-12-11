@@ -1,0 +1,37 @@
+0x144e8a950	agree	Gate check then allocs 0xe8 op copying Live_AuthRequest_XoneClient_Ctor job; else delivers response via Deliver callee (CreateOperation)
+0x144e8b240	agree	Allocs 0xe8 op, Live_AuthRequest_XoneClientGuest_Ctor then _Make, returns shared ptr
+0x144e8b350	agree	Allocs 0xf8 request, vtable, Live_AuthRequest_XoneClientGuest_Ctor copy, Live_FuncPairAndRefCounted_ReleaseMembers, shared-ref counting, returns ptr
+0x144e8b550	agree	Gate check then allocs 0xe8 op copying Live_AuthRequest_XoneClientGuest_Ctor job; else delivers response via Deliver callee (CreateOperation)
+0x144e8be40	agree	Allocs 0xe8 op, Live_AuthRequest_XoneBlazeServer_Ctor then _Make, returns shared ptr
+0x144e8bf50	agree	Allocs 0xf8 request, vtable, Live_AuthRequest_XoneBlazeServer_Ctor copy, Live_AuthRequest_XoneBlazeServer_ReleaseMembers, shared-ref counting, returns ptr
+0x144e8c150	agree	Gate check then allocs 0xe8 op copying Live_AuthRequest_XoneBlazeServer_Ctor job; else delivers response via Deliver callee (CreateOperation)
+0x144e8ca40	agree	Allocs 0xe8 op, Live_AuthRequest_XbsxClient_Ctor then _Make, returns shared ptr
+0x144e8cb50	agree	Allocs 0xf8 request, vtable, Live_AuthRequest_XbsxClient_Ctor copy, Live_AuthRequest_XbsxClient_ReleaseMembers, shared-ref counting, returns ptr
+0x144e8cd50	agree	Gate check then allocs 0xe8 op copying Live_AuthRequest_XbsxClient_Ctor job; else delivers response via Deliver callee (CreateOperation)
+0x144e8d640	agree	Allocs 0xe8 op, Live_AuthRequest_XbsxClientGuest_Ctor then _Make, returns shared ptr
+0x144e8d750	agree	Allocs 0xf8 request, vtable, Live_AuthRequest_XbsxClientGuest_Ctor copy, Live_AuthRequest_XbsxClientGuest_ReleaseMembers, shared-ref counting, returns ptr
+0x144e8d950	agree	Gate check then allocs 0xe8 op copying Live_AuthRequest_XbsxClientGuest_Ctor job; else delivers response via Deliver callee (CreateOperation)
+0x144e8e240	agree	Allocs 0xe8 op, Live_AuthRequest_XbsxBlazeServer_Ctor then _Make, returns shared ptr
+0x144e8e350	agree	Allocs 0xf8 request, vtable, Live_AuthRequest_XbsxBlazeServer_Ctor copy, Live_AuthRequest_XbsxBlazeServer_ReleaseMembers, shared-ref counting, returns ptr
+0x144e8e550	agree	Gate check then allocs 0xe8 op copying Live_AuthRequest_XbsxBlazeServer_Ctor job; else delivers response via Deliver callee (CreateOperation)
+0x144e8ee40	agree	Allocs 0xe8 op, Live_AuthRequest_Token_Ctor then _Make, returns shared ptr
+0x144e8ef50	agree	Allocs 0xf8 request, vtable, Live_AuthRequest_Token_Ctor copy, Ne_TwoStdFunctionsSharedRef_ReleaseMembers_B, shared-ref counting, returns ptr
+0x144e8f150	agree	Gate check then allocs 0xe8 op copying Live_AuthRequest_Token_Ctor job; else delivers response via Deliver callee (CreateOperation)
+0x144e8fb50	agree	Allocs 0xf8 request, vtable, copies job via unnamed func_0x144e78e80 and releases via func_0x144e78e00, shared-ref handling: MakeShared Request0xf8 shape; callees unnamed
+0x144e8fd50	agree	Gate check then allocs 0xe8 op copying job via unnamed func_0x144e78e80; else delivers via unnamed func_0x144e78cc0: CreateOperation shape; callees unnamed
+0x144e90640	agree	Allocs 0xe8 op, Live_AuthRequest_SteamBlazeServer_Ctor then _Make, returns shared ptr
+0x144e90750	agree	Allocs 0xf8 request, vtable, Live_AuthRequest_SteamBlazeServer_Ctor copy, Live_AuthRequest_SteamBlazeServer_ReleaseMembers, shared-ref counting, returns ptr
+0x144e90950	agree	Gate check then allocs 0xe8 op copying Live_AuthRequest_SteamBlazeServer_Ctor job; else delivers response via Deliver callee (CreateOperation)
+0x144e91240	agree	Allocs 0xe8 op, Live_AuthRequest_Ps5Client_Ctor then _Make, returns shared ptr
+0x144e91350	agree	Allocs 0xf8 request, vtable, Live_AuthRequest_Ps5Client_Ctor copy, Live_AuthRequest_Ps5Client_ReleaseMembers, shared-ref counting, returns ptr
+0x144e91550	agree	Gate check then allocs 0xe8 op copying Live_AuthRequest_Ps5Client_Ctor job; else delivers response via Deliver callee (CreateOperation)
+0x144e91e40	agree	Allocs 0xe8 op, Live_AuthRequest_Ps5ClientGuest_Ctor then _Make, returns shared ptr
+0x144e91f50	agree	Allocs 0xf8 request, vtable, Live_AuthRequest_Ps5ClientGuest_Ctor copy, Live_AuthRequest_Ps5ClientGuest_ReleaseMembers, shared-ref counting, returns ptr
+0x144e92150	agree	Gate check then allocs 0xe8 op copying Live_AuthRequest_Ps5ClientGuest_Ctor job; else delivers response via Deliver callee (CreateOperation)
+0x144e92a40	agree	Allocs 0xe8 op, Live_AuthRequest_Ps5BlazeServer_Ctor then _Make, returns shared ptr
+0x144e92b50	agree	Allocs 0xf8 request, vtable, Live_AuthRequest_Ps5BlazeServer_Ctor copy, Live_AuthRequest_Ps5BlazeServer_ReleaseMembers, shared-ref counting, returns ptr
+0x144e92d50	agree	Gate check then allocs 0xe8 op copying Live_AuthRequest_Ps5BlazeServer_Ctor job; else delivers response via Deliver callee (CreateOperation)
+0x144e93640	agree	Allocs 0xe8 op, Live_AuthRequest_Ps4CrossGenClient_Ctor then _Make, returns shared ptr
+0x144e93750	agree	Allocs 0xf8 request, vtable, Live_AuthRequest_Ps4CrossGenClient_Ctor copy, Live_AuthRequest_Ps4CrossGenClient_ReleaseMembers, shared-ref counting, returns ptr
+0x144e93950	agree	Gate check then allocs 0xe8 op copying Live_AuthRequest_Ps4CrossGenClient_Ctor job; else delivers response via Deliver callee (CreateOperation)
+0x144e94240	agree	Allocs 0xe8 op, Live_AuthRequest_Ps4Client_Ctor then _Make, returns shared ptr

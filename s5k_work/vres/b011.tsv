@@ -1,0 +1,38 @@
+0x144da0840	agree	Locates curve-name/params, looks up named curve or builds group from p,a,b,generator,order,cofactor,seed, validates bit sizes (<0x296): group from params.
+0x144da1530	agree	Creates new point via method on group (param_2), copies from param_1, frees on failure: point dup.
+0x144da1650	agree	Requires prime-field method nid 0x196, same group check, nnmod X,Y,Z into point, field_encode via +0x118, sets Z_is_one.
+0x144da1d40	agree	Checks method slot +0xc0 exists and group/point curve match, then tail-calls it: point is-on-curve.
+0x144da20b0	agree	Requires char-two nid 0x197 with only one middle exponent set (+0x4c), returns it via out param.
+0x144da2130	agree	Requires char-two nid 0x197 with three middle exponents set, returns k1,k2,k3 via out params.
+0x144da21d0	agree	Uses method slot +400 if present else computes x^(order-2) mod order via ModExpMont with mont ctx (+0x90): Fermat inversion mod order.
+0x144da22f0	agree	Locates params, maps names to ids stored at +0x2c and +0x24, and seed via set_seed; errors on bad values: group set-params.
+0x144da2470	agree	Frees pre-computation by type at +0x98 (4 or 5), clears +0xa0 (header shows old name).
+0x144da2500	agree	Validates method, zallocs 0xb8, stores libctx/propq strdup, allocs order/cofactor bignums, calls method group_init (+8): ec_group_new_ex.
+0x144da2740	agree	Zalloc 0x70 EC key, libctx at +0x58, propq strdup +0x60, lock, default EC engine/method, ex_data, method init; engine is null here so only libctx/propq variant.
+0x144da2990	partial	Role is set key group: optional method slot +0x28, frees old group, dups group from param_2 (reads group fields) and bumps dirty counter; but param_2 is a group, so the FromKey part is unsupported.
+0x144da2b50	agree	Optional method slot +0x38, frees old pub point (+0x20), dups point param_2 on group, bumps counter: set public key.
+0x144da2bf0	agree	Stores conversion form at +0x34 and into group +0x2c.
+0x144da2d90	agree	Requires group and pub key, calls point2buf(group,pub,form,ctx): public key to buffer.
+0x144da2de0	agree	Oct bytes into pub point (alloc if null), bumps counter, sets conv form from first byte: oct to key public.
+0x144da30a0	agree	Runs quick check, then multiplies pub by order and requires infinity (checked slot 0xb8): full public key check.
+0x144da3230	agree	Checks key/group/pub non-null, pub not infinity, affine coords in field range, on-curve test: quick public check.
+0x144da3530	agree	Requires group/pub/priv, computes priv*G and compares to pub point, errors on mismatch: priv matches pub check.
+0x144da3cf0	agree	Generates random priv in [1,order-1], pub=priv*G, optionally runs self-test ECDSA sign/verify pairwise check; name merges both, supported.
+0x144da3ff0	agree	Nid to object, new ASN1 item, push new ASN1 type with int param on its stack; generic name fits but exact item type unknown.
+0x144da42a0	agree	Takes write lock, lhash DoAll with pile free, frees global lhash, nulls it, unlocks: global engine table free.
+0x144da4310	agree	Atomic refcount dec at +0x28, frees name, props, provider, lock, struct; same source file as encoder functions (header shows old Decoder name).
+0x144da4380	agree	Returns *param_1 (provider) with null-arg error (lib 0x3b encoder).
+0x144da43d0	agree	Returns property string at (+0x18)+8 with null error: get0_properties.
+0x144da4440	agree	Resolves name to id via namemap and compares with param_1[1]: encoder is-a name check.
+0x144da44a0	agree	Fetches methods (inner fetch), then iterates method store entries with callback in both stores: do_all_provided.
+0x144da4550	agree	Zalloc 0x68 (encoder ctx) with alloc error: ENCODER_CTX_new.
+0x144da45c0	agree	Loops over encoder instances in ctx and calls slot +0x58 (set_ctx_params) with params; returns 0 if any fails.
+0x144da46c0	agree	Pop-frees instance stack (+0x18), frees +0x30, clears passphrase data, frees ctx.
+0x144da4720	agree	Gets libctx data slot 10, write-locks, iterates/frees property entries, zeroes +0x20, unlocks: reset props; slot 10 meaning inferred.
+0x144da4760	agree	Gets libctx data slot 10, write-locks, sparse-array doall with callback, unlocks: for-each over store data.
+0x144da47b0	agree	Returns parsed properties at +0x20 with null-arg error.
+0x144da4810	agree	Creates property store (PropertyStore_New with libctx) if field +0x20 is null.
+0x144da4840	agree	Resolves libctx data slot 10 then takes exclusive SRW lock on its lock and sets flag.
+0x144da4890	agree	Resolves libctx data slot 10 then releases its SRW lock (exclusive or shared) and clears flag.
+0x144da48e0	agree	Resolves name (up to ':') or id via namemap, gets libctx slot 10 store, calls MethodStore_Fetch: fetch by name or id.
+0x144da49d0	agree	Resolves name (up to ':') to id via namemap, then MethodStore_Add with free callback: put by name.

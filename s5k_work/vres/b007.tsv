@@ -1,0 +1,38 @@
+0x144d8eb80	agree	Collects handlers for id 0xffffffff and param_2 from hash, dispatches via vtable+8 or callback (queued copy if locking/refcount); synchronous send.
+0x144d8f310	agree	Allocates new bucket array, relinks nodes by u32 key mod new count, frees old array, updates count; rehash.
+0x144d8f7e0	agree	Returns GetTickCount64()+10000, exactly as named.
+0x144d8f800	agree	vsnprintf into 0x200 stack buffer then calls global log callback with the string; format and emit.
+0x144d8f960	agree	Zero-inits struct, CreateSemaphoreA with initial/max counts (or 0x3fffffff in spin mode), error log on failure; create.
+0x144d8fa10	agree	Converts absolute deadline to ms via GetTickCount64()+10000, WaitForSingleObject, adjusts atomic count; deadline wait (spin-mode variant also).
+0x144d8fb70	agree	Atomically adds to count and ReleaseSemaphore, with spin-mode path; release with count.
+0x144d90500	partial	Copies a 0x40-byte name into object at +0x5c and NUL at +0x9b via *param_1; setter role proven, 'Executor' qualifier not provable.
+0x144d906d0	agree	Timed lock: WaitForSingleObject mutex or (Try)EnterCriticalSection with Sleep(1) loop, deadline via tick+10000, increments recursion count at +0x28.
+0x144d907c0	agree	Decrements recursion count at +0x28, LeaveCriticalSection or ReleaseMutex; mutex unlock.
+0x144d90ae0	agree	From param struct creates two semaphores (CreateSemaphoreA) and mutex (CreateMutexA) or critical section with spin count 0x100; log+trap on failure.
+0x144d90e00	partial	Locks inner mutex, adjusts waiter counts, waits on semaphore if needed, then releases mutex and ReleaseSemaphore(param_1+4,n); acquire/grant step of a rwlock, 'wake waiters' only part of it.
+0x144d91360	agree	Takes inner lock, drops reader count or clears writer, then wakes next writer or readers via Semaphore_Acquire on one of two sems, unlocks; rwlock release.
+0x144d92a74	partial	Per component gets block rows, pads edge blocks (memset and replicate DC), then also runs the MCU encode loop via entropy vtable; role right but function does more than padding.
+0x144d92cf0	partial	Builds block row pointer arrays and loops MCUs calling entropy encoder vtable+8, resumes on suspend; encode rows proven, 'CompressOutput' qualifier not provable.
+0x144d93abc	agree	Builds derived Huffman table: code lengths from bits, code assignment, ehufco/ehufsi arrays 0x500 bytes, JPEG error codes 0x34/9; matches jpeg_make_c_derived_tbl.
+0x144d95360	agree	Sets encode_mcu function pointers by progressive/optimize flags and allocates/clears 0x404 stat tables or builds derived tables per component; start_pass_huff.
+0x144d95960	agree	IsProcessorFeaturePresent(0x17) fastfail, else RtlCaptureContext/VirtualUnwind and UnhandledExceptionFilter; CRT invoke Watson.
+0x144d95aac	agree	Checks exception code 0xe06d7363 (C++ EH) with magic numbers, stores record, calls terminate, else returns 0; filter.
+0x144d95b6c	agree	MultiByteToWideChar on both strings into stack/heap buffers then CompareStringEx; handles lengths and DBCS lead-byte edge; CompareStringA impl.
+0x144d95ee0	agree	MultiByteToWideChar, LCMapStringEx, WideCharToMultiByte with stack/heap buffers; LCMapStringA impl.
+0x144d961dc	agree	GetModuleHandleW then three GetProcAddress results stored into globals; resolves WinAPI functions (names not visible, only the pattern).
+0x144d96440	agree	Zalloc of struct, sets cmp at +0x18, reserves num items via Sk_Reserve, frees on failure with ERR codes; sk_new_reserve.
+0x144d96530	agree	Grows data array: overflow check, min 4, growth x1.5, Realloc, error reporting; matches OPENSSL_sk_reserve.
+0x144d96690	agree	Mallocs stack struct, copies header, allocates array, calls copy func per non-NULL element and frees copied ones via free func on failure; deep copy.
+0x144d96940	agree	Bounds-checks index, takes element, memmove tail down, decrements count, returns removed element; sk_delete.
+0x144d96970	agree	Linear scan for pointer equal to param_2, removes by memmove, returns it; sk_delete_ptr.
+0x144d96ac0	agree	If no cmp linear pointer search; else sorts if unsorted (qsort) and bsearch with comparator, also counts equal run; sk_find_ex-like.
+0x144d96c60	agree	Reserves space, memmoves items up from index 0 (iVar5 = 0), stores element, clears sorted flag; sk_unshift/push front.
+0x144d96c80	agree	Returns first element and memmoves the rest down, decrements count; sk_shift.
+0x144d96d00	agree	Mallocs new stack, copies header fields, mallocs array and memcpy of count*8; sk_dup.
+0x144d96e20	agree	If not sorted and cmp set, qsort of items (8-byte elements) and sets sorted flag; sk_sort.
+0x144d97040	agree	Gets item at index, memmove tail, count--, returns removed; remove-at.
+0x144d97290	agree	Gets ex_data stacks from libctx, copies min length items, calls dup callbacks per class index and sets ex data on target; CRYPTO_dup_ex_data.
+0x144d97ea0	agree	If file open and buffer, fwrite-like (size 1, count param_3) on FILE* at +0x40, returns length on success; file BIO write.
+0x144d97ef0	agree	fread-like on FILE*, on 0 result checks feof and raises ERR with GetLastError; file BIO read.
+0x144d97fc0	agree	Computes strlen of string then fwrite-like to FILE* at +0x40, returns length; BIO puts.
+0x144d98030	agree	Clears buffer, fgets-like on FILE* at +0x40, returns strlen of result; BIO gets.

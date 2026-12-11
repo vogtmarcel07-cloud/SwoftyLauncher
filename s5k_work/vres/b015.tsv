@@ -1,0 +1,40 @@
+0x144dac900	agree	Reads point-format, cofactor-flag, encoding params and sets key flags/conv form; non-group ec_key other params from data
+0x144dace50	agree	Decodes algor param; OID type -> Obj2Nid==0x494, or explicit params -> group nid==0x494
+0x144dacf00	agree	Builds default EC key and sets group from X509 algor (named curve OID or explicit ECParameters)
+0x144dad070	agree	PKCS8 get0, algor params to EC group, then d2i ECPrivateKey; ec key from pkcs8
+0x144dad320	agree	strcasecmp name against 2-entry table, returns id, default 1 on null, -1 unknown
+0x144dad3b0	agree	Param (utf8/ptr) string compared against same 2-entry table as Name2Id; default 1
+0x144dad470	agree	strcasecmp name against 3-entry table, returns id, default 4 on null
+0x144dad500	agree	Param string compared to 3-entry point-format table; default 4
+0x144dad6d0	agree	Pushes group params (p,a,b, seed/generator octets, order, cofactor) with curve-type string by nid 0x196/0x197 into param builder
+0x144dadb60	agree	Dups RSA fields n,e,d,p,q,dmp1,dmq1,iqmp, multi-prime stack, pss params, ex_data; rsa dup
+0x144dade70	agree	Gets factors/exps/coeffs via stacks and pushes as BN params (and arrays for multi-prime)
+0x144dae050	agree	Locates n/e/d params, sets BN fields and multi-prime factor stacks into RSA key
+0x144dae280	agree	Compares PSS params to defaults and pushes hash/mgf1 hash names and saltlen to param builder
+0x144dae400	agree	Reads pss digest/mgf1/saltlen params, fetches EVP_MD, sets into PSS params struct
+0x144dae6a0	agree	Extracts hash and mgf1 hash from PSS params struct, defaults for saltlen/trailer
+0x144dae770	agree	ASN1 unpack of algor param into RSA PSS params item plus unpack-if-nid; PSS-specific part only via callees/refs
+0x144dae7d0	agree	Checks algor nid 0x390 (RSASSA-PSS), decodes params, extracts md/mgf1 md/saltlen into rsa pss params
+0x144daea30	agree	PKCS8 get0, d2i RSA key, param decode, sets flags by nid (6 RSA, 0x390 PSS)
+0x144daeb30	agree	For each name in null-terminated list locates param, gets BN, pushes onto stack
+0x144daff90	partial	RegQueryValueExW into 0x1000-byte buffer else zero fill; registry read confirmed but Logitech wheel SDK part not provable from body
+0x144db0080	agree	Sets vtable, RegCloseKey on handle at +8, optional release of 0x10 sized object
+0x144db2e80	agree	Binary search sorted pointer array, memmove removal, count-1
+0x144dbbc20	agree	Cancels snd requests by cookie, releases refcounted list at +0x20, frees size 0x30 via registry; ref-list owner dtor
+0x144dbe370	agree	Insert pointer at found pos, grow 1.5x, memmove tail; pointer array insert
+0x144dc9280	agree	memcpy shift of 0x1f8-byte elements down by one, count-1
+0x144dc9900	agree	memcpy shift of 0x118-byte elements down by one, count-1
+0x144dcd5b0	agree	Projects point on two axes (+0xa40,+0xa4c) clamped by half-extents (+0xa64,+0xa68) from origin +0xa28; closest point on oriented rect
+0x144dcd750	agree	Calls clamp then sqrt of squared distance to input point
+0x144dcdb50	agree	Closest point direction dotted with normal at +0x30, side flip, acosf; angle
+0x144dcdfc0	partial	Computes closest point and moves input by 0.01 along (point-closest) i.e. away from rect; 'Toward' direction not supported by body
+0x144dce0a0	agree	Closest point direction normalized (fallback to rect normal +0x30 with side test) then offsets param_4 by 0.01
+0x144dcfad0	agree	Linear search pointer array at +0xa00/count +0xa08, memmove remove
+0x144dd17d0	agree	Grow/alloc buffer of 0x58-byte records with 0x10 header, copy old; reserve
+0x144dd3710	agree	Unlinks node from global doubly-linked list with head/tail/count, deleting dtor frees size 0x20
+0x144dd4550	agree	Binary search u32 array and erase value via memmove
+0x144dd4630	agree	If value<=0 erase sorted 16-byte entry by key else insert key and store float at +8
+0x144dd46e0	agree	Find in 16-byte entry sorted vec at +0x100 and erase via memmove
+0x144dd4d70	agree	Grow 16-byte entry vec by 1.5x via realloc/alloc copy
+0x144dd4ed0	agree	Binary search u64 key in 16-byte entries, insert sorted if missing, return slot
+0x144dd5050	agree	Unlinks from second global doubly-linked list, deleting dtor size 0x20

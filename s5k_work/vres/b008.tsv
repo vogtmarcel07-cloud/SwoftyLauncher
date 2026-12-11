@@ -1,0 +1,41 @@
+0x144d98090	agree	Switch on BIO ctrl cmd: seek (fseek), eof, flush, set_close (8/9), set fp (0x6a, setmode/setvbuf), get fp (0x6b), set filename with fopen modes (0x6c); file BIO ctrl.
+0x144d98460	agree	If close flag set and FILE open, calls fclose-like and clears fields; returns 1; file BIO free.
+0x144d984d0	agree	Opens file via fopen-UTF8, on failure raises ERR with GetLastError, else creates BIO (Bio_NewEx) and BIO_ctrl 0x6a with close flag; BIO_new_file.
+0x144d98610	agree	Creates BIO of same file method, BIO_ctrl 0x6a set fp with flags param_2; BIO_new_fp.
+0x144d98690	agree	If no prefix/indent set, writes through and tracks last-char newline; else at line starts writes prefix string and indent via printf, splits by newline; prefix BIO write.
+0x144d988c0	agree	strlen then calls write-intern with the length, returns written count; BIO_puts-like for C string.
+0x144d98910	agree	Gets BIO, validates method bgets at +0x38 and size>=0, invokes callbacks (ctrl 0x85) around bgets call, error codes 0x79/0x7d/0x78; BIO_gets.
+0x144d98950	agree	Handles ctrl 0x4f (set prefix strdup), 0x50 (set indent), 0x51 (get indent), flush sets newline flag, otherwise forwards to next BIO ctrl; prefix BIO ctrl.
+0x144d98a70	agree	Zallocs 0x10-byte prefix state, sets newline flag, attaches as BIO data and sets init; prefix BIO new.
+0x144d98ae0	agree	Frees prefix string at +0 and state struct (two Crypto_Free); prefix BIO free.
+0x144d98b30	agree	Gets BIO, checks callback_ctrl method at +0x58 and cmd 0xe, runs BIO callback before/after, calls method; BIO_callback_ctrl.
+0x144d98c90	agree	Formats with printf engine into 0x800 stack buffer or heap, writes result via Bio_WriteEx and frees heap; BIO_vprintf.
+0x144d9a2d0	agree	Mallocs 0x18 bytes, error on failure; BN_GENCB_new (alloc only).
+0x144d9a330	agree	If non-null calls Crypto_Free; BN_GENCB_free.
+0x144d9a700	agree	Calls Obj18_New and ORs flag 8 at +0x14 on result (BN_FLG_STATIC_DATA-like secure flag); flagged new. Qualifier 'Obj18' from callee name.
+0x144d9a9c0	agree	Computes byte length from NumBits, pad length param -1 means exact, copies limbs big-endian (pointer decrements) with constant-time masking; BN to bin no pad.
+0x144d9aba0	agree	Rejects tolen<0, same limb copy but pointer increments (little endian) with zero padding to tolen; bn2lebinpad.
+0x144d9abf0	agree	Same body as previous (little-endian padded copy, tolen<0 -> -1); twin identical, cannot be distinguished from body.
+0x144d9aee0	agree	Allocs new BN, preserves flag 8, expands to source size, memcpy limbs and copies top/neg; BN_dup.
+0x144d9b000	agree	Computes word index bit>>6, expands and zero-fills new words, ORs 1<<(bit&63); BN_set_bit.
+0x144d9b840	agree	Zallocs, creates thread lock and lhash with case-insensitive hash/cmp, sets flag, cleans up on failure; namemap new.
+0x144d9b900	agree	Clears flag, frees all lhash nodes, lhash, thread lock and struct; namemap free.
+0x144d9baa0	agree	Under write lock calls AddNameInternal with strlen name, default namemap if NULL; ossl_namemap_add_name.
+0x144d9bbf0	agree	Under read lock calls NameToNumber on the map (default if NULL); locked lookup.
+0x144d9be70	agree	Splits separator-delimited names, checks existing numbers for consistency (errors 0x75/0x76/0xc0103) and adds each via AddNameInternal under write lock; add_names.
+0x144d9c100	agree	Hash of string at *param_1 with tolower per char, rotate and multiply mix; case-insensitive name hash.
+0x144d9c120	agree	Compares two strings char by char after tolower, returns difference; caseless compare.
+0x144d9c140	agree	Frees the strdup'd name at +0 (via HeapFree or hook) and then the entry; the visible tail is a free of entry; free-entry role holds.
+0x144d9c1b0	agree	Strndup of name, lhash retrieve, returns number at +8 or 0; namemap name to number.
+0x144d9c240	agree	Looks up number; if absent allocs 0x10 entry, strndup name, number from atomic counter if 0, inserts into lhash; add name internal.
+0x144d9c350	agree	For nid1 and nid2 adds short name, long name, OBJ_obj2txt text and extra name into namemap under write lock; get_legacy_evp_names.
+0x144d9c620	partial	Gets object name entry via ObjName_Get, maps nid, then body inlines the legacy-names adding sequence (spliced duplicate of previous function); callback role plausible but decompile is garbled and OBJ_NAME_do_all callback use not provable.
+0x144d9c760	agree	Checks pkey type 6 or 0x390 (RSA/RSA-PSS) else error 0x7f, gets legacy key and bumps refcount; EVP_PKEY_get1_RSA.
+0x144d9c800	agree	Calls get0_EC_KEY_int, then a check function; returns 0 if check fails, else key; EC key getter or NULL.
+0x144d9c840	agree	Checks pkey type == 0x198 (EC), else error 0x8e, returns legacy key or downgrades copy under lock; get0_EC_KEY_int.
+0x144d9c8b0	agree	Returns 0x10 plus count of extra obj name types (sk_num of global stack), else 0x10; type count.
+0x144d9c8e0	agree	Returns built-in table entry for index<0x10 else element of extra stack at index-0x10; type funcs getter.
+0x144d9c9ef	agree	Tail fragment: looks up pkey asn1 meth engine for nid, stores in *out, calls engine method at +0x50 and raises error 0x26/0x65 on failure; fits ENGINE get_pkey_asn1_meth tail (70-byte fragment only).
+0x144d9cbf0	agree	If flag 2 (dynamic) set frees two strings and the struct; EVP_PKEY_asn1_free.
+0x144d9cc70	agree	Calls generic fetch wrapper with operation id 10 and KeyMgmt New/Free callbacks; keymgmt fetch.
+0x144d9ccd0	agree	Atomic refcount decrement, at <2 frees name, provider, lock and struct; keymgmt free.

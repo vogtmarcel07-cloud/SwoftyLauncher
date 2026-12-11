@@ -1,0 +1,26 @@
+144ebd470	agree	Address-to-symbol lookup in MSVC map: range check, binary-search std::map trees, fills name and offset out params; calls Load first.
+144ebd820	agree	Switch on option id: 4 sets buffer size, 5 sets flag, 3 sets mode flag (asserts if already loaded); simple SetOption on map file object.
+144ebd930	agree	Opens map file stream, reads lines, memcmp for section markers, sscanf for symbol entries, inserts into maps; the MSVC map Load/parse routine.
+144ebe5e0	agree	Reads map lines, sscanf addresses, appends (rva,filepos) pairs to growing 16-byte-entry vector until target rva passed; fills RVA to file-pos array.
+144ebe8b0	agree	Binary search of rva/file-pos array, seeks stream to position, scans lines for the symbol covering rva, undecorates and fills result; Find RVA to file pos.
+144ebeb60	agree	Wide (2-byte) SSO string append of range [p2,p3) with grow/realloc; matches WString_AppendRange.
+144ebed40	agree	Clears wide string then finds wide NUL terminator and calls WString append range; assign from wide C string.
+144ebf970	agree	Calls MapFileMSVC dtor then releases object size 0x940 if flag bit0 set; scalar deleting dtor.
+144ebf9c0	partial	Assigns wide path at +0x18 then calls LoadParseSections and returns whether symbol vector non-empty; role right, GCC3 qualifier not provable from body (header shows MSVC).
+144ebfa80	partial	Binary search of 0x30-stride symbol vector by address minus base, undecorates name into out string; lookup role right, GCC3 qualifier unprovable (body identical to Apple twin).
+144ebfd20	partial	Option switch 3/4/5 identical to other map-file SetOption variants; GCC3 specificity not provable from body.
+144ebfdb0	partial	Parses link map lines starting with ' .' sections (strstr markers), builds sorted 0x30 symbol vector; plausible GNU ld map parse but marker strings unseen so GCC3 only inferred.
+144ec0730	agree	Resets vtable, destroys member vector, frees wide path string, releases 0x280 object if flag bit0; scalar deleting dtor size 0x280.
+144ec07e0	agree	Assigns path then calls LoadParse (Apple-style '#' and ']' symbol format callee) and checks symbols non-empty; SetPathAndEnsureLoaded role and Apple via callee body.
+144ec08a0	partial	Same address-binary-search symbol lookup as GCC3 twin, undecorate and fill; Apple qualifier unprovable from body.
+144ec0b40	partial	Generic option switch 3/4/5 identical to MSVC/GCC3; Apple qualifier not provable from body.
+144ec0bd0	agree	Parses map lines: '#' section header then lines with ']' skipped, name copied and inserted sorted into 0x30-stride symbol vector; LoadParse symbols.
+144ec1460	agree	Sets vtable, destroys vector member, frees wide string, releases 0x280 object if flag; deleting dtor size 0x280.
+144ec1520	agree	Assigns path if given then calls Callstack_MapFileSN_Load and returns non-empty symbol check; EnsureLoaded for SN map.
+144ec1580	agree	Clears loaded flags, resizes vectors to 0, resets offset to -1, closes stream sources and zero buffer sizes; reset and close streams.
+144ec1660	agree	Calls SN_Load, subtracts base, binary searches symbols or file-pos array via SN Fill/Find callees, undecorates name; address to representation for SN map.
+144ec1a40	partial	Option switch 3/4/5 identical to other map variants; SN qualifier not provable from body.
+144ec1ad0	agree	Opens map stream, scans lines with strstr markers, reads sscanf address/size, builds sorted symbol vector; SN map Load.
+144ec21b0	agree	Reads lines from SN map stream, sscanf address, appends (address,filepos) 16-byte pairs until target passed; fill address-to-file-pos array.
+144ec2470	agree	Binary search of addr/filepos array, seek, scan lines parsing address+size range containing param, assigns name; find address to file pos.
+144ec2650	agree	Destroys 0x30-stride elements then frees buffer via allocator vtable; vector48 destroy and free.

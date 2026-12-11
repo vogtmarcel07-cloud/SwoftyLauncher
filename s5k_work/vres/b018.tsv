@@ -1,0 +1,38 @@
+0x144e41f90	agree	CreateOperation body (alloc 0xe8 op, copies TokenService RpcJob via Live_TokenService_RpcJob_CopyConstruct, else DeliverResponse); 'Generic' qualifier unprovable but harmless
+0x144e42880	agree	MakeShared: allocs 0xe8 op, copies job arg, ctor via Live_TokenService_RpcJob_Ctor_RemoveAuthenticator, returns shared ptr
+0x144e42990	agree	MakeSharedInline: allocs 0xf8 request, sets vtable, CopyCtor RemoveAuthenticator, refcount release, returns ptr
+0x144e42b90	agree	CreateOperation: gate check, allocs 0xe8 op, copies job via RpcJob_CopyCtor_RemoveAuthenticator, else delivers response
+0x144e43480	agree	MakeShared: allocs 0xe8 op, copies job arg, ctor via Live_TokenService_RpcJob_Ctor_RefreshToken, returns shared ptr
+0x144e43590	agree	MakeSharedInline: allocs 0xf8 request, sets vtable, CopyCtor RefreshToken, refcount release, returns ptr
+0x144e43790	agree	CreateOperation: gate check, allocs 0xe8 op, copies job via RpcJob_CopyCtor_RefreshToken, else delivers response
+0x144e44080	agree	MakeShared: allocs 0xe8 op, copies job arg, ctor via Live_TokenService_RpcJob_Ctor_GrantTokenByPassword, returns shared ptr
+0x144e44190	agree	MakeSharedInline: allocs 0xf8 request, sets vtable, CopyCtor Password, refcount release, returns ptr
+0x144e44390	agree	CreateOperation: gate check, allocs 0xe8 op, copies job via RpcJob_CopyCtor_Password, else delivers response
+0x144e44c80	agree	MakeShared: allocs 0xe8 op, copies job arg, ctor via Live_TokenService_RpcJob_Ctor_GetGameState, returns shared ptr
+0x144e44d90	agree	MakeSharedInline: allocs 0xf8 request, sets vtable, CopyCtor GetGameState, refcount release, returns ptr
+0x144e44f90	agree	CreateOperation: gate check, allocs 0xe8 op, copies job via RpcJob_CopyCtor_GetGameState, else delivers response
+0x144e45880	agree	MakeShared: allocs 0xe8 op, copies job arg, ctor via Live_TokenService_RpcJob_Ctor_GrantTokenByExchange, returns shared ptr
+0x144e45990	agree	MakeSharedInline: allocs 0xf8 request, sets vtable, CopyCtor Exchange, refcount release, returns ptr
+0x144e45b90	agree	CreateOperation: gate check, allocs 0xe8 op, copies job via RpcJob_CopyCtor_Exchange, else delivers response
+0x144e46480	agree	MakeShared: allocs 0xe8 op, copies job arg, ctor via Live_TokenService_RpcJob_Ctor_GrantTokenByClientCredentials, returns shared ptr
+0x144e46590	agree	MakeSharedInline: allocs 0xf8 request, sets vtable, CopyCtor ClientCredentials, refcount release, returns ptr
+0x144e46790	agree	CreateOperation: gate check, allocs 0xe8 op, copies job via RpcJob_CopyCtor_ClientCredentials, else delivers response
+0x144e47080	agree	MakeShared: allocs 0xe8 op, copies job arg, ctor via Live_TokenService_RpcJob_Ctor_ChangeGameState, returns shared ptr
+0x144e47190	agree	MakeSharedInline: allocs 0xf8 request, sets vtable, CopyCtor ChangeGameState, refcount release, returns ptr
+0x144e47390	agree	CreateOperation: gate check, allocs 0xe8 op, copies job via RpcJob_CopyCtor_ChangeGameState, else delivers response
+0x144e47c80	partial	MakeShared role right, but callees are unnamed (Ne_Unk_144e308c0, FUN_144e30970); TokenSvc part not provable from body, Generic is placeholder
+0x144e47d90	partial	MakeSharedInline role right, but job copy/release callees unnamed (Ne_Unk_144e308c0, DestroyTwoFunctionsAndRef); TokenSvc part not provable
+0x144e47f90	partial	CreateOperation role right, job copy via unnamed Ne_Unk_144e308c0; TokenSvc part not provable from body
+0x144e48880	agree	MakeShared: allocs 0xe8 op, copies job arg, ctor via Live_TokenService_RpcJob_Ctor_GrantTokenByAnonymousToken, returns shared ptr
+0x144e48990	agree	MakeSharedInline: allocs 0xf8 request, sets vtable, CopyCtor AnonymousToken, refcount release, returns ptr
+0x144e48b90	agree	CreateOperation: gate check, allocs 0xe8 op, copies job via RpcJob_CopyCtor_AnonymousToken, else delivers response
+0x144e49480	agree	MakeShared: allocs 0xe8 op, copies job arg, ctor via Live_TokenService_RpcJob_Ctor_GrantTokenByAddAuthenticator, returns shared ptr
+0x144e49590	agree	MakeSharedInline: allocs 0xf8 request, sets vtable, CopyCtor AddAuthenticator, refcount release, returns ptr
+0x144e49790	agree	CreateOperation: gate check, allocs 0xe8 op, copies job via RpcJob_CopyCtor_AddAuthenticator, else delivers response
+0x144e4a080	agree	MakeShared: allocs 0xe8 op, copies job arg, ctor via Live_TokenInfoService_RpcJob_Ctor_GetTokenInfo, returns shared ptr
+0x144e4a190	agree	MakeSharedInline: allocs 0xf8 request, sets vtable, CopyCtor TokenInfoService GetTokenInfo, refcount release, returns ptr
+0x144e4a390	agree	CreateOperation: gate check, allocs 0xe8 op, copies job via TokenInfoService RpcJob_CopyCtor_GetTokenInfo, else delivers response
+0x144e4ad00	agree	MakeShared: allocs 0xe8 op, copies job arg, ctor via Vm_Live_JwkRpcRequest_Ctor (GetJwk request CopyCtor), returns shared ptr
+0x144e4ae10	agree	MakeSharedInline: allocs 0xf8 request, sets vtable, CopyCtor JwkServiceGetJwkRpcRequest, refcount release, returns ptr
+0x144e4b010	agree	CreateOperation: gate check, allocs 0xe8 op, copies job via JwkServiceGetJwkRpcRequest_CopyCtor, else delivers response
+0x144e4b950	agree	Loops 16-byte entries from param_1 to param_2, atomically decrements shared-ptr refcount at +8, calls dispose/destroy vtable slots; shared-ptr pair range release

@@ -1,0 +1,28 @@
+0x144d9ec10	agree	Zalloc 0xd0, lock new, libctx 0, default DH engine/method lookup, ex_data new, method init (+0x20), error lib 5: no-arg DH new.
+0x144d9ec30	agree	Atomic refcount dec at +0x90, on last ref calls method finish, engine finish, free ex_data, lock, ffc params, two bignums, struct.
+0x144d9ed00	agree	Constant-time bignum bit count of the bignum at +8 (p per Get0Pqg), -1 if null; DH-specific qualifier only via struct layout.
+0x144d9ed30	agree	If p (+8) non-null returns (numbits+7)/8 else -1: DH_size.
+0x144d9ede0	agree	Out-params get +8,+0x10,+0x18 (p,q,g) when non-null.
+0x144d9ee00	agree	Requires p/g present or supplied, calls FfcParams_Set0Pqg, refreshes named-group cache, bumps counter +0xc8, returns 1.
+0x144d9ef90	agree	Same DH allocation/init path with param_1 stored as libctx at +0xb0 and null engine: DH_new_ex.
+0x144d9efe0	agree	Shared DH alloc/init with engine param_1 and libctx param_2 (+0xb0); engine path inits and selects method.
+0x144d9f290	agree	Zalloc 200, lock, default DSA engine/method, ex_data (class 7), method init (+0x30), error lib 10: no-arg DSA new.
+0x144d9f2b0	agree	DSA alloc/init with engine param_1, null libctx: DSA_new_method.
+0x144d9f2d0	agree	Atomic refcount dec at +0x88, last ref frees method finish, engine, ex_data, lock, ffc params, bignums +0x68/+0x70, struct.
+0x144d9f3a0	agree	Constant-time bit count of bignum at +8 (p) returning -1 if null; same code as DH prime bits.
+0x144d9f3d0	agree	Bit length of p mapped to 80/112/128/192/256 security bits, limited by q bits/2 (<80 ->0).
+0x144d9f470	agree	Out-params get +8,+0x10,+0x18 when non-null.
+0x144d9f490	agree	Requires p,q,g present or supplied, calls FfcParams_Set0Pqg, bumps counter +0xc0, returns 1.
+0x144d9f510	agree	Frees and replaces +0x68 (pub) and +0x70 (priv) if given, bumps +0xc0, returns 1.
+0x144d9f5e0	agree	DSA alloc/init with param_1 stored as libctx at +0xb8 and null engine: DSA_new_ex.
+0x144d9f620	agree	Null/-8 guard, calls FfcParams_FromParams, on success bumps counter +0xc0 and returns result.
+0x144d9f660	agree	Shared DSA alloc/init with engine param_1 and libctx param_2 (+0xb8).
+0x144d9f900	agree	Calls group method finish (+0x10), frees mont ctx, generator via method, order/cofactor bignums, seed, extra buffers, struct (EC_GROUP_free body).
+0x144d9f9e0	agree	Checks method copy slot and same method, copies nid/curve name, mont ctx, generator, order, cofactor, seed, then calls method group_copy (+0x20).
+0x144d9fcf0	agree	Creates new EC group from src meth/libctx/propq (+0x15/+0x16/+0), copies via EC_GROUP_copy, frees on failure: dup.
+0x144d9fd60	agree	Validates generator, order and cofactor (bit-length checks), copies point/order/cofactor, derives cofactor if absent, sets up mont ctx for order.
+0x144da02d0	agree	Frees existing seed (+0x30), copies new seed buffer of given length, stores length at +0x38.
+0x144da03c0	agree	Calls group method slot +0x28 (set_curve), error if absent.
+0x144da0480	agree	Calls group method slot +0x38 (get_degree) else error.
+0x144da04e0	agree	Calls group method slot +0x48 (check_discriminant) else error.
+0x144da0540	agree	Compares curve nid/seed-less params: gets a,b,p from both groups via slot +0x30, compares, compares generators (slot 0xc8), order, cofactor; returns 0/1/-1 as EC_GROUP_cmp (header shows old name).

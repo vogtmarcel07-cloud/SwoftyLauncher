@@ -1,0 +1,24 @@
+144ec26b0	agree	Grow: allocates n*0x30 and moves elements; shrink destroys tail; npos/0 shrink-to-fit call; matches EASTL-style set_capacity for 48-byte elements.
+144ec29a0	agree	Same set_capacity logic for 16-byte elements: realloc and copy when larger, truncate when smaller, then shrink-to-fit copy at the end.
+144ec2c60	agree	Resets flags, resizes vectors to 0, closes stream buffers at +0x4d0/+0x560/+0x7b0, frees vectors/wstring, releases 0x870 object; offsets match the SN map class.
+144ec2e00	agree	Creates event, SymSetOptions, SymInitialize, SymLoadModuleExW on stored wide path, retries with alternate base addresses; DbgHelp PDB init.
+144ec31d0	agree	Uses SymGetLineFromAddr64 for file/line and SymFromAddr for symbol name, undecorates into result strings; DbgHelp address representation.
+144ec3410	agree	Sets vtable, SymUnloadModule64, SymCleanup, CloseHandle, frees wide string, releases 600-byte object if flag; deleting dtor of symbol handler.
+144ec34c0	agree	Indexes table at +0x48 by entsize +0x5a and count +0x5c, seeks and reads 32/64-bit header with endian swap (10 fields: name,type,flags,addr,offset,size,link,info,align,entsize); ELF section header; header name ReadProgramHeader wrong.
+144ec3540	agree	Reads section-name string table header via shstrndx (+0x5e), loops sections comparing names char by char with param string; find section header by name.
+144ec3a50	agree	Reads a 0x28 (32-bit) or 0x38/0x40 (64-bit) section header record from stream cursor with byte swap into output; ELF section header at cursor.
+144ec3c10	partial	Signed LEB128 decode from buffer at +0x18/+0x10 and cursor +0x40 with bounds assert; role clear, class qualifier DwarfSectionReader not provable from body.
+144ec3cd0	agree	Unsigned LEB128 decode from buffer, advances cursor +0x40, bounds-check assert; ULEB128 reader.
+144ec3d70	agree	Switch on DW_FORM codes: 5 data2,6 data4,7 data8,0xb data1,0xd sdata,0xf udata,0x17 sec_offset (4/8 by offset size); reads value into out.
+144ec4260	agree	Seeks, reads unit length (size-tagged), u16 version (>1), then abbrev offset/address size in v2-4 or unit type/addr size/offset in v5; DWARF CU header.
+144ec4390	agree	Sets vtables, calls cleanup if buffer member at +0x18 set, releases 0x70 object if flag bit0; deleting dtor of a stream object size 0x70.
+144ec43f0	agree	Computes DWARF unit header size by version/offset size, allocates unit_length+4/12 bytes, reads from section stream, SetData on memory stream; load unit into memory stream.
+144ec4510	agree	Same pattern as Sz70 dtor with release of 0x78 object; deleting dtor.
+144ec4570	agree	Destroys member at +0x70 (param_1+0xe), resets vtables, cleans buffer, releases 0xa0 object; deleting dtor with member.
+144ec45d0	agree	Acquires lock, loops over opcodes 1-7 (base index/startx_endx/startx_length/offset_pair/base_address/start_end/start_length), decodes begin/end, returns 1 if address within; range-list contains address.
+144ec4dd0	agree	Identical to SzA0_A: member at +0x70 dtor, vtable reset, release 0xa0; deleting dtor with member.
+144ec4ef0	agree	Allocates (section size - offset) bytes, seeks section stream at offset, reads all and SetData on memory stream; load section tail into memory stream.
+144ec7250	agree	Allocates new bucket array (n+1 slots, sentinel -1), moves each chained node to bucket hash%n, frees old array, stores new count/pointer; hash table rehash.
+144ec73f0	agree	Destroys member at +0x78 (param_1+0xf), resets vtables, cleans buffer, releases 0xd0 object; deleting dtor with member.
+144ec7450	agree	Reads version (2-5), address/offset sizes, header length, min inst length, line base/range/opcode base, then directory/file name tables (v<5 string lists, v5 ULEB format pairs); line program header reader.
+144ec82d0	agree	Reads count byte then count pairs of ULEB128 into a growing 16-byte-entry vector; ULEB pair vector reader.

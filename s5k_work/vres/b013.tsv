@@ -1,0 +1,32 @@
+0x144da7b90	agree	DH group translate: nid<->name via lookups, case 4 uses atoi then name lookup (errors 0x40a/0x416); decompile also inlines the shared default_fixup_args switch (merged tail).
+0x144da7c90	agree	DH paramgen type translate: on set (case 4) atoi then lookup of type name string, error 0x435/0xde, then default_fixup_args.
+0x144da7d50	agree	EC param encoding translate: int 0/1 <-> two strings (named_curve/explicit style), unknown gives error 0x46a/0x93; wraps fixup_args.
+0x144da8050	agree	RSA padding mode translate: 7-entry int/string table scan both directions, errors 0x527/0x531/0x545; handles int and string param types.
+0x144da8320	partial	RSA PSS saltlen int<->string translate (3-entry table at 0x14549c010 plus vsnprintf/atoi fallback) is clear; the _B suffix (second copy) is not provable from the body.
+0x144da84c0	agree	Translates int<->name using a 3-entry table at 0x14549c040 (no printf/atoi fallback), wraps default_fixup_args; table-3 int-to-name role matches.
+0x144da85e0	agree	Gets group name from pkey: DH (type 0x1c) nid->name or EC (0x198) curve nid->name, error 0x609 otherwise; sets string+len then fixup_args.
+0x144da86f0	agree	Gets private key payload from pkey: DH priv (type 0x1c) or EC priv (0x198), error 0x636; sets param_3+0x20 then fixup_args.
+0x144da87c0	agree	Gets public key payload: DH, DSA (0x74), EC point2buf of public point (0x198) with BN_CTX, error 0x673; frees buffer after fixup.
+0x144da8990	agree	Gets a BN payload from DH (0x1c) or DSA (0x74) key via getter, error 0x69c otherwise; which BN is p rests on callee order only, role (dh/dsa payload getter) proven.
+0x144da8ba0	agree	EC (0x198) key: calls helper returning curve nid from decoded explicit params, error 0x6e7 if <0, else 0x6ed non-EC; stores int and fixup_args.
+0x144da8f20	agree	RSA (type 6) Get0Rsa, requires extra-prime count !=0, fetches factor array via helper, takes element at fixed index 0 and fixup_args (get-only).
+0x144da8fe0	agree	Same RSA array getter; requires count>1 and takes element at index 1 of the array.
+0x144da90a0	agree	Same RSA array getter; requires count>2 and takes element at index 2.
+0x144da9160	agree	Same RSA array getter; requires count>3 and takes element at index 3.
+0x144da9220	agree	Same RSA array getter; requires count>4 and takes element at index 4 (buffer offset 32).
+0x144da92e0	agree	Same RSA array getter; requires count>5 and takes element at index 5.
+0x144da93a0	agree	Same RSA array getter; requires count>6 and takes element at index 6.
+0x144da9460	agree	Same RSA array getter; requires count>7 and takes element at index 7.
+0x144da9600	agree	RSA (type 6): count check then a two-output multi-prime helper, takes element 0 of the first array, fixup_args; indexed extra-prime param getter.
+0x144da96c0	agree	Same as ExtraPrime0 with count>1 and element index 1.
+0x144da9780	agree	Same with count>2 and element index 2.
+0x144da9840	agree	Same with count>3 and element index 3.
+0x144da9900	agree	Same with count>4 and element index 4.
+0x144da99c0	agree	Same with count>5 and element index 5.
+0x144da9a80	agree	Same with count>6 and element index 6.
+0x144da9b40	agree	Same with count>7 and element index 7.
+0x144da9c70	partial	RSA getter with const idx=1: count check idx-1<n, two-output multi-prime helper, reads element idx*8 of an output array; role (indexed RSA param) proven, but whether it is a prime factor (Factor) vs exponent/coefficient is not provable.
+0x144da9ce0	partial	Same template with const idx=2; indexed RSA param getter proven, 'Factor' semantics unprovable (idx 0 branch uses a different single getter).
+0x144da9d50	partial	Same template with const idx=3; indexed RSA param role proven, Factor qualifier unprovable.
+0x144da9dc0	partial	Same template with const idx=4; indexed RSA param role proven, Factor qualifier unprovable.
+0x144da9e30	partial	Same template with const idx=5; indexed RSA param role proven, Factor qualifier unprovable.

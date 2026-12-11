@@ -1,0 +1,2 @@
+Counter({'raise': 86, 'rename': 21}) 1
+('0x144d7f6d0', 'md_set\n    write_table(a.table, rows)\n  File "E:\\F1LAB_C\\SL_pr_l2-s5k\\re\\tools\\kb.py", line 149, in write_table\n    os.replace(tmp, p)\nPermissionError: [WinError 5] Zugriff verweigert: \'E:\\\\F1LAB_C\\\\SL_pr_l2-s5k\\\\re\\\\db\\\\functions.tsv.17424.tmp\' -> \'E:\\\\F1LAB_C\\\\SL_pr_l2-s5k\\\\re\\\\db\\\\functions.tsv\'\n')

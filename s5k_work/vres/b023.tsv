@@ -1,0 +1,50 @@
+0x144ea9e00	agree	Moves 3 args out, drops old shared ptr at +0x10, then calls Eadp RpcResponse_Deliver on this+0x18 with moved args, releases shared ref.
+0x144eaa050	agree	Calls member dtor on this+8, then frees object (size 200) when delete flag set.
+0x144eaa360	agree	Calls different member dtor on this+8 (FUN_144e94dd0), then frees size 200 if delete flag; same shape as twin, distinct callee.
+0x144eaa670	agree	Calls different member dtor on this+8 (FUN_144e959d0), then frees size 200 if delete flag; distinct callee.
+0x144eaed60	agree	Calls dtor FUN_144eae550 then releases object with size 0xa8 if flag&1; scalar deleting dtor of 0xa8-byte class.
+0x144eb0d60	agree	Calls dtor FUN_144eaf670 then releases object size 0xc8 (200) if flag&1; size matches Szc8.
+0x144eb1f70	agree	Frees heap std::string buffer at +0x18 (cap>0xf, aligned-alloc check) and atomically releases shared_ptr control block at +0x10.
+0x144eb21c0	agree	Tidies two MSVC std::strings at +8 and +0x28 (free heap if cap>0xf, reset size/cap/NUL); a string pair.
+0x144eb5d30	agree	Clears ptr/ctrl pair and atomically decrements shared control block use/weak counts, calling dispose/destroy; shared_ptr reset.
+0x144eb5e40	agree	Releases object with size 0x18 if flag&1, returns this; no other dtor work.
+0x144eb5ef0	agree	Allocs 0x50 bytes, sets vtable, copies field at +8 and copy-constructs two std::strings (+0x10,+0x30); std::function clone to heap size 0x50.
+0x144eb5f90	agree	Tidies string pair at +8 (Ne_CrtString_Tidy) then frees 0x50 if delete flag; deleting dtor size 0x50.
+0x144eb6050	agree	Allocs 0x40, sets vtable, copies field, copies shared_ptr (atomic inc on ctrl +8) and copy-constructs string at +0x20; clone to heap size 0x40.
+0x144eb6100	agree	Calls ReleaseStringAndSharedPtr on this+8 then frees 0x40 if delete flag; string+shared_ptr state deleting dtor.
+0x144eb6230	agree	Sets vtable then frees object size 0x500 if flag&1; deleting dtor size 0x500.
+0x144eb63b0	agree	Sets vtable (UNK_1454b6b48) then frees size 0x20 if flag&1; vtable-set deleting dtor size 0x20.
+0x144eb7e40	agree	MSVC std::string assign(first,last): SSO/heap capacity check, memcpy within capacity then erase tail, else copy cap bytes and append rest.
+0x144eb8320	agree	MSVC std::string append(first,last): grows capacity via allocator vfunc, memcpy old+new, NUL terminate, frees old heap buffer.
+0x144eb85d0	agree	MSVC string erase(first,last): memmove tail incl NUL, decrease size (heap or SSO remaining-count byte).
+0x144eb86b0	agree	Resets string length (heap or SSO) then calls FUN_144eb84f0 with fmt and va args; sprintf-style assign into string.
+0x144eb8700	agree	Constructs SSO std::string with global allocator (lazy-init), copies allocator from source, appends source range.
+0x144eb87b0	agree	Assign from C string: self-alias guard, clear, strlen loop, AppendRange.
+0x144eb8820	agree	VirtualQuery on address, GetModuleFileNameW of allocation base, converts to narrow into out buffer, empty string on failure.
+0x144eb8920	agree	If path null/empty queries exe module via psapi proc; else converts UTF-8 path to wide (Strlcpy_WcharFromUtf8) and calls EnumModuleNames with it.
+0x144eb89f0	partial	Captures callstack into array via RtlCaptureContext or provided context (param_3) and RtlVirtualUnwind loop; role right, Exception qualifier not provable (context arg could be exception ctx).
+0x144eb8bf0	agree	Gets thread id from handle; captures own context via RtlCaptureContext or suspends/GetThreadContext/resumes other thread; stores rip/rsp/rbp-like 3 regs at +0x20..0x30.
+0x144eb8c60	agree	Same as thread-context capture but taking sys thread id directly: OpenThread, Suspend, GetThreadContext, Resume, writes 3 regs to out context.
+0x144eb9240	agree	Thread-safe static init: LoadLibraryW + 3 GetProcAddress (psapi procs), sets ok flag, registers atexit; returns table address.
+0x144eb9350	agree	Fills module info: GetModuleFileNameW to narrow path string, file name via GetFileName, copies base/size from param_4; or clears fields when flag set.
+0x144eb9510	agree	psapi EnumProcessModules loop, per module GetModuleInformation/BaseName/GetModuleFileNameW, calls name-match helper with param_1 until match.
+0x144eb9740	agree	psapi EnumProcessModules, per module GetModuleInformation then ModuleInfo_Init into array stride 0x3a8, bounded by param_2; count-only when param_1 null.
+0x144eb9920	agree	MSVC string assign(first,last) twin using AppendRange_B and EraseRange; same logic as AssignRange.
+0x144eb9a30	agree	MSVC string append(first,last) twin; grow via allocator vfunc, memcpy, NUL, free old heap (no SSO-pointer check); same logic as AppendRange.
+0x144eb9c00	agree	String erase(first,last): memmove tail incl NUL and decrement length (heap or SSO).
+0x144eb9ca0	agree	Constructs string content from [first,last): SSO if <0x18 else allocates via allocator vfunc, memcpy, NUL terminate.
+0x144eb9d60	partial	Opens file, reads header: SCE magic, ELF e_machine mapping to arch id, path-substring checks to platform id; outputs platform+arch. Detect role right; MapFile qualifier not provable from body (callee LinkMapFile_Construct).
+0x144eba9a0	agree	Loads module DBs lazily, iterates lookup list calling vfunc+0x20 with flags, formats hex address via sprintf if flag 8, appends source context lines if flag 4.
+0x144ebaae0	agree	Enumerates process modules into 0x3a8-stride array, adds database files per module via AddDatabaseFile/ForBasePath, plus exe path .pdb/.map variants; sets loaded flag.
+0x144ebb240	agree	Converts utf8 path to wide, checks file exists, skips if name already in list (vfunc+0x60 compare), else AddDatabaseFileEx; frees string.
+0x144ebb3c0	agree	Takes base path string, for two path variants converts to wide, tries two extensions, checks exists and not-already-added, calls AddDatabaseFileEx.
+0x144ebb7c0	agree	Locates source file (search dirs), reads whole file, iterates lines around target line +/- context, appends numbered/marked lines to output string.
+0x144ebbca0	agree	Calls dtor FUN_144eba280 then releases object size 0x70 if flag&1.
+0x144ebbde0	agree	Frees heap buffers of four std::strings at +0,+0x28,+0x50,+0x78 via per-string allocator vfunc+0x18 when heap flag set.
+0x144ebbeb0	agree	Copy-constructs record of four std::strings (each with allocator/flag) at +0,+0x28,+0x50,+0x78 plus 3 ints at +0xa0..+0xa8.
+0x144ebc120	partial	Sets allocator (or lazy global default) into five fields at +8,+0x40,+0x58,+0x78,+0xa0; setter role right, ExceptionHandler class not provable from body.
+0x144ebcb30	agree	Dtor calls on members +0x50 and +0x10, frees bucket array via allocator if size>1, then releases object size 0xd0 if flag&1.
+0x144ebcbb0	agree	Allocs 0xc0 node, key u64 from param_3, copy-constructs StringQuadRecord, hashes key mod bucket count, if key exists frees new node and returns existing else InsertNodeWithRehash.
+0x144ebcf00	agree	Dtor: sets vtable, closes two stream buffers (SetSource/SetBufferSizes), frees lists/vectors/strings; layout matches the MapFileMSVC Load/Reset siblings (qualifier from siblings).
+0x144ebd270	agree	Assigns wide path to +0x18 if given; when flag==0 calls MapFileMSVC_Load and returns whether +0x850 loaded ptr is set; else returns 1.
+0x144ebd2c0	agree	Resets state: clears flags, resets two stream buffers, empties lists/maps/vectors incl clearing +0x850 loaded ptr; returns 1. Same container offsets as dtor.

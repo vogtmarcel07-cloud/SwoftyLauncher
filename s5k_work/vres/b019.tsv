@@ -1,0 +1,52 @@
+0x144e4b9d0	agree	Loops 16-byte entries from param_1 to param_2, atomically decrements shared-ptr refcount at +8 of control block, calls dispose/destroy vtable slots (pair range release)
+0x144e4ed20	agree	Sets vtable 1454ac5e8, if (flags&1) calls Ne_Registry_ReleaseObjectIfRegistered(this,0x68); size in name matches deleting-dtor pattern
+0x144e4ed80	agree	Sets vtable 1454ac608, if (flags&1) calls Ne_Registry_ReleaseObjectIfRegistered(this,0x90); size in name matches deleting-dtor pattern
+0x144e4ede0	agree	Sets vtable 1454ac628, if (flags&1) calls Ne_Registry_ReleaseObjectIfRegistered(this,0xc0); size in name matches deleting-dtor pattern
+0x144e4ee40	agree	Sets vtable 1454ac648, if (flags&1) calls Ne_Registry_ReleaseObjectIfRegistered(this,0x80); size in name matches deleting-dtor pattern
+0x144e4eea0	agree	Sets vtable 1454ac668, if (flags&1) calls Ne_Registry_ReleaseObjectIfRegistered(this,0x2a0); size in name matches deleting-dtor pattern
+0x144e51f00	agree	Allocs 0xb8, sets vtable, copies shared ref (+8/+0x10 with refcount inc) and Live_JwkServiceGetJwkRpcRequest_CopyCtor: functor clone of Jwk request with shared ref
+0x144e521d0	agree	Calls FUN_144e4b8e0(this+8) (member destroy) then if flag set Ne_Registry_ReleaseObjectIfRegistered(this,200): destroy and release functor; no class detail
+0x144e528a0	agree	Writes optional message fields 1 and 2 via Ne_Protobuf_WriteMessageField when non-null, then field 3 tag 0x1a length-delimited via vtable size/serialize
+0x144e535a0	agree	Writes optional message fields 0x5fb and 0x5fc, then tag varint 0x2fea (field 0x5fd, wire 2) with length and vtable serialize; fits WriteOptionalTags5fb
+0x144e5da60	agree	Checks callback ref valid, then either InvokeCallbackAndRelease(this+0x60) or alt handler at +0x20, releases the three response args and shared ptr; RpcResponse deliver
+0x144e5f2b0	agree	Checks callback ref valid, then either InvokeCallbackAndRelease(this+0x60) or alt handler at +0x20, releases the three response args and shared ptr; RpcResponse deliver
+0x144e60640	agree	Checks callback ref valid, then either InvokeCallbackAndRelease(this+0x60) or alt handler at +0x20, releases the three response args and shared ptr; RpcResponse deliver
+0x144e619d0	agree	Checks callback ref valid, then either InvokeCallbackAndRelease(this+0x60) or alt handler at +0x20, releases the three response args and shared ptr; RpcResponse deliver
+0x144e62d60	agree	Checks callback ref valid, then either InvokeCallbackAndRelease(this+0x60) or alt handler at +0x20, releases the three response args and shared ptr; RpcResponse deliver
+0x144e640f0	agree	Checks callback ref valid, then either InvokeCallbackAndRelease(this+0x60) or alt handler at +0x20, releases the three response args and shared ptr; RpcResponse deliver
+0x144e653c0	agree	Checks callback ref valid, then either InvokeCallbackAndRelease(this+0x60) or alt handler at +0x20, releases the three response args and shared ptr; RpcResponse deliver
+0x144e66750	agree	Checks callback ref valid, then either InvokeCallbackAndRelease(this+0x60) or alt handler at +0x20, releases the three response args and shared ptr; RpcResponse deliver
+0x144e67ae0	agree	Checks callback ref valid, then either InvokeCallbackAndRelease(this+0x60) or alt handler at +0x20, releases the three response args and shared ptr; RpcResponse deliver
+0x144e68e70	agree	Checks callback ref valid, then either InvokeCallbackAndRelease(this+0x60) or alt handler at +0x20, releases the three response args and shared ptr; RpcResponse deliver
+0x144e6a200	agree	Checks callback ref valid, then either InvokeCallbackAndRelease(this+0x60) or alt handler at +0x20, releases the three response args and shared ptr; RpcResponse deliver
+0x144e6b590	agree	Checks callback ref valid, then either InvokeCallbackAndRelease(this+0x60) or alt handler at +0x20, releases the three response args and shared ptr; RpcResponse deliver
+0x144e6c920	agree	Checks callback ref valid, then either InvokeCallbackAndRelease(this+0x60) or alt handler at +0x20, releases the three response args and shared ptr; RpcResponse deliver
+0x144e6dcb0	agree	Checks callback ref valid, then either InvokeCallbackAndRelease(this+0x60) or alt handler at +0x20, releases the three response args and shared ptr; RpcResponse deliver
+0x144e6f040	agree	Checks callback ref valid, then either InvokeCallbackAndRelease(this+0x60) or alt handler at +0x20, releases the three response args and shared ptr; RpcResponse deliver
+0x144e703d0	agree	Checks callback ref valid, then either InvokeCallbackAndRelease(this+0x60) or alt handler at +0x20, releases the three response args and shared ptr; RpcResponse deliver
+0x144e71760	agree	Checks callback ref valid, then either InvokeCallbackAndRelease(this+0x60) or alt handler at +0x20, releases the three response args and shared ptr; RpcResponse deliver
+0x144e72af0	agree	Checks callback ref valid, then either InvokeCallbackAndRelease(this+0x60) or alt handler at +0x20, releases the three response args and shared ptr; RpcResponse deliver
+0x144e73e80	agree	Checks callback ref valid, then either InvokeCallbackAndRelease(this+0x60) or alt handler at +0x20, releases the three response args and shared ptr; RpcResponse deliver
+0x144e75210	agree	Checks callback ref valid, then either InvokeCallbackAndRelease(this+0x60) or alt handler at +0x20, releases the three response args and shared ptr; RpcResponse deliver
+0x144e765a0	agree	Checks callback ref valid, then either InvokeCallbackAndRelease(this+0x60) or alt handler at +0x20, releases the three response args and shared ptr; RpcResponse deliver
+0x144e77930	agree	Checks callback ref valid, then either InvokeCallbackAndRelease(this+0x60) or alt handler at +0x20, releases the three response args and shared ptr; RpcResponse deliver
+0x144e7a050	agree	Checks callback ref valid, then either InvokeCallbackAndRelease(this+0x60) or alt handler at +0x20, releases the three response args and shared ptr; RpcResponse deliver
+0x144e7b320	agree	Checks callback ref valid, then either InvokeCallbackAndRelease(this+0x60) or alt handler at +0x20, releases the three response args and shared ptr; RpcResponse deliver
+0x144e7c6b0	agree	Checks callback ref valid, then either InvokeCallbackAndRelease(this+0x60) or alt handler at +0x20, releases the three response args and shared ptr; RpcResponse deliver
+0x144e7da40	agree	Checks callback ref valid, then either InvokeCallbackAndRelease(this+0x60) or alt handler at +0x20, releases the three response args and shared ptr; RpcResponse deliver
+0x144e7edd0	agree	Checks callback ref valid, then either InvokeCallbackAndRelease(this+0x60) or alt handler at +0x20, releases the three response args and shared ptr; RpcResponse deliver
+0x144e814f0	agree	Checks callback ref valid, then either InvokeCallbackAndRelease(this+0x60) or alt handler at +0x20, releases the three response args and shared ptr; RpcResponse deliver
+0x144e82880	agree	Checks callback ref valid, then either InvokeCallbackAndRelease(this+0x60) or alt handler at +0x20, releases the three response args and shared ptr; RpcResponse deliver
+0x144e83c10	agree	Checks callback ref valid, then either InvokeCallbackAndRelease(this+0x60) or alt handler at +0x20, releases the three response args and shared ptr; RpcResponse deliver
+0x144e84fa0	agree	Checks callback ref valid, then either InvokeCallbackAndRelease(this+0x60) or alt handler at +0x20, releases the three response args and shared ptr; RpcResponse deliver
+0x144e88240	agree	Allocs 0xe8 op, copies args, Live_AuthRequest_MobileClient_Ctor then _Make; returns shared ptr (MakeShared Op0xe8)
+0x144e88350	agree	Allocs 0xf8 request, sets vtable, Live_AuthRequest_MobileClient_Ctor copy, ReleaseMembers, refcount handling (MakeShared Request0xf8)
+0x144e88550	agree	Gate check then allocs 0xe8 op copying Live_AuthRequest_MobileClient_Ctor job; else delivers response via Deliver_144e84fa0 (CreateOperation)
+0x144e88e40	agree	Allocs 0xe8 op, Live_AuthRequest_MobileXplayAndroid_Ctor then _Make; returns shared ptr
+0x144e88f50	agree	Allocs 0xf8 request, vtable, Live_AuthRequest_MobileXplayAndroid_Ctor copy and ReleaseMembers, refcounting
+0x144e89150	agree	Gate check then allocs 0xe8 op copying MobileXplayAndroid auth request; else Deliver_144e83c10 (CreateOperation)
+0x144e89a40	agree	Allocs 0xe8 op, Live_AuthRequest_MobileXplayIos_Ctor then _Make; returns shared ptr
+0x144e89b50	agree	Allocs 0xf8 request, vtable, Live_AuthRequest_MobileXplayIos_Ctor copy and ReleaseMembers, refcounting
+0x144e89d50	agree	Gate check then allocs 0xe8 op copying MobileXplayIos auth request; else Deliver_144e82880 (CreateOperation)
+0x144e8a640	agree	Allocs 0xe8 op, Live_AuthRequest_XoneClient_Ctor then _Make; returns shared ptr
+0x144e8a750	agree	Allocs 0xf8 request, vtable, Live_AuthRequest_XoneClient_Ctor copy and ReleaseMembers, refcounting

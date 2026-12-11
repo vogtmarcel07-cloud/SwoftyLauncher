@@ -1,0 +1,39 @@
+0x144d6f7f0	agree	Converts char32 string to UTF-8 chunks via Char32ToChar and emits through output callback with width/padding; sprintf string helper, UTF-32 flavor.
+0x144d700e0	agree	Converts narrow (UTF-8) string to 16-bit wide via CharToWChar chunks and emits through output callback with padding; helper for narrow-to-wide case.
+0x144d70340	agree	Copies 16-bit chars into temp buffer chunks (no transcoding) and emits via callback with padding; char16 to wchar(16-bit) helper (decompile header shows old name).
+0x144d70650	agree	Converts UTF-32 to UTF-16 with surrogate pairs in chunks and emits via callback with padding; char32 to wide helper.
+0x144d719a0	agree	Case-insensitive bounded byte compare: folds A-Z via ^0x20, stops at NUL or count n, returns difference.
+0x144d71ef0	agree	Decomposes IEEE double bits (sign, exponent, mantissa) into decimal digit string with rounding to requested digits; outputs decimal exponent and sign.
+0x144d72290	agree	Calls DoubleToDigits, adds sign/plus, inserts decimal point and zero padding to given precision (default 6), copies into output buffer; fixed-point formatter.
+0x144d74100	agree	Resolves GetUserDefaultGeoName via GetProcAddress, else GetUserGeoID(0x10)+GetGeoInfoA ISO code; builds 2-letter user geo/country code (decompile header shows old name LoadGeoNameApi).
+0x144d74a80	agree	Deleting dtor stub: if flag&1 calls Registry_ReleaseObjectIfRegistered(obj, 0x28); size hex 0x28 matches Size28.
+0x144d74ab0	agree	Looks up executor by (id,name) in a hash table under lock, creates AsyncExecutorImpl (0x9e0 bytes, ctor with 0x400) with one of two vtables by kind, caches default per id; platform executor creation.
+0x144d74df0	agree	Allocates 0x80-byte request from executor vtable, RequestInit, fills callback fields with flag byte 0, submits via vtable[0]; the Flagged twin sets the byte to 1 (qualifier only weakly supported).
+0x144d74ea0	agree	Same as plain post but takes extra arg and sets request byte at +0x78 to 1 (flag), then submits; Flagged qualifier supported only by that byte.
+0x144d75430	agree	Lock-free stack push: stores low 48 bits of head into node next slot, CAS head with tag counter increment (top 16 bits); node assert that next slot is 0.
+0x144d754d0	agree	Sets vtable to UNK_145495348 and, if flag&1, releases object via Registry_ReleaseObjectIfRegistered with size 8.
+0x144d75500	agree	Ctor (decompile header AsyncRequestAllocator_Init): sets vtables, semaphore, allocs 0x10000 block, memsets, writes flag 4 at +0x14 of each of 128 slots (stride 0x200); pool of 128 request slots.
+0x144d76290	agree	Asserts non-null, pushes request onto atomic stack at +0x58 via PushUntyped, increments pending counter, releases semaphore on first, wakes via vtable +0x70 if state 1->2.
+0x144d76460	agree	Executor main loop: pops pending requests, pops priority queue, dispatches to request family via vtable (+0x20 start,+0x28 complete), tracks in-flight, waits via vtable +0x78.
+0x144d76b10	agree	Request release: asserts not already freed(flag 4), decrements in-flight count if flag 1, destroys via vtable or returns to allocator vtable +0x18.
+0x144d76bb0	agree	Hash lookup of family id (uint key mod bucket count) in node chain at +0x120, returns family pointer at node+8, logs error if missing.
+0x144d76c70	agree	Pops all requests from atomic stack at +0x58 (swaps head), reverses list, dispatches each to family vtable +0x18, and pushes accepted ones into a binary heap at +0x88 (priority at +0x20, seq +0x18); also waits on semaphore.
+0x144d76f70	agree	Builds executor name from id kind/'global' string, sets name, flags, inserts two family objects (+0xf0,+0x100) keyed by their id (vtable[0]) into hash table at +0x110, registers them with the executor (decompile header shows old name Executor_Create).
+0x144d770f0	agree	Binary heap pop: returns pending slot at +0xb8 if set, else removes root of heap at +0x88..+0x90 with sift-down, ordered by int at +0x20 then u64 at +0x18.
+0x144d77260	agree	Lock-free slot take from preallocated ring: atomic index increment, CAS clears free bit (4) on slot flags; up to 16 tries else falls back to allocator vtable +8.
+0x144d773b0	partial	Stub only: logs an error message (line 0x234) and returns 2; role as unsupported queued-command handler fits vtable slot use, but 'Queued' qualifier unprovable from body.
+0x144d773f0	partial	Stub only: logs an error message (line 0x23a) and returns nothing; 'ExecuteCompleted' qualifier cannot be proven from the body, only that it is an unimplemented handler.
+0x144d77770	agree	Allocates (count*8+8) bytes (inline buffer if small, else allocator vtable +8), memsets count*8 to 0 and writes -1 sentinel at the end; hash bucket array alloc (decompile header AllocSlots).
+0x144d777e0	agree	Allocates new bucket array, relinks every node by (uint key % newsize), frees old array (to pool or allocator), stores new size and pointer.
+0x144d778b0	agree	Calls a dtor helper then if flag&1 releases object via Registry_ReleaseObjectIfRegistered with size 0x9b0.
+0x144d778f0	agree	Allocates new bucket array with -1 sentinel, rehashes every node using FNV-1a over node string key combined with two ints, relinks and frees old array; rebuild/rehash.
+0x144d77a30	agree	Initializes async I/O request object: vtable, 'IOA ' tag 0x41494f20, flags 8, global id counter, stores owner ref (addref vtable+8) and copies callback functor from param.
+0x144d77b50	agree	Dtor: invokes callback functor destroy at +0x50, releases ref at +0x28 via vtable +0x10, and if flag&1 releases object with size 0x60.
+0x144d77bb0	agree	Sets vtable UNK_1453872a0 and, if flag&1, releases object via Registry_ReleaseObjectIfRegistered with size 0x18.
+0x144d77c70	agree	Constructor (decompile header LinkMapFile_Construct): sets vtable, handle=-1, zeroes fields, copies optional path param (0x104 chars) into +0x28; File with path.
+0x144d78240	agree	Seek: returns 0 if handle -1, maps whence 0/1/2 to SetFilePointerEx method, stores GetLastError at +0x240 on failure, returns 1 on success.
+0x144d78580	agree	Async read: if stream flag 4 set logs error and calls completion with failure; else allocates 0x80 request from executor, RequestInit, fills buffer/size fields with byte 0, submits.
+0x144d78690	agree	Async read at offset: associates handle with executor IOCP (CreateIoCompletionPort), errors if bound to different executor, builds offset request (0x80, or 0x90 variant when flag 4) and submits.
+0x144d788a0	agree	Async write: if flag 4 set logs error and calls failure callback; else allocates 0x80 request, inlines RequestInit, copies callback functor, sets write vtable UNK_145495c48 and submits.
+0x144d78ab0	agree	Async write at offset: binds file handle to executor IOCP, builds write request with offset (0x80 or 0x90 variant by flag 4), copies callback functor, submits.
+0x144d791a0	agree	Appends n copies of a 16-bit char to a wide string with SSO (cap 0xb), grows via helper when needed, fills, NUL-terminates, updates length.

@@ -1,0 +1,10 @@
+0x144d62500	partial	strftime implementation: switch over % specifiers (A,B,C,D,F,H,I,M,S,T,U,V,W,X,Y,Z,a,b,c,d,e,j,m,n,p,r,t,u,w,x,y,z), recursion for composite formats, GetDateFormatA/GetTimeFormatA for locale; role proven, EaStdc library qualifier not provable from body
+0x144d63370	partial	strptime implementation: parses %-specifiers into tm fields (year, month, day, hour, min, sec, wday, yday), names/AM-PM compare via case table, recurses for D/R/T/r, locale convert helpers; role proven, EaStdC qualifier not provable from body
+0x144d643b0	agree	strncpy semantics: copies up to n bytes stopping at NUL, zero-pads remainder via memset, returns dest
+0x144d64b50	agree	UTF-32 to UTF-16: code points 0x10000..0x10FFFF to surrogate pairs (0xd7c0/0xdc00), counts units, NUL terminates, returns -1 on invalid
+0x144d652d0	partial	strlcat semantics: strlen of dest and src, truncation copy with NUL, returns total length wanted, asserts via Log_FormatS if dest already >= size; role proven, EaStdC qualifier not provable
+0x144d65500	agree	strstr: empty needle returns haystack, scans for first-char match then compares rest, returns pointer or NULL
+0x144d65820	partial	Calls StrtoI64 core and clamps to int32 range, sets errno 0x22 (ERANGE) on overflow/underflow with assert log; strtol-to-int32 role proven, EaStdC qualifier not provable
+0x144d65a30	agree	Sets up output state (size 0x7fffffff if buffer non-null) and calls Format_CoreEngine with varargs, NUL terminates at result length (clamped): checked sprintf-style format
+0x144d65ab0	agree	snprintf-style: buffer and size passed to Format_CoreEngine, then NUL terminates at result index or size-1 on overflow
+0x144d65cb0	partial	GetLocaleInfoA (short/long date format) and token-by-token conversion of locale date pattern (d,dd,M,MMM,yyyy etc.) to %-format string, then calls Strptime on it; role proven, EaStdC qualifier not provable

@@ -1,0 +1,37 @@
+0x144e94350	agree	Allocs 0xf8 heap obj, builds base+derived request (vtable, copies strings, refcount handling, ctor of auth request member, releases); returns shared-ptr out. Reads as make-shared of 0xf8 request.
+0x144e94550	agree	If dispatch state valid: allocs 0xe8 op (vtable, copies request+refs, queues via vfunc 0x28); else delivers RPC response via Deliver callee. Creates operation from request.
+0x144e94e40	agree	Allocs 0xe8 heap obj, copies strings/refs, ctors auth request, calls Make/RpcJob_Ctor on the block, stores result in out; make-shared of 0xe8 operation.
+0x144e94f50	agree	Allocs 0xf8 heap obj, builds base+derived request (vtable, copies strings, refcount handling, ctor of auth request member, releases); returns shared-ptr out. Reads as make-shared of 0xf8 request.
+0x144e95150	agree	If dispatch state valid: allocs 0xe8 op (vtable, copies request+refs, queues via vfunc 0x28); else delivers RPC response via Deliver callee. Creates operation from request.
+0x144e95a40	agree	Allocs 0xe8 heap obj, copies strings/refs, ctors auth request, calls Make/RpcJob_Ctor on the block, stores result in out; make-shared of 0xe8 operation.
+0x144e95b50	agree	Allocs 0xf8 heap obj, builds base+derived request (vtable, copies strings, refcount handling, ctor of auth request member, releases); returns shared-ptr out. Reads as make-shared of 0xf8 request.
+0x144e95d50	agree	If dispatch state valid: allocs 0xe8 op (vtable, copies request+refs, queues via vfunc 0x28); else delivers RPC response via Deliver callee. Creates operation from request.
+0x144e96640	agree	Allocs 0xe8 heap obj, copies strings/refs, ctors auth request, calls Make/RpcJob_Ctor on the block, stores result in out; make-shared of 0xe8 operation.
+0x144e96750	agree	Allocs 0xf8 heap obj, builds base+derived request (vtable, copies strings, refcount handling, ctor of auth request member, releases); returns shared-ptr out. Reads as make-shared of 0xf8 request.
+0x144e96950	agree	If dispatch state valid: allocs 0xe8 op (vtable, copies request+refs, queues via vfunc 0x28); else delivers RPC response via Deliver callee. Creates operation from request.
+0x144e97240	agree	Allocs 0xe8 heap obj, copies strings/refs, ctors auth request, calls Make/RpcJob_Ctor on the block, stores result in out; make-shared of 0xe8 operation.
+0x144e97350	agree	Allocs 0xf8 heap obj, builds base+derived request (vtable, copies strings, refcount handling, ctor of auth request member, releases); returns shared-ptr out. Reads as make-shared of 0xf8 request.
+0x144e97550	agree	If dispatch state valid: allocs 0xe8 op (vtable, copies request+refs, queues via vfunc 0x28); else delivers RPC response via Deliver callee. Creates operation from request.
+0x144e97e40	agree	Allocs 0xe8 heap obj, copies strings/refs, ctors auth request, calls Make/RpcJob_Ctor on the block, stores result in out; make-shared of 0xe8 operation.
+0x144e97f50	agree	Allocs 0xf8 heap obj, builds base+derived request (vtable, copies strings, refcount handling, ctor of auth request member, releases); returns shared-ptr out. Reads as make-shared of 0xf8 request.
+0x144e98150	agree	If dispatch state valid: allocs 0xe8 op (vtable, copies request+refs, queues via vfunc 0x28); else delivers RPC response via Deliver callee. Creates operation from request. Fallback callee is unnamed Ne_Unk_144e6b590 (twin of Deliver), role unchanged.
+0x144e98a40	agree	Allocs 0xe8 heap obj, copies strings/refs, ctors auth request, calls Make/RpcJob_Ctor on the block, stores result in out; make-shared of 0xe8 operation.
+0x144e98b50	agree	Allocs 0xf8 heap obj, builds base+derived request (vtable, copies strings, refcount handling, ctor of auth request member, releases); returns shared-ptr out. Reads as make-shared of 0xf8 request.
+0x144e98d50	agree	If dispatch state valid: allocs 0xe8 op (vtable, copies request+refs, queues via vfunc 0x28); else delivers RPC response via Deliver callee. Creates operation from request.
+0x144e99640	agree	Allocs 0xe8 heap obj, copies strings/refs, ctors auth request, calls Make/RpcJob_Ctor on the block, stores result in out; make-shared of 0xe8 operation.
+0x144e99750	agree	Allocs 0xf8 heap obj, builds base+derived request (vtable, copies strings, refcount handling, ctor of auth request member, releases); returns shared-ptr out. Reads as make-shared of 0xf8 request.
+0x144e99950	agree	If dispatch state valid: allocs 0xe8 op (vtable, copies request+refs, queues via vfunc 0x28); else delivers RPC response via Deliver callee. Creates operation from request.
+0x144e9a240	agree	Allocs 0xe8 heap obj, copies strings/refs, ctors auth request, calls Make/RpcJob_Ctor on the block, stores result in out; make-shared of 0xe8 operation.
+0x144e9a350	agree	Allocs 0xf8 heap obj, builds base+derived request (vtable, copies strings, refcount handling, ctor of auth request member, releases); returns shared-ptr out. Reads as make-shared of 0xf8 request.
+0x144e9a550	agree	If dispatch state valid: allocs 0xe8 op (vtable, copies request+refs, queues via vfunc 0x28); else delivers RPC response via Deliver callee. Creates operation from request.
+0x144e9ae40	agree	Allocs 0xe8 heap obj, copies strings/refs, ctors auth request, calls Make/RpcJob_Ctor on the block, stores result in out; make-shared of 0xe8 operation.
+0x144e9af50	agree	Allocs 0xf8 heap obj, builds base+derived request (vtable, copies strings, refcount handling, ctor of auth request member, releases); returns shared-ptr out. Reads as make-shared of 0xf8 request.
+0x144e9b150	agree	If dispatch state valid: allocs 0xe8 op (vtable, copies request+refs, queues via vfunc 0x28); else delivers RPC response via Deliver callee. Creates operation from request.
+0x144e9ba40	agree	Allocs 0xe8 heap obj, copies strings/refs, ctors auth request, calls Make/RpcJob_Ctor on the block, stores result in out; make-shared of 0xe8 operation.
+0x144e9bb50	agree	Allocs 0xf8 heap obj, builds base+derived request (vtable, copies strings, refcount handling, ctor of auth request member, releases); returns shared-ptr out. Reads as make-shared of 0xf8 request.
+0x144e9bd50	agree	If dispatch state valid: allocs 0xe8 op (vtable, copies request+refs, queues via vfunc 0x28); else delivers RPC response via Deliver callee. Creates operation from request.
+0x144e9c640	agree	Allocs 0xe8 heap obj, copies strings/refs, ctors auth request, calls Make/RpcJob_Ctor on the block, stores result in out; make-shared of 0xe8 operation.
+0x144e9c750	agree	Allocs 0xf8 heap obj, builds base+derived request (vtable, copies strings, refcount handling, ctor of auth request member, releases); returns shared-ptr out. Reads as make-shared of 0xf8 request.
+0x144e9c950	agree	If dispatch state valid: allocs 0xe8 op (vtable, copies request+refs, queues via vfunc 0x28); else delivers RPC response via Deliver callee. Creates operation from request.
+0x144e9d240	agree	Allocs 0xe8 heap obj, copies strings/refs, ctors auth request, calls Make/RpcJob_Ctor on the block, stores result in out; make-shared of 0xe8 operation.
+0x144e9d350	agree	Allocs 0xf8 heap obj, builds base+derived request (vtable, copies strings, refcount handling, ctor of auth request member, releases); returns shared-ptr out. Reads as make-shared of 0xf8 request.

@@ -1,0 +1,1 @@
+144ec88b0	agree	DWARF line-number state machine: special opcodes (opcode_base, line_base/range), standard opcodes advance_pc/advance_line/set_file/fns, extended opcodes end_sequence/set_address, emits row when address range matches.

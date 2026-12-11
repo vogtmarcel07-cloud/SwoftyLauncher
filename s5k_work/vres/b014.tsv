@@ -1,0 +1,28 @@
+0x144da9ea0	partial	Same template as Idx1-5 with const idx=6: RSA multi-prime helper array element getter, idx 0 branch uses a different single getter; indexed RSA param role proven, 'Factor' semantics unprovable.
+0x144da9f10	partial	Same template with const idx=7; indexed RSA param role proven, Factor qualifier unprovable.
+0x144da9f80	partial	Same template with const idx=8; indexed RSA param role proven, Factor qualifier unprovable.
+0x144da9ff0	agree	State 7: accepts if key kind 2 or 4; state 8: gets utf8 param, case-insensitive compare to key name at +0x18, sets flag, else error 0x7c2/0x80106 (group check for ecx keys).
+0x144daa0b0	agree	Ctrl-to-param: zeroed translation state, lookup_translation by cmd/optype, error 0xa55 if none, calls fixup pre, EVP_PKEY_CTX_set_params/ctrl, then post, frees buffer.
+0x144daa2b0	agree	Ctrl-str-to-param: builds state with string key/value (CStrLen), lookup_translation, fixup state 4, set_params, fixup state 5, frees buffer.
+0x144daa450	agree	Iterates param array (stride 5 qwords), lookup_translation, fixup pre (7), EVP_PKEY_CTX_ctrl, fixup post (8); params-to-ctrl loop (entry stub, shares tail 0x144dab63f).
+0x144daa490	agree	Loops over params array, FindTranslation with get-state, requires matching translation and fixup fn, calls fixup(0) and frees buffer; get-params-to-ctrl loop without ctrl call.
+0x144daa5e0	agree	Validates translation state per action (1,4,7,8): NULL checks and required fields, errors 0x12a/0x12f/0x13c/0x141/0x149/0x14e.
+0x144daa790	agree	Default fixup switch over actions (0/8 get, 7 params-to-ctrl, 1 ctrl-to-params constructing OSSL_PARAM of int/uint/bn/utf8/octet types, 2 post, 4 str-to-params via AllocateFromText); preceded by default_check.
+0x144dab360	agree	Scans table at 0x14549c078 (0x40-byte entries, 0x153f/0x40 range) matching cmd/optype/keytype/name strings (strcasecmp), returns translation entry.
+0x144dab4c0	agree	Same lookup algorithm as lookup_translation over a different table at 0x14549d5b8 (0x9c0 bytes); the CtrlParams qualifier (distinct table) is plausible, role proven.
+0x144dab620	agree	Params loop: for each param lookup_translation, fixup pre (7), EVP_PKEY_CTX_ctrl, fixup post (8), frees buffer; twin of SetGetParamsToCtrl body.
+0x144dab7d0	agree	DH new by nid without libctx: nid->named group lookup (error 0x2f/0x72 if none), DhNewDefault(NULL), copy ffc params, store nid at +0x3c and bump counter.
+0x144dab880	agree	Same as NoLibctx variant but takes libctx param_1 and nid param_2 and passes libctx to DhNewDefault.
+0x144dab930	agree	If DH has p and q: finds named group by params, stores nid at +0x3c, copies q if missing, sets +0x60 value and bumps counter; caches named group.
+0x144dab9d0	agree	Gets ffc params, FfcParams_FromParams, caches named group, locates a param (priv length key) and sets int length via setter; dh params fromdata.
+0x144daba80	agree	Locates pub/priv params (strings), gets BNs (priv only if flag), Dh_SetKeyPair, frees BNs on failure; key-pair-from-params.
+0x144dabb60	agree	Pushes ffc params to builder and, if private length >0, pushes it as uint param under key 0x14549e858; returns success.
+0x144dabbf0	agree	Gets pub/priv BNs from DH, pushes pub (if flag) and priv as BN params (keys 0x14539e47c/0x14539e484).
+0x144dabca0	agree	Decodes pkcs8 (PkeyGet0), checks ASN1 SEQUENCE and algorithm nid (0x1c DH or 0x398 DHX), builds DH, converts integer to BN, sets keypair and generates key, errors 0xe5/0xf2.
+0x144dabea0	agree	DH dup honoring selection flags: requires matching meth/ctx, FfcParamsCopy if bit 4, BN dups of priv/pub per bits 2/1, dup ex_data, frees on failure.
+0x144dabfd0	agree	Locates pub/priv params, gets BNs (priv only if flag), sets them via Dsa_SetKeyBigNums, frees on failure; DSA key import.
+0x144dac0c0	agree	Decodes pkcs8 for DSA: D2i, DsaKey_FromPkcs8, integer to BN, computes pub via ModExp(g, priv, p) with BN_CTX, sets key BNs; errors 0x68/0x6d/0xc0103.
+0x144dac340	agree	DSA dup honoring selection flags: FfcParamsCopy (bit 4), BN dup for priv/pub (bits 2/1), dup ex_data (class 7), frees on failure.
+0x144dac450	agree	EC group to params: maps curve encoding/format via tables, pushes utf8 strings, int from group+0x28, explicit params via ec_group_explicit_todata or named curve text (errors 0x12a-0x159).
+0x144dac680	agree	Gets libctx/propq from EC key, builds group from params, sets group on key, frees temp group; returns success.
+0x144dac700	agree	EC key from data: locates pub/priv params, oct2point for public (BN_CTX), priv BN, sets priv and copies point, frees temporaries.

@@ -1,0 +1,31 @@
+0x144e1dfd0	partial	TDF printer: appends prefix, '{', ~9 members via vcall+0x20 with format strings, '}'; 'NucleusTokenRequest' not provable from body
+0x144e226f0	agree	Releases 9 shared_ptr members (use/weak refcount) then frees string at +8
+0x144e24b70	partial	Moves 3 args, invokes std::function at +0x58 or +0x98 (throws bad_function_call if empty), releases args; generic completion dispatch, 'Eadp' not provable from body
+0x144e24d60	agree	std::function swap of callable ptr at +0x38 with small-buffer (inline vs heap) handling via vcalls +8/+0x20
+0x144e24f60	agree	std::function swap of callable ptr at +0x38 with small-buffer (inline vs heap) handling via vcalls +8/+0x20
+0x144e26c20	partial	Moves 3 args, invokes std::function at +0x58 or +0x98 (throws bad_function_call if empty), releases args; generic completion dispatch, 'Eadp' not provable from body
+0x144e26e10	agree	std::function swap of callable ptr at +0x38 with small-buffer (inline vs heap) handling via vcalls +8/+0x20
+0x144e27010	agree	std::function swap of callable ptr at +0x38 with small-buffer (inline vs heap) handling via vcalls +8/+0x20
+0x144e2dda0	agree	Invokes std::function vcall at +0x38 (throws bad_function_call if null), releases moved arg and shared ptr
+0x144e2de20	agree	std::function swap of callable ptr at +0x38 with small-buffer (inline vs heap) handling via vcalls +8/+0x20
+0x144e2e0d0	agree	std::function swap of callable ptr at +0x38 with small-buffer (inline vs heap) handling via vcalls +8/+0x20
+0x144e367d0	partial	Moves 3 args and calls callback at +0x20/+0x60 (Ne_Callback_Invoke / FUN) then releases args; response delivery role fits, 'Eadp' not provable from body
+0x144e37b60	partial	Moves 3 args and calls callback at +0x20/+0x60 (Ne_Callback_Invoke / FUN) then releases args; response delivery role fits, 'Eadp' not provable from body
+0x144e38e30	partial	Moves 3 args and calls callback at +0x20/+0x60 (Ne_Callback_Invoke / FUN) then releases args; response delivery role fits, 'Eadp' not provable from body
+0x144e3a100	partial	Moves 3 args and calls callback at +0x20/+0x60 (Ne_Callback_Invoke / FUN) then releases args; response delivery role fits, 'Eadp' not provable from body
+0x144e3b550	partial	Moves 3 args and calls callback at +0x20/+0x60 (Ne_Callback_Invoke / FUN) then releases args; response delivery role fits, 'Eadp' not provable from body
+0x144e3c8e0	partial	Moves 3 args and calls callback at +0x20/+0x60 (Ne_Callback_Invoke / FUN) then releases args; response delivery role fits, 'Eadp' not provable from body
+0x144e3dc70	partial	Moves 3 args, invokes std::function at +0x58 or +0x98 (throws bad_function_call if empty), releases args; generic completion dispatch, 'Eadp' not provable from body
+0x144e3de60	agree	std::function swap of callable ptr at +0x38 with small-buffer (inline vs heap) handling via vcalls +8/+0x20
+0x144e3e060	agree	std::function swap of callable ptr at +0x38 with small-buffer (inline vs heap) handling via vcalls +8/+0x20
+0x144e3f800	agree	Allocs 0xe8 job, copies DeleteToken_RpcReq, calls RpcJob_Ctor_DeleteToken, stores shared result
+0x144e3f910	agree	Allocs 0xf8 inline object, copies DeleteToken_RpcReq into it, sets vtable, releases temp
+0x144e3fb10	agree	Creates 0xe8 op copying DeleteToken_RpcReq from request +0x48, refs callbacks, else delivers response
+0x144e40480	agree	Allocs 0xe8 job, copies GrantTokenByOtc_RpcReq, RpcJob_Ctor_GrantTokenByOtc
+0x144e40590	agree	Allocs 0xf8 inline, copies GrantTokenByOtc_RpcReq, release via GrantTokenByOtc_RpcReq_Release
+0x144e40790	agree	Creates 0xe8 op copying GrantTokenByOtc_RpcReq from request +0x48, else delivers response
+0x144e41080	agree	Allocs 0xe8 job, copies GrantThirdPartyMobile_RpcReq, RpcJob_Ctor_GrantThirdPartyMobile
+0x144e41190	agree	Allocs 0xf8 inline, copies GrantThirdPartyMobile_RpcReq, ReleaseMembers_ThirdPartyMobile
+0x144e41390	agree	Creates 0xe8 op copying GrantThirdPartyMobile_RpcReq from request +0x48, else delivers response
+0x144e41c80	agree	Allocs 0xe8 job, copies generic Live_TokenService_RpcJob and calls generic RpcJob_Construct
+0x144e41d90	agree	Allocs 0xf8 inline, generic RpcJob_CopyConstruct, ReleaseMembers; generic variant of token svc make-shared

@@ -1,0 +1,50 @@
+0x144d7f630	agree	Calls vtable+0x60 read of 2 bytes, byte-swaps u16 unless param_3==1, returns success bool.
+0x144d7f680	agree	Vtable read of 4 bytes, 32-bit byte swap unless param_3==1.
+0x144d7f6d0	agree	Vtable read of 8 bytes, 64-bit byte swap unless param_3==1 (endian flag).
+0x144d7f720	agree	Reads bytes one at a time until CR or LF, consumes optional LF after CR, seeks back otherwise, NUL-terminates; line reader.
+0x144d7fb40	agree	Replaces source stream pointer at +0x18, resets cache fields, addrefs new source and releases old; setter.
+0x144d7fc10	agree	Clamps read/write buffer sizes (default 0x800, min 0x10, max 4000000), reallocs buffers at +0x50/+0x70 via Realloc.
+0x144d7ff30	agree	Seek on buffered stream: modes 1 (relative) and 2 (from end), updates pos fields, forwards seek to underlying stream.
+0x144d80050	agree	Buffered read: serves from cache via memcpy, refills from underlying stream vtable+0x60, passthrough when unbuffered.
+0x144d80320	agree	Buffered write: flushes read cache, copies into write buffer via CopyIn or direct vtable+0x70 write, updates position.
+0x144d804a0	agree	Allocates new block via allocator vtable, memcpy min(old,new) and frees old; realloc with size assert (<0xfffffffe).
+0x144d80570	agree	Appends data into write buffer at +0x70, flushes via underlying write when full, handles multiple chunks.
+0x144d809c0	agree	Ctor sets vtable, zeroes fields, stores two params, calls MemoryStream_SetData when ptr/size given.
+0x144d813a0	agree	Deleting dtor: if flag&1 calls ReleaseObjectIfRegistered(this,0x20).
+0x144d813d0	agree	Deleting dtor with size 0x28 release; A/B twin split not provable from body.
+0x144d81400	agree	Deleting dtor with size 0x28 release; A/B twin split not provable from body.
+0x144d81430	agree	Ctor: inits allocator, sets two vtables, zeroes 0x137-0x13b fields, stores param_2; executor-like object.
+0x144d815e0	agree	Pops a recycled 0x28 op record from free stack at +0x137/+0x138 or allocates one, zeroes fields, sets owner; acquire.
+0x144d81660	agree	Calls member dtor FUN_144d814b0 then ReleaseObjectIfRegistered(this,0x9e0) if flag&1.
+0x144d81710	agree	Same shape: member dtor then release size 0x9e0.
+0x144d81880	agree	Same shape: member dtor then release size 0x9e0.
+0x144d81ac0	agree	Member dtor FUN_144d818c0 then release size 0x78 if flag&1.
+0x144d81b00	agree	Acquires async op, sets offset low/high at +0x18/+0x1c, calls Win32 ReadFile overlapped, handles ERROR_IO_PENDING (0x3e5); read submit.
+0x144d81bd0	agree	Member dtor FUN_144d818c0 then release size 0x90.
+0x144d81c10	agree	Same as read submit but calls WriteFile overlapped; write submit.
+0x144d81ce0	agree	Member dtor FUN_144d818c0 then release size 0x90.
+0x144d81d20	agree	Allocates 0x20 node, hashes string key with FNV-1 (0x811c9dc5/0x1000193) combined with two ints, inserts if no equal key else frees node; unique insert.
+0x144d81ed0	agree	Allocates node from free list/pool, key u32 mod bucket count, inserts if absent, else returns existing and recycles node; rehash on need.
+0x144d82520	agree	Sets vtable 0x1454991e8 then ReleaseObjectIfRegistered(this,8) if flag&1.
+0x144d83b30	agree	Calls Ne_Crt_Strtol on string at +0xf8 with base 10 (or 0 if flag at +0xde), stores to +0xf0; token integer parse.
+0x144d83c50	agree	Returns one char from buffer at +8 with cursor +0x18 < length +0x10, asserts param_3==1; string read stream.
+0x144d83cc0	agree	Resets vtable, calls vtable+0x18 free on handle when owned flag set, zeroes fields, base vtable, release size 0x30.
+0x144d83f40	agree	Skips whitespace, sign, base 0/8/10/16 prefix detection, digit accumulation with overflow clamp and errno 0x22; strtol/strtoull.
+0x144d84170	agree	Skips space, sign, digits, '.', digits, exponent and only writes end pointer; no value computed, so scan-end is accurate.
+0x144d84bb0	agree	Assigns ptr/len to SSO string: memcpy into existing, AppendRange remainder if longer, else erase tail; assign.
+0x144d84cc0	agree	SSO string append of [first,last): grows capacity (x2 or needed) via allocator vtable, copies, NUL-terminates.
+0x144d84e90	agree	Erase range in SSO/heap string: memmove tail incl NUL, shrinks length.
+0x144d84fc0	agree	Loads 16 bytes as 4 big-endian words, calls Aes_EncryptBlock, stores back big-endian; byte-array wrapper.
+0x144d853d0	agree	AES round loop with sbox table, xtime (0x1b) MixColumns, round-key XOR, final round without mix; encrypt block.
+0x144d88790	partial	Moves unconsumed bytes (+0xbc offset) to buffer start (+0xb0) and shrinks length +0xc0; compaction proven, 'Sock' qualifier not provable from body.
+0x144d8b160	agree	Writes HTTP/2 frame header (len 4, type 3 RST_STREAM) plus stream id and error code, then closes stream.
+0x144d8b260	agree	Sets stream state 4, flags closed, invokes stream callback with status; closes stream and notifies.
+0x144d8c0d0	agree	Handles HTTP/2 DATA frame: end-stream flag changes state, calls callback or copies into buffer, flow-control counters, RST_STREAM on error.
+0x144d8c2a0	agree	Large switch on frame type: SETTINGS(4), PING(6), GOAWAY(7), HEADERS(1), RST(3), WINDOW_UPDATE(8), CONTINUATION(9), DATA(0), PRIORITY; dispatcher.
+0x144d8cf80	agree	Loop parsing 9-byte HTTP/2 frame header (len24,type,flags,stream id31), padding, then HandleHeadersFrame and memmove of consumed bytes.
+0x144d8d810	agree	Switch on option id 1-6 setting bool flags at +0x168..+0x16d on server object; asserts when locked.
+0x144d8d9d0	agree	Takes lock, gathers handlers for id 0xffffffff and param_2, invokes each handler vtable+0x10, then enqueues message in queue; post.
+0x144d8df00	agree	Pops queued messages under critical sections, dispatches to handler/callback/default, loops until queue empty or time; process queue.
+0x144d8e2b0	agree	Picks new bucket count, allocates, relinks nodes by u32 key mod count, frees old array; grow/rehash.
+0x144d8e360	agree	Locks, finds handler list by id in hash, creates list if absent, inserts handler by priority (assert <0x200), addrefs handler.
+0x144d8e730	agree	Locks, finds handler list by id, matches by handler ptr/priority (-9999 wildcard), unlinks/frees node and removes empty list from hash.
