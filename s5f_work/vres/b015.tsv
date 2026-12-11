@@ -1,0 +1,26 @@
+0x143aedc50	agree	Fills SIMD float/int constant blocks (0.5, 3.0, 0x7fffffff, 0x7f800000, masks), InitializeCriticalSection, atexit, extra float constants (0.99, 1, -1). Static init of SIMD constant table.
+0x143af5340	partial	Dtor body: sets vtables (derived then base 1459bd620), releases child object (+0xc0) flags, pushes it onto owner's vector (owner+0x8715a0), frees vector, clears slot byte in global table. Role right; RenderInstance class only inferred from siblings.
+0x143b31950	agree	If vector empty: allocates cap 1 and appends zero qword (or appends zero in spare cap); otherwise sets end=begin+1 (resize to one). 8-byte zero element.
+0x143b319f0	agree	Push back of 8-byte pointer: grows capacity 1.5x via allocator vtbl+0x18, memcpy old, frees old, appends *param_2.
+0x143b31ab0	agree	Lowercases up to 1023 chars into buffer, runs MD5 (init 0x67452301/efcdab89/98badcfe/10325476), byte-swaps first 8 digest bytes into output hash, stores source string ptr at +8.
+0x143b345b0	agree	Under critical section (+0xf10d0) pushes 8-byte value onto one of two vectors in object (+0x28) selected by flag byte at +0x40; grows 1.5x if full. Double-buffer vector push to active.
+0x143b34750	agree	Under lock: in the active buffer of one double buffer checks uniqueness of key (0x68-byte entries) and adds if absent; in the other buffer's 16-byte entries finds same key and zeroes it (clears pending).
+0x143b36470	agree	Reads custom data asset from memory stream: name string, two ints (w,h), strings, w*h float data, builds 0xb8 asset object, inserts/replaces by case-insensitive name in list at +0xf0ef8, marks dirty flag.
+0x143b37ba0	agree	Copies name from message (param_3+0x30), finds entry by case-insensitive name in the asset list (+0xf0ef8, 0xb8 stride), sets byte +0xb0=1, sets dirty flag, then frees message via its virtual and allocator.
+0x143b405b0	partial	Returns constant 0x146441258 only; type record getter, RIParticleEff qualifier not provable from body, no REFS.
+0x143b405c0	partial	Deleting dtor: sets vtable 1458b7fc8, calls global object vtbl+0x28 with param_1[1],1,0 (release/unregister of handle), optional free. UnregisterHandle plausible; RIParticleEff class not provable.
+0x143b40690	partial	Returns constant 0x146c620f8 only; type record getter, RenderInstance qualifier not provable from body, no REFS.
+0x143b406a0	partial	Calls the render instance dtor body (callee 143af5340) then optional deleting free. Role matches; RIParticleEff class qualifier not provable from body.
+0x143b40750	partial	Adjusts this by -0x90, calls render instance dtor body 143af5340, optional free. Thunk-0x90 role right (matches sec-vtable at +0x90); RIParticleEff qualifier unproven.
+0x143b40810	partial	Returns constant 0x1463f8660 only; type record getter, ParticleResPack qualifier not provable, no REFS.
+0x143b40820	agree	Deleting dtor: releases mesh model bindings and GPU resources of 0xc0 model slots, frees ~25 buffers via allocator, unregisters linkables, clears hash, optional free. Particle models and buffers release confirmed.
+0x143b41ab0	partial	Returns constant 0x1464411a8 only; type record getter, NeParameterStudioInstance qualifier not provable, no REFS.
+0x143b41ac0	partial	Deleting dtor: sets base vtable 1459bd620, clears slot byte in global table (+0x130 + ushort at +0x8c) if flag clear, optional free. BaseSlotClear role right; class qualifier not provable.
+0x143b41ba0	partial	Same as 143b41ac0 but with this-0x90 adjustment (vtable set at -0x90, ushort at -4). Thunk role right; NeParameterStudioInstance qualifier not provable.
+0x143b41c80	partial	Returns constant 0x1464411c8 only; type record getter, ParStuFlt qualifier not provable, no REFS.
+0x143b41c90	partial	Body is only optional free of this (deleting dtor with no body). Role right; ParStuFlt/Slot1 qualifier not provable.
+0x143b41d40	agree	Only optional free via allocator after ownership check; deleting dtor with no body. Vtable suffix 1458b99f0 not verifiable (no vtable write).
+0x143b41df0	agree	Only optional free via allocator after ownership check; deleting dtor with no body. Vtable suffix 1458b9a60 not verifiable (no vtable write).
+0x143b41ea0	agree	Deleting dtor: sets vtable 1458b9a68 (matches name), resets and frees vector member (begin/end pointers, allocator free), optional free of object.
+0x143b426d0	agree	If param_2 set: asks allocator vtbl+0xe0 whether owned and frees via vtbl+0x38; returns this. Free-if-owned wrapper without destructor work.
+0x143b427a0	agree	Adjusts this by -8 then same ownership check and free via allocator (vtbl+0xe0/+0x38). Adj8 thunk confirmed.

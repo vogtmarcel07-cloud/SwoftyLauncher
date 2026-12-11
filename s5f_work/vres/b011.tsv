@@ -1,0 +1,11 @@
+0x143a77940	agree	Doubly linked list insert of 16-byte value (two qwords) before iterator from pooled free-list node; grows pool 1.5x capped at +0x40, errno 0xc on failure, relinks, count++.
+0x143a79070	agree	Checks PNG signature from memory stream, sets up libpng-style read struct with setjmp and read callbacks, reads image, outputs width/height/channels and copies rows into allocated row buffer; returns 0x16 on bad input.
+0x143a7ea80	agree	Appends to byte vector: name C-string+NUL, type C-string+NUL, int32 size (param_5), then param_5 bytes of data (inlined memcpy); vector-grow logic. Matches EXR attribute layout.
+0x143a7f0f0	agree	Red-black tree node insertion with parent link, sentinel head (min/max update), recolor and left/right rotations loop; increments count at +8.
+0x143a845b0	agree	Releases vector-like buffer: if capacity >= 4096 uses aligned header pointer at -8, frees through allocator vtable (+0xe0 check, +0x38 free), zeroes begin/end/cap.
+0x143a846a0	partial	Only calls Ne_Std_ThrowStdException(&UNK_145612e38) then breakpoint trap: throw thunk role right, but the hex suffix 143a86c70 does not match own address 143a846a0.
+0x143a85e80	partial	Only calls Ne_Std_ThrowStdException(&UNK_145612e38) then breakpoint trap: throw thunk role right, but the hex suffix 143a88450 does not match own address 143a85e80.
+0x143a86ee0	partial	Static dtor: walks rb-tree at _DAT_14628fbf0 in-order freeing each node payload (+0x28) via allocator, frees subtree and head. Tree teardown evident; that it holds interned input action names is not provable from body.
+0x143a88cd0	agree	Calls DestroyAllDevices, deletes three critical sections, frees six vectors, destroys ControlScheme containers (0xd8 stride), erases two trees, frees lists: manager teardown.
+0x143a8b310	agree	Pulls XML elements via reader vtable (+0x28 name, +0x58 attribute, +0x48 end) with strcmp on tags, interns action names, builds preset map (InsertOrAssign) and device info records copied into manager device list.
+0x143a8ffd0	agree	Under critical section (+0x408) iterates tree at +0xc8 (skipping key -1), for each entry iterates its inner tree calling Ne_InputSystem_ClearMatchingBinding(node+0x28, param_2); returns 0.

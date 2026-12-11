@@ -1,0 +1,15 @@
+0x14405cc50	partial	Reads from bit stream: two u32, Ne_UserId_Read, 128-byte string, 16-bit-length blob into vector, then 512/32/32-char strings; UserId+name+blob roles seen but record/class qualifier 'NetRecord' generic and several extra fields not in name
+0x144065670	agree	If platform obj at +0x760 null sets errno 0xe and returns it; else calls its vtable slot 0x18 and on success clears 16 bytes at +0x7b0; matches call platform obj slot 0x18 then clear state
+0x1440705e0	agree	Thin wrapper calling Game_NetworkTraffic_QueuedPacketSizeConnectionId(this+0x130, *param_2, param_5, p3, p4, 0)
+0x144074d10	agree	If record non-null: DeleteCriticalSection(+0xa0), shrinks two pooled lists (+0x58,+0x10), destroys alloc node chains, frees record via allocator vtable +0x38; connection record naming from owner class only
+0x1440791e0	agree	Calls Game_NetworkTransport_UpdateTransportStats(this+0xe0) and returns pointer this+0x2d0 (stats block)
+0x14407b770	agree	Loops over connection count (+0x58) and for each connection id other than self (+0x71) with set bit in matrix calls Game_NetworkTraffic_QueuedPacketSizeConnectionId(...,1), errno-trace on result; broadcast to connections
+0x14407bf50	agree	Linear scan of 0xa0-byte entries (+0xc8..+0xd0) matching by type byte 0/1/2 (u64, short+int, strcmp key) and copies matched entry fields into param_2 (incl. 0x20-byte inline string); find-copy-by-key
+0x14407c720	agree	Writes two bytes to bit stream (with 0x12 marker bits when flag set), then Ne_NetAddress_WriteTo_BitStream(+0x18) and Ne_Write_Vector_Elem64_ToBitStream(+0x68); returns byte length
+0x14407e780	agree	Iterates 16-byte (id,value) entries in vector at +0x18..+0x20 calling Ne_NetAttributes_Set_ValueById(param_3,id,value); returns 1
+0x14407e7d0	agree	Iterates 16-byte (id,value) entries in vector at +0xb8..+0xc0 calling Ne_NetAttributes_Set_ValueById(param_3,id,value); returns 1
+0x14408e1c0	agree	Removes socket (param_1+8) from owner list at +0x50 (count +0x60), then closesocket if handle valid, resets fields and frees object via allocator vtable; UDP socket detach and close
+0x144094c10	agree	Wrapper calling Game_NetworkTransport_SendTo(p1,p2,0,p4,p5,1): fixed 0 argument in place of p3 (default target)
+0x144095030	agree	Steam matchmaking interface (SteamInternal_ContextInit): vcalls add filters/attributes from param_3 entries (snprintf key/value), sets result count, requests list (vtable 0x20) and registers call result with handler 144095950; state 2; errno 0xe/0x25 on failure paths
+0x1440958f0	agree	Clears 16 bytes at +8, calls SteamAPI_UnregisterCallResult(+0x18) if call handle at +0x28 set and zeroes it, sets state +0x80=0; unregister call-result wrapper
+0x144095950	agree	Steam call-result handler: on success iterates lobbies by index (matchmaking vcalls 0x60,0xa8 num data, 0x88/0x100, 0xb0 get lobby data key/value e.g. SteamLobbyHostId), builds lobby entries into a list then invokes completion callback at +8; failure calls callback with null

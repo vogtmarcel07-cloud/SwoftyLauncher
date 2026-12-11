@@ -1,0 +1,15 @@
+0x143a4bf30	agree	Checks state, waits event, resets events, WriteFileEx on handle +0x198 with completion routine; maps ERROR_DISK_FULL(0x70)->0x1c and others to errno 5/6/9/0x10/0x16.
+0x143a4cb70	agree	Sets event at +0x188, CancelIoEx(handle +0x198, overlapped +0x1b0); error 0x32 -> errno 0x4e else 5; traces errno.
+0x143a4cd10	agree	WaitForSingleObjectEx on event +0x1d8 with QPC-based timeout re-computation on APC wakeups; then maps stored OS error at +0x1e8 to errno (0x26 EOF ->0, 0x70->0x1c, 0x3e3->0x55, else 5).
+0x143a4d150	agree	Builds handle array (caller handles + own event +0x1d8), WaitForMultipleObjectsEx with remaining-timeout loop on 0xc0, returns signalled index in *param_6, maps stored error +0x1e8 to errno.
+0x143a4d6c0	agree	Gets stat via GetFileInformationByHandle(handle +0x33*8), converts attributes/FILETIME to unix time/size in output record, maps GetLastError to errno 6/5; checks invalid handle (errno 9); path build used for cache lookup first.
+0x143a4db70	agree	Allocates 0x50 request object from pool, CreateEventW, sets OVERLAPPED offset low/high from param_5, ReadFile on handle +0x198 with overlapped, maps errors (0x3e5 pending, 0x26 EOF ok), frees object on hard failure.
+0x143a4e010	agree	Same pattern as read: allocates request object, CreateEventW, WriteFile with OVERLAPPED offset, maps GetLastError (0x3e5 pending ok, 0x70->0x1c, else 5/6) with errno trace.
+0x143a4e4c0	agree	GetOverlappedResult(handle, overlapped +0x30, &bytes, 0); success stores bytes and decrements perf scope; maps errors 0x26/0x70/0x3e3/0x3e4(pending ->0x24)/0x456 to errno.
+0x143a4e7b0	agree	Allocates 0x180 dir-iterator object, builds dir path + wildcard, FindFirstFileW, stores handle at +0x58, skips ./.. check, notifies listener via vtable for first entry, maps errors 2/5/6, frees on failure.
+0x143a4f430	partial	Loops FindNextFileW over all remaining entries, skips . and .., calls listener vtable+0x68 per entry, maps ERROR_NO_MORE_FILES etc to errno. Role right but it iterates all remaining entries rather than a single next entry.
+0x143a4f7c0	agree	Allocates 0x178 object, builds dir+name path, LoadLibraryW, stores HMODULE at +0x170, maps GetLastError (2/3->2, 0x32->0x2d, 0x1e7->0x16, else 5) to errno.
+0x143a50030	agree	Builds full path from root + relative, CreateDirectoryW, maps errors (3->2, 0x13/0x1d->0x1e, 0x57->0x16, 0xb7 already-exists->0x11, 0x70->0x1c, else 5) to errno.
+0x143a50550	agree	Builds root+relative path (decompile header shows old name Ne_Path_Join but body), calls Ne_File_DeleteUtf8_MapErrno on it inside perf scope; null root -> errno 0x16.
+0x143a50810	agree	Converts UTF-8 path at +0x10 to wide, DeleteFileW, maps GetLastError (2/3->2, 0x13/0x1d->0x1e, 0x57->0x16, else 5) to errno with trace.
+0x143a50a70	agree	Builds path, if flag==1 FindFirstFileW(dir\*) and loop: files -> Ne_File_DeleteUtf8_MapErrno, subdirs (not . ..) -> Ne_Fs_RemoveDirectory; FindClose then removes the directory itself. Maps errors to errno.

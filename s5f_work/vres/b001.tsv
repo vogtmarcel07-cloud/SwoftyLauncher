@@ -1,0 +1,36 @@
+0x14397f530	agree	Deleting-dtor style body: if flag set, fetches global allocator singleton, checks vtable+0xe0 ownership, frees self via vtable+0x38; returns param_1. No vtable reset, so frees-only role matches.
+0x14397f5e0	partial	Returns constant 0x14612a418 (type record address); SlotPool qualifier not provable from body alone.
+0x14397f5f0	agree	Deleting dtor: resets vtable, subtracts released block range via Ne_Pool_ComputeBlockRange using bitmap fields 0x13/0x17, then frees self via global allocator if flag set; same layout as SlotPool AllocSlot.
+0x14397f720	agree	If size param > field_c0 (slot size) sets thread error code 1, records backtrace in errno trace ring, returns 1; else returns 0.
+0x14397f890	agree	Computes slot index from (ptr-base)/slotsize, validates alignment, atomically clears bit in bitmap, decrements counters, releases range; else reports error via vtable+0x118.
+0x14397f9a0	agree	Walks set bits of slot bitmap releasing each slot range, zeroes all stat counters, clears bitmap and re-marks tail bits beyond slot count.
+0x14397fd70	agree	Returns field_0x17*field_0x18 (slot count*slot size) minus result of vtable+0x70 (slot 14) call.
+0x14397fdb0	agree	Calls vtable+0x110 (slot 34); if nonzero returns field_0x12 (committed), else tail-calls vtable+0x60 (slot 12).
+0x14397fe50	agree	Sets TLS error code 1 (errno trace ring), returns 1.
+0x143980000	agree	vsnprintf-formats message into stack buffer then calls Ne_ReportMemoryError with flags from object field_0x80.
+0x143980120	agree	Bitmap slot allocator: size check vs slot size, finds free bit with atomic CAS, updates counters/peak, commits range, optionally memset-zeroes; reports error on failure.
+0x143980560	agree	Identical to SlotPool deleting dtor A: vtable reset, range release, free self via global allocator if flag.
+0x143980660	agree	Reads memory-map config nodes (name, size, per-child entries with platform overrides) and builds pool object with array of 0x20-byte entries (vtable 1458987c0); factory-like, matches reading a pool config.
+0x1439815e0	agree	Frees self via global allocator singleton (vtable+0xe0 check, +0x38 free) if flag set; no other work.
+0x143981690	partial	Returns constant 0x14612a438 (type record address); BucketPool qualifier not provable from body.
+0x1439816a0	agree	Deleting dtor: zeroes first pointer of each 0x20-byte bin entry (count at 0x12), resets vtable, frees self via global allocator.
+0x143981790	agree	Forwards to Ne_MemorySlot_ReportOverflow with reordered args (param_1,param_4,param_5,param_2,param_3).
+0x1439817c0	agree	No-arg thunk that calls Ne_MemorySlot_ReportOverflow and returns (args passed through registers).
+0x1439817e0	agree	Finds bin owning ptr via vtable+0xe0 over bins (0x20 stride) then fallback pool; tail-calls owner vtable+0x30 (slot 6); if none sets error 6 and returns 6.
+0x143981a00	agree	Same owner lookup over bins/fallback; calls owner vtable+0x38 (free); null ptr returns 0; unowned sets error 6.
+0x143981c20	agree	Finds bin whose range [+8,+0x10] contains param, calls bin vtable+0x40 (slot 8); falls back to main pool slot 8 or returns 0xc.
+0x143981cc0	agree	Iterates all bins calling vtable+0x48 (slot 9), returns last nonzero result.
+0x143981d20	agree	Sets TLS error code 1 with errno trace ring, returns 0.
+0x143981e70	agree	Sums vtable+0x60 (slot 12) over fallback pool and all bins.
+0x143981ef0	agree	Sums vtable+0x68 (slot 13) over fallback pool and all bins.
+0x143981f70	agree	Sums vtable+0x70 (slot 14) over fallback pool and all bins.
+0x143982000	agree	Sums vtable+0x80 (slot 16) with one extra arg over fallback pool and all bins.
+0x1439820a0	agree	Finds owning pool (fallback first, then bins) via vtable+0xe0, forwards vtable+0x88 (slot 17) call; returns 0 if none.
+0x143982160	agree	Sets TLS error code 1 with errno trace ring, returns 1.
+0x1439822c0	agree	Zeroes output stats struct atomically then adds each pool's stats (vtable+0x98 slot 19) from fallback pool and all bins.
+0x143982580	agree	Returns 1 if fallback pool or any bin pool reports ownership via vtable+0xe0, else 0.
+0x143982610	partial	vsnprintf-formats into stack buffer (unused after), sets TLS error code param_2, pushes to errno trace ring, returns param_2; 'Pool' qualifier not provable (decompile header says BucketPool_LogFormatted).
+0x143982860	agree	Finds bin whose size range contains request, calls bin alloc vtable+0x10; on failure marks overflow (log once), bumps overflow counter, then falls back to main pool alloc vtable+0x10.
+0x143983440	agree	Frees self via global allocator singleton if flag set; identical shape to FreeViaAllocator_B.
+0x143983fa0	agree	Deleting dtor: resets vtable, releases range if flags set, DeleteCriticalSection(field 0x15), frees self via global allocator.
+0x143985150	agree	Deleting dtor identical to allocator Base A/B (no outer lock delete): range release, DeleteCriticalSection(0x74), free self.

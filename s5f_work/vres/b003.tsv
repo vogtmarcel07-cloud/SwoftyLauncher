@@ -1,0 +1,37 @@
+0x1439994e0	agree	Queries stream size via vtable+0xa8, allocates size+extra via allocator, zeroes extra tail, reads size bytes via stream vtable+0x30 into buffer, stores ptr/len/cursor; frees on read error; error 0xc on alloc fail.
+0x14399a110	agree	Checks stream open (vtable+0xb8), writes param_3 bytes to FILE* at +8 via fwrite-like call, advances position at +0x18; else sets error 5.
+0x14399a340	agree	Loops in 0x400-byte chunks: reads chunk from source stream (vtable+0x30) into stack buffer then writes it to own FILE* (+8), advances position; error 5 on write failure.
+0x14399a540	agree	If open, fseek relative (whence 1) by param, advances position +0x18 on success; else error 5.
+0x14399a770	agree	Checks open; whence 0/1/2 compute new position (end via vtable+0xa8), validates negatives (error 0x16/5), calls fseek, stores position.
+0x14399b4d0	agree	Copies min(len, remaining) bytes from buffer+cursor into dest, advances cursor, stores count in out param; returns 0.
+0x14399b530	agree	Sets TLS error code 5 with errno trace ring entry and returns 5; no other logic.
+0x14399b690	agree	Sets TLS error code 5 with errno trace ring entry and returns 5.
+0x14399b7f0	agree	Sets TLS error code 5 with errno trace ring entry and returns 5.
+0x14399be00	agree	If remaining (len-cursor) < count sets error 0x54 else reads count bytes from stream (vtable+0x30) into buffer+cursor and advances cursor.
+0x14399bfc0	agree	If remaining < count error 0x54, else calls sink stream vtable+0x88 with buffer+cursor, advances cursor; on status 0x24 stores sink pointer and still advances.
+0x14399c420	agree	Frees self via global allocator (vtable+0xe0 ownership check, +0x38 free) if flag set; returns param_1.
+0x14399d0e0	agree	Reads chunk header (u16 size with endian swap, u8 type, u8, u16), validates buffer capacity, stores token bytes in buffer, reads payload via inner stream vtable+0x30, returns token ptr and type in out struct; handles end/error types.
+0x14399df50	agree	Loops iterator (vtable+0x28 get, +0x48 advance) until token type equals param_3 and strcmp of name equals param_4; fills out ptr/type; else error 0x53.
+0x14399e150	agree	Loops iterator (vtable+0x28/+0x48) until token type equals param_3; fills out; else error 0x53.
+0x14399f1f0	agree	Checks state via vtable+0x70; if pair index < count in header, scans two consecutive NUL-terminated strings from payload, returns both pointers, increments index; errors 5/0x53.
+0x14399f590	agree	If field +0x68 nonzero returns pair (+0x68,+0x70) in out param, else sets error 5.
+0x1439a00c0	agree	If inner object at +0x20 exists tail-calls its vtable+0x38, otherwise sets error 5 and returns 5. (Slot number is byte offset.)
+0x1439a0240	agree	If inner at +0x20 exists forwards vtable+0x30 call, else error 5.
+0x1439a03c0	agree	If inner at +0x20 exists forwards vtable+0x40 call, else error 5.
+0x1439a06c0	agree	If inner at +0x20 exists forwards vtable+0x50 call, else error 5.
+0x1439a0840	agree	If inner at +0x20 exists forwards vtable+0x58 call, else error 5.
+0x1439a0b40	agree	If inner at +0x20 exists forwards vtable+0x68 call, else error 5.
+0x1439a0cc0	agree	If inner at +0x20 exists forwards vtable+0x70 call, else error 5.
+0x1439a0e40	agree	If inner at +0x20 exists forwards vtable+0x78 call, else error 5.
+0x1439a0fc0	agree	If inner at +0x20 exists forwards vtable+0x80 call, else error 5.
+0x1439a1140	agree	If inner at +0x20 exists forwards vtable+0x88 call, else error 5.
+0x1439a1f30	partial	Recursive skip: fetches current via vtable+0x28, recurses, advances via +0x48 until status not 0x53; skip-recursive role clear, Xml reader qualifier only inferred from neighbours.
+0x1439a1fa0	partial	Reads next token via Ne_XmlReader_ReadNextToken, decodes type byte (stops on 6, 5, handles 0x100/0x10000 flags), fills out struct; no real type switch visible, so 'TypeSwitch' part is weak.
+0x1439a3c40	agree	Iterates (vtable+0x28 get, +0x48 advance) until entry's int field equals param_3, fills out; else error 0x53. Body identical to TokenStream_FindByType.
+0x1439a4b30	agree	Same logic as ReadNextStringPair: checks state, scans two consecutive NUL-terminated strings from payload, increments pair index; error 5/0x53.
+0x1439a4ed0	agree	If field +0x58 nonzero returns pair (+0x58,+0x60) into out param, else error 5.
+0x1439a9550	agree	Allocates node from 0x40-entry chunk pool, switches on node kind (name/text/cdata etc.), interns name via Ne_XmlStringPool_InternName, then iterates attribute source (vtable+0x58) creating attribute nodes and appending (vtable+0x50).
+0x1439a99d0	partial	Walks children via vtable+0x28/+0x30, finds first whose type matches (0xb=any) and optional name strcmp, fills iterator struct and calls vtable+0x10 once; behaves like find-first/iterator-begin, not a ForEach.
+0x1439aa5b0	agree	Walks child list (+0x20, next via vtable+0x30) appending each to a growable pointer vector (1.5x growth); returns count.
+0x1439aa9d0	agree	Walks children, appends those whose type == param_2 and name strcmp == param_4 to vector; optionally recurses into children via vtable+0x88 when flag set; returns count.
+0x1439aabb0	agree	Walks attribute list at +0x28 (next at +0x28 offset 5), matching entries with kind 0 whose name (vtable+0x18) strcmp equals param; returns node or null.

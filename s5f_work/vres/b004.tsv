@@ -1,0 +1,11 @@
+0x1439aacc0	agree	Walks child nodes, for type==2 (text) children appends their text (vslot 0x18) to param_2 string; returns 0x53 if none; flag stops after first.
+0x1439aae30	agree	Walks children, finds element child (type 1) whose name (vslot 0x10) strcmp equals param_2, tail-calls vslot 0x18 (value) of it; returns 0 if absent.
+0x1439aaea0	agree	Finds child element (type 1) by name and fills out pair {name,value} via vslots 0x10/0x18; returns 0x16 if not found, 0 on success.
+0x1439aaf30	agree	Calls vslot 0xe8 to fetch attribute string, then Ne_Parse_BoolCString on the value into param_3; returns status.
+0x1439aafd0	agree	Calls vslot 0xe8 to fetch attribute string, then Ne_Str_ParseU64 into param_3; returns status.
+0x1439ab110	partial	Searches u16-length-prefixed string pool (count at +0x20) for param_2, else appends via memcpy; stores pointer into param_1+8. Interning role right; 'Xml' qualifier not provable from body.
+0x1439ab360	agree	Same find-or-append over u16-prefixed string table (pool at param_4, count +0x20); writes result ptr to param_1+0x10; error-trace on overflow.
+0x1439b35c0	partial	Static dtor: loops count (global) elements stride 0x120 bytes (=288, not decimal 120), calling vslot0 with 0, then zeroes count. Role right; 'Stride120' only valid if hex.
+0x1439b54f0	agree	Walks linked list (next at +0x18), validates ptrs with VirtualQueryEx, prints name (+8) and code string from table indexed by +0x10 via stream vslot 8; chain printer. Twin of A.
+0x1439b5670	agree	Identical body to B: linked entry list walk with VirtualQueryEx validation, prints name and error-code string via stream vslot 8.
+0x1439b57f0	agree	Big diag dump to stream param_2 (vslot 8 printf): lists objects via hash sets, then calls ErrorChain_PrintEntries_B on two chains from vslot 0x30 query; reads whole body; returns error codes with errno trace.

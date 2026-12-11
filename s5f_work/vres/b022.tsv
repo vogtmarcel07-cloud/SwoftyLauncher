@@ -1,0 +1,23 @@
+0x143ec0040	agree	Bounds-checks count (<0x10) and slot (<0x10), copies 0x28-byte payload, sets command kind 0 in 0x18-byte entry, else errno/return 0xc; fixed-capacity 16 queue push kind 0.
+0x143ec02f0	agree	Same fixed capacity-16 queue push with kind 1 and extra param stored in entry +0x20; returns 0xc (ENOMEM) when full.
+0x143ec05b0	agree	Capacity-16 queue push of kind 2 with no payload; sets errno 0xc and returns 0xc when full.
+0x143ec1130	partial	Sets TLS errno chain and trace ring to 0x4e and returns 0x4e (not-supported style code); XmlWriter class qualifier not provable from body.
+0x143ec1340	agree	Capacity-2 queue (count<2, payload slot count==0 check) push of kind 0 with 0x28-byte payload; errno 0xc when full.
+0x143ec15c0	agree	Capacity-2 queue push of kind 1 with extra param stored at entry+0x20; errno 0xc when full.
+0x143ec1850	agree	Capacity-2 queue push of kind 2, no payload; errno 0xc when full.
+0x143ec3080	agree	Walks chunk list (size 4 doubling to 0x2000), allocates chunk of N 0x18-byte elements, threads free list through them, links chunk; abort on alloc fail.
+0x143ec3870	agree	Identical pool chunk growth: doubling chunk size (4..0x2000), allocates N*0x18 bytes, builds free list, links chunk.
+0x143ed0c10	agree	Robin-hood map insert/find for u64 key (*param_3) with 0x18-byte elements: hashes, probes control bytes, shifts elements to open slot, rehashes when full; returns slot+status.
+0x143ed1210	partial	Stub calling Ne_Crt_InvalidParameterAbort then int3; role right but 143ed37e0 suffix does not match address 143ed1210.
+0x143ed1810	partial	Stub calling Ne_Crt_InvalidParameterAbort then int3; role right but 143ed3de0 suffix does not match address 143ed1810.
+0x143ed1820	agree	Rehash of robin-hood table with int keys ((int) cast hashed) and 8-byte elements (stride 8, ctrl bytes after): reallocs, reinserts each live entry, frees old.
+0x143ed1db0	agree	std-style hash rehash: computes bucket count from power of two, (re)allocates bucket vector of list-iterator pairs, redistributes list nodes by hash (node+0x18) into buckets.
+0x143ed3970	agree	Pooled list resize/set capacity (counts at +0x38/+0x40), allocates node chunks of 0x30 bytes, frees extra nodes releasing shared ptrs; recursive reinsertion via InsertBeforePair16SharedPtr.
+0x143ed45c0	agree	Same pooled-list capacity logic with 0x18-byte nodes and u64 values reinserted via InsertBeforeU64_B; errno 0xc/0x16 on failure.
+0x143ed4ed0	agree	Inserts a node holding *param_3 (u64) before iterator param_2 in pooled list; grows via Resize when full (1.5x) and recomputes iterator; errno 0xc if capacity limit hit.
+0x143ed7960	partial	Stub calling Ne_Crt_InvalidParameterAbort then int3; role right but 143ed9f30 suffix does not match address 143ed7960.
+0x143ed86f0	agree	Robin-hood map find-or-insert slot, u64 key, 0x20-byte elements (stride 0x20), shifting insert and rehash; returns slot and status.
+0x143ed9310	agree	Pool allocator chunk growth: chunk size 4 doubling to 0x2000 elements, allocates N*0x50 bytes, threads free list, links chunk.
+0x143ed9460	agree	Copy-constructs a robin-hood hash map: copies allocator, hash seed, sizes, allocates control+slot block (stride 9 per slot) and memcpy from source.
+0x143ed9620	agree	Pool allocator chunk growth with 0x60-byte elements: doubling chunk size, alloc, free-list threading, link chunk (header old name HashMap_Grow ignored).
+0x143edaa00	partial	Stub calling Ne_Crt_InvalidParameterAbort then int3; role right but 143edcfd0 suffix does not match address 143edaa00.

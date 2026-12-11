@@ -1,0 +1,13 @@
+0x143d6cce0	agree	FNV-1a hashes param_2 string, probes robin-hood table at param_1+8, Ne_Crt_Strcmp on candidate, returns value at entry+8 or 0.
+0x143d79f60	agree	Unregisters (Render_Gfx2_RegisterResourceNotify) two flagged resources (bits 1/2) then looks up and frees each via vfn8 + allocator vfn 0x38, clears flags.
+0x143d84430	agree	Locks CS, sets field 0x60 enabled flag; if turned off sets dirty flag 0x68, if on calls Ne_RttRenderer_CreateSceneJob; unlocks.
+0x143d8f0b0	agree	Calls vfn 0x10 on param_1+0x28 then introsorts 0x18-byte records (count at +0x18) with Elem24 U64PairKey sort; ORs a flag into first record.
+0x143d8f5b0	agree	Calls vfn 0x10 of object at +0x10 with arg +0x20 and stores returned pointer into *(param_1+0x18).
+0x143db3f50	agree	Iterates entries, counts non-null, calls Render_Decal_BuildScreenSpaceDrawPacket twice (flag 0/1) per decal; sets flag if hashed name matches.
+0x143db67c0	agree	Allocates render-graph node from arena, sets vtable 145a3b940, creates resource descs/bind descs and appends to pass list; matches Record...Node145a3b940 (class part DirectGfxGen from vslot, not from body).
+0x143dd9820	agree	Returns true only if vectors at +0xc8/+0xd0 and +0xe8/+0xf0 equal-empty and every element of +0x88 and +0xa8 lists equals the static default object 0x1464d2330.
+0x143ddeeb0	agree	If global flag ==1: calls vfn 0x1e8 on param_4+8 object, then tail-calls own vfn 0x50 with same args.
+0x143ddef10	agree	Allocates 0x78 render-graph node with vtable 145a3bcd0, creates resource descs/bind descriptors, appends to pass vector.
+0x143de4760	agree	Frees old pass (+0x458), gathers up to 9 input resources, builds Render_SsssBlurPass_Ctor or Render_SssPass_Ctor by mode at +0x568 and stores pass.
+0x143de5b50	agree	Looks up request by key in maps, calls Render_SurfaceReadback_EraseRequestByKey, erases map entry when no refs remain; frees param_2 via allocator.
+0x143ded530	partial	Frees old pass, gathers ~26 input resources and constructs via Render_ResolveIndirectPass_Ctor; resolve-pass creation is clear but TAA qualifier is not provable from body.

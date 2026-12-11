@@ -1,0 +1,22 @@
+0x143efac10	agree	Full read: rehash to new bucket count param_2, 80% load factor, alloc ctrl bytes+24-byte slots (stride 0x18), re-insert with 64-bit hash of first u64 key, robin-hood shifting; frees old array.
+0x143efcf50	agree	Full read: recursive introsort (insertion<0x318 bytes, heapsort fallback, median-of-3, 3-way partition) on 24-byte elements compared by u64 at +8 then u64 at +0x10.
+0x143efdf40	agree	Full read: pushes into fixed array of 32 entries (24B headers, 40B payload pool, cap 0x20), sets type field=0 and stores payload; on overflow sets errno 0xc and returns 0xc.
+0x143efe1e0	agree	Full read: same 32-entry fixed stack push with type=1 and extra param stored at +0x20; overflow returns 0xc with errno trace.
+0x143efe490	partial	Full read: pushes bare entry with type=2 and no payload into 32-entry array, overflow errno 0xc; 'State' qualifier vs 'EntryType' sibling naming not provable.
+0x143efe790	agree	Full read: fixed 64-entry (0x40) queue push, kind field=0, payload copied to pool; overflow returns 0xc. Queue-vs-stack distinction not visible but capacity 64 and kind 0 match.
+0x143efea40	agree	Full read: fixed 64-entry push with kind=1 and extra param stored at +0x20; overflow returns 0xc.
+0x143efed00	agree	Full read: fixed 64-entry push with kind=2, no payload; overflow returns 0xc.
+0x143f06180	agree	Full read: vector<ptr> realloc-insert (1.5x growth), moves old pointers (nulls source), inserts new at index, then old elements destroyed via Render_Gfx2Device_DestroyAndTrackResource and old buffer freed.
+0x143f06f50	agree	Full read: pool freelist growth, chunk size doubles per existing chunk up to 0x2000, 0x18-byte nodes linked into free list, chunk chained to list head.
+0x143f07f00	agree	Full read: robin-hood backward-shift erase on 32-byte (0x20) slots, ctrl bytes decremented, slot moved incl. owned object destroyed through vtable (+8 dtor, +0x38 free).
+0x143f089b0	agree	Full read: shifts 32-byte slots up one position between param_3 and param_2 (moving owned ptr, destroying overwritten via vtable), increments ctrl bytes; robin-hood insert displacement.
+0x143f090e0	agree	Full read: robin-hood backward-shift erase on 24-byte (0x18) slots with ctrl-byte decrement, owned object destroyed via vtable (+8, +0x38).
+0x143f0ac90	partial	Full read: tiny fn calling vtable+0x18 of param_3 with two string consts, u32 at (this+0x40)->+0x20 and ptr at ->+8; trace/log write plausible but JobQueueCallback class not provable from body.
+0x143f0aec0	partial	Full read: identical tiny body, vtable+0x18 call on param_3 with two string consts and fields via this+0x40; writes a trace-like record, JobQueue part unproven.
+0x143f0af90	partial	Full read: identical tiny body (vtable+0x18 call with two strings and two fields); trace write role plausible, JobQueueCallback qualifier unproven.
+0x143f0c370	partial	Full read: identical tiny body (vtable+0x18 call with two strings and two fields); trace write role plausible, JobQueueCallback qualifier unproven.
+0x143f0c6d0	partial	Full read: identical tiny body (vtable+0x18 call with two strings and two fields); trace write role plausible, JobQueueCallback qualifier unproven.
+0x143f0c750	partial	Full read: identical tiny body (vtable+0x18 call with two strings and two fields); trace write role plausible, JobQueueCallback qualifier unproven.
+0x143f0ce90	partial	Full read: calls Ne_Crt_InvalidParameterAbort then int3 trap; thunk role right but name suffix 143f0f460 differs from this address 143f0ce90.
+0x143f0cea0	partial	Full read: pool freelist grow with doubling chunks up to 0x2000, 16-byte nodes (size*0x10+8) linked, returns block; 'RobinHood' qualifier not provable from body.
+0x143f0cf80	agree	Full read: rehash of ptr-slot map (8-byte pointer slots + ctrl bytes, 80% load), key hash = FNV-1a over 4 bytes pointed to by slot, old array returned to free list when param_3==0 (node pool 16B units).

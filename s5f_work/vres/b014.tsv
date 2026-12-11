@@ -1,0 +1,16 @@
+0x143ad3c80	agree	Static init: fills SIMD float/int constant blocks, registers atexit, then constructs ~19 indexed 0x20-capacity string-buffer table entries via FUN_143ad1a50 (index 0..0x12). Generic static init as named.
+0x143ad63d0	agree	Sets flag bit in global, converts message UTF-8 to wide, formats into wide buffer with Printf, MessageBoxW(..., MB_ICONERROR 0x10), then clears flag. Formatted error message box.
+0x143ad9520	agree	Initialises SIMD float/int bit-mask constant blocks (0.5, 3.0, 0x7fffffff, 0x7f800000...), a critical section, atexit hooks, extra float constants (0.99, 1, -1). Name covers the constants part.
+0x143ada7e0	agree	Splits a '|' separated name list, for each token copies to stack buffer and resolves it (FUN_143ada640), accumulates result into a pool list, with Ne_PoolList_Resize_ModuleSystem cleanup. Empty input resolved once.
+0x143adc4a0	agree	If result count (+0x4810) < 0x300, stores status 2 in 0x18-byte slot and increments count, returns 0; else sets errno 0xc (ENOMEM) trace and returns 0xc. Module system part only from context.
+0x143adc630	agree	If count<0x300 and records<0x100 stores 0x28-byte record (16-byte key, 2 qwords, 2 bytes), status 0 slot pointing at it; else ENOMEM 0xc. Matches Status0 append record or ENOMEM.
+0x143adf480	agree	Over a module list: builds per-module dependency sets (string-keyed trees), verifies each dependency is ordered before dependent counting flags at +0x8c/+0x8d, returns error 0x56 if violated, frees sets. Dependency order check.
+0x143ae35b0	partial	Hash lookup in table at +0x208/+0x210 keyed by u64 with FNV-1a over all 8 key bytes, returns value (+8) or 0. Lookup role proven; 'ModuleSystem_Destroy_Cb' context not provable from body.
+0x143ae3720	partial	Calls FUN_143ad9e60 to clear list at +0x238, then under each of four objects' critical sections publishes (copies) it into their lists. Role plausible; Destroy_Cb/ModuleSystem qualifier not provable, callee unnamed.
+0x143ae4210	agree	Destructor: sets vtable, unlinks/resizes/frees owned pool list object (Ne_PoolList_Resize_ModuleSystem, free chain), optional deleting free via allocator.
+0x143ae4340	agree	Destructor: sets vtable, frees nodes in list (+0x30), rehash table to 0 (Ne_HashTable_Rehash_ModuleSystem), frees node chain, optional deleting free.
+0x143ae87c0	partial	Body is only the optional free-this (deleting dtor tail) with no destruction work. Dtor-no-body role correct; StartModulesCb/Slot0 qualifier not provable from body.
+0x143ae8870	agree	Same as Status0 append record but stores status 1 and extra value param_2 at slot+0x20; ENOMEM 0xc when count>=0x300 or records>=0x100.
+0x143ae8b30	partial	Adjusts this by -8 (secondary-base thunk) then optional deleting free; role right. StartModulesCb/Slot4 qualifier not provable from body.
+0x143aeb550	agree	Fills SIMD constant blocks, InitializeCriticalSection, atexit registration, extra float constants and a vtable/guid-like record. Static init of SIMD constants and critical section.
+0x143aeda40	partial	Sets vtable, atomically decrements shared refcount at +0x118, calls release/destroy virtuals when zero, optional deleting free. DeletingDtorReleaseShared role proven; StartModulesCb/Slot7 qualifier not provable.

@@ -1,0 +1,25 @@
+0x143a90c00	agree	VSlot11(this,ts): formats vendor/product/version ids into global string buffers (sanitised), enumerates pad if needed, forwards ts to child object, stores ts at +0x2b0.
+0x143a913a0	agree	Enumerates ScePad devices via Game_ScePad enumerator, matches product id at +0x288, stores handle at +0x2b8 and fetches caps/ports/triggers. Pad enumeration for the DI device wrapper.
+0x143a91680	agree	Returns timestamp in ms: QPC/(freq/1000) with 10000 ms cache, or child object's timestamp / fallback to stored +0x2b0; may call EnumerateDevices first.
+0x143a91810	agree	Init: scans config tree for device entries, sets up DirectInput-like device (vtbl SetDataFormat/CoopLevel/Acquire), reads ids at +0x286/0x288, enumerates pad, formats id strings.
+0x143a92830	agree	Formats id strings, releases DI device (+0x10), child objects (+0x2a8,+0x2b8..0x2f8), then zeroes state arrays (+0x30..0x168). Release+clear confirmed.
+0x143a980a0	agree	Calls vslot at +0x50 (slot 10), returns (~result) & (field +0x16c != 0). Matches name exactly.
+0x143a9ae60	agree	Under critical section iterates set of pressed keys, maps nav/numpad codes to VK numpad codes, posts release events to callback and removes; then clears the tree.
+0x143aa15e0	agree	Loops: waits sync obj, calls enumerator vtbl+0x20 with EnumDevicesCallback, copies 0x128-byte device records under critical section; repeats while result 0x3c. Polling enum devices.
+0x143aa4e70	agree	Init: allocates keyboard library object (string 'keyboard'), RegisterRawInputDevices usage page 1 usage 6 (keyboard), registers in parent list, initialises key state tables.
+0x143aaa000	agree	Hash lookup of pad by key (+0x18 of param_2); param_6==0 stores RGB bytes at +0x10c..0x10e and dirty flag; ==1 sets flag +0x115. Lightbar colour set; PS qualifier only inferred.
+0x143ab18d0	partial	Returns constant 0x14628fc20 only; role is a type record getter but the class qualifier (DI) cannot be proven from body, no REFS.
+0x143ab18e0	agree	Scalar deleting dtor: sets vt_Ne_InputDeviceDirectInput, calls release (VSlot2), frees four members, optionally frees object via allocator.
+0x143ab1a40	partial	Returns constant 0x146290330 only; getter of a type record, KbWin qualifier cannot be proven from body, no REFS.
+0x143ab1a50	agree	Deleting dtor for keyboard lib object (vtable 1458a6938 as set in Kb init): clears rb-trees, calls ReleaseAllPressedKeys, deletes critical section, optional free.
+0x143ab1ca0	partial	Scalar deleting dtor for vtable 1458a6a30: erases from ptr vector, deletes two critical sections, optional free. Role right; 'InputDev' qualifier not provable from body.
+0x143ab27c0	partial	Deleting dtor: sets vtable 1458a7cb8, clears one global, optional free via allocator. 'Input_Obj0D0' qualifier not provable.
+0x143ab2930	agree	Recursive rb-tree subtree free: recurses right (+0x10), walks left, frees each node through global allocator vtbl+0x38.
+0x143ab6b10	agree	atexit static destructor for global at 0x146044700: resets vtable, destroys held object (virtual dtor) and frees it through allocator, zeroes global.
+0x143abd6f0	agree	Under critical section submits job: either appends deferred job or pushes job to worker queue, then schedules streaming request; error trace path if group flag set. Submit job locked.
+0x143ac1d10	agree	CloseHandle on +0xd8, frees four vector buffers (+0x48,+0x68,+0x88,+0xa8) via allocator, DeleteCriticalSection. Release of four-vector handle struct.
+0x143ac3d40	agree	Waits on two objects; for each set bit in atomic bitmask (+0xe0) clears it and Ne_Event_Set on corresponding member's event (+0x200); resets event; loops until stop obj. Dispatch signals.
+0x143ac4a50	agree	Builds wait array (stop obj, own events, worker events), sets running-bit atomically, waits, then loops TryAcquireJob/SpinBackoff to run jobs. Wait signal while running jobs.
+0x143ac8ec0	agree	Scalar deleting dtor of job group: frees pooled lists, closes handles, deletes critical sections, rehash/destroy hash and lists, optional free.
+0x143ac90d0	agree	Destructor: sets event, waits object, CloseHandle x3, destroys tree, resets vtable, optional deleting free. Sync object destruct.
+0x143aca150	agree	Recursive tree destroy freeing nodes via allocator vtbl+0x38; sync-object qualifier only from caller, generic rb-tree free.

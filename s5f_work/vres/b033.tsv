@@ -1,0 +1,31 @@
+0x143f95990	agree	this-8 adjust then Ne_VideoResource_Destroy and conditional free via global allocator: secondary-base scalar deleting dtor
+0x143f95e30	partial	Returns constant 0x146c62138; 'GfxHandleResRTV' type record cannot be proven from body, no refs
+0x143f960f0	agree	Enter/leave optional critical section, calls callback from owner vtbl+0x480 then vcall +0x10 on node target with (arg, node data, owner); node layout matches AddNamedPassNode (vtbl 145a425e0): execute
+0x143f96180	agree	Calls vcall 0x18 on visitor param_3 with two static strings plus node name fields at [0x38]+0x20/+8: reports strings/name to a visitor
+0x143f963f0	agree	Allocates 0x10 zeroed block, hashes key at +0x10 into map in [+8], returns if key exists, else inserts (key,[+0x18],block) with growth/rehash: deferred hash-map insert
+0x143f96980	agree	Only calls Ne_Crt_InvalidParameterAbort then int3: invalid-param trap
+0x143f96990	agree	Conditional delete only: allocator vcall 0xe0 test then vcall 0x38 free; delete-self thunk
+0x143f96a60	agree	Allocates new table (count*0x19+8), memsets, reinserts every 0x18-byte entry with hash/probe and frees old table: hash map rehash, 24-byte entries
+0x143f97090	agree	Looks up key at +0x10 in map, frees value ptr via vcall 0x38 if set, backward-shift deletes, decrements count: erase key
+0x143f97220	agree	Only Ne_Crt_InvalidParameterAbort then int3
+0x143f97230	agree	Conditional delete only via allocator vcalls: delete-self thunk
+0x143f97350	agree	Looks up key at +0x10 in map, if found copies 16 bytes (+0x20,+0x28 of cmd) into the value block: set value
+0x143f97450	agree	Only Ne_Crt_InvalidParameterAbort then int3
+0x143f97460	agree	Conditional delete only via allocator vcalls: delete-self thunk
+0x143f98800	agree	Iterates definitions (stride 0x38), skips existing components, searches param_5 list by name (strcmp) else CreateComponent_2, registers via callback and calls vcalls 0x18/0x20; add missing components
+0x143f98c40	partial	Reads a token, strcmp against a static string, parses attribute set (count), calls FUN_143f99090 then closes element; the element name 'Components' and builder class are not provable without string data
+0x143f9a330	agree	Loops child vector [+0x38,+0x40), calls vslot 0x20 with 2 args on each, continues on error, returns last nonzero error
+0x143f9a6f0	agree	Loops child vector, calls vslot 0x38 (no args) on each, records errno trace, returns last error, continues
+0x143f9a8c0	agree	Same loop calling vslot 0x40 on each child, returns last error
+0x143f9aa90	agree	Same loop calling vslot 0x48 on each child, returns last error
+0x143f9ac60	agree	Loops child vector calling vslot 0x58 with one arg; returns first nonzero error immediately
+0x143f9ae10	agree	Loops child vector calling vslot 0x50 with one arg; stops and returns on first error
+0x143f9b080	agree	Loops child vector calling vslot 0x68 no args; stops on first error
+0x143f9b220	agree	Loops child vector calling vslot 0x70 no args; stops on first error
+0x143f9b6f0	agree	Calls ClearAll, resets vtbl at +0xa8, destroys vector of owned objects (vcall 0 with delete flag), frees node lists and table storage: destructor
+0x143f9b840	agree	Walks occupied hash entries, calls ClearTemplates on entry+0x58 and frees it, moves nodes to freelist, resets table metadata: clear all
+0x143f9bac0	agree	Allocs 0x80 template object, calls Template_Parse, on success TemplateMap_TryEmplace and notifies; on failure ClearTemplates and free
+0x143f9bba0	agree	Reads token, strcmp, parses attrs (name copied into 64-char inline string), builds component list via Components_Parse, then optional second element parse; template parse supported
+0x143f9c2a0	agree	Reads token, strcmp, parses attribute count, loops calling AddTemplate count times, closes element: templates list parse
+0x143f9c500	agree	Package-based: Pkg_ResolveIli entries, per template allocs 0x80 object, fetches name via Pkg_FetchTypedValue, reads components via Ne_WorldLayer_ReadComponentList, TemplateMap_TryEmplace
+0x143f9ce70	agree	Iterates entries (stride 0x58) of input list, finds each in robin-hood map by name key, ClearTemplates+free the template, erases the slot and decrements count

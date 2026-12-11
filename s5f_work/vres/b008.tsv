@@ -1,0 +1,37 @@
+0x143a463b0	agree	Template stub: sets TLS errno chain to 0x4e, logs caller to errno trace ring, returns 0x4e; no other logic.
+0x143a46510	agree	Template stub: sets TLS errno chain to 0x4e, logs caller to errno trace ring, returns 0x4e; no other logic.
+0x143a46670	agree	Template stub: sets TLS errno chain to 0x4e, logs caller to errno trace ring, returns 0x4e; no other logic.
+0x143a467d0	agree	Template stub: sets TLS errno chain to 0x4e, logs caller to errno trace ring, returns 0x4e; no other logic.
+0x143a46930	agree	Template stub: sets TLS errno chain to 0x4e, logs caller to errno trace ring, returns 0x4e; no other logic.
+0x143a46a90	agree	Queries a vtable decision; cases 2/5 call Ne_Fatal_MessageBoxAndTerminate unless result is 3/0 (returns 0), cases 6/9 return 1: fatal-or-continue decision.
+0x143a46b40	agree	Takes critical section, bumps nesting count at +0x50; on first entry calls QueryPerformanceCounter and stores start QPC at +8/+0x10; leaves section.
+0x143a46fb0	agree	Sets TLS errno chain values to 2, pushes caller address into errno trace ring when tracing on, returns 2.
+0x143a47110	agree	Template stub: sets TLS errno chain to 0x4e and zeroes an output arg first, logs caller to errno trace ring, returns 0x4e; no other logic.
+0x143a47280	agree	Template stub: sets TLS errno chain to 0x4e, logs caller to errno trace ring, returns 0x4e; no other logic.
+0x143a473e0	agree	Template stub: sets TLS errno chain to 0x4e, logs caller to errno trace ring, returns 0x4e; no other logic.
+0x143a47540	agree	Template stub: sets TLS errno chain to 0x4e, logs caller to errno trace ring, returns 0x4e; no other logic.
+0x143a476a0	agree	Template stub: sets TLS errno chain to 0x4e, logs caller to errno trace ring, returns 0x4e; no other logic.
+0x143a47800	agree	Template stub: sets TLS errno chain to 0x4e, logs caller to errno trace ring, returns 0x4e; no other logic.
+0x143a47960	agree	Template stub: sets TLS errno chain to 0x4e, logs caller to errno trace ring, returns 0x4e; no other logic.
+0x143a47ac0	agree	Template stub: sets TLS errno chain to 0x4e, logs caller to errno trace ring, returns 0x4e; no other logic.
+0x143a47c20	agree	Template stub: sets TLS errno chain to 0x4e, logs caller to errno trace ring, returns 0x4e; no other logic.
+0x143a47d80	agree	Template stub: sets TLS errno chain to 0x4e, logs caller to errno trace ring, returns 0x4e; no other logic.
+0x143a47ee0	agree	Template stub: sets TLS errno chain to 0x2d, logs caller to errno trace ring, returns 0x2d; no other logic.
+0x143a48040	agree	Template stub: sets TLS errno chain to 0x2d, logs caller to errno trace ring, returns 0x2d; no other logic.
+0x143a481a0	agree	Template stub: sets TLS errno chain to 0x2d, logs caller to errno trace ring, returns 0x2d; no other logic.
+0x143a48300	agree	Template stub: sets TLS errno chain to 0x2d and zeroes an output arg first, logs caller to errno trace ring, returns 0x2d; no other logic.
+0x143a48470	agree	Template stub: sets TLS errno chain to 0x2d, logs caller to errno trace ring, returns 0x2d; no other logic.
+0x143a485d0	agree	Template stub: sets TLS errno chain to 0x4e and zeroes an output arg first, logs caller to errno trace ring, returns 0x4e; no other logic.
+0x143a48740	agree	Template stub: sets TLS errno chain to 0x4e, logs caller to errno trace ring, returns 0x4e; no other logic.
+0x143a488a0	agree	Template stub: sets TLS errno chain to 0x4e, logs caller to errno trace ring, returns 0x4e; no other logic.
+0x143a48a00	agree	Template stub: sets TLS errno chain to 0x4e and zeroes an output arg first, logs caller to errno trace ring, returns 0x4e; no other logic.
+0x143a48b70	agree	Template stub: sets TLS errno chain to 0x4e, logs caller to errno trace ring, returns 0x4e; no other logic.
+0x143a48cd0	agree	Template stub: sets TLS errno chain to 0x4e, logs caller to errno trace ring, returns 0x4e; no other logic.
+0x143a48e30	agree	Template stub: sets TLS errno chain to 0x4e, logs caller to errno trace ring, returns 0x4e; no other logic.
+0x143a48f90	agree	Template stub: sets TLS errno chain to 0x4e, logs caller to errno trace ring, returns 0x4e; no other logic.
+0x143a49ad0	agree	Resets vtable ptrs of four global pool instances (two-step base then derived) and subtracts computed block range (Ne_Pool_ComputeBlockRange) from usage counters; four statics.
+0x143a49c30	agree	Gets allocator via vtable+0x50, calls object virtual dtor (slot0, flag 0) then frees through allocator vtable+0x38; null-safe.
+0x143a49c90	agree	Builds root+relative path, replaces separators, GetFileAttributesExW, fills info (flags, time, size) and maps GetLastError to errno 2/6/5 with errno trace.
+0x143a4a330	agree	Allocates 0x1f0 file object, inits events (CreateEventW), path copy, CreateFileW read/write by flags, GetFileSizeEx, maps errors, frees object on failure.
+0x143a4b080	agree	Closes existing handle, rebuilds path from fs vtable+0x60, CreateFileW again, GetFileSizeEx stored at +0x180, maps Win32 errors to errno; matches reopen-and-query-size.
+0x143a4b900	agree	Checks state, waits event, resets events, ReadFileEx with completion routine on handle at +0x198, maps errors to errno 5/6/9/0x10/0x16.

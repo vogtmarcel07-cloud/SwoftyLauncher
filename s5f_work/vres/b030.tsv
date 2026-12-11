@@ -1,0 +1,19 @@
+0x143f679d0	agree	Builds path, CreateFileA (read OPEN_EXISTING or write CREATE_ALWAYS by flag), on success stores handle in request map keyed by request ref, completes request with result.
+0x143f67fa0	agree	Builds path, FindFirstFileA; if directory sets 0x15, else writes size (nFileSizeHigh:Low) into three out params; 2 if not found; completes request.
+0x143f682e0	agree	Sets errno chain/trace ring to 0x13 and returns 0x13; nothing else (header name XmlWriter irrelevant).
+0x143f68440	agree	Builds path, zeroes attribute out bytes, GetFileAttributesA; 2 if missing, 0x15 if directory, sets bit0 if FILE_ATTRIBUTE_READONLY; completes request.
+0x143f68680	agree	Builds path, SetFileAttributesA(path, param_3&1) i.e. readonly or normal, maps errors (2 for not found), completes request.
+0x143f68840	agree	Recursive walk of tree nodes: releases each node's ref-counted key (+0x20) and frees node via allocator vtable +0x38. No completion is called despite header CancelRequestSubtree.
+0x143f68920	agree	Standard red-black tree erase with rebalancing on node, then decrements count, releases node key refcount, frees node through allocator. Key at +0x20 is a ref-counted pointer.
+0x143f68e90	agree	Red-black tree lower-bound by key (+0x20, compared as pointer value); if absent allocates 0x30 node, bumps refcount of key, stores value, rebalances, returns (node,inserted) pair.
+0x143f69760	partial	Under queue lock, finds request in pending deque and erases it or pushes a kind-0xe marker request, and completes with 0x55 (same code as cancel paths). Role is cancel/abort of a queued request, 'CompleteRequest' hides that.
+0x143f6a520	agree	Sets errno chain/trace ring to 0x13 and returns 0x13; identical stub.
+0x143f6b390	agree	Builds request record with kind field = 5, ref-counted pointers, path buffer (0x104), pushes to ring queue under lock and registers with loader.
+0x143f6bbf0	agree	Same as Kind5 but kind field = 8 and different param set; ref-counts args, pushes request onto ring queue and registers with loader. Header name RefCounted ignored.
+0x143f72260	agree	Calls base dtor (Ne_IAllocPool_Ctor_143f76ca0 body), then if delete flag set gets global allocator singleton, checks ownership via vtable +0xe0 and frees object via +0x38. Scalar deleting dtor shape.
+0x143f72310	agree	Waits sem+event, locks, finds request key in vector at +0x698, gets inner handler object, calls handler vtable +8 with 0xffffffff, on success completes request with 0x55; 0x58 if no handler.
+0x143f725d0	agree	Sets errno chain/trace ring to 0x4e and returns 0x4e (NotSup value used consistently).
+0x143f72730	agree	Same lookup of request in vector at +0x698, then forwards to handler vtable +0x18 with request ref and arg; 0x16 if not found/no handler; wrapped by semaphore/event and lock.
+0x143f737a0	agree	Request taken from param_3 deref: status=0x4e, event set, completion callback invoked with 0x4e, ref released. Same body as other 0x4e completers.
+0x143f73900	agree	Same completion-with-0x4e body, request from R9 deref: status=0x4e, event set, callback called, ref released.
+0x143f73bf0	agree	If archive open flag (+0x718) set: allocs wrapper (0x20), resolves archive entry offset/size, clamps length, calls Ne_FileSystem_CreateReadRequest on underlying file with entry offset+param_4, links request and queues; errno 2 if not open.

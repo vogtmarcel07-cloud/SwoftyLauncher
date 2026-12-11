@@ -1,0 +1,28 @@
+0x143f7c870	agree	Sets ring pos 0xFEE, clears state, memsets 0x1011 bytes of window with 0x20: classic LZSS ring-buffer reset
+0x143f7c8c0	agree	LZSS decode: 4096-byte ring (&0xfff), flag bits, literal copy, 12-bit pos + (n&0xf)+3 length refs; writes to out buffer, resumable state
+0x143f7cbb0	agree	Only does optional scalar delete: if flag set, queries global allocator via vcall 0xe0 then frees object via vcall 0x38; no dtor body; thunk role supported
+0x143f7cc70	agree	Requires 16-byte aligned input, loops FUN_143f77b80 per 16-byte block using ctx at +0x40; block cipher over blocks. Direction (enc/dec) not stated in name
+0x143f7d100	agree	Identical delete-self thunk: only conditional free via global allocator vcalls
+0x143f7d1c0	agree	Loops Ne_Aes_DecryptBlock per 16-byte block over stream input at +0x10/+0x18, aligned-length check
+0x143f7d640	partial	Scalar deleting dtor shape (sets vtable 145a415a0, releases sub-object at [8], conditional free); 'CodecStream' class qualifier not provable from body
+0x143f7d720	agree	Calls FUN_143f46b00 with ctx at +0x40, remaining input ptr/len at +0x10/+0x18, output buf; then consumes all remaining input (len=0)
+0x143f7da20	agree	Scalar deleting dtor: sets vtable 145a415f0, frees two ctx buffers (+0x28 probs, +0x30 dict) and ctx; conditional free; LZMA state shape
+0x143f7db60	agree	LZMA decoder: dictionary copy, Ne_Lzma_TryDummyDecode / Ne_Lzma_DecodeBlock, probs init 0x400 and 0x300<<(lc+lp)+0x736, output into buffer
+0x143f7e5c0	agree	Scalar deleting dtor with vtable 145a41640; calls Ne_Libpng_DeflateEndChecked on ctx, frees buffers and ctx, conditional free
+0x143f7e6c0	agree	Calls Ne_Zlib_DeflateResetKeep then re-inits lm state (window size*2, clears head hash, config table lookup good/nice/max_lazy/chain) = deflate reset
+0x143f7e8e0	agree	Sets z_stream next_in/avail_in/next_out/avail_out and calls Ne_Zlib_Deflate with flush=Z_FINISH(4) when no input, maps return codes; outputs written size
+0x143f7ed90	agree	Sets avail_in=0, calls Ne_Zlib_Deflate(...,4=Z_FINISH), on Z_STREAM_END returns written size; finish-to-buffer role supported
+0x143f7f1f0	agree	Scalar deleting dtor vtable 145a41690; frees inflate state (checks mode range 0x3f34..), window buffer, ctx via allocator; conditional free
+0x143f7f340	partial	Calls unnamed func_0x000143915730() with no visible args, returns 0 or errno 0x16/1; reset role plausible but not provable from body
+0x143f7f4b0	agree	Sets z_stream in/out, calls Ne_Zlib_Inflate(...,0), maps Z_* codes to errno, updates input pos and out size
+0x143f7f950	agree	Same as inflate-to-buffer but avail_in forced to 0 and input pointer rewound on Z_STREAM_END; Ne_Zlib_Inflate(,0)
+0x143f80040	agree	Fills SIMD float/int constant tables, inits critical sections, registers static objects with names content/FileStream/filesystem/filesystemasync/nefs/ramdisc/redirect into a linked type registry via strcmp insertion
+0x143f81030	agree	Bounds-checked get: index < (end-begin)>>5, copies 32-byte element to out, else errno 0x22 (ERANGE)
+0x143f811d0	agree	SHA256-hashes fixed 0xb1330-byte blob (WinCrypt update/finalize 32 bytes), optionally outputs digest, XORs with stored 32-byte expected and returns equality
+0x143f81290	partial	Deletes two critical sections and frees global object at 146c62678, nulls it, errno 0x3a if absent; destroy-global role clear but 'MemorySystem' qualifier not provable from body
+0x143f8c270	agree	Pass draw: reads RT dims, sets viewport, texture subresource state transitions (0xc0->4 and back), SubmitMeshDraw with mesh at +0x90 between them
+0x143f8c470	agree	Gets name via vcall 0x20, FNV-1a 64 hash (0xcbf29ce484222325/0x100000001b3), interns string, allocates 0x68-byte node in arena, registers in pass hash map and node list
+0x143f944d0	partial	Hash-table lookup of key at +0xa8 in owner's table (open addressing, 0x18 entries), returns id at record+8 or 0; role right, 'NeVideoRes' class not provable from body
+0x143f952e0	agree	Stores cs pointer, InitializeCriticalSection, registers atexit handler via Ne_Crt_OnexitRegister: static CS init
+0x143f958d0	partial	Returns constant address 0x146c62b88 (static record); 'type record' of NeVideoRes inferred only from neighbouring static 146c62b80; no refs
+0x143f958e0	agree	Calls Ne_VideoResource_Destroy then conditional free via global allocator: scalar deleting dtor

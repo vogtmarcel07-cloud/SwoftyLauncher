@@ -1,0 +1,24 @@
+0x143f0f980	agree	Full read: unordered_map try_emplace; FNV-1a over 8 key bytes, bucket lookup, on miss allocs 0x20-byte node (key u64 at +0x10, u32 value=0 at +0x18), rehashes if load exceeded, returns (node,inserted).
+0x143f16a20	agree	Full read: static destructor: resets vtable ptr, frees internal buffer if set (FUN_143f16a60), then DeleteCriticalSection; no args.
+0x143f16c70	agree	Full read: reads aligned block, checks magic 0x5346654e ('NeFS') and version 0x10600 at +0x68, re-reads full header size, then calls Ne_StorageDeviceNeFs_MountImage; errno 0xc/0x4f on failure.
+0x143f1b0e0	agree	Full read: iterates list of items; for each with state==5 (completed, via wait object/refcounts) takes a ref and stores it as current at this+0x448 (releasing old), copies fields, returns 1 for first adopted.
+0x143f1e820	agree	Full read: sets TLS errno chain to 0x4e, pushes caller into errno trace ring, returns 0x4e, nothing else.
+0x143f1e980	agree	Full read: writes 0 to out param (param_3), sets errno 0x4e with trace ring, returns 0x4e.
+0x143f1eaf0	agree	Full read: constructor: sets vtables, stores allocator, NeFS magic constant 0x5346445346654e at +0x70, init critical sections, event, index vector 0..param_5; NeFS device-like object.
+0x143f1f1f0	partial	Full read: locks, pops last pointer from vector at +0x7a0/+0x7a8 (errno 1/2 on empty), adjusts linked chain counters, calls Ne_Patch_ApplyEntries then destroys popped object; 'Layer' qualifier unproven.
+0x143f1f7e0	agree	Full read: scans vector of 0x70-byte entries at +0x678/+0x680, for entries whose owner field (+0x10) equals param_2 destroys the owned object via vtable, frees, erases entry by shifting down.
+0x143f27bd0	agree	Full read: sets errno 0x1e and trace ring entry, returns 0x1e; no other logic.
+0x143f284f0	agree	Full read: sets errno 0x1e and trace ring entry, returns 0x1e; no other logic.
+0x143f28ac0	agree	Full read: under lock finds item, (re)allocs per-chunk request arrays, for each chunk computes size/target, claims a slot, sets event reset, issues read via vtable and registers loader request; results async (events/refcounts).
+0x143f299b0	agree	Full read: allocs 0x808-byte object, constructs it (Ne_..._Ctor_143f1eaf0 with NeFS magic), runs init/mount helpers, verifies and returns object in out struct; destroys and frees on failure.
+0x143f29df0	agree	Full read: allocs 0xe0 bytes via allocator vtable, on failure errno 0xc/out ptr 0; else FUN_143f1b660 constructs object, out[0]=2, out ptr set, returns 0.
+0x143f29fc0	agree	Full read: if source handle (+0x10) null errno 0xe; else allocs 0x520 bytes, Ne_FileStream_Init, stores at +8; errno 0xc on alloc fail.
+0x143f2a2b0	agree	Full read: allocs 0xd0 bytes, initialises thread object (func_0x14391d280), stores at +0x18, calls Ne_Thread_ApplyAffinityConfig; errno 0xc on alloc fail.
+0x143f2b510	agree	Full read: if entry handle set calls Ne_FileSystem_RemoveFileEntry (errno trace on error), then destroys and frees owned objects at +0x18 and +8 and resets state fields.
+0x143f32c40	agree	Full read: sets TLS errno chain to 0x4e, pushes caller into errno trace ring, returns 0x4e, nothing else.
+0x143f32da0	agree	Full read: sets TLS errno chain to 0x4e, pushes caller into errno trace ring, returns 0x4e, nothing else.
+0x143f32f00	agree	Full read: sets TLS errno chain to 0x4e, pushes caller into errno trace ring, returns 0x4e, nothing else.
+0x143f33060	agree	Full read: sets errno 0x4e + trace, then completes the async request object (status=0x4e, result=0, releases dep, sets event, CAS flag|=2, invokes callback if registered, refcount handling).
+0x143f331f0	agree	Full read: sets errno 0x4e + trace, then completes the async request object (status=0x4e, result=0, releases dep, sets event, CAS flag|=2, invokes callback if registered, refcount handling).
+0x143f33360	agree	Full read: sets errno 0x4e + trace, then completes the async request object (status=0x4e, result=0, releases dep, sets event, CAS flag|=2, invokes callback if registered, refcount handling).
+0x143f334d0	agree	Full read: sets errno 0x4e + trace, then completes the async request object (status=0x4e, result=0, releases dep, sets event, CAS flag|=2, invokes callback if registered, refcount handling).

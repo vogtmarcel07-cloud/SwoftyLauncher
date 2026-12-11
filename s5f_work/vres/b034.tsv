@@ -1,0 +1,17 @@
+0x143f9dcc0	agree	Calls vslot 0x30 on param_2 with param_1; on nonzero result sets thread errno and pushes errno trace ring; returns result
+0x143f9e2c0	partial	Reads token, strcmp, parses count, then loops over N entries: allocs 0x118 instance objects, parses name/components/extra elements (Components_Parse) and pushes to vector; it parses the whole instance list, not a single instance; 'WOInstances' only by strings (not visible)
+0x143fa2c80	agree	Frees owned object at [0xc] via vcall+delete and the component list at [0xf] (destroys string entries, frees buffer, frees list) = clears a template's contents
+0x143fa2ee0	agree	Reads vector/flag properties from component bindings by type check (errno 0x16 on mismatch), optionally normalizes 3 basis rows with rsqrt, composes local x parent matrix (parent at +0xd8 or +0x28) into world matrix at +0x90..+0xcc
+0x143fa3c50	agree	Loops child vector [0x38,0x40), calls vslot 0x40 on each, continues on error, returns last error
+0x143fa3e20	agree	Loops child vector, calls vslot 0x48 on each, continues on error, returns last error
+0x143fa3ff0	agree	Loops child vector calling vslot 0x58(arg), returns on first error; then calls param_2 vslot 0x20 with a descriptor {static type, this+0x50}: emit after children
+0x143fa41c0	agree	Loops child vector calling vslot 0x50(arg), returns on first error; then param_2 vslot 0x20 with descriptor {static, this+0x50}: emit after children
+0x143fa4390	agree	For each child component registers via param_2 vcalls (0x8, then child vslot 0x60), then registers own property: 0x40-byte (64-byte matrix-size) block at this+0x50 with getter descriptor and type strings; transform property registration plausible
+0x143fa4820	agree	Unlinks node from old parent's child list, converts own transform to parent-relative by multiplying by SIMD inverse of new parent matrix, links as last child of new parent, recomputes world matrix, updates children via SetTransform
+0x143fa4db0	agree	Calls Ne_WorldObjectResource_Destruct then conditional free via global allocator (flag param_2): scalar deleting dtor
+0x143fa5000	agree	Only conditional free via global allocator vcalls (0xe0 then 0x38) when flag set; no destructor body, generic deleting thunk
+0x143fa50d0	agree	Only conditional free via global allocator when flag set; generic deleting-dtor thunk
+0x143fa5e50	agree	Takes node from freelist (GrowRaw if empty), copies 64-byte name and value, FNV-1a 64 hashes name, probes table with strcmp: on duplicate returns node to freelist and reports not inserted, else inserts; try-emplace
+0x143fa64d0	agree	Allocates block of N*0x60-byte nodes (N doubling up to 0x2000 based on existing blocks), links them into free list, chains block into block list; pool grow
+0x143fa7980	agree	Linear search of 16-byte (two u64) entries in array for key from param_2 vslot 0x30; if missing appends (with realloc 1.5x growth) and returns index
+0x143fa7ec0	agree	Only conditional free via global allocator when flag set; generic deleting-dtor thunk

@@ -1,0 +1,1 @@
+0x1440b7b80	agree	Allocates 0x88 heap functor, sets vtable, copies fields incl. inline 32-byte SSO string buffer, clones nested callable via vtable slot 0 into +0x48; std::function clone-to-heap

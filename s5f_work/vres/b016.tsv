@@ -1,0 +1,1 @@
+0x143b4fad0	agree	CRT static initializer: fills many SIMD constant tables (0x3f000000 etc.), several Game_Get_WwiseIdFromString calls, atexit registrations, MD5 hash of a string, QPC init; fully read in chunks

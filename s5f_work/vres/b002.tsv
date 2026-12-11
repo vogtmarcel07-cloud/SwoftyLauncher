@@ -1,0 +1,38 @@
+0x143985250	agree	Deleting dtor identical to MemoryHeap A: vtable reset, conditional range release, DeleteCriticalSection(field 0x15), free via global allocator if flag.
+0x143985360	agree	Static initializer: fills SIMD constant tables, writes name-string/hash/pointer type-record triples (incl. records at 14612a418/a438 used by GetTypeRecord), InitializeCriticalSection, registers atexit.
+0x143989ce0	agree	Locked: FNV-1a 64-bit hash of C string, bucket lookup with strcmp, and if found calls map vtable+8 (remove); unlocks, returns result.
+0x143989e80	partial	Increments counter at +0x10 under critical section (+0x20); role matches but MsgDispatcher qualifier not provable from body (decompile header says Shutdown_CbSlot1).
+0x143989eb0	partial	Decrements counter at +0x10 under critical section (+0x20); MsgDispatcher qualifier not provable from body.
+0x14398a010	agree	Dispatcher teardown: resets vtable, drains pending list, frees queued nodes via allocator, deletes critical sections, frees rb-tree via ShutdownSubtree, chains to base cleanup.
+0x14398b840	partial	Pops pending object nodes under lock, gets name string, finds matching entries in a name-keyed tree, invokes each via vtable+0x10, then releases object; flush role right, 'Registry' qualifier not provable.
+0x14398c510	agree	FindIndex in robin-hood table; if missing sets error 2; else destroys value via allocator vtable+0x38, backward-shift deletion of probe chain, decrements count.
+0x14398c750	agree	Increments counter at +0x38 then writes 4 bytes to stream at +0x10 via Ne_MemStream_Write_Bytes; returns 0.
+0x14398c770	agree	Wrapper writing 4 bytes from param to stream at +0x10; returns 0.
+0x14398c790	agree	Wrapper writing 2 bytes to stream at +0x10; returns 0.
+0x14398c7b0	agree	Wrapper writing 2 bytes to stream at +0x10; returns 0.
+0x14398c7d0	agree	Wrapper writing 4 bytes to stream at +0x10; returns 0.
+0x14398c7f0	agree	Wrapper writing 4 bytes to stream at +0x10; returns 0.
+0x14398c810	agree	Wrapper writing 1 byte to stream at +0x10; returns 0.
+0x14398c830	agree	Wrapper writing param_3 bytes to stream at +0x10; returns 0.
+0x14398d120	agree	Linear search in pointer vector (+0x78..+0x80) for pointer; if absent appends with 1.5x growth reallocation (sets error-2 trace when scan ends).
+0x14398d6f0	agree	For each entry count in stream (+0x90 field 0x38) reads u32 key, hashes into table, on hit calls callback object vtable+8 with stream, then helper; finally clears field 0x18.
+0x14398d880	agree	Calls vtable+8 on every registered callback object, runs callbacks by key, zeros stream count, seeks stream, clears field; reset-style behavior.
+0x14398dc00	agree	Locked: calls vtable+8 on every callback with (+0xa0,+0xa8,count), runs callbacks by key, resets count, seeks both streams to 0; unlocks.
+0x14398e340	agree	Deleting dtor: calls MsgDispatcher_Shutdown then frees self via global allocator if flag set.
+0x14398e8f0	agree	Recursive red-black tree subtree free (nil flag at node+0x19; recurse right/iterate left), each node freed through global allocator vtable+0x38.
+0x14398f3b0	agree	FNV-1a hash of C-string key, probe with strcmp; if absent reserves slot with robin-hood shifting and grows/rehashes (calls Rehash_Elem16_CStrKey); returns index and status code.
+0x14398f980	agree	Calls Ne_Crt_InvalidParameterAbort then int3; pure abort thunk. Name suffix 143991f10 does not match this address (14398f980) but role is right.
+0x1439918e0	agree	Assigns linkable entry (16-byte key, refcounted ptr) into slot of 0x28-byte array; releases old linkable, updates key->owner multimap and key refcount map, pushes pending, schedules ReresolveKey callback.
+0x1439930a0	agree	Locked: if pending lists nonempty, runs vtable+0x18, loops Ne_LinkResolver_ResolveLinks while flags set, vtable+0x20, unlocks.
+0x143993130	agree	Locked: finds all entries for key in owner multimap, recomputes per-owner flags by scanning slots for key, pushes pending or updates flags; sets resolve flag if param_4==1.
+0x1439939c0	agree	Thin thunk calling Ne_HashMap_U64_FindOrInsertSlot on member at +0x30; passes param_2 through.
+0x143993bf0	agree	Locked: if not already dispatching, collects listeners for key from two maps and invokes them (cb(ctx,key,arg,flags)), then drains queued events; else queues (key, refcounted ptr, flags) into vector.
+0x1439942c0	agree	Dtor body: finds own registration (callback == DispatchOrQueueEvent, ctx==this) in owner's list and removes it, deletes critical section, frees internal vectors/maps and refcounts.
+0x1439946b0	agree	Locked: allocates 0x30-byte node, copies 16-byte key and 16-byte value, rehashes if load factor exceeded, inserts into bucketed list; unlocks, returns 0.
+0x143995a30	agree	Deleting dtor: calls KeyedListener dtor body, then frees self via global allocator if flag set.
+0x1439961c0	agree	If flag char nonzero, asks global allocator (vtable+0xe0) if it owns pointer and frees via vtable+0x38.
+0x143996290	agree	Vector push_back of 16-byte element with 1.5x growth realloc through allocator, copies old elements.
+0x143996900	agree	Vector of 32-byte refcounted elements: if same allocator steals buffer, else moves elements (nulling source ptr), decrementing refcounts of old; behaves as move-assign despite old CopyAssign name.
+0x143997810	agree	Hash map clear: returns used nodes to free list (calling value vtable+0x10), memsets control bytes, resets count/grow state.
+0x143998af0	agree	Opens file stream for write, on success calls vtable+0xe8 (slot 29) with stream, args; closes stream; returns result.
+0x143999120	agree	Opens file stream for read, copies path string, calls vtable+0xe8 (slot 29) with stream, args, path; frees path via allocator; returns result.

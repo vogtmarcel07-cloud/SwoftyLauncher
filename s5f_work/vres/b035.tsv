@@ -1,0 +1,38 @@
+0x143fa80f0	agree	Finds 1-byte value (from param_2 vslot 0x30) in byte array at +0x18/+0x20, else appends with 1.5x realloc growth, returns index
+0x143fa8710	agree	Only conditional free via global allocator vcalls (0xe0 test, 0x38 free) when flag set; no destructor body; generic deleting-dtor thunk
+0x143fa8940	agree	Linear search of 16-bit values in array; else append with growth (elem size 2); returns index
+0x143fa8f10	agree	Only conditional free via global allocator vcalls (0xe0 test, 0x38 free) when flag set; no destructor body; generic deleting-dtor thunk
+0x143fa8ff0	agree	Only conditional free via global allocator vcalls (0xe0 test, 0x38 free) when flag set; no destructor body; generic deleting-dtor thunk
+0x143fa9220	agree	Linear search of 32-bit ints; else append with 1.5x growth (elem 4); returns index
+0x143fa9820	agree	Only conditional free via global allocator vcalls (0xe0 test, 0x38 free) when flag set; no destructor body; generic deleting-dtor thunk
+0x143fa9a50	agree	Linear search of 32-bit ints; else append with growth (elem 4); returns index
+0x143faa050	agree	Only conditional free via global allocator vcalls (0xe0 test, 0x38 free) when flag set; no destructor body; generic deleting-dtor thunk
+0x143faa280	agree	Linear search comparing floats (== with NaN exclusion); else append (elem 4) with growth; returns index
+0x143faa890	agree	Only conditional free via global allocator vcalls (0xe0 test, 0x38 free) when flag set; no destructor body; generic deleting-dtor thunk
+0x143faaac0	agree	Linear search of bytes; else append with growth (elem 1); returns index
+0x143fab0e0	agree	Only conditional free via global allocator vcalls (0xe0 test, 0x38 free) when flag set; no destructor body; generic deleting-dtor thunk
+0x143fab310	agree	16-byte elements compared via SIMD cmpeq on first 3 lanes (mask&7): vec3 equality; else append with growth; returns index
+0x143fab830	agree	Only conditional free via global allocator vcalls (0xe0 test, 0x38 free) when flag set; no destructor body; generic deleting-dtor thunk
+0x143faba60	agree	16-byte elements compared on all 4 float lanes (cmpneq all-zero => equal); else append with growth; returns index
+0x143fabf80	agree	Only conditional free via global allocator vcalls (0xe0 test, 0x38 free) when flag set; no destructor body; generic deleting-dtor thunk
+0x143fac060	agree	Only conditional free via global allocator vcalls (0xe0 test, 0x38 free) when flag set; no destructor body; generic deleting-dtor thunk
+0x143fac290	agree	64-byte elements (4x16B SIMD compare) searched; else append (shift 6) with 16-byte aligned growth; returns index: matrix array
+0x143fac850	agree	Only conditional free via global allocator vcalls (0xe0 test, 0x38 free) when flag set; no destructor body; generic deleting-dtor thunk
+0x143fac950	agree	Only conditional free via global allocator vcalls (0xe0 test, 0x38 free) when flag set; no destructor body; generic deleting-dtor thunk
+0x143fad460	agree	Only conditional free via global allocator vcalls (0xe0 test, 0x38 free) when flag set; no destructor body; generic deleting-dtor thunk
+0x143fad540	agree	Only conditional free via global allocator vcalls (0xe0 test, 0x38 free) when flag set; no destructor body; generic deleting-dtor thunk
+0x143fad770	agree	Linear search of 32-bit ints; else append with growth; returns index
+0x143fadd70	agree	Only conditional free via global allocator vcalls (0xe0 test, 0x38 free) when flag set; no destructor body; generic deleting-dtor thunk
+0x143fade50	agree	Only conditional free via global allocator vcalls (0xe0 test, 0x38 free) when flag set; no destructor body; generic deleting-dtor thunk
+0x143fae080	agree	Searches 16-byte entries (two u64) for key from param_2 vslot 0x30; else appends with growth; returns index
+0x143fb3b20	agree	Callback dispatches on event-type flag (1,4,8,0x80,0x100,0x200,0x400,0x800,0x2000) to sink vslots; on type 1 (end) calls sink then removes entry from list under critical section and frees it; 0x2000 hashes a lowercase string (FNV-1a)
+0x143fb45e0	agree	Allocs 0x18-byte cookie {engine,callback obj,user}, builds wide-char path via MultiByteToWideChar, calls Snd_SoundEngine_PostEvent_ExternalSources with callback+cookie, tracks cookie in engine list under CS, invokes callback vslot 0x10
+0x143fbd550	partial	Completion callback: maps result codes (0x42->2, 0x40->0x4f, 1=success) to errno, sets state field +0x40 to 2 (ok) or 4 (fail), calls stored user callback, frees cookie; role as async completion fine but "Audio Bank Load" qualifier not visible in body
+0x143fbd740	partial	Completion callback: param_3==1 sets state +0x40=3 and calls user cb with 0, else state 4 with 1, frees cookie; "Bank Unload" qualifier not visible in body (only state values)
+0x143fbd7b0	agree	WideCharToMultiByte with codepage 0xFDE9 (UTF-8) computing length then converting into chkstk stack buffer: wide to UTF-8 on stack
+0x143fbded0	partial	Allocates aligned copy (size+15 &~15, large-block path >2MB), queries size of param_2 block via allocator vcall 0x88, memcpy min size, frees param_2 and returns copy; copy-and-release is right but param_2 is a plain heap buffer, nothing shows a stream
+0x143fbf830	agree	Builds sound-engine init settings (Wwise id from string, memory/thread/job-worker params, speaker/volume tables from settings struct at +0x38c..) then calls engine init and Snd_SpatialAudio_Init; returns 0 on success else 1
+0x143fc1cb0	agree	Under CS looks up bank id in hash map, creates entry if missing, sets state 0, allocs 0x28 cookie, calls Snd_SoundEngine_LoadBank_StrCallback with completion callback and cookie; on failure state 4 and frees cookie
+0x143fc2b80	agree	Under CS finds bank entry by id in hash map (errno 2 if missing), sets state 1, allocs cookie, calls Snd_SoundEngine_UnloadBank with completion callback; on failure state 4; async unload
+0x143fc74a0	partial	Only conditional free of param_1 via global allocator vcalls when flag set (deleting thunk); nothing about heap tail is visible in the body
+0x143fc8e70	partial	Only conditional free of param_1 via global allocator vcalls when flag set (deleting thunk); nothing about heap tail is visible in the body

@@ -1,0 +1,14 @@
+0x14397d850	agree	Locks, computes value*100/(field_c0+100) or raw field_a0, calls Ne_Log_VirtualHeapBudget_B, unlocks, returns 0.
+0x14397d8c0	agree	Locked getter returning field +0x98, which other slot treats as heap base address.
+0x14397d900	agree	Locked getter returning field +0xa8 as literally named.
+0x14397d940	agree	Locked: field[0x1a] minus result of vtable slot at +0x70 (slot 14); returns difference.
+0x14397d980	agree	Locked call of vtable +0x108 (slot 33), returns its result.
+0x14397d9c0	agree	Enter/Leave critical section only, returns 0.
+0x14397d9f0	agree	Locked: if addr inside heap range [+0x98,+0x98+size) returns u16 tag from per-8MB-block page table index (addr>>14)&0x1ff *0x20 +8; else 0.
+0x14397da60	agree	Enter/Leave critical section only, returns 0 (twin of A).
+0x14397da90	agree	Locked copy of 13 stat fields (offsets 8..0x38) from allocator into out struct.
+0x14397db50	agree	vsnprintf-formats varargs into stack buffer (max 0x3ff) then calls Ne_TempPool_ReportError, returns param_2.
+0x14397dc60	agree	Deleting dtor: DeleteCriticalSection on outer lock (+0x3d8), then base cleanup, DeleteCriticalSection (+0x3a0), frees object via singleton allocator if flag set.
+0x14397dd80	agree	Deleting dtor variant without outer-lock delete: resets vtable, range adjust, DeleteCriticalSection(+0x3a0), frees if flag. BaseA/B split not provable but body identical to B.
+0x14397de80	agree	Deleting dtor identical to BaseA (no outer lock delete); role matches, A/B suffix arbitrary.
+0x14397df80	agree	Reads heap config (sizes, platform override, sysram bonus) via MemoryMap helpers, allocates heap block, builds/initializes allocator object (0xe0/0xf0 bytes) with name string and bitmap.

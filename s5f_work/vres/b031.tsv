@@ -1,0 +1,23 @@
+0x143f742e0	partial	Submits an async read of a range from an already opened stream: checks archive flag (+0x718), computes absolute offset from entry offset, clamps length to entry size, calls AsyncRequest_CreateAndSubmit and queues result. Object is the archive (same fields as Archive_* fns), so FileSystem qualifier unproven.
+0x143f74cf0	agree	If archive open flag set, resolves entry offset/size, clamps length, calls Ne_FileSystem_OpenStream on the underlying file at entry offset, queues or completes request; errno 2 if archive not open.
+0x143f75150	agree	Request from stack arg: errno trace 0x4e, status=0x4e, event set, completion callback invoked, ref released; same completion-with-0x4e body.
+0x143f752c0	agree	Same 0x4e completer, request from stack arg: status=0x4e, event set, callback called, ref released.
+0x143f75430	agree	Same 0x4e completer, request from R9 deref: status=0x4e, event set, callback called, ref released.
+0x143f75590	agree	Same 0x4e completer, request via param_3 deref: status=0x4e, event set, callback called, ref released.
+0x143f756f0	agree	Same 0x4e completer, request from stack arg: status=0x4e, event set, callback called, ref released.
+0x143f75860	agree	Archive flag check (errno 1 if not open), looks up entry, allocs wrapper, calls Game_ERPInfo_CreateEntry(device,&req,&entry,arg), links resulting request and queues or completes; errno 0x58 if no entry, 0xc on alloc fail.
+0x143f760f0	agree	Sets errno chain/trace ring to 0x13 and returns 0x13; identical stub.
+0x143f76250	agree	Same 0x4e completer, request from R9 deref: status=0x4e, event set, callback called, ref released.
+0x143f763b0	agree	Same 0x4e completer, request from R9 deref: status=0x4e, event set, callback called, ref released.
+0x143f76f70	agree	Under sem/event/lock, ref-increments two refcounted pointers and appends the 16-byte pair to vector at +0x698 (grow x1.5 with copy), releases temps, posts semaphore and ReleaseSemaphore to wake worker.
+0x143f77f40	agree	Byte-swaps 16-byte input, XORs round key, loops rounds>>1 with four 1KB T-tables using inverse ShiftRows index pattern (s0,s3,s2,s1), final round with inverse S-box table, byte-swaps output: AES block decrypt.
+0x143f78f00	partial	Scalar deleting dtor shape: resets vtable, frees owned buffer via allocator, releases pool block range (bitmap sized by +0x3f>>3), then if flag deletes self through global allocator. SlotPool class name only weakly suggested.
+0x143f79d10	partial	Scalar deleting dtor shape: vtable reset, frees owned buffer, releases pool block range, DeleteCriticalSection, then deletes self via global allocator if flag. MemoryHeap class not provable from body.
+0x143f7a060	agree	If flag param set, gets global allocator singleton and frees self (vtable +0xe0 check then +0x38); no destructor body. Slot number comes only from REFS table.
+0x143f7b2a0	agree	Identical delete-self thunk: if flag set frees object via global allocator singleton; no other work. Slot number unverified.
+0x143f7b360	agree	Copies min(remaining(+0x18), requested) bytes from cursor (+0x10) to dest, advances cursor, decrements remaining, writes count; returns 0. Read-advance on memory buffer. Slot index unverified.
+0x143f7b3c0	agree	Identical delete-self thunk: if flag set frees object via global allocator; no other work. Slot number unverified.
+0x143f7b470	agree	Resets decoder state: flags, memset 0x8008 table, fills prob arrays with 0x10001000 (two 0x1000 probs), sets ring pos 0xfee and window memset with 0x20 (LZSS 4096-18 init). Adaptive model + LZ window reset.
+0x143f7b720	partial	Validates dst ptr/len (errno 0x16 if null/zero) then calls unnamed FUN_143f7ba70 with self+0x10/+0x18 as source cursor and returns produced count. Decode role only inferred from sibling reset fn; callee body not visible.
+0x143f7b8c0	partial	Same wrapper but passes null source pointer to FUN_143f7ba70 (no input cursor); returns count produced. Null-input part is visible, LZ decode nature not provable from this body.
+0x143f7c7c0	agree	Identical delete-self thunk: if flag set frees object via global allocator singleton; no other work. Slot number unverified.

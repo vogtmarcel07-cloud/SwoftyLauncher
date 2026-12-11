@@ -1,0 +1,38 @@
+0x143fea820	agree	Builds EADP ClientInfo, PlayerNetworkId, DevicePlatformId, ProductId messages, PresenceCreateSessionRequest and PresenceUpdateMsg, then submits via a callback vcall with lambdas; matches name
+0x143fef7a0	agree	If param_2 nonzero frees param_1 via thread heap vtable (+0xe0 check, +0x38 free); returns param_1; free-if-flag deleting-dtor tail
+0x143ff62d0	agree	Allocates 0x18 bytes on heap, sets vtable, copies 2 fields from source; std::function clone-to-heap pattern
+0x143ff7eb0	agree	Allocates 0x48 heap functor, sets vtable, copies captured fields and shared_ptr (refcount +0xc incremented); clone-to-heap
+0x143ff87b0	agree	Allocates 0x48 heap functor, sets vtable, copies captured fields and shared_ptr (refcount +0xc incremented); clone-to-heap
+0x143ff8e70	agree	Allocates 0x68 heap functor, sets vtable, copies captured fields, byte flag and shared_ptr with refcount increment; clone-to-heap
+0x143ff96e0	agree	Recursive RB-tree subtree clone: allocs 0x50 node, copies SSO std::string at +0x20, copies shared_ptr (+8 refcount inc) at +0x40/0x48, color byte, recurses left/right; key string + shared ptr
+0x143ff99f0	agree	Recursive RB-tree subtree erase: recurses right, releases shared_ptr at +0x48 (use/weak counts), frees heap string at +0x20 if >15 chars, frees node, iterates left; string->shared_ptr map
+0x143ff9bf0	agree	Allocates 0x48 heap functor, sets vtable, copies captured fields and shared_ptr (refcount incremented); clone-to-heap
+0x143ffa1b0	agree	Allocates 0x48 heap functor, sets vtable, copies captured fields and shared_ptr (refcount incremented); clone-to-heap
+0x143ffa770	agree	Allocates 0x48 heap functor, sets vtable, copies captured fields and shared_ptr (refcount incremented); clone-to-heap
+0x143ffb170	agree	Allocates 0x48 heap functor, sets vtable, copies captured fields and shared_ptr (refcount incremented); clone-to-heap
+0x143ffbaa0	agree	Allocates 0x48 heap functor, sets vtable, copies captured fields and shared_ptr (refcount incremented); clone-to-heap
+0x143ffc060	agree	Allocates 0x48 heap functor, sets vtable, copies captured fields and shared_ptr (refcount incremented); clone-to-heap
+0x143ffc620	agree	Allocates 0x48 heap functor, sets vtable, copies captured fields and shared_ptr (refcount incremented); clone-to-heap
+0x143ffd000	agree	Allocates 0x40 heap functor, sets vtable, copies captured fields and shared_ptr (refcount incremented); clone-to-heap
+0x143ffdf70	agree	Allocates 0x30 heap functor, sets vtable, copies captured fields and shared_ptr (refcount incremented); clone-to-heap
+0x143fff540	agree	Frees param_1 via thread heap vtable (+0xe0 check, +0x38 free) only when flag byte param_2 is nonzero; returns void; scalar-deleting-dtor tail
+0x143fff7e0	agree	Frees param_1 via thread heap vtable (+0xe0 check, +0x38 free) only when flag byte param_2 is nonzero; returns void; scalar-deleting-dtor tail
+0x143fffbf0	agree	Frees param_1 via thread heap vtable (+0xe0 check, +0x38 free) only when flag byte param_2 is nonzero; returns void; scalar-deleting-dtor tail
+0x144000030	agree	Frees param_1 via thread heap vtable (+0xe0 check, +0x38 free) only when flag byte param_2 is nonzero; returns void; scalar-deleting-dtor tail
+0x1440002b0	agree	Frees param_1 via thread heap vtable (+0xe0 check, +0x38 free) only when flag byte param_2 is nonzero; returns void; scalar-deleting-dtor tail
+0x144000f00	agree	Frees param_1 via thread heap vtable (+0xe0 check, +0x38 free) only when flag byte param_2 is nonzero; returns void; scalar-deleting-dtor tail
+0x1440010f0	agree	Sets vtable, calls SteamAPI_UnregisterCallback if registered flag bit set in +8, frees object via thread heap if delete flag; Steam callback deleting dtor
+0x1440011c0	agree	Sets vtable, calls SteamAPI_UnregisterCallback if registered flag bit set in +8, frees object via thread heap if delete flag; Steam callback deleting dtor
+0x1440031e0	agree	Destructor: resets vtables, walks hash table destroying entries, frees node list, 4x DeleteCriticalSection, Ne_Pool_ComputeBlockRange, releases two shared_ptrs; pool/tables/critical sections; AllocPool class part inferred from name only
+0x144004d50	partial	Formats 'true'/'false' string by bool via Ne_StrBuf_Printf into local buffer then calls vtable slot 0x20 (key,string,param_4) on param_1; it is a writer vcall (serialize bool as text), not an append to the StrBuf itself
+0x1440090f0	agree	Copies std::string from *param_2 into temp heap buffer, frees it, then releases shared_ptr control block at param_2[1] (use count dec, dispose, weak dec); matches temp copy then release
+0x14400a700	agree	Frees param_1 via thread heap vtable (+0xe0 check, +0x38 free) when flag byte nonzero; delete-via-thread-heap
+0x14400aa20	agree	Frees param_1 via thread heap vtable (+0xe0 check, +0x38 free) when flag byte nonzero; delete-via-thread-heap
+0x14400aff0	agree	Frees param_1 via thread heap vtable when int flag nonzero, returns param_1; delete-via-thread-heap
+0x14400b5e0	agree	Sets vtable, copies +8 field, copy-constructs SSO std::string (+0x10/0x20/0x28) with heap alloc and memcpy for >15 chars; vtable object with string member
+0x144010590	agree	Returns constant 0x146c76ee0 only; thunk returning a constant address
+0x144010650	agree	Only frees param_1 via thread heap if int flag nonzero, returns param_1; no member dtor work (trivial deleting dtor)
+0x144024420	agree	Sets vtable, calls Ne_Xml_NodeDestroyAttrsAndChildren, frees two vectors (+0x48/+0x70), then frees object via thread heap if flag; XML node deleting dtor
+0x144024730	agree	Frees param_1 via thread heap vtable when int flag nonzero, returns param_1; delete-via-thread-heap
+0x1440247e0	agree	Frees param_1 via thread heap vtable when int flag nonzero, returns param_1; delete-via-thread-heap
+0x144053880	agree	Stores param_2+0x10 at job+0x30, if not done moves pending vector (+0x70) into active vector (+0x50) under critical section with realloc, then Ne_Loader_RegisterRequest and errno trace on failure

@@ -1,0 +1,23 @@
+0x143b516a0	agree	Checks blob size field == requested size, then copies out (inline memcpy or via vtable read), else sets errno 22/2 and returns error; checked sized-blob read
+0x143b54d30	agree	Looks up entry by index (stride 0x30) in table at param_1+0xb8, checks size==requested and <0x10000, copies data out, errno 22/2 on mismatch; checked table-entry read
+0x143b56c50	agree	Linear scan of pointer vector (+0x178..+0x180) for value; returns if present else grows (1.5x via allocator) and appends; push-back-unique
+0x143b56eb0	agree	Scans pointer vector for value, memmoves tail down and decrements end; errno 2 if not found; remove-value
+0x143b82b90	agree	Copies key (max 127 chars) to stack, walks red-black tree (+0x44140 header, strcmp on node key) lower_bound, returns node value at +0xb8 or 0; string-keyed tree find
+0x143b833d0	agree	FNV-1a 64 of key, multiplied by table seed at +0x44588, probes buckets, strcmp, unlinks node to freelist, shifts followers, decrements count at +0x445a0; erase by key on table at 0x44588
+0x143b84380	agree	Same FNV-1a erase-by-key algorithm on table based at +0x445e0 (freelist +0x445c8, count +0x445f8); matches claimed table offset
+0x143b84650	agree	FNV-1a 64 hash of string key, probe loop with strcmp, returns two qwords (value at node+8/+0x10) via out param; string hashmap find
+0x143b84e20	agree	FNV-1a erase-by-key on table at +0x446a0 (freelist +0x44688, count +0x446b8); generic erase name fits
+0x143bdfc90	partial	Destroy: if ptr non-null calls its vtable slot1 (dtor) then allocator vslot 0x38 free; role right, NeAnimBufferRes class part not provable from body (generic template)
+0x143be24c0	partial	Allocates 0x810 bytes align 0x10 via allocator and calls Render_Gfx_InitDefaultParamObject; create-default-param-object role supported, NeAnimBufferRes class not provable
+0x143be2a60	partial	Identical generic destroy (dtor via vslot1 + allocator free); role right, class NeAnimBufferRes and slot31 not provable from body
+0x143beb4e0	partial	Allocates 0x20 wrapper object and calls Render_Gfx2_CreateSrvBuffer with translated format flags (two version branches); SRV buffer creation supported, GeneratorRes class not provable
+0x143beb830	partial	Generic destroy: vslot1 dtor then allocator free; GeneratorRes class part not provable
+0x143beb870	agree	If tag param==0x6d617276 ('vram') sets errno 0x4f and tail-calls allocator alloc(size, align 0x10); else returns 0; alloc-block-if-vram-tag supported (GeneratorRes class unproven but minor)
+0x143bec130	partial	Allocates 0xd0 object, hashes/interns name, builds HashedName arrays from packed strings and calls Render_Gfx2_BindLayout_Init; bind layout creation supported, GeneratorRes class not provable
+0x143bec4b0	partial	Generic destroy: vslot1 dtor then allocator free; GeneratorRes class part not provable
+0x143bec730	agree	Allocates 0x60 view object, switch on dim 1..4 filling view desc (+0x30..+0x51 incl two bool flags) then calls device vslot 0x30 to create; depth-stencil view creation plausible (4 cases + two read-only style flags)
+0x143bec8e0	partial	Generic destroy: vslot1 dtor then allocator free; GfxDSVRes class part not provable
+0x143becc90	agree	Allocates 0x70 view object, switch on dim 1..6 filling view desc then device vslot 0x30 create; render-target view creation plausible (6 cases)
+0x143bece90	partial	Generic destroy: vslot1 dtor then allocator free; GfxRTVRes class part not provable
+0x143c125c0	agree	Flushes deferred gfx entries, resolves input handle arrays from param_2 into +0x58/+0x60, then per geometry entry builds descriptor array and calls Render_Blas_Build, storing result in +0x110 array; resolve handles and build BLAS
+0x143c1df40	partial	Allocates 0x58 object with FNV string hashmap, reads N records (string name + id), inserts unique names, stores max id+1; a load into name->id table, but Pvs/ObjectId meaning not provable from body

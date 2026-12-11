@@ -1,0 +1,56 @@
+0x143a38180	agree	Reads channel table from package: resolves counts/keys by hash, allocates 0x28-stride channel array, fills node id via Game_Get_ModelNodeId, key/time pointers, scale 1/duration, optional fp16 time table; calls vslot 0x50 with result.
+0x143a39470	partial	Releases channel array (+0x20) and sub-buffers (size>10), then rebuilds via FUN_143a39500 and stores new array at +0x20; release+rebuild role right, 'B1' class not provable (identical in B4/L3/L4).
+0x143a39ca0	partial	Role right (frees channel array +0x20 entries with size>10 sub-buffers then block +8); class qualifier not distinguishable (identical body in sibling classes).
+0x143a39d40	partial	Only calls Ne_AnimPacketResource_ReadChannels; load-channels role right, 'B4' class not provable from body.
+0x143a39d60	partial	Same body as B1 variant: release channels, rebuild via FUN_143a39500, store at +0x20; class qualifier B4 not provable.
+0x143a3a3d0	partial	Role right (frees channel array +0x20 entries with size>10 sub-buffers then block +8); class qualifier not distinguishable (identical body in sibling classes).
+0x143a3a760	partial	Frees per-channel buffers using header count (*(+8)) with 0x40-byte stride (size>11) then +0x20 array and +8 block; differs from non-fp16 version but L1fp16 class not provable.
+0x143a3a950	agree	Per masked track: weight=1.0, one scalar from int16/32767 key values (1 key: const; <3 linear with clamp; else FindKeySegment+lerp), writes one float per track; fp16 scalar sampling.
+0x143a3aae0	agree	Finds key segment index and fraction for time param_3 in fp16/bit-packed key-time table (times /60 or /30, bit width from +0x24), clamps ends; writes index+frac to param_2.
+0x143a3ad50	partial	Role right (frees channel array +0x20 entries with size>10 sub-buffers then block +8); class qualifier not distinguishable (identical body in sibling classes).
+0x143a3adf0	partial	Only calls Ne_AnimPacketResource_ReadChannels; Load role right, 'L3' class not provable.
+0x143a3ae10	partial	Release channels + rebuild via FUN_143a39500; role right, L3 class not provable (identical siblings).
+0x143a3b030	agree	For each masked track with index>=0 sets weight 1.0 and calls Ne_AnimPacketL3_SampleTrack into 16-byte output slot; stride 0x28 track records.
+0x143a3b0e0	agree	Loops all tracks (count at *(+8)) calling Ne_AnimPacketL3_SampleTrack with 16-byte output per track.
+0x143a3b1b0	partial	Frees per-channel buffers by header count with 0x40 stride then +0x20 and +8; fp16-style layout but L3fp16 class not provable.
+0x143a3b660	agree	Masked loop calling Ne_AnimPacketL3fp16_SampleTrack per track, weight 1.0, 16-byte output slots.
+0x143a3b710	agree	All-tracks loop calling Ne_AnimPacketL3fp16_SampleTrack, 0x28 stride, 16-byte outputs.
+0x143a3b7e0	partial	Frees header block at +8 only; role right, L3fp16ntk class not provable.
+0x143a3b810	partial	Only calls Ne_AnimPacketResource_ReadChannels; L3fp16ntk class not provable.
+0x143a3b840	agree	Masked loop: weight 1.0 and output vec4 = three int16 values * (1/32767) from constant key (+0x20), no time lookup, so constant fp16 tracks.
+0x143a3b9b0	partial	Role right (frees channel array +0x20 entries with size>10 sub-buffers then block +8); class qualifier not distinguishable (identical body in sibling classes).
+0x143a3ba50	partial	Only calls Ne_AnimPacketResource_ReadChannels; L4 class not provable.
+0x143a3ba70	partial	Release channels + rebuild via FUN_143a39500; L4 class not provable.
+0x143a3bc60	agree	Masked loop calling Ne_AnimPacketL4_SampleTrack per track with weight 1.0 and 16-byte outputs.
+0x143a3bd10	agree	All-tracks loop calling Ne_AnimPacketL4_SampleTrack with 16-byte outputs.
+0x143a3bde0	partial	Same release body as L4 slot 9 (second vslot 21); Alt designation and L4 class not provable.
+0x143a3be80	partial	Only calls Ne_AnimPacketResource_ReadChannels (second vslot 14); Alt and L4 not provable.
+0x143a3bea0	partial	Same release+rebuild body (vslot 22); Alt and L4 class not provable.
+0x143a3c2e0	agree	Masked loop calling Ne_AnimPacketS4_SampleTrack per track (S4 sampler used from L4 class second slot).
+0x143a3c390	agree	All-tracks loop calling Ne_AnimPacketS4_SampleTrack.
+0x143a3c460	partial	Frees per-channel buffers via header count with 0x40 stride, then +0x20 and +8; S4fp16 class not provable.
+0x143a3cb60	agree	Masked loop calling Ne_AnimPacketS4fp16_SampleTrack per track.
+0x143a3cc10	agree	All-tracks loop calling Ne_AnimPacketS4fp16_SampleTrack.
+0x143a3cce0	partial	Frees header block at +8 only; S4fp16ntk class not provable.
+0x143a3cd10	partial	Only calls Ne_AnimPacketResource_ReadChannels; S4fp16ntk class not provable.
+0x143a3f8f0	partial	Returns constant 0x14618cc80 (type record); GetTypeRecord role right, class B1 not provable from body (Init writes records at this address).
+0x143a3fa50	partial	Returns constant 0x14618cca0; class B4 not provable from body.
+0x143a3fbb0	partial	Returns constant 0x14618ccc0; class Base not provable from body.
+0x143a3fbd0	partial	Returns constant 0x14618cce0; class L1 not provable from body.
+0x143a3fd30	partial	Returns constant 0x14618cd00; class L1fp16 not provable from body.
+0x143a3fe90	partial	Returns constant 0x14618cd20; class L3 not provable from body.
+0x143a3fff0	partial	Returns constant 0x14618cd40; class L3fp16 not provable from body.
+0x143a40150	partial	Returns constant 0x14618cd60; class L3fp16ntk not provable from body.
+0x143a40160	partial	Sets vtable, frees header block +8, resets to base vtable, deleting-free when flag set; deleting-dtor role right, L3fp16ntk class not provable.
+0x143a40240	partial	Returns constant 0x14618cd80; class L4 not provable from body.
+0x143a40250	partial	Frees channel array with sub-buffers (size>10) and block +8, base vtable, deleting-free; role right, L4 class not provable.
+0x143a40500	partial	Returns constant 0x14618cdc0; class S4fp16 not provable from body.
+0x143a40660	partial	Returns constant 0x14618cde0; class S4fp16ntk not provable from body.
+0x143a40670	partial	Sets vtable, frees header block +8, base vtable, deleting-free; S4fp16ntk class not provable.
+0x143a40ab0	agree	Calls Ne_Crt_InvalidParameterAbort then int3; thunk never returns (called from 2 sites).
+0x143a41090	agree	Static init: SIMD constant tables, writes type records at 0x14618cc60..cde0 (the addresses the AnimPacket GetTypeRecord functions return), memset 0xff of 0xf0000 table, InitializeCriticalSection, atexit handlers.
+0x143a418e0	agree	Under lock: calls PoolList_ResetContents, frees hash-map object [1] and list object [3] (after resize 0), clears allocator ptr; release-storage role supported with callee names.
+0x143a419c0	agree	Clears hash-map at [1] (frees both pointer fields of each used slot, memset meta) and resets list at [3] to empty, free-list rebuilt; returns errno 2 if no map.
+0x143a45f70	agree	Sets TLS errno chain to 0x4e, records stack in errno trace ring, returns 0x4e; no other work.
+0x143a460d0	agree	Identical stub: sets errno 0x4e with trace and returns 0x4e.
+0x143a46240	agree	Identical stub: sets errno 0x4e with trace and returns 0x4e.

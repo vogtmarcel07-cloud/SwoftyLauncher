@@ -1,0 +1,17 @@
+0x143f54700	agree	Sets TLS errno chain and trace ring to 0x4e, writes status 0x4e into request, sets its event, releases ref and invokes completion callback; same 0x4e used by SetNotSup_Trace. FileSystem qualifier only via vtable slot.
+0x143f54860	agree	Identical body: errno 0x4e trace, request status=0x4e, event set, completion callback invoked, ref released. Request from param_3 deref.
+0x143f549c0	agree	Identical body: errno 0x4e trace, request (stack arg) status=0x4e, Ne_Event_Set, callback invoked with error, ref dec.
+0x143f54b30	agree	Identical body: errno 0x4e trace, request via param_3 status=0x4e, event set, callback called, ref released.
+0x143f54c90	agree	Allocates 0x180-byte request (ENOMEM 0xc on fail), copies path string into inline 0x104 buffer, stores 3 args, ref-counts owner, inserts into pooled list and pushes onto worker queue/signals it.
+0x143f55080	partial	Only sets errno 0x13 (trace ring) and returns 0x13 - stub role right, but 'Errno13' is ambiguous (0x13=19 NoDev vs decimal 13 EACCES); sibling SetNoDev_Trace uses same value.
+0x143f551e0	agree	Identical completion-with-0x4e body, request from R9 deref: status=0x4e, event set, callback invoked, ref released.
+0x143f55340	agree	Identical completion-with-0x4e body, request from R9 deref: status=0x4e, event set, callback invoked, ref released.
+0x143f56090	agree	Doubly linked list insert-before with node pool: if pool count==capacity grows via helper (ENOMEM 0xc at max), takes free node, links before param_2, stores *param_3 value, count++.
+0x143f564a0	agree	Builds dir path with trailing slash fixup, calls directory iteration, filters entries by pattern match (FUN_143918f50) and adds unique names to dir/file lists by attribute, then AsyncRequest_Complete.
+0x143f58920	agree	Creates file object (0x1d0), opens path, queries size, allocs aligned buffer, reads entire file, closes and frees object, then AsyncRequest_Complete(err,bytes read); 0x55 if busy.
+0x143f5a530	agree	Concats base path+relative, device vtable list call, then copies returned names deduped (strcmp) into two output lists (dirs/files), completes request with result and frees temp lists.
+0x143f5abf0	agree	Builds full path, optionally tries override/patch path via CreateReadRequest, else device read call; allocs 0x130 request, queues it, completes parent request on result; StorageDevice class only inferred.
+0x143f5c500	agree	Same path/override logic, device open-stream call, computes aligned size, allocs buffer via allocator vtable, reads from file into buffer, completes request with result; open+read async confirmed.
+0x143f61f20	agree	Destructor: waits/stops worker (flag, semaphores, events), waits on thread, frees queued ref-counted pairs, DeleteCriticalSection, CloseHandle on events/semaphores/thread handles. Header shows old name IAllocPool_Ctor, ignored.
+0x143f62cf0	agree	Lower-bound search in rb-tree at param_1+0x138 by key; on match CloseHandle on entry, erase node, AsyncRequest_Complete(req,0x55 cancel), release ref. Returns 0.
+0x143f62de0	agree	Iterates all nodes of request map, CloseHandle each, completes each request with 0x55, releases ref, then frees subtree and resets tree to empty (count=0).

@@ -1,0 +1,12 @@
+0x143f62f20	agree	Sets TLS errno chain and trace ring to 0x13 and returns 0x13 (matches the NoDev value); no other logic.
+0x143f63080	agree	Joins base path + relative, FindFirstFileA/FindNextFileA loop, filters via pattern match, adds unique names to file and dir lists by attribute 0x10, maps errors, AsyncRequest_Complete.
+0x143f63d20	agree	Joins base path + name, normalizes separators, CreateDirectoryA; maps ERROR_PATH_NOT_FOUND to 2 and ALREADY_EXISTS (0xb7) to 0x11, completes request.
+0x143f64000	agree	Builds path, GetDiskFreeSpaceExA, stores free bytes to *param_3 on success else errno from OS error, then AsyncRequest_Complete.
+0x143f641b0	agree	Builds path, GetFileAttributesA; completes request with 2 if INVALID_FILE_ATTRIBUTES else 0. Pure existence test.
+0x143f64280	agree	CreateFileA read-only, GetFileSizeEx, optional SetFilePointer to offset, ReadFile loop into caller buffer, then keeps handle in request map or closes; completes with bytes read.
+0x143f64b30	agree	Looks up stored file handle by request key in map (0x55-style failure if missing), erases node, GetFileSizeEx/SetFilePointerEx, ReadFile loop, re-inserts handle or closes, completes request.
+0x143f651d0	agree	CreateFileA read, GetFileSizeEx, computes range length, allocates buffer via allocator vtable (+0x18), seeks to offset, ReadFile loop into it, closes, completes with size. Header shows ReadFileRangeSync_Complete, ignored.
+0x143f65c10	agree	CreateFileA GENERIC_WRITE CREATE_ALWAYS, WriteFile loop in 4GB chunks, keeps handle in request map or closes, completes with error/size.
+0x143f660d0	agree	Finds previously stored handle by key in request map, erases node, WriteFile loop, re-inserts handle or closes, completes request.
+0x143f665b0	agree	Builds path, CreateFileA write OPEN_EXISTING, SetFilePointerEx(size), SetEndOfFile, CloseHandle, maps errors, completes request.
+0x143f667d0	disagree	Body is a recursive directory delete: FindFirstFileA walk with stack of dirs, DeleteFileA on files, RemoveDirectoryA on emptied dirs, then AsyncRequest_Complete. Does not list directory contents for the caller.

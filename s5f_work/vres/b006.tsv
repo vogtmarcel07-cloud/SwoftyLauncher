@@ -1,0 +1,21 @@
+0x143a25ec0	partial	Wide-string list (circular node list): optional clear of all nodes, then copies wcslen string (SSO <8 wchar) into new 0x30 node linked before sentinel (*param_1), i.e. appends; param_2 is the string, not an insert position. Role right, 'InsertBefore' naming imprecise.
+0x143a263d0	agree	Vector of 24-byte elements: grow 1.5x (max 0xaaa..), allocate, write new 24-byte element at position param_2, memcpy before/after, free old, update begin/end/cap.
+0x143a26d60	agree	Calls Ne_Std_ThrowStdException with a string then int3; thunk that never returns.
+0x143a27fc0	agree	Sets vtable, if member [0x13] nonzero calls (*[0x16]) vslot 0x38 to free, resets base vtable, deleting-free when flag set.
+0x143a294d0	agree	Unordered map keyed by u64 (FNV hash): find key else allocate 0x68-byte node, construct nested map value (list sentinel, 16 buckets, load 1.0), rehash if load factor exceeded, link in; returns {node, inserted}.
+0x143a29c20	agree	Unordered set of u64 (FNV hash): find key else allocate 0x18-byte node with key at +0x10, grow buckets if load factor exceeded, link; returns {node, inserted}.
+0x143a2c420	agree	Calls Ne_Crt_InvalidParameterAbort then int3; thunk never returns.
+0x143a2c430	agree	Rehash of 16-byte-slot open-addressing map: allocates new arrays, reinserts each occupied element using hash = seed * key (multiplicative, not FNV), shift-insert with metadata bytes, frees old.
+0x143a2d540	agree	Set insert of u64 key (FNV hash): finds existing else allocs 0x18 node, if load factor exceeded calls ForcedRehash_U64Key, links node; returns {node, inserted}.
+0x143a2d7e0	agree	Resizes bucket vector to power of two >= param_2 (fills with end sentinel), then relinks every node by FNV hash of u64 key into buckets.
+0x143a2e200	agree	Calls Ne_Crt_InvalidParameterAbort then int3; thunk never returns.
+0x143a2e210	agree	Rehash of open-addressing map with 16-byte slots {u64 key, refcounted ptr val}: multiplicative hash on key, moves values and releases old ptr via vslot 0x10 on overwrite.
+0x143a2f170	agree	Block-deque push_back of 8-byte pointer: 2 elems per 16-byte block, map of block ptrs (size +0x18, start +0x20, count +0x28), grows map via rehash helper when full, allocates block lazily.
+0x143a2f240	agree	Grows deque block map (doubles to >=8 power of two), re-lays out existing block pointers around the start offset with memcpy/memset, frees old map.
+0x143a31c20	agree	Constructs unordered_map: max load 1.0 float, allocator, list sentinel node (0x18), 8 buckets array of 16 entries all pointing to sentinel.
+0x143a329c0	agree	push_back of 16-byte element by move (source zeroed) on vector with 1.5x growth via allocator vslot 0x18; moves old elements into new buffer.
+0x143a333b0	agree	Allocates next node-pool block (size doubles from 4 up to 0x2000 nodes) of 0x298 (=664) byte nodes, builds intrusive free list through the nodes, links block into pool list.
+0x143a34d70	agree	Static init: fills SIMD constant tables (0.5,3.0,0x7fffffff,0x7f800000,...), InitializeCriticalSection x3, TlsAlloc x2, registers atexit handlers (incl. static dtor 1439b35c0), type-record constants.
+0x143a38090	partial	Frees per-channel buffers (stride 0x30 entries, if size field >10 and ptr set), frees channel array +0x20, frees block +8. Release role right; 'NeAnimPacketB1' class not provable from body alone.
+0x143a38130	partial	If +8 block ptr nonzero frees it via allocator vslot 0x38 and clears. Release header block role right; 'NeAnimPacketBase' class not provable from body.
+0x143a38160	partial	Only calls Ne_AnimPacketResource_ReadChannels (KB name) with unchanged args; supports anim-packet channel load, but 'B1' variant qualifier not provable.

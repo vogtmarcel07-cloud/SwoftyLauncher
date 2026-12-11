@@ -1,0 +1,14 @@
+0x143aca330	agree	Recursive free of pooled-list block chain: frees inner buffer (+0x10) via allocator vtbl+0x38, recurses on +8 next block, frees block itself.
+0x143aca910	agree	Pool list capacity setter: node size 0x18, shrinks by moving nodes to free list, or grows by allocating 0x28 block header + n*0x18 nodes linked; sets +0x38/+0x40 capacity; rebuilds via Insert_Elem8.
+0x143acb220	partial	Body identical to block-chain free (recursive free of +0x10 buffer, +8 next, self). Role right, but name suffix 143acd7f0 does not match this address 143acb220 (suffix is misleading).
+0x143acbda0	agree	Rehash: allocates new table (16-byte slots + control bytes), re-inserts each old element using FNV-1a over C string key at slot[0], Robin-Hood offset counters, frees old.
+0x143acc3a0	agree	Same Robin-Hood rehash with 16-byte elems; key hash is FNV-1a over the 8 bytes of a u64 key (unrolled byte xor/mul). U64 key confirmed.
+0x143acc9e0	agree	Robin-Hood rehash, 16-byte elems, FNV-1a hash over NUL-terminated string at slot[0]; re-inserts and frees old storage. Twin of 143acbda0.
+0x143acd120	agree	Fills global SIMD constant blocks (0.5f, 3.0f, 0x7fffffff, sign masks, 0x7f800000 etc.), then TlsAlloc and onexit register. Float bit constants + TLS init.
+0x143acd2d0	agree	Static dtor: unlinks global node from doubly linked list, releases node via Vm_Release_Node, zeroes global. Generic static destructor.
+0x143acd740	agree	Reads localisation table from stream: magic LNGT, HSHS/HSHT hash arrays (big-endian swapped), SIDA/SIDB id offsets/blob, LNGB string blob; allocates and fills vectors. Read from stream.
+0x143ad0470	agree	Vector reserve: if capacity < n, allocates n*8, memcpy old, frees old, updates begin/end/cap. Pointer-sized elements.
+0x143ad2400	partial	Constructs object: allocs 0x20 obj with QPC timestamp, builds a path string via StrBuf_Printf and calls vtbl+8 with it (set output path). 'Localisation Report' qualifier not provable from visible strings.
+0x143ad2c60	agree	Pooled dlist resize: node size 0x20 (<<5) blocks, shrink/grow, reinserts 16-byte payloads via Insert16_GrowOnFull_C. Resize+Insert16+Node32 matches.
+0x143ad3560	agree	If size==capacity, grows capacity by 1.5x via Resize, fixes iterator, then takes node from free list and inserts 16-byte payload before position; void return. Insert16 grow on full.
+0x143ad3850	agree	Same as GrowOnFull_C but returns int status (0xc on alloc/limit fail, 0 ok): grows via Resize at full, inserts 16-byte payload before position in dlist.

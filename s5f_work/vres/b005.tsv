@@ -1,0 +1,36 @@
+0x1439b7db0	agree	Converts UTF-8 path to wide, opens file stream (Render_FileStream_Open); on success calls the state-dump function with the stream, then closes; frees temp string.
+0x1439bb8b0	partial	Enters critsec, frees two blocks via allocator vslot 0x38, deletes critsec, releases two member objects. Destroy role right; 'PoolSubAllocator' qualifier not provable from body.
+0x1439e1b00	agree	Worker loop: waits on 2 handles (exit event + queue event), under critsec takes item from one of two lists, dispatches via FUN_1439e3150/3190; 5000ms idle check; returns 0 on exit signal.
+0x1439e31d0	agree	Static QPC-based timer: QueryPerformanceCounter (or cached value), (now-start)/freq as double converted to float; returns seconds.
+0x1439ed880	agree	push_back on vector of 16-byte elements: capacity check, grow 1.5x via allocator vslot 0x18, copy old, append param_2[0..1], update begin/end/cap.
+0x1439fd970	agree	Linear search of pointer vector (+0x820..+0x828) for value, erases via memcpy shift; if not found sets TLS errno chain to 2 and records errno trace ring.
+0x1439feda0	agree	Allocates 0x50 object from global+0x1f8 allocator, constructs unordered map, stores at param_1+0x58.
+0x1439fee30	agree	Same unordered-map alloc stored at +0x58, then calls vslot 0x50 of member at +0x78 with param_2,0 and clears +0x890.
+0x1439feef0	agree	Copies param_2 32-byte records into array at param_1[0x12..], count at param_1[0x112]; when count==0x3f calls own vslot 0x188 (flush).
+0x1439fef80	agree	Packs desc struct (param_3, param_5/6 with 8,8 special case, param_8&3) and calls own vslot 0x160 with (0,1,&desc).
+0x1439ff010	agree	If +0x890 nonzero calls vslot 0xd0 of member +0x78 with (+0x890, this+0x90) then clears +0x890.
+0x1439ff050	agree	Calls own vslot 0x30 to get object, then tail-calls its vslot 0x258 (600) with *(param_2+0x428).
+0x1439ff080	agree	Calls own vslot 0x30 to get object, then tail-calls its vslot 0x260 with param_2.
+0x1439ff0b0	agree	If several global gfx flags (+0x39cd,+0xd8,+0x39a8==2) and this+0x20==0, duplicates scalar param_3 into pair and calls member +0x80 vslot 0x268. Global flag meaning only inferred.
+0x1439ff150	agree	Unordered-map alloc stored at +0x58, then tail-calls member +0x78 vslot 0x50 (param_2,0); no +0x890 clear.
+0x1439ff200	agree	Identical to PackDescAndCallSlot160_A: packs desc and calls own vslot 0x160.
+0x143a0ea60	agree	Calls IAllocPool base ctor/dtor, then if delete flag set frees object via global allocator (vslot 0xe0 check, 0x38 free); returns this. Deleting dtor shape.
+0x143a0eb10	agree	Returns constant 0x14618c5e0 (type record address).
+0x143a0f780	agree	Sets vtable, frees members [0x19] and [0x18] via allocator vslot 0x38, deleting-free when flag set.
+0x143a0f8d0	agree	Sets vtable; if global flag, calls member[0xc] vslot 0x48(0,0); releases member [0xc]; deleting-free when flag set.
+0x143a0fcc0	agree	Releases five members ([0x116],[0x115],[0x114],[0x10],[0xf]), then base part (vtable reset, member [0xc] release), deleting-free.
+0x143a0fe80	agree	Tail-calls vslot 0x170 of member at +0x78.
+0x143a0fea0	agree	Tail-calls vslot 0x180 of member at +0x78.
+0x143a0fed0	agree	Tail-calls vslot 0x178 of member at +0x78.
+0x143a102b0	agree	Derived vtable, releases member [0xf], then base vtable part releasing [0xc], deleting-free.
+0x143a10440	agree	Releases members [0x10] then [0xf], then base part releasing [0xc], deleting-free.
+0x143a10570	agree	Allocs unordered map into +0x58, calls +0x78 vslot 0x40, then +0x80 vslot 0x50 with (+0x78 member, 0).
+0x143a10890	agree	Only deleting-free of self when flag set; no member release.
+0x143a10940	agree	Pushes id (this+0x2de*8) onto global growable u32 vector (global+0x1d88) = free list, releases members [1..9], deleting-free.
+0x143a10f80	agree	Sets vtable, releases member [7] (guarded twice), deleting-free when flag set.
+0x143a11060	agree	Removes this from global hash sets under global critsec (+0x32e0), frees many buffers via allocator, DeleteCriticalSection x3 (+0xbe,+0xb8,+0xb2), frees lists, deleting-free. Read fully.
+0x143a13f90	agree	Builds 2-handle array {param_1+0x4f80, param_2}, calls WaitForMultipleObjects wrapper (wait any, infinite), returns result.
+0x143a195c0	agree	Open-addressing 16-byte-slot map keyed by u64 (FNV hash of 8 key bytes, metadata byte array); finds key (status 1) or inserts/shifts slot (2/3), calls rehash when full; returns slot+status.
+0x143a1bc90	agree	Calls Ne_Crt_InvalidParameterAbort then int3 trap; thunk that never returns.
+0x143a1bca0	agree	Allocates new slot+meta arrays for new capacity, re-inserts every occupied 16-byte element rehashing FNV of 8-byte key, frees old array.
+0x143a1c9a0	agree	Same try-emplace as 143a195c0 on u64 key / 16-byte element, calling a different rehash (143a1cfe0); read fully.

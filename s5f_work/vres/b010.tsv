@@ -1,0 +1,36 @@
+0x143a51690	agree	Utf8 path at +0x10 to wide, RemoveDirectoryW, maps GetLastError (3->2, 0x13/0x1d->0x1e, 0x57->0x16, else 5) to errno with trace.
+0x143a51a60	agree	Template stub: sets TLS errno chain to 0x4e, logs to errno trace ring, returns 0x4e.
+0x143a51bc0	agree	Template stub: sets TLS errno chain to 0x4e, logs to errno trace ring, returns 0x4e.
+0x143a52170	agree	Index <4 copies three parallel table entries (+0x30, +0x50, 16-byte at +0x70) into out params; else sets errno 0x16 and returns it.
+0x143a52310	agree	Tries four provider slots (+0x30..+0x48) calling vtable+0x18 supported-check, returns first supported provider and its table entries; none -> errno 0x16.
+0x143a549d0	partial	Resolves param_3 via vtable+0x40 to provider/handlers, checks flag, calls provider ops (+0x38, then +0xc8 bind with param_2) and maps errors (0x16/0x1e). Binding of a name to a directory plausible but "named directory" not provable.
+0x143a55940	agree	Copies C string into string object (Ne_String_Reserve, bounded copy, NUL) then copies 3-qword info record from param_4 into +0x28..+0x38.
+0x143a56590	agree	Dtor sets vtable; if flag +0x3b4&2 converts path to wide, PathRemoveFileSpecW/PathRemoveBackslashW/PathIsDirectoryEmptyW/RemoveDirectoryW on parent dirs, errno 5 on failure; CloseHandle(+0x3c0) if valid.
+0x143a58c20	agree	If delete flag set frees the object through allocator vtable (+0xe0 check, +0x38 free); otherwise nothing: trivial deleting dtor.
+0x143a58d90	agree	Sets vtable to pool base, ComputeBlockRange from pool fields (+0x88,+0x98,+0xb8) subtracted from usage at +0x90, restores vtable, frees object via allocator if delete flag set.
+0x143a58e90	agree	Sets vtable to pool base, ComputeBlockRange from pool fields (+0x88,+0x98,+0xb8) subtracted from usage at +0x90, restores vtable, frees object via allocator if delete flag set.
+0x143a58f90	agree	Sets vtable to pool base, ComputeBlockRange from pool fields (+0x88,+0x98,+0xb8) subtracted from usage at +0x90, restores vtable, frees object via allocator if delete flag set.
+0x143a59090	agree	Sets vtable to pool base, ComputeBlockRange from pool fields (+0x88,+0x98,+0xb8) subtracted from usage at +0x90, restores vtable, frees object via allocator if delete flag set.
+0x143a59250	agree	Template stub: sets TLS errno chain to 0x4e, logs to errno trace ring, returns 0x4e.
+0x143a593b0	agree	Template stub: sets TLS errno chain to 0x4e, logs to errno trace ring, returns 0x4e.
+0x143a5b1b0	agree	Builds up to two refcounted request lists (0x28 objects, sized param_3/param_5 *8) filled via Asset_RequestList_AddResolved, calls vtable+0x48 with both lists and flags, then releases both refs. Suffix _B (vs Locked) not provable.
+0x143a5bf50	partial	TryEnterCriticalSection, builds transition request, collects dependency groups (CollectDepsRecursive), drops refcounts of old groups and queues unload via QueueGroupUnloadErp with callback; "Hotswap" qualifier not directly proven.
+0x143a5f460	agree	Marks all groups of current request (+0x140) status 2, logs, notifies listener vtable+0x10, pushes completion record under CS, clears current request and lists, pops queue front.
+0x143a5fcf0	agree	Releases refcounted items from two vectors (dec at +0x24, free at zero), clears vectors and frees the list object via allocator vtable+0x38.
+0x143a5ff60	agree	EnterCriticalSection(+0x88), builds two refcounted request lists from the arrays, calls vtable+0x48 with both, releases refs, LeaveCriticalSection: locked variant of two-list request.
+0x143a65340	agree	Loops calling Game_EgoErpLoader_HandleERPEvent(param_2,param_1) until it returns 0.
+0x143a65370	partial	Copies param_2+0x120 to param_1+0x3b8, creates handler via singleton vtable+0x10 with param_1+0x108, swaps it into param_2+0x128 with addref/release. Binding is evident; "ResourceMessageHandlerConfig" not provable from body.
+0x143a6ef30	agree	Looks up handler by key at request+0x18 in hashmap (param_1[0x24]), allocates 0x48 event, fills from request, calls handler vtable+8; processes immediately (Gfx2Renderer_ProcessResourceEvent) or queues in locked list.
+0x143a709e0	agree	Locks table at +0x120+0xb0, gets 128-bit key via param_2 vtable+0x38, looks up with Ne_NameTable_FindByKey128_Fnv1a, unlocks.
+0x143a719c0	agree	Spinlocked: computes elapsed QPC in ms, smooths with 0.9/0.8 factors, clamps via min/max to adjust processing time budget at +0x28 from frame times (param_2/param_3). Budget update logic.
+0x143a71bc0	agree	Spinlock, nesting counter +0xc, on first entry stores QPC start at +0x10.
+0x143a71c20	agree	Spinlock, decrements nesting +0xc, at zero adds elapsed QPC to accumulated +0x18.
+0x143a71c70	agree	Spinlock, accumulated+running QPC time converted to ms via +0x20 scale, returns whether < budget at +0x28.
+0x143a73c70	agree	Dtor: sets vtable, under CS releases items of all lists (Ne_PooledList_ReleaseItems), deletes critical sections, frees vectors, resets node pool, frees self if flag.
+0x143a73e90	partial	Returns constant address 0x14628f668 (type record); class qualifier cannot be proven from an 8-byte body, no refs.
+0x143a73ea0	partial	Only frees object via allocator when delete flag set (deleting dtor); class qualifier NeResourceProcessingTimeBudgetAdaptive not provable from the body.
+0x143a74280	agree	If flag set, frees self via allocator vtable (+0xe0 check, +0x38 free); no other work: deleting dtor freeing self.
+0x143a744c0	agree	If flag set, frees self via allocator vtable; no other work: deleting dtor freeing self.
+0x143a74580	agree	If flag set, frees self via allocator vtable; no other work: deleting dtor freeing self.
+0x143a760d0	agree	Doubly linked list insert before param_2 of node (0x18 bytes: prev,next,value) taken from free list; grows pool (SetLimits) when full by 1.5x capped at max and recovers position; increments count.
+0x143a77650	agree	Same doubly linked list insert of 8-byte value before iterator; on full grows pool 1.5x (cap at limit +0x40), errno 0xc on failure, relinks iterator, increments count.
