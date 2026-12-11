@@ -1,0 +1,41 @@
+0x144f8f960	agree	CFB64 wrapper: chunks len by 2^30, GetNum/SetNum, calls Cfb64_8ByteBlockLE
+0x144f8fa50	agree	ECB loop over block size calling Rc2 CryptBlock LE per block; generic ECB cipher
+0x144f8fb00	agree	OFB64 wrapper: chunked, GetNum/SetNum, calls Ofb64Xor
+0x144f8fc70	agree	Gets keylen, returns 0 if <0, copies key into cipher data via helper
+0x144f8fce0	agree	Chunked 2^30 wrapper calling CbcDecrypt64_BE_B with iv (ctx+0x28) and enc flag
+0x144f8fdd0	agree	CFB wrapper chunked, num save/restore, calls Cfb64_8ByteBlockBE_B
+0x144f8fed0	agree	ECB per-block loop calling Block64_CryptBigEndian_B
+0x144f8ff80	agree	OFB64 chunked wrapper with GetNum/SetNum calling Ofb64Encrypt_B
+0x144f900d0	agree	Keylen check (<1 returns 0), copies key into cipher data
+0x144f90140	agree	Chunked CBC wrapper calling CbcDecrypt64_BE_A with iv and enc flag
+0x144f90230	agree	CFB chunked wrapper calling Cfb64_8ByteBlockBE with num save/restore
+0x144f90330	agree	ECB per-block loop calling Block64_CryptBigEndian_A
+0x144f903e0	agree	OFB64 chunked wrapper calling Ofb64Encrypt_A with GetNum/SetNum
+0x144f90530	agree	Calls Ocb128_Free on cipher data+0x1f8, returns 1; OCB cleanup
+0x144f90560	agree	AES-NI key init: Cipher_GetKeylen, AesNi_MakeDecryptKey/SetEncryptKey, sets block fn ptrs by mode, error on failure
+0x144f90690	agree	Calls AES-NI CBC routine (0x14007cad0) with enc flag, iv ctx+0x28, key schedule
+0x144f90710	agree	ECB loop guard len>=block size, calls AES-NI ECB routine with key sched and enc flag
+0x144f90830	agree	CFB128 cipher: GetNum, Cfb128Encrypt with key sched/block fn, SetNum
+0x144f90990	agree	CFB1: flag 0x2000 (length in bits) check, bytes*8 otherwise, calls cfb128_1_encrypt in 2^60 chunks
+0x144f90b30	agree	CTR: Ctr128Encrypt or Ctr32 variant if ctr32 fn present, GetNum/SetNum, keystream state
+0x144f90c30	agree	GCM key/iv init: AesNi_SetEncryptKey, Gcm128_Init, Gcm128_SetIv, iv copy handling
+0x144f90d60	agree	GCM cipher: TLS path, aad, ctr32 enc/dec with stitched AES-NI-GCM bulk fn (len>=0x20/0x10 prefix align); header old name AesGcmTls_Crypt but stitched path visible
+0x144f91030	agree	XTS init: keylen/2 split, key1!=key2 check with error, AesNi enc/dec key for two halves, XTS ctx pointers, tweak copy
+0x144f911a0	agree	XTS cipher: checks keys, len 16..2^24 else error, stream fn or Cryptoxts128_Cipher
+0x144f912b0	agree	CCM init: AesNi_SetEncryptKey, CCM128 init (+0x118), sets ccm64 stream fn ptr by enc flag, copies nonce; AES-NI qualifier supported by AesNi_ callee
+0x144f913b0	agree	CCM cipher: setiv/aad/encrypt/decrypt/tag with ccm128 at ctx+0x118 (Off118 matches), TLS path via Core_A
+0x144f91600	agree	OCB init: AesNi enc and dec key schedules, ocb128_init, SetIvOffset
+0x144f91780	agree	OCB cipher: buffers partial blocks, Ocb128_Aad/Encrypt/Decrypt, tag verify/get
+0x144f91aa0	agree	AES key init choosing HW/bitsliced/VPAES-like variants by capability bit 0x200, sets enc/dec fn, error on failure
+0x144f91c80	agree	CBC cipher: stream fn if set else CbcEncrypt128/Decrypt128_Core by enc flag
+0x144f91d50	agree	ECB loop calling block fn ptr ctx+0xf8 per block
+0x144f91de0	agree	Gets cipher data, zeroes 0x1b8 gcm ctx at +0x100, frees iv if allocated (not embedded); GCM cleanup
+0x144f91e60	agree	GCM ctrl switch: init, set ivlen, get/set tag, iv fixed, iv_gen, TLS aad, copy ctx
+0x144f92360	agree	GCM key/iv init generic (non-AESNI): key setup, Gcm128_Init, ctr32 fn by cap bit 0x200, SetIv
+0x144f924a0	agree	XTS ctrl: case 0 clears key pointers, case 8 (copy) rebinds xts key ptrs in dest ctx
+0x144f92570	agree	XTS init generic: keylen split, key equality check, enc/dec key setup, optional stream fn by capability
+0x144f929d0	agree	CCM init generic: key setup by capability, CCM128 init at +0x118, no stream fn, nonce copy
+0x144f92b00	agree	Wrap init: key sched enc/dec by flag, iv copy (ivlen) or default iv pointer
+0x144f92bd0	agree	Wrap cipher: length checks, Wrap/Unwrap/WrapPad/UnwrapPad per enc and ivlen==4
+0x144f92da0	agree	OCB ctrl switch: init, copy ctx via ocb128_copy_ctx, ivlen, tag get/set, taglen
+0x144f92f70	agree	OCB init generic: key sched enc+dec by capability, ocb128_init, SetIvOffset

@@ -1,0 +1,28 @@
+0x1450a9740	agree	Template print: handles SET/SEQUENCE OF flags (0x6), embed (0x80), prints each element via Asn1ItemPrintCtx, prints absent/empty placeholders with fname/sname.
+0x1450a9990	agree	Primitive print: switch on ASN1 type (BOOLEAN, INTEGER/ENUM, BIT/OCTET STRING hex dump, OID, UTCTime, GeneralizedTime, SEQUENCE/SET, default Asn1_PrintEx), prints fname indent first.
+0x1450a9d50	agree	Writes indent spaces in chunks of 20 then optional fname and sname with separator, returns success; asn1_print_fsname-like.
+0x1450a9e80	agree	Scans bytes: returns 0x14 (T61) if high bit, 0x16 (IA5) if non-printable-class char, else 0x13 (Printable); ASN1_PRINTABLE_type behaviour.
+0x1450a9f50	agree	Prints octet string bytes replacing non-printable (not 0x20-0x7e, LF, CR) with '.', flushes in 79-char lines via BIO write.
+0x1450aa030	agree	Obj2Nid of the extension object, bsearch in static standard ext table (0x31 entries) then fallback sk_find in dynamic ext list; X509V3_EXT_get semantics.
+0x1450aa100	agree	Gets NID of ext object, looks up method, gets ext data and calls method->d2i or ASN1 item d2i (X509V3_EXT_d2i).
+0x1450aa370	agree	Loops over a GENERAL_NAMES stack calling i2v single-name function (SanOtherName_PrintDebug) accumulating into a CONF_VALUE stack; i2v_GENERAL_NAMES.
+0x1450aa420	agree	Builds GENERAL_NAMES from CONF_VALUEs: 'email' with value 'copy' calls copy_email, else v2i_GENERAL_NAME; v2i_subject_alt.
+0x1450aa5a0	agree	'issuer' with 'copy' copies subjectAltName (NID 0x55) of issuer cert into stack, else v2i general name; matches v2i_issuer_alt/copy_issuer; 'San' in name is odd but logic fits.
+0x1450aa7f0	agree	Switch on GENERAL_NAME type: otherName (UPN, XMPP, etc via NIDs), email, DNS, URI, dirName via X509_NAME_oneline, IP, RID; adds string values; i2v_GENERAL_NAME.
+0x1450aabb0	agree	Switch on GENERAL_NAME type printing 'email:', 'DNS:', 'URI:', dirName via X509Name_Print, IP, RID, otherName; GENERAL_NAME_print.
+0x1450aaee0	agree	Iterates CONF_VALUE stack, maps name prefix (email, URI, DNS, RID, IP, dirName, otherName) to type and calls a2i_GENERAL_NAME; v2i_GENERAL_NAMES.
+0x1450ab540	partial	Single CONF_VALUE: same prefix-to-type mapping then a2i_GENERAL_NAME with gen=0; role is v2i_GENERAL_NAME, the _Ex part (gen param/is_nc) not visible from body.
+0x1450ab870	agree	Copies emailAddress entries from subject name (or subject alt) into GENERAL_NAMES stack as type 1, optional delete (move flag); copy_email.
+0x1450abf10	agree	Allocates new ASN1 item via Asn1_ItemEmbedNew with static template UNK_1455292f0 and returns the pointer on success.
+0x1450ac180	agree	For each ACCESS_DESCRIPTION builds i2v of location and prepends method OID text ('%s - %s') to value; i2v_AUTHORITY_INFO_ACCESS.
+0x1450ac330	agree	Parses 'method;location' CONF_VALUEs: new ACCESS_DESCRIPTION, split at ';', v2i location, txt2obj for method; v2i_AUTHORITY_INFO_ACCESS.
+0x1450ac5b0	agree	Tiny wrapper: stores param on stack and calls Asn1_ItemEmbedFree with pointer to it (template arg in a register not shown); generic free wrapper.
+0x1450ac5d0	agree	BIO_sock_init then socket(); on failure sets errors with WSAGetLastError and returns -1; BIO_socket.
+0x1450ac690	agree	Validates socket, sets nonblocking via ioctl, optional SO_KEEPALIVE (flag 4) and TCP_NODELAY (flag 0x10), then connect(); BIO_connect.
+0x1450ac930	agree	Zalloc 0x40 bytes (X509_INFO size) with error on failure; X509_INFO_new.
+0x1450ac990	agree	Frees x509, crl, x_pkey, enc_data and the struct itself; X509_INFO_free.
+0x1450aca00	agree	PEM loop over BIO: matches 'X509 CERTIFICATE'/'TRUSTED', 'X509 CRL', private key headers, handles encryption header, fills X509_INFO and pushes onto stack; PEM_X509_INFO_read_bio_ex.
+0x1450acf60	agree	Calls PEM_ASN1_read_bio with a d2i wrapper and the string UNK_1455297e8, the same string compared for the CRL branch in X509_INFO read; read X509 CRL from BIO.
+0x1450acfa0	partial	Calls PEM_ASN1_write_bio with i2d wrapper, name string at 1453d3158 and zeroed cipher/pass args; role is PEM write of an ASN1 object, 'PublicKey' only inferred from adjacent string.
+0x1450acff0	agree	Thin wrapper forwarding args to OSSL_STORE_open_ex with libctx/propq NULL and extra ui/data args; OSSL_STORE_open.
+0x1450ad030	agree	Parses scheme from URI, finds loader (fetch or legacy), calls open, allocates 0x78 store ctx with ui method and callbacks; OSSL_STORE_open_ex.

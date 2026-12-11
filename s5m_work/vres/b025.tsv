@@ -1,0 +1,45 @@
+0x1450ad440	agree	Iterates loader load/expect callback with passphrase cb, returns next info object, frees by type; matches OSSL_STORE_load.
+0x1450ad710	agree	Calls StoreCtx_Free then frees the ctx itself (line 0x213); close-and-free wrapper.
+0x1450ad750	agree	Zalloc 0x18, type=1 (NAME), stores name ptr, ERR on alloc fail.
+0x1450ad7d0	agree	Requires type==1 (NAME) else error, stores description at +0x10.
+0x1450ad830	agree	Zalloc 0x18, type=2 (PARAMS), stores ptr.
+0x1450ad8b0	agree	Zalloc 0x18, type=3 (PUBKEY), stores ptr.
+0x1450ad930	agree	Zalloc 0x18, type=4 (PKEY), stores ptr.
+0x1450ad9b0	agree	Zalloc 0x18, type=5 (CERT), stores ptr.
+0x1450ada30	agree	Zalloc 0x18, type=6 (CRL), stores ptr.
+0x1450adaf0	agree	Switch on info type: frees name/desc, pkey, X509, CRL, then the struct; OSSL_STORE_INFO_free.
+0x1450adbb0	agree	Zalloc 0x30 search struct, type=1 (name), stores name ptr.
+0x1450adc60	agree	Checks ctx state, calls loader find with params built from search types 1-4 (name, issuer+serial, name digest, alias); OSSL_STORE_find.
+0x1450adf60	agree	Calls loader close, pop-frees info stack, frees meth/propq and clears passphrase data; ctx teardown without freeing ctx itself.
+0x1450ae010	agree	Calls set_ctx_params callback with given params and, if absent, adds a UTF8 'properties' param from param_4; matches store ctx property params setter.
+0x1450ae110	agree	Zalloc 0x60 (file ct_sct_ctx), stores libctx at +0x50 and strdup propq at +0x58.
+0x1450ae220	agree	Frees pkey, pkeyhash, ihash, certder, preder buffers and the struct; SCT_CTX_free.
+0x1450ae2d0	agree	Handles precert poison/SCT NIDs in X509, removes ext, builds DER into ctx certder/preder fields (+0x28,+0x38); SCT_CTX_set1_cert.
+0x1450ae5a0	agree	Stub sets pointers to ctx+0x18/+0x20 (ihash/len) and runs SHA256 of i2d'd key via same hash routine; shares tail with Sha256Hash. Role plausible; decompile boundary overlaps.
+0x1450ae5c0	agree	Gets pkey from X509_PUBKEY, hashes it into ctx+8/+0x10 (log id), then replaces ctx->pkey; SCT_CTX_set1_pubkey.
+0x1450ae650	agree	Fetches SHA256, i2d's pubkey, digests into 0x20-byte buffer stored via out ptr/len; ct_public_key_hash.
+0x1450ae780	agree	Validates SCT version/log id/timestamp against ctx and runs EVP DigestVerify with sig; SCT_CTX_verify.
+0x1450aeb30	agree	Secure-renegotiation check, statem fatal reason 0x152 (unsafe legacy reneg); final_renegotiate.
+0x1450aec00	agree	If server: clears servername_done and frees/NULLs hostname buffer; init_server_name.
+0x1450aec60	agree	Calls servername callback of ctx, alerts, updates session hostname, ctx refcounts; final_server_name.
+0x1450aef70	agree	Server-side check that ec point formats list contains uncompressed (byte 0) for EC ciphers, else fatal; final_ec_pt_formats.
+0x1450af050	agree	Server: status_type=-1; else frees ocsp response buf and zeros len; init_status_request.
+0x1450af0d0	agree	Frees alpn selected buf and if server also alpn_proposed, zeroes lens; init_alpn.
+0x1450af1c0	agree	Frees buffer at +0x398 and zeroes len at +0x3a8 (peer cert sigalgs); sibling of sig_algs at +0x390.
+0x1450af210	agree	Frees buffer at +0x390 and zeroes len at +0x3a0 (peer sigalgs); init_sig_algs.
+0x1450af260	agree	Pop-frees X509_NAME stack at +0x308 and NULLs it; init_certificate_authorities.
+0x1450af2a0	agree	Gets CA names list, writes ext type 0x2f subpacket, construct_ca_names, closes; construct_certificate_authorities.
+0x1450af3f0	agree	parse_ca_names then errors if trailing data remains; tls_parse_certificate_authorities.
+0x1450af470	agree	Frees pointer at +0xbe8 and NULLs it (srp login); line number sits between sig_algs_cert and ec_point_formats inits. Field identity unproven but order fits.
+0x1450af4c0	agree	Frees ec point formats buffer at +0xab0, zeroes len +0xaa8; init_ec_point_formats.
+0x1450af540	agree	Checks EMS flag consistency between handshake and resumed session, fatal reason 0x68; final_ems.
+0x1450af630	agree	TLS1.3 key_share finalisation: HRR group selection, psk_kex checks, statem fatal; final_key_share.
+0x1450af910	agree	For TLS1.3 non-PSK handshakes without sigalgs ext sends fatal reason 0x70 (missing sigalgs); final_sig_algs.
+0x1450af9a0	agree	Early-data accept/reject state (+0xb28) and tls13_change_cipher_state for early traffic; final_early_data.
+0x1450afaa0	agree	Checks max_fragment_len negotiation vs resumed session, resizes buffers (0x200<<n); final_maxfragmentlen.
+0x1450afb80	agree	Server resumption check: PSK present but no psk_kex_modes -> fatal 0x136; final_psk.
+0x1450afdb0	agree	Splits extension block into type/len/data, validates against ext table (0x1a entries, 0x38 stride) and context, allocs 0x28*n array, handles custom exts, runs init callbacks; tls_collect_extensions.
+0x1450b0270	agree	Parses one extension: skips if not present/already parsed, marks parsed, dispatches table parse func (client/server) or custom_ext_parse; tls_parse_extension.
+0x1450b0370	agree	Loops all extensions calling parse (or custom parse), then runs final callbacks over the table; tls_parse_all_extensions.
+0x1450b0500	agree	Context mask check via validity helper, TLS1.3-only exclusion for flag 0x20 with version>0x303; should_add_extension.
+0x1450b0580	agree	Starts 2-byte subpacket, custom_ext_add then loops table construct callbacks, closes packet; tls_construct_extensions.

@@ -1,0 +1,39 @@
+0x144f9b290	agree	MD4 final: 0x80 pad, 0x38 boundary, BlockDataOrder(Md4), 4 LE words -> 16 bytes.
+0x144f9b2d0	agree	Calls md5 init then sets SHA1 IV 67452301..c3d2e1f0 at +0x5c and zeroes count/buffer: MD5+SHA1 combined init.
+0x144f9b2f0	agree	Calls Md5_UpdateCore then inline SHA1-style 64-byte buffered update at ctx+0x5c; _B suffix is just a variant tag.
+0x144f9b330	agree	Md5_FinalCore then inline SHA1 pad/final with BE 5-word output written at out+0x10 (md5 16 bytes first).
+0x144f9b360	agree	ctrl cmd 0x1d (SSL3_MASTER_SECRET), len 0x30, 0x36/0x5c pads, md5+sha1 inner/outer; SSL3 master secret handling.
+0x144f9b3e0	agree	64-byte block buffered update (buf +0x30, len +0x70) with BLAKE2s layout; 'Inline' qualifier not provable but role fits.
+0x144f9b420	agree	Sets f flag 0xffffffff at +0x28, pads buffer, compress, copies outlen (+0x78) bytes of 32-bit words: BLAKE2s final.
+0x144f9b470	agree	128-byte block buffered update (buf +0x60, len +0xe0) matches BLAKE2b layout.
+0x144f9b4b0	agree	f flag all-ones at +0x50, pad 0x80 buffer, compress, outlen +0xe8 in 64-bit words, wipes 0xf0: BLAKE2b final.
+0x144f9b520	agree	Generic 8-byte block buffered update (count +0, buffer +4, compress FUN_145182110); name is generic and fits.
+0x144f9b560	agree	Pads 0x80 (conditionally), compresses, outputs two 64-bit words (16 bytes) from state; fits 8-byte-block hash final.
+0x144f9b5a0	partial	Sets 5 words 67452301..c3d2e1f0 (identical to SHA1 IV) and zeroes ctx; RIPEMD160 only evident from sibling Update/Final.
+0x144f9b5c0	agree	64-byte buffered update calling Ne_Openssl_Ripemd160_BlockDataOrder.
+0x144f9b600	agree	Pad, Ripemd160_BlockDataOrder, little-endian 5 words -> 20 bytes (RIPEMD160 is LE).
+0x144f9b640	partial	Only a memset of ctx returning 1 (size arg not visible); Whirlpool inferred from sibling Update/Final.
+0x144f9b660	agree	Bit-granular update: 512-bit block buffer at +0x40, bit offset +0x80, 256-bit length counter at +0x88; Whirlpool_Update pattern.
+0x144f9b6a0	agree	Pads 0x80, 32-byte length field at +0x88 swapped to BE, compress, copies 64-byte digest, wipes 0xa8: Whirlpool final.
+0x144f9b6e0	agree	Loads SM3 IV 7380166f 4914b2b9 172442d7 da8a0600 a96f30bc 163138aa e38dee4d b0fb0e4e.
+0x144f9b700	agree	64-byte buffered update calling Ne_Sha256_BlockDataOrder, count at +0x20.
+0x144f9b740	agree	Pad, Sha256_BlockDataOrder, 8 BE words -> 32 bytes.
+0x144f9b780	agree	Obj2Nid, PBE table lookup, cipher/md fetch with errors, calls keygen fn(ctx,pass,len,param,cipher,md,en_de): EVP_PBE_CipherInit_ex.
+0x144f9bad0	agree	Lookup (pbe_type,nid) in global stack then bsearch builtin table, outputs cipher nid, md nid, keygen: EVP_PBE_find.
+0x144f9bba0	agree	Same lookup as PBE_find with extra output (+0x18 keygen_ex): EVP_PBE_find_ex.
+0x144f9bc80	agree	Pops/frees global PBE stack with Ne_Openssl_EvpPbe_Free and nulls it: EVP_PBE_cleanup.
+0x144f9bcc0	partial	Body is only an inlined OPENSSL_free (HeapFree) of the argument; PBE association comes only from use as pop_free callback.
+0x144f9bcf0	agree	Calls OID/STBL/engine/alg/ssl/providers/rand conf ModuleAdd: builtin conf module registration.
+0x144f9bd30	partial	Creates new section entry (name copy, empty stack, lhash insert at conf+0x10): _CONF_new_section rather than adding a string value.
+0x144f9be60	agree	Null-checks conf, looks up key {section,NULL} in lhash at conf+0x10 and returns it: section retrieve.
+0x144f9bf00	agree	Pushes value on section stack and inserts in lhash; on replace removes and frees old name/value: _CONF_add_string.
+0x144f9bfc0	agree	NCONF get_string: NULL conf -> getenv dup; section lookup, 'ENV' fallback to getenv, then default-group lookup, returns value at +0x10.
+0x144f9c0a0	agree	Creates conf lhash at +0x10 with hash/cmp fns if absent; returns success.
+0x144f9c100	agree	Frees +0x20 string, runs lhash doall delete-if-set and node free, frees lhash: conf data destroy.
+0x144f9c170	agree	Inlined lhash delete (hash, bucket walk, unlink, free, contract) guarded by value field +8 != 0; doall callback.
+0x144f9c430	agree	If thread-local async ctx has fiber flag, calls ConvertFiberToThread and clears it.
+0x144f9c560	agree	Write-locks, lhash doall PileFree + free of table at global 0x146009100, nulls it, unlocks: engine table cleanup.
+0x144f9c670	agree	Same engine table cleanup body on global 0x146009108 (lock, doall PileFree, lhash free, null, unlock).
+0x144f9c780	agree	Same engine table cleanup body on global 0x146009110.
+0x144f9c890	agree	Same engine table cleanup body on global 0x146009118.
+0x144f9cba0	agree	Same engine table cleanup body on global 0x146009120.

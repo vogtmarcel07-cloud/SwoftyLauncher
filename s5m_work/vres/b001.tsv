@@ -1,0 +1,36 @@
+0x144f7f5c0	agree	EC key derive: sizes via group degree or ECDH_compute_key on peer/own keys.
+0x144f7f720	agree	ecx pub_encode: memdup pubkey (32/56 by NID), X509_PUBKEY_set0_param with Nid2Obj.
+0x144f7f8c0	agree	Gets PKCS8 params, ecx_key_op, assigns key to EVP_PKEY: ecx priv decode (decompile header shows old name).
+0x144f7f960	agree	Compares both pubkeys via memcmp with key length by NID (0x40a/0x43f=32, else 56): pub_cmp.
+0x144f7fa30	agree	Priv key to octet string, PKCS8_pkey_set0 with NID object: priv_encode.
+0x144f7fc60	agree	Atomic refcount decrement; frees pub, secure-frees priv, lock, struct: ecx key release.
+0x144f7fc90	agree	Thunk passing flag 1 to shared print function (priv), other args pass through; plain variant uses 0.
+0x144f7fcb0	agree	Thunk passing flag 0 to shared print function (pub), other args pass through.
+0x144f7fcd0	agree	ctrl 9/10: set/get TLS encoded point (memdup pubkey, returns 32/56).
+0x144f7ff80	agree	Returns/copies private key bytes (len 32/56) with size query when buffer null.
+0x144f80070	agree	Returns/copies public key bytes (len 32/56) with size query when buffer null.
+0x144f80170	agree	Builds OSSL_PARAM with pub (and priv) octet strings, calls export callback, frees.
+0x144f80250	agree	ecx_key_dup then EVP_PKEY_assign; frees on failure.
+0x144f802d0	agree	Allocates ecx key type 0 with NID 0x40a (X25519), sets private key params, assigns.
+0x144f802f0	agree	Same pattern with type 1 and NID 0x40b (X448).
+0x144f803f0	agree	Obj2Nid in Ed25519/Ed448 range, params must be absent, DigestVerifyInit: item_verify.
+0x144f80540	agree	Sets algorithm object NID 0x440 (Ed448) on one/two X509_ALGOR, returns 3: item_sign448.
+0x144f805f0	agree	Type 2, NID 0x43f (Ed25519) import.
+0x144f806d0	agree	Type 3, NID 0x440 (Ed448) import.
+0x144f80830	agree	validate_ecx_derive, then X25519 call (FUN_145152260), out len 0x20: derive X25519.
+0x144f808a0	agree	Same with FUN_14515d8a0 and out len 0x38: X448 derive.
+0x144f80930	agree	Get legacy key, sig buf >=0x40, Ed25519_Sign: digestsign25519.
+0x144f80a50	agree	Sig buf >=0x72 (114), calls 448 sign: digestsign448.
+0x144f80b80	agree	Sig len must be 0x40, Ed25519_Verify: digestverify25519.
+0x144f80c40	agree	Sig len must be 0x72, 448 verify: digestverify448.
+0x144f80d10	agree	ctrl 1 compares md to fixed pointer else error; 7 ok; else -2: ecd ctrl.
+0x144f80dd0	agree	Prints private/public key with hexdump and BIO printf depending on flag: ecx key print to BIO.
+0x144f80fa0	agree	Generic ecx import by NID mapping 0x40a/0x40b/0x43f/0x440 to types 0-3: by-NID.
+0x144f810b0	agree	Checks both keys, extracts own priv and peer pub pointers for derive: validate_ecx_derive.
+0x144f81890	agree	RSA verify: PKCS1/X931/PSS branches, compares digest with memcmp.
+0x144f81a50	agree	RSA pmeth encrypt: OAEP padding branch, pub-enc call, sets out len.
+0x144f81b60	agree	RSA pmeth decrypt: priv-dec call, OAEP padding check, constant-time result masking.
+0x144f82220	agree	RSA ctrl_str: rsa_padding_mode, pss saltlen, bits, pubexp, mgf/oaep digest, oaep label by strcmp.
+0x144f82c80	agree	Atomic refcount decrement, frees name, provider, lock, struct: asym cipher ctx free.
+0x144f82d10	agree	Sets op 0x200 (encrypt), fetches asym cipher, key export to provider, calls legacy/provider encrypt_init.
+0x144f82d30	agree	EVP_PKEY_encrypt: checks op 0x200, size check, dispatches to provider or legacy encrypt fn.

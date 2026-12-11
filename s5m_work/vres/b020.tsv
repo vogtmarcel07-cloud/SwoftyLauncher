@@ -1,0 +1,21 @@
+0x14504a8e0	agree	Parses ECParameters: field id (prime/char2 OID 0x197/0x196), curve a/b, generator oct2point, order, cofactor, builds EC_GROUP; ec_asn1.c-style line codes.
+0x14504b350	agree	Fills ECPARAMETERS from group: fieldid, curve, generator via point2buf to octet string, order and cofactor to ASN1 integers; version=1.
+0x14504b560	agree	Switch on ECPKPARAMETERS type: 0 named curve OID->nid->group, 1 ecparameters via new_from_ecparameters, 2 implicit returns 0.
+0x14504b6a0	agree	Frees old choice, if named curve gets nid->OBJ else sets type 1 and calls get_ecparameters; allocates ECPKPARAMETERS if null.
+0x14504b800	agree	d2i of ECPKPARAMETERS item then new_from_ecpkparameters, sets explicit-curve flag, stores in *a, advances pointer.
+0x14504b8e0	agree	d2i of EC_PRIVATEKEY: creates EC_KEY, group from params, oct2priv, public key from bitstring or computed via method; version/flags set.
+0x14504bb50	agree	i2d of EC_PRIVATEKEY: priv2buf, params via get_ecpkparameters unless flag, public key bitstring via point to buf, then ItemI2d.
+0x14504bda0	agree	d2i ECParameters: requires input, creates/uses EC_KEY, decodes ECPKPARAMETERS into key group, named-curve check, advances pointer.
+0x14504bf60	agree	Gets ecpkparameters from key group (key+0x18) and DER-encodes it with ItemI2d; error lines for null key and encode failure.
+0x14504c090	agree	o2i_ECPublicKey: requires key with group, sets pub point from octets via set-from-oct, advances *in by len.
+0x14504c170	agree	i2o_ECPublicKey: point2oct of key pub point with conversion form; allocates buffer if *out null, writes, advances pointer.
+0x14504c310	agree	Zalloc 16 bytes (two BN pointers r,s) with error on failure: ECDSA_SIG_new.
+0x14504c380	agree	Clear-frees both BNs and frees the 16-byte struct: ECDSA_SIG_free.
+0x14504c3d0	agree	d2i_ECDSA_SIG: allocates sig if needed, creates r,s BNs, decodes DER into them, sets *a; frees on failure. Header shows old name only.
+0x14504c500	agree	i2d_ECDSA_SIG: WPacket init (sized or BUF_MEM), DER-encodes r,s, finish, returns length or -1; advances/hands out buffer.
+0x14504c6d0	agree	ECDSA_size: gets group order, DER-encodes order,order via WPacket in length-only mode, returns size (0 on failure).
+0x14504c790	agree	ec_asn1_group2fieldid: field type prime (0x197) or char2 (0x196), degree, basis OID, trinomial/pentanomial basis handling.
+0x14504ca90	agree	ec_asn1_group2curve: curve a,b via Bn2BinPad to octet strings of (degree+7)/8 bytes, seed handling in bitstring.
+0x14504d290	agree	bn_copy_words: returns 0 if size < top, memset out, memcpy top words; returns 1.
+0x14504d310	agree	bn_set_words: expand BN to n words, memcpy words, set top, correct top; error on expand failure.
+0x14504d3b0	agree	OSSL_PARAM_allocate_from_text: locate param, hex/dec to BN, size computation, zalloc buffer, encode BN/utf8/octets, fill param, free BN.

@@ -1,0 +1,12 @@
+0x1450b0800	agree	Derives binder key via hkdf/finished key, hashes handshake transcript, HMAC via DigestSign, compares with received binder (or outputs it); psk binder logic
+0x1450b1270	agree	d2i of SSL_SESSION ASN1 struct: version check, cipher lookup, session id/master key copy with size limits (0x20/0x200), time/timeout, strings dup
+0x1450b1720	agree	Frees *param_1 then Strndup of ASN1 string into it; returns success; SSL_SESSION string dup helper
+0x1450b17b0	agree	Windows dir iteration: FindFirstFileW/FindNextFileW with UTF-8 to wide conversion, appends /* ; returns name via WideCharToMultiByte; LP_find_file semantics
+0x1450b1bd0	agree	FindClose on handle in ctx, frees ctx, sets *ctx=0; returns 1, else errno=EINVAL; LP_find_file_end
+0x1450b1c30	agree	TLS1.3 record AEAD enc/dec: IV len, nonce xor with sequence, 5-byte AAD via WPACKET, cipher update/final, tag ctrl; matches tls13_enc
+0x1450b2230	agree	Sets up read/write cipher ctx, md ctx, comp ctx, copies key/iv from key block, handles GCM/CCM/ChaCha ctrl; tls1_change_cipher_state
+0x1450b2d20	agree	Cached record digest, handshake hash, TLS PRF with label (param_2/3) over session master secret to output of 12 bytes; final_finish_mac (header old name differs)
+0x1450b2e50	agree	EMS flag check; PRF label with randoms, or EMS: handshake hash + label len 0x16 (extended master secret); output length 0x30 stored; generate_master_secret
+0x1450b3010	agree	Builds label|client random|server random|optional ctx, rejects reserved labels (client/server finished, master secret, key expansion), calls PRF with master secret; export_keying_material
+0x1450b3480	agree	Builds OSSL_PARAMs (tls-version, mac size from md) and calls ctx set_params, fatal on error; TLS provider params setter
+0x1450b39c0	agree	BN_bin2bn over fixed 128-byte constant table into param_1 or new BIGNUM; Expand2, big-endian word pack, trim top zeros; FromBytes128 ok

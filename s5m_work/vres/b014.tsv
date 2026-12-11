@@ -1,0 +1,36 @@
+0x145038630	agree	Wide-string grow alloc: size*2 bytes, <0x1000 plain heap alloc, else +0x27 over-alloc with 32-byte alignment and stored raw ptr at -8; throws bad array new length.
+0x1450386a8	agree	Move-assign of 8-wchar SSO string: self check, reset dest, memcpy if SSO (cap<8) else steal pointer, copy size/cap, reset source to empty with cap 7.
+0x145038718	partial	Releases heap buffer if cap>=8 (with aligned-alloc header check) and resets size 0, NUL, cap 7; clearly wide-string (x2 scaling) tidy, but name says generic Str.
+0x1450387fc	agree	Deallocate for element size 2: n*2>=0x1000 reads raw ptr at -8 with alignment sanity check, then frees via global allocator vtable calls.
+0x145038840	agree	Converts two narrow strings (path and mode) via MultiByteToWideChar codepage 0xfde9 (UTF-8) onto stack, then calls a wide fopen-like func; stack cookie.
+0x145038b00	agree	CtxStart/CtxGet, BN copy of param_2 into temp, then FromMontgomeryWord(r, tmp, mont); ctx end. Matches BN_from_montgomery.
+0x145038e70	agree	Copies three bignums (offsets 8,0x20,0x38 bytes) between mont ctx structs plus ri/n0 scalar fields; returns dst or NULL. Matches BN_MONT_CTX_copy.
+0x1450390b0	agree	Mont multiply: fast path with fixed-size words (top==num) calling asm mul-mont; fallback sqr/mul then FromMontgomeryWord. Matches bn_mul_mont_fixed_top.
+0x1450392b0	agree	Montgomery reduction word loop with MulAddWords, subtract modulus and constant-time mask select; matches bn_from_montgomery_word.
+0x1450396e0	agree	Decrements refcount at +0x90, on last ref calls meth finish, engine finish, free ex_data, lock, FFC params, BN clear free of pub/priv, crypto free. DH_free inlined.
+0x145039700	agree	Decodes X509 pubkey: gets algor params and ASN1 INTEGER via d2i, creates DH key (DH vs DHX path), sets pub_key BN, assigns to EVP_PKEY; error codes on failure. dh_pub_decode.
+0x145039880	agree	Encodes DH params to ASN1 string, pub key BN to ASN1 INTEGER i2d, then X509_PUBKEY_set0_param with DH NID obj; error paths. dh_pub_encode.
+0x1450399f0	agree	Calls dh_key_from_pkcs8(p8inf,0,0) and on success EVP_PKEY_assign with type id from the pkey method; returns 1/0. Matches dh_priv_decode.
+0x145039a40	agree	Encodes DH params, priv key BN (+0x78) to ASN1 INTEGER i2d, then PKCS8_pkey_set0 with NID; clear-frees on failure. dh_priv_encode.
+0x145039c50	partial	Builds DH key from pkcs8 (DH vs DHX selector), increments dirty counter at +200, EVP_PKEY_assign. Role fits import-from-pkcs8; body shows no explicit pkcs8 arg (decompile elides), so Import vs Load not provable.
+0x145039cf0	agree	Returns (BN_num_bits(dh->p)+7)/8, or -1 if p is NULL. DH_size.
+0x145039d10	agree	Returns bit count of dh->p (offset +8) with constant-time path for BN_FLG_CONSTTIME; -1 if NULL. BN_num_bits(p) wrapper.
+0x145039d30	agree	Computes security bits from p bit-length thresholds (0x400->0x50, 0x800->0x70, 0xc00->0x80, 0x1e00->0xc0, 0x3c00->0x100), min with q-based estimate. DH_security_bits.
+0x145039d50	partial	Compares three FFC param BNs (p, g, and q only when type is DHX) of two pkeys; role is FFC params compare, but the _B variant suffix is not provable.
+0x145039d90	agree	Allocates DH if absent, copies FFC params (p,q,g) from src, copies length for non-DHX, increments dirty count. dh_pkey_copy_parameters.
+0x145039e20	agree	FFC params compare then compares pub_key BN (+0x70); returns equal flag. dh_pub_cmp.
+0x145039eb0	agree	Prints DH parameters: checks p present, indent, prints bit size header, p and g via BN print, FFC params, private length; error handling. dh_param_print-like.
+0x14503a010	agree	Same print routine requiring p and pub_key (+0x70); prints public-key header and values. DH public key print.
+0x14503a170	agree	Generic DH print with selector fixed to 2 (private+public): prints private key, public key, params, length. Matches dh_private_print path.
+0x14503a190	agree	ctrl handler: op 9 sets peer pub key from bytes (Bin2Bn, partial pub check, set key pair); op 10 gets encoded pub key via Bn2BinPad into buffer; else returns -2.
+0x14503a240	agree	Fails with error if pub_key NULL, runs DH_check_pub_key on params, maps flag bits (1,2,4) to three distinct error codes, returns flags==0. dh_pkey_public_check.
+0x14503a2a0	agree	Calls DH_check and maps flag bits (8,0x10,0x20,0x40,4,1,2,0x80,0x100) to distinct error reports; returns flags==0. dh_pkey_check-like parameter check.
+0x14503a2d0	agree	Gets p,q,g,length,pub,priv from DH, builds OSSL_PARAM via param builder (BN pad pushes, uint push), converts and calls export callback with selection flags. dh_pkey_export_to.
+0x14503a470	agree	Import from params: DH_new, set flags, GetPrivLen, SetKeyPairFromParams, EVP_PKEY_assign with type 0x1c (EVP_PKEY_DH). Same body as import_from_type with constant type.
+0x14503a490	agree	Identical import body with fixed type 0x398 (EVP_PKEY_DHX): flag 0x1000 set since type != 0x1c, then assign. Constant-folded twin of import_from_type.
+0x14503a530	agree	Print by selector param_4 (2=priv+pub, 1=pub, 0=params): header string, prime bits, BN priv/pub, FFC params, length; error 0x80007/0xc0102. DH key text print.
+0x14503a6f0	agree	Copies FFC params (p,q,g) from src into dst at +8, copies length if not DHX, bumps dirty counter at +200; param_3==-1 derives type from q presence.
+0x14503a770	agree	Generic import_from_type(params, pkey, type): DH_new, flags depending on type==0x1c, priv len, set key pair from params, EVP_PKEY_assign; free on fail.
+0x14503a860	agree	X509 pubkey decode for DSA: gets algor, optional params (SEQUENCE via FromPkcs8 or NULL type->new), d2i ASN1 INTEGER into pub_key (+0x68), assign type 0x74 (EVP_PKEY_DSA).
+0x14503a9f0	agree	DSA pubkey encode: if p,q,g present encode DSA params ASN1 string, pub key BN to INTEGER i2d, X509_PUBKEY_set0_param with NID 0x74.
+0x14503ab80	agree	Calls dsa_key_from_pkcs8(p8inf,0,0) and on success EVP_PKEY_assign with type 0x74 (DSA). dsa_priv_decode.

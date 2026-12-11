@@ -1,0 +1,29 @@
+0x1450a69e0	agree	Builds POLICYQUALINFO (NID 0xa5 unotice) from conf list; strings organization/noticeNumbers, ASN1 integer stack, error pushes: policy notice parse.
+0x1450a6ec0	agree	Zallocs 0x20 struct, dup OID, new stack, flag 0x10, moves qualifiers: policy_data_new.
+0x1450a7030	agree	Frees OID, qualifier stack (unless flag 4), expected policy stack, then struct: policy data free.
+0x1450a70b0	partial	Loops stack at +8 for entry with [1]==param_2 and OBJ_cmp(valid_policy,param_3)==0; a policy-node find by parent+OID; name is generic and omits policy-level semantics.
+0x1450a7150	agree	sk_find then sk_value of the found index: find-and-get-value on a stack.
+0x1450a7190	agree	Zallocs 0x18 node, links parent, nid 0x2ea anyPolicy slot or pushes to child stack, pushes to extra_data, bumps counts: policy_level_add_node.
+0x1450a73f0	agree	Compares OID with node data valid_policy, or iterates expected_policy_set when mapped flags set: policy node match.
+0x1450a74b0	agree	Compares ASN1_OBJECT length then bytes of node->data->valid_policy for two nodes (inlined memcmp): sk compare on valid policy.
+0x1450a74e0	agree	Creates md ctx, calls ASN1_item_verify_ctx, frees pkey ctx and md ctx: ASN1_item_verify_ex wrapper.
+0x1450a7590	agree	Gets pkey from ctx, checks sigalg via find_sigid_algs, handles PSS/digest verify init, i2d item, DigestVerify update: item_verify_ctx.
+0x1450a7a50	agree	Calls asn1_d2i_read_bio then ASN1_item_d2i internal on BUF_MEM data, frees buf: ASN1_item_d2i_bio.
+0x1450a7ae0	agree	BUF_MEM, BIO_read, ASN1_get_object loop with nested/indefinite lengths, 0x4000 chunk growth, error 0x9b: asn1_d2i_read_bio.
+0x1450a7e90	agree	Calls i2d callback for size, mallocs, calls to encode, writes to BIO in loop until all written: ASN1_i2d_bio.
+0x1450a8060	agree	Callback with ops 10..13 calling PKCS7 get content slot/set flag, encode rinfo, PKCS7_dataFinal: PKCS7 stream callback.
+0x1450a80f0	partial	On op 3 frees EVP_PKEY at struct+0x38; role is an ASN1 aux free callback but the owning item type is not visible (name generic).
+0x1450a8120	partial	On op 3 frees X509 at struct+0x20; ASN1 callback role plausible but owning item type is not provable from body.
+0x1450a8150	partial	Frees buffer at +0x30 (src line 0x75) then ASN1_item_free-like call with template; PKCS7 attribution not provable from body.
+0x1450a81c0	partial	On op 1 (new post) creates empty stack at +0x28 of the item; role is ASN1 new-callback but item type not provable.
+0x1450a8200	agree	X509_REQ ASN1 callback: ops 3/4/1/0xf/0x10/0x11, free/strdup propq at +0x68, copies pubkey via EVP_PKEY_dup/X509_PUBKEY_set: req_cb.
+0x1450a8410	agree	i2d item, fetch/resolve digest (engine or EVP_MD_fetch), EVP_Digest, free: ASN1_item_digest.
+0x1450a8520	agree	PKCS7_ctrl: cmd 1/2 detached flag, nid 0x16 signed, error codes, clears content on set detached.
+0x1450a8660	agree	Selects content octet string slot by PKCS7 nid (0x15..0x18), creates if missing, sets flag 0x10, returns slot pointer: get content slot and set flag.
+0x1450a8730	agree	Propagates libctx/propq to certs and signer infos of PKCS7 by nid: resolve libctx/propq.
+0x1450a8930	agree	Copies libctx, frees and strdups propq, then calls PropagateLibctxPropq: pkcs7_set1_propq.
+0x1450a89f0	agree	Builds oneline /SN=value string with escaping and BUF_MEM or caller buffer: X509_NAME_oneline.
+0x1450a8e30	agree	Sets/clears bit with realloc, trims trailing zero bytes: ASN1_BIT_STRING_set_bit.
+0x1450a8fe0	agree	Computes unused bits of last byte, writes length byte plus data masked: i2c_ASN1_BIT_STRING.
+0x1450a9170	agree	Reads unused bits byte, mallocs, copies and masks last byte, sets type 3: ossl_c2i_ASN1_BIT_STRING.
+0x1450a9340	agree	Switch on template item type (primitive/sequence/choice/ext) with print callbacks, indentation, ADB lookup: asn1_template/item_print_ctx.

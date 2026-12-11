@@ -1,0 +1,20 @@
+0x144f9cca0	agree	RSA public encrypt: modulus size/exponent checks, padding PKCS1 type2/none/OAEP, Bin2Bn, mont modexp via meth, Bn2BinPad.
+0x144f9d030	agree	RSA private encrypt: padding type1/none/X931, blinding, CRT or mod_exp via meth, verify; matches rsa_ossl_private_encrypt.
+0x144f9d4a0	agree	RSA public decrypt: modexp with public exponent, padding check PKCS1 type1/none/X931.
+0x144f9d890	agree	RSA private decrypt: blinding, CRT/mod_exp, padding check PKCS1 type2/none/OAEP, constant-time error handling.
+0x144f9dd60	agree	RSA CRT mod exp (p,q,dmp1,dmq1,iqmp, multi-prime loop, Mont ctxs), recombination and verify; rsa_ossl_mod_exp.
+0x144f9e7b0	agree	Takes write lock, lazily sets up blinding (param+0xc0 / 200), checks BN_BLINDING current thread, returns blinding; matches rsa_get_blinding.
+0x144f9e8e0	agree	DH compute_key: size checks, mont ctx, meth bn_mod_exp, checks result > 1 and != p-1, Bn2BinPad.
+0x144f9eed0	agree	Thin wrapper re-passing stack args into Ne_OsslBn_ModExpMont.
+0x144f9efb0	agree	Tail-calls function pointer at (param_1+0xb8)->+8, the DH method generate_key slot.
+0x144f9efd0	agree	Calls meth+0x10 (compute_key), then strips leading zero bytes via memcpy/memset; DH plain derive stripping zeros.
+0x144f9f090	agree	Calls meth compute_key, then left-pads result with zeros to prime byte length; DH compute_key_pad.
+0x144f9f220	agree	Bin2Bn of buffer, checks p via Get0Pqg, partial pubkey check, SetKeyPair; DH buf2key with error codes.
+0x144f9f320	agree	Computes pub key byte length from p/pubkey, optional malloc, Bn2BinPad into buf; DH key2buf.
+0x144f9f4f0	agree	Zeroes two out-params and calls DsaOssl_SignSetup (null digest, len 0); matches dsa_sign_setup_no_digest.
+0x144f9f9b0	agree	DSA do_sign: SIG new, SignSetup, digest Bin2Bn, r/s ModMul, mod_inverse, retry loop up to 9; matches ossl_dsa_do_sign_int.
+0x144fa0530	partial	Creates a cipher ctx and sets three int fields (0,1,2) plus field5=2; role plausible but meaning of fields as Ids not provable from the body.
+0x144fa0580	agree	If non-null and field+0x14 == 2, calls EvpCipherCtx_Free.
+0x144fa0810	agree	CTR128 encrypt: drains partial block with XOR, block loop via block fn + counter incr, tail; CRYPTO_ctr128_encrypt.
+0x144fa0990	agree	CTR128 with 32-bit counter (byte swapped ctr32, overflow carry into upper bytes) calling ctr32 fn; CRYPTO_ctr128_encrypt_ctr32.
+0x144fa0dc0	agree	Checks pkey ctx pmeth id is 6 (RSA) or 0x390 (RSA-PSS) else returns -1, then calls EVP_PKEY_CTX_ctrl.

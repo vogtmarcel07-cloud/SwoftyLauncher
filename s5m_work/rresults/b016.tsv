@@ -1,0 +1,35 @@
+0x1450396e0	RAISE	Ne_Openssl_DhKey_FreeWrap	0x159394fc4	EVP_PKEY DH free slot: takes DH at +0x20, atomic decrement of refcount +0x90, on last ref calls method finish at +0xb8 vtbl+0x28, Engine_Finish, FreeExData(6), thread lock free, Ne_FfcParams_Free(+8), ClearFree of BN +0x70/+0x78, Crypto_Free; inlined DH_free
+0x145039700	RAISE	Ne_Openssl_dh_pub_decode	0x159394fd0,0x145de4d34,0x145de4d48	Decodes X509 pubkey: DER params from algor, DhKey_FromPkcs8 or Ne_Dh_KeyFromPkcs8 by method ptr, Asn1Item_D2i then IntegerToBn into DH+0x70, EvpPkey_Assign; error path Err_SetDebug with dh_ameth file string
+0x145039880	RAISE	Ne_Openssl_dh_pub_encode	0x159394ff4	Encodes DH public key: Asn1String_New, DhDer_Encode params, BnToAsn1Integer of DH+0x70, Asn1ItemI2d, Nid2Obj, X509PubkeySet0 with type 0x10; error path with ERR debug
+0x1450399f0	RAISE	Ne_Openssl_DhKeyPkcs8_Load	0x159395000	Calls Ne_Openssl_ossl_dh_key_from_pkcs8 then EvpPkey_Assign with the pkey type; returns 1/0 (priv_decode slot)
+0x145039a40	RAISE	Ne_Openssl_dh_priv_encode	0x15939500c	Encodes DH private key to PKCS8: DhDer_Encode params, BnToAsn1Integer of DH+0x78, i2d, Pkcs8Info_Encode, ClearFree on failure; ERR debug paths
+0x145039c50	RAISE	Ne_DhKey_ImportPkcs8	0x159395018	Picks Ne_Dh_KeyFromPkcs8 or Ne_Openssl_DhKey_FromPkcs8 by method ptr, bumps key counter +0xc8, EvpPkey_Assign
+0x145039cf0	RAISE	Ne_Openssl_DhKey_SizeWrap	0x159395030	DH_size: (bits(p at DH+8)+7)/8 via Ne_Openssl_Bn_NumBits, -1 when p missing
+0x145039d10	RAISE	Ne_Openssl_DhKey_PrimeBits	0x15939503c	DH_bits: constant-time inlined BN_num_bits of prime at DH+8, -1 when missing
+0x145039d30	RAISE	Ne_Openssl_DhKey_SecurityBits	0x159395048	Security bits from prime bit length thresholds 0x400/0x800/0xc00/0x1e00/0x3c00 -> 80/112/128/192/256, clamped by q bits/2
+0x145039d50	RAISE	Ne_Openssl_FfcParams_Cmp_B	0x159395054	Compares FFC params of two DH keys: BN compare of first and third (p, q) and second (g) only when method flag clear; returns 1 if equal
+0x145039d90	RAISE	Ne_Openssl_DhPkey_CopyParams	0x159395060	copy_parameters: allocates DH via Ne_Openssl_DhNew_Default if target empty, FfcParamsCopy at +8, copies +0x68 field, bumps counter +0xc8
+0x145039e20	RAISE	Ne_Openssl_DhKey_CmpParamsAndPub	0x15939506c	Compares FFC params then BN at DH+0x70 (public key); true if both equal
+0x145039eb0	RAISE	Ne_Openssl_DhParams_Print	0x159395078	Prints DH params text: Indent, prime bit count, p and g via Asn1BnPrint, Dsa_PrintParams, optional length; ERR debug with line 0x128
+0x14503a010	RAISE	Ne_Openssl_DhPublicKey_Print	0x159395084	Same do_dh_print shape with public-key label (0x145517480), prints pub BN at +0x70; error if p or pub missing
+0x14503a170	RAISE	Ne_Openssl_DhKey_Print	0x159395090	do_dh_print inlined with ptype 2 (private key label 0x145517470), prints priv +0x78 and pub +0x70; same as Ne_DhKey_PrintText
+0x14503a190	RAISE	Ne_Openssl_DhPkey_SetGetEncodedPubKey	0x15939509c	ctrl: op 9 Bin2Bn -> DhCheckPubKeyPartial -> Dh_SetKeyPair; op 10 Get0Pqg, Bn2BinPad of p-size buffer (dh_key2buf); other ops return -2. Spliced decompile, shape clear
+0x14503a240	RAISE	Ne_Openssl_dh_pkey_public_check	0x1593950a8	Fails if pub at +0x70 is null; DH_check_pub_key_Impl; maps flags 1/2/4 to ERR codes 0x7c/0x7b/0x7a
+0x14503a2a0	RAISE	Ne_Openssl_DhPkey_Check	0x1593950b4	Calls Ne_Openssl_DH_check on DH at +0x20; maps result flag bits (8,0x10,0x20,0x40,4,1,2,0x80,0x100) to ERR queue entries; ok when flags==0
+0x14503a2d0	RAISE	Ne_OpensslDhKey_ExportParams	0x1593950c0	Reads p,g,q,priv_len,pub,priv getters, builds OSSL_PARAM via ParamBld PushBnPad / PushUint and calls a callback (stack arg) with the params and selection mask
+0x14503a470	RAISE	Ne_Openssl_DhPkey_ImportType1c	0x1593950cc	Inlined dh_pkey_import_from_type with type id 0x1c (NID_dhKeyAgreement): DhNewDefault, SetKeyPairFromParams, EvpPkey_Assign
+0x14503a490	RAISE	Ne_Openssl_DhPkey_ImportType398	0x1593950d8	Inlined dh_pkey_import_from_type with type id 0x398 (dhpublicnumber): same body as the 0x1c twin
+0x14503a530	RAISE	Ne_DhKey_PrintText	0x1593950f0	do_dh_print: param_4 selects Private-Key/Public-Key/Parameters label, prints prime bits, priv/pub BNs, Dsa_PrintParams, length; called by DhKey_Print slot
+0x14503a6f0	RAISE	Ne_Openssl_Ffc_ParamsCopyEx	0x1593950fc	FfcParamsCopy(+8), copies +0x68 if flag==0 (flag -1 = q present), bumps +0xc8; same body as DhPkey_CopyParams tail
+0x14503a770	RAISE	Ne_Openssl_dh_pkey_import_from_type	0x159395108	DhNewDefault, ERR line 0x205 on failure, DhKey_SetKeyPairFromParams, EvpPkey_Assign with type param
+0x14503a860	RAISE	Ne_Openssl_dsa_pub_decode	0x159395114,0x145de4eb0,0x145de4ec4	Decodes DSA pubkey: pkcs8-from key or DsaNewDefault by algor type, Asn1Item_D2i, IntegerToBn into DSA+0x68, EvpPkey_Assign type 0x74; ERR debug
+0x14503a9f0	RAISE	Ne_Openssl_dsa_pub_encode	0x159395138	Encodes DSA public key: i2d_DSAparams when p,q,g present, BnToAsn1Integer(+0x68), Nid2Obj(0x74), X509PubkeySet0
+0x14503ab80	RAISE	Ne_Openssl_DsaKeyPkcs8_Load	0x159395144	Calls Ne_Openssl_ossl_dsa_key_from_pkcs8 then EvpPkey_Assign type 0x74
+0x14503abd0	RAISE	Ne_Openssl_dsa_priv_encode	0x159395150	Encodes DSA private key: i2d_DSAparams, BnToAsn1Integer(+0x70), Nid2Obj(0x74), Pkcs8Info_Encode; ClearFree on failure
+0x14503ad80	RENAME	Ne_Openssl_DsaPkey_SigSizeDer	0x15939515c	Reads field at key+0x20 -> +0x10 (q), initialises WPACKET with null buffer, DER-encodes a signature-size template via Ne_Openssl_EcdsaSig_DerEncodeWpacket, Wpacket_Finish, returns encoded length (DSA_size); -1 if q missing; slot after priv_encode in DSA ameth
+0x14503ada0	RAISE	Ne_Dsa_PrimeBits	0x159395168	DSA_bits: inlined constant-time BN_num_bits of p at +8, -1 if missing
+0x14503adc0	RAISE	Ne_Openssl_DsaAmeth_SecurityBits	0x159395174	Same threshold ladder 80/112/128/192/256 from p bits, clamped by q bits/2; -1 when p or q missing
+0x14503ae10	RAISE	Ne_Openssl_Dsa_CopyParameters	0x159395180	DsaNewDefault if target empty, FfcParamsCopy(+8), bumps counter +0xc0
+0x14503ae80	RAISE	Ne_Openssl_DsaAmeth_ParamsEqual	0x15939518c	BN compares of p and q (third arg of +8 block) of two DSA keys; g only when flag is zero (constant 1 here); returns 1 if equal
+0x14503aef0	RENAME	Ne_Openssl_DsaPkey_FreeKey	0x1593951a4	EVP_PKEY DSA free slot: key at +0x20, atomic decrement of refcount +0x88, on last ref method finish at +0xa0 vtbl+0x38, Engine_Finish, FreeExData(7), lock free, Ne_FfcParams_Free, ClearFree of BN +0x68/+0x70, Crypto_Free (inlined DSA_free)
+0x14503af10	RAISE	Ne_Dsa_ImportPkcs8	0x1593951b0	Ne_Openssl_DsaKey_FromPkcs8 then bumps counter +0xc0 and EvpPkey_Assign type 0x74

@@ -1,0 +1,31 @@
+0x144f82f40	agree	Entry uses hardcoded op 0x400 (EVP_PKEY_OP_DECRYPT), sets ctx op, fetches asym cipher and calls provider decrypt_init; error codes on null ctx
+0x144f82f60	agree	Checks ctx op==0x400, null ctx error, provider decrypt fn at +0x48/legacy pmeth +0xa8, size query when out NULL: EVP_PKEY_decrypt
+0x144f83170	agree	Generic init(ctx,operation,params): frees op data, sets op, GenericFetch asym cipher, exports key to provider, calls newctx and encrypt/decrypt_init by op 0x200/0x400
+0x144f83710	agree	Allocs 0x88 object, lock, provider upref, name dup, parses dispatch table ids 1-11 (newctx/freectx/encrypt/decrypt init+op/params) with pairing validation
+0x144f84200	agree	Optionally takes global write lock, appends node to global doubly linked list (+0xc0/+0xc8/+0xd0) with uniqueness check on +0xd8, unlocks
+0x144f84770	agree	Takes global write lock, lhash do_all with PileFree callback, frees lhash, nulls pointer, unlocks: engine table cleanup
+0x144f849f0	agree	Creates rand pool, adds entropy, returns buffer and length via out param, frees pool wrapper: ossl_rand_get_entropy
+0x144f84ab0	partial	Secure-heap-aware free (sec heap range check, cleanse, ShFree else cleanse+Crypto_Free) of buffer; role secure clear-free right, 'PrvSeed' qualifier not provable from body
+0x144f84ae0	agree	Creates rand pool, FillNonce, adds extra data, returns buf/len, frees pool: ossl_rand_get_nonce
+0x144f84bb0	partial	Cleanses param_3 bytes then frees param_2 via Crypto_Free hook; role clear-free right, 'PrvSeed' qualifier not provable from body
+0x144f84c70	agree	BIO_new_file then wraps in new core BIO storing bio at +0x10, frees bio on failure
+0x144f84cb0	agree	BIO_new_mem_buf then wraps in new core BIO storing bio at +0x10, frees bio on failure
+0x144f84cf0	agree	Calls Bio_ReadIntern on inner bio (+0x10) and returns result>0
+0x144f84d10	agree	Calls BioWriteIntern on inner bio and returns 0/1 based on result<1 (core bio write_ex wrapper)
+0x144f84d30	agree	BIO_gets: null bio/method bgets (+0x38) errors, negative size error, callback before/after, calls bgets, size check
+0x144f84d50	agree	BIO_puts: null bio/method bputs (+0x30) errors, callback before/after, adds written bytes to counter +0x68, >int overflow error
+0x144f84d70	agree	BIO_ctrl: null bio -> -1, method ctrl (+0x40) check, callback before/after, calls ctrl(bio,cmd,larg,parg)
+0x144f84e10	agree	BIO_vprintf: formats into 0x800 stack buffer via printf engine, heap fallback, writes via Bio_WriteExLenResult, frees, stack cookie
+0x144f84f40	agree	getenv: checks env var, converts name via ACP MultiByteToWideChar, GetEnvironmentVariableW, WideCharToMultiByte UTF-8 into malloc'd copy
+0x144f85320	agree	Lazily creates two global stacks, mallocs 12-byte triple, pushes to both, sorts both: OBJ_add_sigid
+0x144f85460	agree	Pop-free first global stack with ObjXref_Free, free second stack, null both globals: sigid table cleanup
+0x144f854f0	agree	Body is plain free (HeapFree or hook); used as pop_free element callback for the sigid xref table in 0x144f85460
+0x144f85560	agree	Calls inner_loader_fetch with local method store, frees store if created: OSSL_STORE_LOADER_fetch
+0x144f855b0	partial	Atomic refcount dec at +0x80, provider free (+0x60), lock free (+0x88), free struct: OSSL_STORE_LOADER_free; '_External' qualifier not provable (body identical to 0x144f85730)
+0x144f85620	agree	Null check with error, returns field +0x60 (provider): OSSL_STORE_LOADER_get0_provider
+0x144f85680	partial	Gets libctx data, write lock, ForEach with Property_FreeAll callback, zeroes +0x20, unlock; role flush/reset of props under lock plausible, 'MethodStore' and 'Caches' not provable
+0x144f856c0	partial	Gets libctx data idx 0xf, write lock, SparseArray doall with callback+arg, unlock; for-each under lock right, 'Provided' qualifier not provable
+0x144f85730	partial	Same body as 0x144f855b0: refcount dec, provider/lock free, free struct (store loader free); '_CacheCallback' qualifier not provable
+0x144f857a0	agree	If field +0x20 null, creates PropertyStore_New(libctx *param_1) and stores it: ensure
+0x144f857d0	agree	Gets libctx data idx 0xf if ctx null, AcquireSRWLockExclusive on +0x18 lock, sets write flag: write-lock
+0x144f85820	agree	Gets libctx data idx 0xf if null, releases SRW lock (exclusive if flag set else shared): unlock

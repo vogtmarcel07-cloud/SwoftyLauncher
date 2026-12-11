@@ -1,0 +1,33 @@
+0x144f976e0	agree	CFB loop in 2^27 chunks, bit-length flag 0x2000 (x8), calls CRYPTO_cfb128_1_encrypt with AriaCryptBlock = ARIA CFB1.
+0x144f97820	agree	Identical to CFB1 twin: cfb128_1_encrypt with AriaCryptBlock, bit-length flag, chunked.
+0x144f97960	agree	Identical to CFB1 twin: cfb128_1_encrypt with AriaCryptBlock, bit-length flag, chunked.
+0x144f97aa0	agree	Chunked 2^30 CFB loop with AriaCryptBlock block fn, num get/set; unnamed cfb8 callee (FUN_145172060), no bit-length scaling, so CFB8 plausible.
+0x144f97ba0	agree	Twin of CFB8: same body with AriaCryptBlock and FUN_145172060 stream callee, chunk 2^30.
+0x144f97ca0	agree	Twin of CFB8: same body with AriaCryptBlock and FUN_145172060 stream callee, chunk 2^30.
+0x144f97e60	agree	GCM init_key: Aria_SetKeyRounds, Gcm128_Init with AriaCryptBlock, Gcm128_SetIv, iv_set/key_set flags.
+0x144f97fc0	agree	Switch of EVP ctrl codes for GCM (init, set ivlen 9, get/set tag 0x10/0x11, iv fixed 0x12, iv gen 0x13, TLS aad 0x16, copy 8); ctx layout matches aria gcm.
+0x144f984f0	agree	GCM cipher: TLS path (aad, encrypt/decrypt ctr32, 0x18 header) and generic update/aad/finish via gcm128_* with ctx+0x120.
+0x144f987b0	agree	Frees iv buffer at ctx+0x2d8 if not the inline ctx+0x28 buffer; cleanup. ARIA/GCM part only from offsets/REFS (partially inferred) but consistent with gcm ctx.
+0x144f98800	agree	CCM init_key: Aria_SetKeyRounds, ccm128_init with AriaCryptBlock, key_set flags, iv copy 15-L bytes.
+0x144f98c00	agree	CCM cipher: ccm128_setiv/aad/encrypt/decrypt(+ccm64) and tag compare; TLS branch delegates to core_B; ctx layout same as aria ccm.
+0x144f99000	agree	CCM TLS cipher: setiv from record header, aad, ccm128 encrypt/decrypt and tag append/verify (tag length at ctx+300).
+0x144f991d0	agree	Camellia init_key: Cameliia InitKey(key,bits), error on <0, picks block fn by cipher mode (ECB/CBC encrypt/decrypt).
+0x144f992c0	agree	CBC: calls CbcEncrypt128_Core/CbcDecrypt128_Core with enc flag, or custom cbc fn at ctx+0x120; Camellia from ctx fn ptr, REFS.
+0x144f99390	agree	ECB: loop over block size calling block fn at ctx+0x118 per block.
+0x144f99560	agree	CFB8 loop: num get/set, ctx block fn at +0x118, FUN_145172060 (cfb8) call; header shows old name InitKeyCb but role is cfb8 stream.
+0x144f997b0	agree	CTR: Ctr128_Encrypt with ctr32 fn variant at ctx+0x120, num get/set, counter/ecount from ctx.
+0x144f99a00	agree	Loads 8 key words little-endian into state+0, 4 nonce/counter words at +0x20, clears position at +0x70; ChaCha20 key setup.
+0x144f99ad0	agree	ChaCha20 stream XOR: keystream buffer at +0x30, 64-byte blocks, counter at +0x20 with carry to +0x24, tail block.
+0x144f99c90	agree	Key words to state, nonce handling, poly1305 state/lengths cleared, tls_payload_length=-1 at +200; chacha20-poly1305 key init.
+0x144f99e60	agree	AEAD: poly1305 key from chacha block 0, Update on AAD/data, pad, length block, Final tag, compare; TLS path delegated.
+0x144f9a1c0	agree	EVP ctrl switch: init (alloc ctx), copy (memdup), ivlen 9, get/set tag, iv fixed, TLS aad 0x16, aead ivlen 0x25 for chacha20-poly1305.
+0x144f9a5c0	agree	TLS record cipher: poly1305 key from chacha block, AAD 13 bytes, encrypt/decrypt, length block, Final tag, tag compare/memset on failure.
+0x144f9a8e0	agree	CBC cipher in 2^30 chunks calling CbcEncrypt128_Generic with enc flag, block fn from ctx; generic EVP cbc.
+0x144f9a9d0	agree	CFB loop in 2^30 chunks, num get/set, calls FUN_14517a640 with ctx key (no block-fn pointer, hence 'Direct'); role right, Direct qualifier is inferred.
+0x144f9aad0	agree	ECB loop per block size, calls FUN_14517a5d0(in,out,key,enc) directly (no enc/dec fn pair), vs Generic twin.
+0x144f9ad00	agree	CBC chunked 2^30: selects FUN_14517aa90/FUN_14517b810 block fn pair by enc flag and calls Cbc{En,De}crypt128_Core (matches name 'BlockFnPair').
+0x144f9ae40	agree	CFB loop 2^30 with block fn FUN_14517aa90 passed to Cfb128Encrypt, num get/set; generic cfb.
+0x144f9af40	agree	ECB loop: per block calls FUN_14517b810 (dec) or FUN_14517aa90 (enc) by flag; generic ECB.
+0x144f9aff0	agree	OFB loop in 2^30 chunks: Ofb128Encrypt with block fn FUN_14517aa90 and num get/set.
+0x144f9b230	agree	Zeroes ctx, sets A=0x67452301 B=0xefcdab89 C=0x98badcfe D=0x10325476; shared MD4/MD5 init.
+0x144f9b250	agree	MD4/MD5-style update: bit-length counters, buffers partial 64-byte block, calls Md4_BlockDataOrder; wrapper.

@@ -1,0 +1,22 @@
+0x144f93580	agree	AES-GCM TLS record: 8-byte explicit IV via ctrl, gcm128_aad, encrypt/decrypt_ctr32, tag compare, 0x18 overhead check; matches aes_gcm_tls_cipher.
+0x144f938a0	agree	CCM cipher: ccm128_setiv/aad/encrypt/decrypt(_ccm64)/tag with constant-time tag compare and cleanse on failure; 'Core_A' suffix just a variant tag.
+0x144f93a70	agree	AES-NI key schedule (enc/dec by flag) then SHA1 ctx init (c99e90) and copies of SHA1 state into ipad/opad slots, tls_aad_len=-1; fits AesNiCbcHmacSha1 init_key.
+0x144f943b0	agree	ctrl switch: 0x16 TLS1 AAD (13 bytes, SHA1 update), 0x17 SET_MAC_KEY with 0x36/0x5c(0x6a^0x36) HMAC pad XOR, 0x19 TLS1 MULTIBLOCK_AAD, 0x1a multiblock encrypt; matches aes_cbc_hmac_sha1 ctrl.
+0x144f948c0	agree	SHA1 Update: handles partial buffer (num at +0x5c), block compress for whole 64-byte blocks, bit-count Nl/Nh at +0x14/+0x18, tail via UpdateCore.
+0x144f94980	agree	TLS1.1 multiblock encrypt (callee of Ctrl case 0x1a): RAND_bytes for IV, per-lane 64-byte block layout, SHA1 padding (0x80, length), 5 state words, TLS CBC padding, multi-buffer calls; SHA1 variant.
+0x144f951b0	agree	Same AES-NI key setup then SHA256 ctx init (c9a500) and 8-word state copies to ipad/opad, tls_aad_len=-1; fits AesNiCbcHmacSha256 init_key.
+0x144f960d0	agree	SHA256 update: partial buffer num at +0x68, block compress (len>>6), Nl/Nh at +0x20/+0x24, tail via Sha256_Update.
+0x144f96190	agree	TLS1.1 multiblock encrypt, SHA256 variant: RAND_bytes IV, 8 state words per lane, padding with 0x80 and 0x30000 length constant, 0x100 cleanse; mirrors SHA1 variant.
+0x144f96a90	agree	Selects by cipher mode (iVar1-1<2 = ECB/CBC decrypt) ARIA decrypt key (InitKeyCopy) else encrypt key rounds (Aria_SetKeyRounds), keylen*8, raises error on <0; aria_init_key.
+0x144f96b70	agree	ARIA CBC: chunks of 0x40000000, enc flag picks CbcEncrypt/CbcDecrypt128_Core with AriaCryptBlock callback at ctx+0x28; one of three key-size twins, suffix is address.
+0x144f96c80	agree	ARIA CFB128: loops in 0x40000000 chunks, Cfb128Encrypt with AriaCryptBlock, cipher-ctx num get/set, enc flag; address-suffixed twin.
+0x144f96d80	agree	ARIA ECB: loops block-size (cipher blocksize) steps calling AriaCryptBlock on each block; address-suffixed twin.
+0x144f96e10	agree	ARIA OFB: 0x40000000 chunks, Ofb128Encrypt with AriaCryptBlock, cipher-ctx num get/set; address-suffixed twin.
+0x144f96f40	agree	ARIA CBC twin: identical chunked CbcEncrypt/CbcDecrypt128_Core with AriaCryptBlock; read independently.
+0x144f97050	agree	ARIA CFB128 twin: chunked Cfb128Encrypt with AriaCryptBlock, num get/set.
+0x144f97150	agree	ARIA ECB twin: per-block AriaCryptBlock loop.
+0x144f971e0	agree	ARIA OFB twin: chunked Ofb128Encrypt with AriaCryptBlock, num get/set.
+0x144f97310	agree	ARIA CBC third twin: chunked Cbc enc/dec 128 core with AriaCryptBlock.
+0x144f97420	agree	ARIA CFB128 third twin: chunked Cfb128Encrypt with AriaCryptBlock, num get/set.
+0x144f97520	agree	ARIA ECB third twin: per-block AriaCryptBlock loop.
+0x144f975b0	agree	ARIA OFB third twin: chunked Ofb128Encrypt with AriaCryptBlock, num get/set.

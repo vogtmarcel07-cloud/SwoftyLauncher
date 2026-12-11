@@ -1,0 +1,55 @@
+0x14505ded0	agree	Linear scan of pointer array for value, memmove down, count-1; returns 2 if not found, 1 if removed.
+0x14505e1b0	agree	Pointer array reached via param_1+0x10, find value, shift down, count--; returns 1/0.
+0x14505e6f0	agree	Binary-search key lookup in 0x28-stride array, memmove tail, count--; returns 1 if found/erased.
+0x14505e770	agree	Binary search over 0x28-byte records comparing 32-bit key as two ushorts; sets found flag, returns element or insertion point.
+0x145065560	agree	Over double xyz points (+0xf0 count +0xf8): normalized dir weighted by 1/dist and clamp, outputs unit mean direction and concentration-like value from resultant length.
+0x14506d890	agree	Grow with inline buffer 0x140, element size 0x28, size +0x148 cap +0x14c; realloc/copy-construct from inline to heap.
+0x14506e510	agree	Byte vector grow: ptr/size/cap, alloc or realloc, byte copy loop, update capacity.
+0x14506e5c0	agree	Calls LowerBound; if found returns (no dup), else grows 1.5x, memmove, inserts byte at sorted position.
+0x14506e6a0	agree	Binary search over byte array, sets found flag, returns match or insertion point (lower bound).
+0x145070510	agree	Copy-assigns struct: resizes inline vec40 at +0x30, copies each 0x28 element in loop, copies header fields +8..+0x28 and +0x180.
+0x145070760	agree	Copy-assign: header fields, Grow/Resize inline vec40 then memcpy of count*0x28 elements.
+0x145070820	agree	Grows (min 8) if full, memmove up, zero-inits new 0x28 element at index, count++, returns pointer.
+0x145070910	agree	Shrinks by setting count, else Grow to capacity and zero-init new 0x28 elements, sets count.
+0x145070a70	agree	Sets vtable, frees heap buffer of inline vec at +0x170 unless equal to inline buf (+0x30), if flag&1 releases object size 0x188.
+0x1450713a0	agree	Same grow pattern as inline vec, element size 0x18, inline buffer 0xc0, size +200 cap +0xcc.
+0x145071630	agree	Resize for 0x18-element vector: shrink sets count; else Reserve then zero-init new elements.
+0x145071780	agree	Vtable set, free inline-buffer vec at +0xf0 if heap (inline at +0x30), release object size 0x100 when flag&1.
+0x145071b00	agree	Sets vtable only, flag&1 -> ReleaseObjectIfRegistered(obj,0x40).
+0x145078cf0	agree	Grow capacity (1.5x, min 1) of 16-byte-element small vector with inline storage at +0 and ptr at +0x10.
+0x145089bf0	agree	Grows if full, memmove tail by 0x10, count++, returns slot pointer for 16-byte elements.
+0x145089c70	agree	Grow 1.5x of 16-byte element array; alloc/copy or realloc.
+0x145089d40	agree	Clamps point to patch, squared distance to stored origin, binary search by distance key at +8 in 16-byte records, inserts {param,dist}.
+0x145089fe0	agree	Builds AABB center +/- radius, calls recursive QueryCollectByDistance on tree root with output sorted vector, writes center and a final field.
+0x14508a840	agree	Grow 1.5x of 8-byte pointer array, alloc/copy or realloc.
+0x14508a900	agree	Body is binary search for pointer value, returns existing if found else grows and inserts at sorted position (insert-unique; old header name RemoveSorted is stale).
+0x14508cdf0	agree	Recursive AABB node traversal: tests 6-double box overlap per child; leaves insert items into distance-sorted vector via InsertByDistance, internal recurse.
+0x14508d340	agree	Sets vtable, CloseHandle on handle at +8 and zero, flag&1 release size 0x18.
+0x14508d9b0	agree	Sets vtable, DeleteCriticalSection(+0x18), flag&1 release size 0x70.
+0x14508f0a0	agree	Sets vtable only, flag&1 ReleaseObjectIfRegistered size 0x368.
+0x145090570	agree	Sets vtable, flag&1 release size 0x18.
+0x1450905a0	agree	Sets vtable (145523098), flag&1 release size 0x18.
+0x145090770	agree	Sets vtable (145523098), flag&1 release size 0x20.
+0x1450907a0	agree	Calls base dtor func then flag&1 release size 0x18.
+0x145092450	agree	Sets three vtables (multiple inheritance), drains list at +0x88, calls base dtor, flag&1 release 0x98.
+0x145093d20	agree	Multiple vtables set, unlinks from owner list, atomic decref of owner, cleans inline vec/sub-objects, base dtor, release size 0x1a8.
+0x145093f70	agree	Sets vtable, flag&1 release size 0x30.
+0x145093fb0	agree	Sets vtable, flag&1 release size 0x28.
+0x145093fe0	agree	Calls base dtor func then flag&1 release size 0x18.
+0x145096500	agree	Sets vtables, calls FUN_145096250 and base dtor FUN_144fffe70, flag&1 release size 0x118.
+0x145097900	agree	Sets vtables, destroys member at +0x118 and base, flag&1 release size 0x130.
+0x1450979a0	agree	Sets vtable, flag&1 release size 0x20.
+0x145097a90	agree	Calls base dtor FUN_1451d9d20, flag&1 release size 0x40.
+0x145097ae0	agree	Sets vtable, flag&1 release size 0x28.
+0x145099510	agree	Sets vtables, frees buffers at +0x168/+0x140, destroys member, base dtor, flag&1 release size 0x178.
+0x145099600	agree	Stores two params, Ne_Table_SetPointsWithSentinels, rounds interior point values (12-byte stride) then BuildSegmentSlopes; keyframe-table setup supported by callees.
+0x14509b2d0	agree	Scan 16-byte records for first dword equal to value, memmove tail, count--.
+0x14509b580	agree	Sets vtables, frees two vec buffers, member dtors, base dtor, flag&1 release size 0x148.
+0x1450a5b90	agree	Calls AddSeconds then converts day number to civil date fields (y-1900, month, day, h/m/s) into tm struct; returns 0 if year out of range; matches OPENSSL_gmtime_adj style.
+0x1450a5d40	agree	Converts two times via AddSeconds, diffs days and seconds with 86400 sign normalization, outputs optional days/secs (ASN1_TIME_diff style).
+0x1450a5e10	agree	Converts tm fields (year/month/day, h/m/s) plus offsets into Julian day and seconds-of-day (86400 normalization); body header shows AddSeconds, role matches.
+0x1450a5fb0	agree	Iterates policy list printing OID and qualifiers (CPS/UserNotice via nid 0xa4/0xa5) to BIO; i2r_certpol behavior.
+0x1450a62c0	agree	Parses conf list, builds policy stack from OID text or @section, calls policy_section, errors on bad names; r2i_certpol behavior.
+0x1450a6630	partial	Thin va-wrapper that calls Ne_Ossl_Asn1_ItemEmbedFree with stack frame; byte-identical twin of B so the C suffix cannot be proven.
+0x1450a6650	partial	Thin va-wrapper calling Ne_Ossl_Asn1_ItemEmbedFree; identical to twin C, suffix B unprovable.
+0x1450a6670	agree	Builds POLICYINFO from conf section: policyIdentifier OID, CPS IA5 qualifier, @section USERNOTICE via PolicyNotice_Parse; errors otherwise; policy_section behavior.

@@ -1,0 +1,41 @@
+0x144fa0e80	agree	Checks ctx keytype RSA/RSA-PSS, builds uint64 OSSL_PARAM (bits) and calls EVP_PKEY_CTX_set_params; error line 0x4b7.
+0x144fa0fa0	agree	Dups BIGNUM if not owned, calls EVP_PKEY_CTX_ctrl with RSA keygen pubexp ctrl 0x1004; frees on failure.
+0x144fa1030	agree	Same shape as set_rsa_keygen_bits but param "primes"; uint64 OSSL_PARAM + set_params; error line 0x4f3.
+0x144fa1150	agree	RSA-PSS-only keytype check, int OSSL_PARAM (saltlen) via set_params; error line 0x4a2.
+0x144fa1250	agree	Checks pkey ctx method id is 6 (RSA) or 0x390 (RSA-PSS) else -1, then forwards to EVP_PKEY_CTX_ctrl.
+0x144fa12b0	agree	Checks ctx type RSA/OAEP, builds octet-string param (label,len), set_params, on success frees label buffer (crypto free line 0x455).
+0x144fa13e0	agree	Zalloc 0xe0 RSA struct, refcount=1, thread lock new, default RSA method/engine, ex_data new, meth init callback; full cleanup on error (rsa_new_intern shape).
+0x144fa1400	agree	Same body as rsa_new_intern with engine param_1: Engine_Init(engine) when non-null else default RSA engine; stores libctx field.
+0x144fa1420	agree	BN_num_bits(n) then multi-prime check; calls FFC compute security bits for modulus bits (RSA security bits).
+0x144fa1490	agree	Sets n,e,d BIGNUMs (free old, store new, d gets flag 4 secure), bumps version counter at +0xd8; refuses if n/e both missing - RSA_set0_key.
+0x144fa19e0	agree	Atomic refcount decrement; at zero calls meth finish, engine finish, ex_data free, lock free, frees n,e,d,p,q,dmp1,dmq1,iqmp, pss, multi-prime list, blindings, then frees struct.
+0x144fa1b70	agree	RSA alloc/init with engine fixed NULL (uses default engine path), param_1 stored as libctx; same as rsa_new_intern(NULL,libctx).
+0x144fa1bb0	agree	Takes prime list, exps list, coeffs list; checks counts, sets p,q,dmp1,dmq1,iqmp, builds multi-prime stack for >2 primes, calls multip_calc_product - ossl_rsa_set0_all_params.
+0x144fa1f00	partial	Pushes p,q to param_2, dmp1,dmq1 to param_3, iqmp to param_4 and extra multi-prime triplets; this is get0_all_params (primes+exps+coefs), not only factors.
+0x144fa2050	agree	Maps FFC modulus bits to security strength (0x800->112, 0xc00->128, 0x1000->152, 0x1800->176, 0x2000->200, 0x3c00->256) plus NFS formula for others.
+0x144fa2230	agree	Zalloc 0xe0, refcount 1, lock new, libctx stored at +8, engine param or default, ex_data, meth init; full cleanup on failure - rsa_new_intern(engine,libctx).
+0x144fa2520	agree	Number of bits of RSA modulus n (param_1+0x28): constant-time bit count loop over BN words or top-word bits plus words*64 (BN_num_bits inlined).
+0x144fa2540	agree	BN_num_bits(n)+7 >> 3 : RSA_size in bytes.
+0x144fa2570	agree	Tail-jumps through rsa(R9)->meth(+0x18) slot at +8 (rsa_pub_enc in RSA_METHOD).
+0x144fa25d0	agree	Tail-jumps through rsa(R9)->meth slot +0x20 (rsa_priv_dec in RSA_METHOD).
+0x144fa2b70	agree	d2i_DSA_SIG shape: allocs DSA_SIG if needed, new r,s BIGNUMs, decodes DER via EcdsaSig_DecodeDer, frees on failure.
+0x144fa2c60	agree	i2d_DSA_SIG shape: WPacket init (sized or BUF_MEM), DerEncodeWpacket(r,s), finish, returns length and advances/hands out pointer.
+0x144fa2e30	agree	Pure tail-call thunk: jumps via *(param_3+0xa0) table slot at +8 (no other logic).
+0x144fa2e50	agree	WPacket with no buffer (InitLen 0), DER-encodes sig via EcdsaSig_DerEncodeWpacket, returns written length (i2d length query); r/s both loaded from param_1+0x10 (odd but length-only).
+0x144fa2fc0	agree	Allocs DSA_SIG, decodes DER sig, re-encodes it and memcmp with input (strict DER check), then calls ECDSA_do_verify callee; frees all - ECDSA_verify.
+0x144fa34f0	agree	ASN1_STRING_print_ex core: optional type-name prefix (flag 0x40), hexdump/DER-dump branch, do_buf dry run for length then real output via BIO write.
+0x144fa3520	agree	If flags (param_4) non-zero calls DoNameEx with BIO writer; else prints X509_NAME_oneline with '/' separators converted to ", " - X509_NAME_print_ex.
+0x144fa3560	agree	Returns true if BIO null else BIO write result == requested length.
+0x144fa35a0	agree	do_esc_char: formats \UXXXXXXXX, \WXXXX, \XX, backslash escape or plain char via output callback depending on flags/char table.
+0x144fa4d60	agree	Looks up registered error lib key 0x7800075 (lib 15 = CRYPTO), if absent applies string table; returns 1.
+0x144fa4da0	agree	Same loader pattern, key 0x68000ab (lib 13 = ASN1).
+0x144fa4de0	agree	Same loader pattern, key 0x1800064 (lib 3 = BN).
+0x144fa4e20	agree	Same loader pattern, key 0x8000073 (lib 16 = EC).
+0x144fa4e90	agree	Same loader pattern, key 0x10000064 (lib 32 = BIO).
+0x144fa4ed0	agree	Same loader pattern, key 0x14800063 (lib 41 = COMP).
+0x144fa4f50	agree	Same loader pattern, key 0x280007f (lib 5 = DH).
+0x144fa4f90	agree	Same loader pattern, key 0x5000072 (lib 10 = DSA).
+0x144fa4fd0	agree	Same loader pattern, key 0x300008f (lib 6 = EVP).
+0x144fa5010	agree	Same loader pattern, key 0x4000066 (lib 8 = OBJ).
+0x144fa5050	agree	Same loader pattern, key 0x4800064 (lib 9 = PEM).
+0x144fa5090	agree	Same loader pattern, key 0x10800075 (lib 33 = PKCS7).

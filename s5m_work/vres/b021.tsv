@@ -1,0 +1,50 @@
+0x14504d770	agree	Loops 14 entries stride 0x30 in a static table, Strcasecmp on name field, returns entry or NULL; FFC named group in DH context plausible.
+0x14504d9c0	partial	Searches 4-entry 16-byte table by strcmp, optional int filter (param_2 or -1) and returns int; lookup role right, DhGen qualifier not provable from body.
+0x14504da50	agree	ASN1 aux callback: op0 DhNew_Default, op2 Dh_Free, op5 post-decode caches named group and bumps field; matches DH asn1 aux cb.
+0x14504daf0	partial	Stack-heavy wrapper: ItemEmbedD2i on item at 14551f770 with error path (line 0x73); generic d2i of an item, Dh/Stack qualifiers not provable.
+0x14504db10	partial	Generic i2d: size pass, malloc, second ex_i2d, store buffer into *param_2; item 14551f770 (same as DH item); DER encode role right, Dh qualifier not provable.
+0x14504db30	partial	DhNew, d2i of item 14551f8b0, Set0Pqg, replaces key BN, sets FFC seed, frees temp; builds DH key from decoded struct but Pkcs8 not provable (looks like DH params/key d2i).
+0x14504dc70	partial	Fetches pqg+key from DH at param_1+8, builds seed struct and generator, calls Asn1_ItemI2d with item 14551f8b0; DH encode helper, Common qualifier unproven.
+0x14504dd90	agree	If builder: ParamBld_Push (type int) and store value; else locate param and set int by data size (4/8, double, signed-by-size); push-or-set int32.
+0x14504ddf0	agree	Identical body to PushOrSetInt32 (builder push or locate and set int by size); _B twin suffix fine.
+0x14504df10	agree	Builder mode: BN numbits checks, push with BN pointer; else Locate then Param_SetBnValue; push-or-set BN param.
+0x14504df70	agree	Builder mode pushes BN with size and error checks; non-builder mode locates param, sets return size or BN_to_bin_pad; BN-or-size param push.
+0x14504dff0	agree	Iterates BN stack: builder mode ParamBld_PushBnPad per entry, else locate param and SetBnValue; pushes array of BNs.
+0x14504e0f0	agree	Asn1 item callback: op0 Dsa_NewDefault into *param_2, op2 Dsa_Free; DSA item cb.
+0x14504e170	partial	Generic ex_i2d two-pass DER encode into malloc'd buffer with item 14551fbf0; encode role right, Dsa qualifier not provable from body.
+0x14504e190	partial	Generic ItemEmbedD2i on item 14551fa50 with null/error handling and cookie check; d2i role right, Dsa PrivateKey qualifier not provable.
+0x14504e1b0	partial	Generic two-pass i2d with item 14551fa50 (same item as the d2i at e190); DER encode right, Dsa qualifier not provable.
+0x14504e1d0	partial	Generic ItemEmbedD2i on item 14551fb10; d2i role right, DsaParams/Stack qualifiers not provable from body.
+0x14504e1f0	partial	Generic two-pass i2d with item 14551fb10 (paired with d2i at e1d0); DER encode role right, DSAparams qualifier not provable.
+0x14504e220	agree	Asn1 callback: op0 Rsa_New, op2 Rsa_Free, op5 when rsa field==1 calls rsa_multip_calc_product; RSA key aux cb.
+0x14504e2a0	agree	Callback: op2 frees field at *param_2+0x20 via FUN call, returns 1; free-pre on field 0x20.
+0x14504e2d0	agree	Callback: op2 frees field at *param_2+0x18, returns 1; free-pre on field 0x18.
+0x14504e300	partial	Generic ItemEmbedD2i on item 14551fef0 with error path; d2i role right, Rsa/Stack_Fef0 qualifier not provable from body.
+0x14504e320	partial	Generic two-pass i2d with item 14551fef0; DER encode right, Rsa qualifier not provable from body.
+0x14504e340	partial	Generic ItemEmbedD2i on item 14551fe50; name Rsa..D2iStack_Fe50 only supported as generic d2i, Rsa not provable.
+0x14504e360	partial	Generic two-pass i2d with item 14551fe50; DER encode right, Rsa qualifier not provable.
+0x14504e3a0	agree	Varargs-style wrapper: takes address of stack args and calls Asn1_ItemEmbedFree; two callers; free-stack wrapper.
+0x14504e3d0	agree	Asn1 item dup: optional aux cb ops 0xe/0x10/0x11, i2d into buffer then d2i back, frees buffer, error on failure (0xc0100/100); dup by encode+decode.
+0x14504e9a0	agree	RSA PSS padding: salt len handling, random salt, digest of 8 zero bytes+mHash+salt, MGF1, XOR, masks top bits, trailer 0xbc.
+0x14504ef30	partial	Loops 7 entries 16-byte table, Evp_MD IsA match returns stored int; md-to-index lookup right, RsaPss qualifier not provable.
+0x14504f070	agree	Zalloc 0x28 struct with four BN allocations (NewFlagged), cleanup on failure; rsa multi-prime info new.
+0x14504f160	agree	Walks multi-prime info stack, BN_mul chain of prime products into entry[3] using BN ctx; calc product.
+0x14504f280	agree	Finds string-table entry by nid, applies mask/min/max to Asn1 mbstring copy (ncopy) else plain copy; set string by NID.
+0x14504f350	agree	InitCrypto, searches global stack for nid, else bsearch in static table (0x1c entries); string table get by nid.
+0x14504f400	agree	Creates global stack if needed, finds/creates string table entry (Zalloc 0x14), sets min/max/mask/flags with push; string table add.
+0x14504f5b0	agree	Takes and clears global stack, calls Asn1Strnid_Free on each non-null element, frees array and stack; pop-free of global stack.
+0x14504f5f0	agree	If entry flag bit0 set, frees it via crypto free (HeapFree path); frees a dynamically added strnid entry.
+0x145053510	agree	Deleting dtor: sets vtable, frees members 4/5, base dtor, if flag&1 Registry release with size 0x40.
+0x145053760	agree	Deleting dtor: sets vtable, one base dtor call, if flag&1 release with size 0x50.
+0x145053970	agree	Deleting dtor: sets vtable, one base dtor call, if flag&1 release with size 0x50.
+0x145053ac0	agree	Deleting dtor: vtable, frees members 4/5, base dtor, if flag&1 release size 0x38.
+0x145053e00	agree	Deleting dtor: vtable, one base dtor call, if flag&1 release with size 0x48 (Sz48 hex).
+0x145054260	agree	Deleting dtor: vtable, base dtor, if flag&1 release with size 0x58.
+0x145054360	agree	Deleting dtor: vtable, frees members 4/5, base dtor, if flag&1 release size 0x40.
+0x145054500	agree	Deleting dtor: vtable, frees members 4/5, base dtor, if flag&1 release size 0x40.
+0x1450549f0	agree	Deleting dtor: vtable, base dtor call, if flag&1 release with size 0x60.
+0x145054ae0	agree	Deleting dtor: vtable, frees members 4/5, base dtor, if flag&1 release size 0x38.
+0x145054e30	agree	Deleting dtor: vtable, base dtor call, if flag&1 release with size 0x50.
+0x1450565b0	agree	Deleting dtor: vtable, frees members 4/5, base dtor, if flag&1 release size 0x38.
+0x1450568c0	agree	Deleting dtor: vtable, base dtor call, if flag&1 release with size 0x58.
+0x145056a80	agree	Deleting dtor: vtable, base dtor call, if flag&1 release with size 0x48.

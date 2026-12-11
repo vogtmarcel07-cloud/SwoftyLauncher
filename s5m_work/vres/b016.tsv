@@ -1,0 +1,29 @@
+0x14503c200	agree	Checks EC group discriminant, generator on curve, order*G is infinity via BN ctx; EC pkey param check with OpenSSL error codes.
+0x14503c270	agree	Builds OSSL_PARAM via param builder from EC group, pub key octet string, priv BN, flags; calls export callback then frees.
+0x14503c4c0	agree	Creates EC key, checks/imports params (point format, fromdata), assigns to EVP_PKEY (nid 0x198), frees on failure.
+0x14503c640	agree	From EC group: if named curve NID gives OID (type 6) else i2d EC params into ASN1 string (type 0x10); param-to-ASN1 type routine.
+0x14503c7a0	agree	Prints EC key: indent, Private-Key/Public-Key bits, priv and pub hex dumps, then ECPKParameters_print; frees buffers.
+0x14503ca20	agree	Packs PSS params if key type 0x1000, DER-encodes RSA public key, sets X509_PUBKEY param with algorithm NID object.
+0x14503cb20	agree	Gets PKCS8 info, d2i RSA, param decode, sets flags by pkey id (6 or 0x390 PSS), assigns to EVP_PKEY; frees on failure.
+0x14503cc80	agree	Decodes an RSA ASN1 item then assigns it to the pkey using pkey id; matches rsa public-key decode.
+0x14503ccc0	agree	Generic i2d: size via ASN1 item encode, malloc buffer if *out null, encode again; RSA key DER encode (public/private not provable from body).
+0x14503cce0	agree	Packs PSS params for type 0x1000, DER-encodes private key, builds PKCS8 info with RSA algorithm OID; error path frees.
+0x14503ce80	agree	Converts PKCS8 to RSA key (rsa_key_from_pkcs8) and assigns to EVP_PKEY; returns 1/0.
+0x14503ced0	agree	BN_num_bits of modulus (key+0x28) plus 7 shifted right 3: size in bytes.
+0x14503cef0	agree	Constant-time BN_num_bits of modulus (key+0x28) with top-word bit count; RSA key bits.
+0x14503cf10	agree	BN_num_bits of modulus; with multi-prime (key+0x10==1) check on prime count; returns ffc security bits.
+0x14503cf30	agree	Atomic refcount decrement at +0xa0, on zero frees engine, exdata, lock, BN n/e/d/p/q/dmp1/dmq1/iqmp, PSS params, prime infos, blinding; RSA free.
+0x14503cf50	agree	Shared RSA/RSA-PSS key print body with private flag fixed 0: prints Public-Key bits, Modulus, Exponent, plus PSS params if id 0x390; pub variant.
+0x14503cf70	agree	Same print body with flag fixed 1: also prints private exponent, primes, exponents, coefficient and multi-prime info; private variant.
+0x14503cf90	agree	If sig alg OID is PSS (0x390) parses and prints PSS params, else puts newline; then dumps signature if present.
+0x14503d050	agree	Ctrl op 3 only: with PSS params decodes hash/saltlen and returns md NID, else default 0x2a0 (sha256 nid); default md ctrl.
+0x14503d180	agree	Requires sig alg NID 0x390 (PSS) else error; calls pss_to_ctx and returns 2 on success, -1 otherwise; item_verify.
+0x14503d390	agree	For PSS OID decodes params, checks mgf1 hash matches and saltlen, computes security bits, sets sig info (md nid, 0x390, bits); sig_info_set.
+0x14503d550	agree	Thin wrapper calling Ne_Rsa_Key_ExportToParams with selection 0.
+0x14503d580	agree	Thin wrapper calling Ne_Rsa_Key_ExportToParams with selection 0x1000 (PSS).
+0x14503d5c0	agree	Import-from-params with key type 0: new RSA, PSS params from params, RsaKey_FromParams, assign to EVP_PKEY as nid 6 (RSA).
+0x14503d5e0	agree	Same import body with key type 0x1000: builds PSS restrictions from digests, assigns to EVP_PKEY as nid 0x390 (RSA-PSS).
+0x14503d600	agree	Dups RSA key (rsa_dup) if present, assigns to dest pkey with source pkey id, frees on failure.
+0x14503d680	agree	Decodes PSS params from sig alg, sets up md ctx via DigestVerifyInit or checks sig md, sets pss padding, saltlen, mgf1 md; pss_to_ctx.
+0x14503d980	agree	Decodes PSS params then validates saltlen non-negative and trailer field == 1; param check with errors.
+0x14503da40	agree	Prints RSA-PSS parameters: hash algorithm OID, mask gen with mgf1 hash, salt length, trailer field integers via BIO.

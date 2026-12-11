@@ -1,0 +1,47 @@
+0x144f8be00	agree	Queries max_request via ctx method (+0xa8), then loops generate (+0x58) in chunks; error lines 0x229/0x230; matches evp_rand_generate_locked.
+0x144f8c010	agree	Gets rand seed source, calls Rand_SeedViaMethod with buffer and num>0 check (RAND_seed-like); identical twin of RandSeedBytes, B suffix only a twin marker.
+0x144f8c070	agree	Same body: seed source lookup, num>0, Rand_SeedViaMethod; RAND_seed-style wrapper.
+0x144f8c0d0	agree	Gets seed source, returns EvpRandCtx_GetState()==1; RAND_status-like readiness check.
+0x144f8c110	agree	Gets thread DRBG and calls RandCtx_Generate(buf,num) ; RAND_bytes wrapper.
+0x144f8c180	agree	Zallocs 0x40 pool, sets min/max (cap 0x3000) entropy lengths, allocs buffer (secure flag), error paths; rand_pool_new.
+0x144f8c2e0	agree	Frees pool buffer (clear-free or secure clear-free by flag) then pool struct; rand_pool_free.
+0x144f8c3a0	agree	Computes bytes needed from entropy requirement/ entropy_factor, checks max_len, grows pool; error lines 0xfc/0x104; rand_pool_bytes_needed.
+0x144f8c4c0	agree	Bounds check vs max_len, NULL buf check, grow, memcpy data, advance len and add entropy_requested; rand_pool_add.
+0x144f8c600	agree	Checks space vs max_len, buffer exists, grows, returns buffer+len pointer; rand_pool_add_begin.
+0x144f8c6b0	agree	Checks len <= alloc-len, adds entropy and increments len; rand_pool_add_end.
+0x144f8c720	agree	Doubles alloc size up to max_len, zalloc/secure alloc, memcpy old, clear-free old; rand_pool_grow.
+0x144f8c8d0	agree	bytes_needed -> add_begin -> OS entropy call (extern) -> add_end with entropy bits=8*len; acquires entropy into pool.
+0x144f8c960	agree	Adds PID, thread id, system filetime (0x10 bytes) to pool via rand_pool_add; nonce data fill.
+0x144f8c9e0	agree	NULL-conf check, lhash retrieve of section name via dummy value, error 0x6b on NULL section; _CONF_get_section style.
+0x144f8ca80	agree	Conf lookup by (section,name) via GetStringImpl with NO_CONF/NO_VALUE errors (0x138/0x13b); NCONF_get_string style.
+0x144f8cbd0	agree	Calls method->create (+8) on default method if NULL, stores libctx at +0x28, alloc error 0xc0100; NCONF_new_ex.
+0x144f8cc70	agree	NULL check error 0x69 then tail-calls vtable +0x48 (load); NCONF_load.
+0x144f8cd60	agree	GetStringImpl; on failure raises NO_CONF (conf NULL) or NO_VALUE with group/name; same as NCONF_get_string twin.
+0x144f8cfd0	agree	Mark counter, Nconf_GetNumberE with out value, pops errors to mark, returns value or 0 on failure; checked number getter.
+0x144f8d040	agree	Returns (c-0x30)<10 unsigned; ascii digit test.
+0x144f8d160	agree	Write-locks, lhash do_all PileFree, frees lhash and clears global at 0x1460090f0, unlock; engine table cleanup.
+0x144f8d180	agree	Clears stream fn pointer at ctx data+0x80 then DES set_key_unchecked on key; des init_key.
+0x144f8d1d0	agree	ctrl type 6 (rand key): RAND_bytes 8 then set_odd_parity; returns -1 for other types.
+0x144f8d2d0	agree	Chunks of 1<<30, GetNum/Ofb64Xor/SetNum around ofb64 xor call; ofb64 cipher with num state.
+0x144f8d940	agree	Zeroes ctx +0x180-style field, DES set_key on k1 and k2, copies first schedule to third (ede2 keying).
+0x144f8d9f0	agree	Three DES set_key_unchecked calls at 0,0x80,0x100 for 24-byte key; ede3 init key.
+0x144f8da60	agree	ctrl type 6: keylen, RAND_bytes, set_odd_parity per 8-byte block depending on keylen>0xf/0x17; ede3 rand key.
+0x144f8daf0	agree	Block loop with block_size, calls Des_EcbEncrypt with three schedules (0,0x80,0x100) ; 3DES ECB.
+0x144f8dbd0	agree	Chunked 1<<30, calls DES_ede3_ofb64_encrypt with three schedules and num save/restore; 3DES OFB.
+0x144f8de90	agree	Chunked 1<<30 calling Des3Cfb64_Encrypt with three schedules, iv and num; 3DES CFB64 chunked.
+0x144f8e040	agree	Per-bit loop building 1-bit buffer, calls DesEde3_CfbEncrypt with 1 bit, merges output bit; 3DES CFB1.
+0x144f8e1a0	agree	Chunked 1<<30 calling DesEde3_CfbEncrypt with 8-bit mode and three schedules; 3DES CFB8.
+0x144f8e310	agree	Length checks (<2^30, multiple of 8), error 0x18e, encrypt path: sha1 ICV, random IV, two ede3 CBC passes with fixed IV constant; decrypt delegates to WrapDecrypt.
+0x144f8e570	agree	Fixed IV constant, CBC steps, reverse and decrypt, SHA1 ICV compare, cleanse; des-ede3 key unwrap.
+0x144f8e8d0	agree	Chunked 1<<30 calling Crypto_DesXcbcEncrypt with ks (+0x80), inner xor (+0x88), iv; DESX CBC (decomp header shows old name, judged on claim).
+0x144f8eb20	agree	Sets RC4 key (keylen) into 0x408 region, MD5 init at +0x408, copies to ipad/opad contexts, tls_aad_len=-1; RC4-HMAC-MD5 init key.
+0x144f8ec40	agree	RC4 plus MD5 (UpdateCore/FinalCore) on TLS record with aad len, MAC compare on decrypt; RC4-HMAC-MD5 cipher.
+0x144f8ee80	agree	ctrl 0x16 (TLS1 AAD) and 0x17 (set mac key) using ipad 0x36 / opad 0x6a xor and MD5; RC4-HMAC-MD5 ctrl.
+0x144f8f1a0	agree	Loops per block_size calling ecb cipher function (generic) with cipher data; generic EVP ECB cipher wrapper, B variant only twin marker.
+0x144f8f230	agree	Chunked 1<<30 calling CbcDecrypt64_BE_C with enc flag and iv; CBC cipher BE variant (BE from callee name).
+0x144f8f320	agree	Chunked 1<<30 with GetNum/Ofb64Xor_B/SetNum; generic OFB64 cipher.
+0x144f8f430	agree	Chunks up to 1<<30 calling cfb64 helper with num/enc/iv and SetNum; generic CFB64 cipher.
+0x144f8f5e0	agree	ctrl get key bits mapped 0x80->0x3a,0x40->0x78,0x28->0xa0, packs ASN1 with iv; RC2 param to ASN1.
+0x144f8f680	agree	Reads ASN1 int+octetstring, maps 0x3a/0x78/0xa0 to key bits 0x80/0x40/0x28, sets key length; error 0x6c; rc2 magic to method.
+0x144f8f7d0	agree	ctrl 0 stores keylen*8, 2 returns key bits, 3 sets key bits >0; RC2 ctrl.
+0x144f8f870	agree	Chunked 1<<30 calling CbcDecrypt64_LE with enc flag and iv at ctx+4; CBC cipher LE variant (LE from callee name).

@@ -1,0 +1,27 @@
+0x144f7d2d0	agree	OpenSSL OBJ_dup: copies ASN1_OBJECT, memdup data, strdup sn/ln, error paths
+0x144f7d460	agree	zallocs 0x58 DH pmeth ctx with defaults (0x800 bits, qbits, generator 2), stores in pkey ctx
+0x144f7d500	agree	frees pmeth data members (md, ASN1_OBJECT) then the struct
+0x144f7d560	agree	allocs new DH pmeth data and copies all fields from src ctx, dups OBJ, memdup of seed
+0x144f7d6c0	agree	switch on ctrl ids 0x1001-0x1010 setting DH pmeth fields (pbits, qbits, gen, nid, md, kdf)
+0x144f7d900	agree	string ctrl: strcmp option names, atoi/nid lookup, then set_params/ctrl calls for DH options
+0x144f7dae0	agree	DH paramgen: BN_GENCB, DH_new, generate params / FFC validate, assigns to pkey (0x1c/0x398)
+0x144f7dce0	agree	DH keygen: new DH, assign pkey, copy parameters, calls DH method generate_key
+0x144f7ddb0	agree	DH derive: gets DH of both keys, plain/padded compute key, X9.42 KDF path with output buffer
+0x144f7e040	agree	mallocs DSA pmeth data, defaults 0x800 bits/0xe0 qbits, set in ctx
+0x144f7e0b0	agree	allocs new DSA pmeth data and copies bits/qbits/md fields from src
+0x144f7e150	agree	frees pmeth data (crypto free inlined)
+0x144f7e180	agree	DSA sign: gets DSA from pkey, checks md size vs tbs len, DSA_sign, returns siglen
+0x144f7e2c0	agree	ctrl switch on DSA pmeth: pbits 0x1001, qbits 0x1002, md 0x1003 with NID whitelist
+0x144f7e590	agree	string ctrl: strcmp option, atoi, set_params/ctrl, digest by name
+0x144f7e6b0	agree	DSA paramgen: BN_GENCB, Dsa new, FFC LN validate/generate, assign pkey 0x74
+0x144f7e7c0	agree	DSA keygen: new DSA, assign, copy params, generate key incl. pairwise test; visible full
+0x144f7e880	agree	zallocs 0x40 EC pmeth data, cofactor mode default 0x1ff, sets in ctx
+0x144f7e900	agree	allocs EC pmeth data and copies group (dup), md, kdf fields, ukm memdup from src
+0x144f7ea40	agree	frees EC pmeth data members (group, eckey, ukm) then struct
+0x144f7eac0	agree	EC sign: gets EC_KEY, ECDSA signing with md size, size query when sig null, length check
+0x144f7eba0	agree	EC verify wrapper: gets EC_KEY, md type, tail-calls ECDSA_verify
+0x144f7ec30	agree	EC derive with KDF: derive shared secret then X9.63 KDF into output buffer; size query path
+0x144f7eda0	agree	EC pmeth ctrl switch: curve nid, md whitelist, cofactor mode, kdf type/md/outlen/ukm
+0x144f7f200	agree	string ctrl for EC: ec_paramgen_curve, ec_param_enc, digest, cofactor; strcmp + ctrl/set_params
+0x144f7f3f0	agree	EC paramgen: new EC_KEY, set group from ctx group, assign pkey 0x198
+0x144f7f4c0	agree	EC keygen: new EC_KEY, assign, set group or copy params, EC_KEY_generate_key

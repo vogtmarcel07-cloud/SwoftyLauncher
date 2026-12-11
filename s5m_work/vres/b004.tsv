@@ -1,0 +1,50 @@
+0x144f88d30	agree	Allocs impl record, takes write lock, finds/creates alg entry in sparse array, dedups, pushes to impl stack; method store add
+0x144f89040	agree	Read-locks store, looks up alg by id, parses query, scans impls by provider and best property match, up-refs method; method store fetch
+0x144f892c0	agree	Write-locks store, runs sparse array doall_arg with callback under lock, unlocks
+0x144f89330	agree	Gets lib ctx (default if null), lazily allocates ex-data index under locks and returns indexed data; get-or-init data
+0x144f896c0	agree	Write lock, for-each over store array with free-all callback, clears cache counter at +0x20, unlock; flush cache
+0x144f89720	agree	Gets lib ctx data index 0xe and tests bit 0 of flags at +8
+0x144f89760	agree	Gets lib ctx data index 0xe and sets bit 0 of flags at +8
+0x144f897f0	agree	String hash over chars of string pointer at +8 (lhash-style); string-key hash
+0x144f89870	agree	Calls destructor fn at +0x20 on method at +0x10 then frees record; impl free
+0x144f898b0	partial	Same shape as impl free (call dtor at +0x20 on +0x10, free record) with different line; role is free of a cached query entry but 'Query' not provable from body
+0x144f898f0	agree	Lhash do-all nodes with query-free callback, then clears the hash buckets and count; flush query cache of alg
+0x144f89920	agree	Pops/frees impl stack, frees query lhash and alg record, removes sparse array slot; alg cleanup
+0x144f89b90	agree	Iterates lhash buckets from last to first, each chain node calls callback with arg; reverse do-all-arg (inlined)
+0x144f89d30	agree	Null-check state ptr (error), clears it, tests provider operation bit, sets *state=1 conditionally; construct precondition
+0x144f89dd0	agree	Null-check state ptr (error), sets *state=1, sets provider operation bit; construct postcondition
+0x144f89ef0	agree	d2i of ASN1 item from string data/length, sets error on failure; item unpack
+0x144f89f60	agree	Allocs/reuses ASN1_STRING, frees old data, i2d item into it, sets length, error paths; item pack
+0x144f8a0a0	agree	Hex dump loop with indent clamp 0-64, 16-ish bytes per line, printable ascii column, writes lines via callback; dump indent cb
+0x144f8a380	agree	Wrapper calling hex dump line with BioWriteExWrap and indent 0
+0x144f8a3b0	agree	Wrapper calling hex dump line with BioWriteExWrap and caller indent param
+0x144f8a3e0	agree	Prints bytes as hex via Bio printf with separator and line wrap every N bytes; print hex bytes
+0x144f8a4f0	agree	Returns 0 if len<1 else calls bio write intern and returns written count; write_ex wrapper callback
+0x144f8a520	agree	Zalloc 8 bytes into *param_1, error on null; uint64 new
+0x144f8a5a0	agree	Frees *param_1 and nulls it (zero-size file line 0x28); uint64 free
+0x144f8a5f0	agree	Reads 64-bit value, handles zero/negative flag, writes big-endian bytes, calls twos complement; int64 i2c
+0x144f8a640	agree	c2i via c2i_uint64_int, sign flag checks vs flags bit 2, range check 0x7fff..; uint64/int64 c2i
+0x144f8a7c0	agree	Zalloc 4 bytes into *param_1, error on null; uint32 new
+0x144f8a840	agree	Frees *param_1 and nulls it; uint32 free
+0x144f8a890	agree	Reads 32-bit value, negative handling, big-endian bytes, twos complement; int32 i2c
+0x144f8a8e0	agree	c2i with 0x7fffffff/0xffffffff/0x80000000 range checks and error codes; uint32 c2i (allocs via uint64_new when null)
+0x144f8aca0	agree	Write-lock global, lhash do-all pile free, free lhash, null global, unlock; engine table free global
+0x144f8acc0	agree	Walks OSSL_PARAM array to terminator, clear-frees secure data if type 0x7f, frees array; param free
+0x144f8adc0	agree	GetData index 0x11, invokes fn pointer at slot +0x00 with libctx and 3 args, 0 if missing
+0x144f8ae50	agree	GetData index 0x11, invokes fn pointer at slot +0x08 with libctx and 3 args, 0 if missing
+0x144f8aee0	agree	GetData index 0x11, invokes fn pointer at slot +0x20 with libctx and 3 args, -1 if missing
+0x144f8af70	agree	GetData index 0x11, invokes fn pointer at slot +0x10 with libctx and 2 args, -1 if missing
+0x144f8b000	agree	GetData index 0x11, invokes fn pointer at slot +0x18 with libctx and 1 arg, -1 if missing
+0x144f8b0b0	agree	GetData index 0x11, calls another fn with 0 first, then invokes slot +0x30 with libctx; extra pre-call beyond plain invoke
+0x144f8b120	agree	Gets lib ctx data, switch over dispatch function ids storing bio function pointers if unset; bio init core
+0x144f8b230	agree	Calls generic fetch wrapper with operation id 5 and from_algorithm/free callbacks; EVP_RAND fetch
+0x144f8b280	agree	Atomic refcount dec at +0x20, on zero frees name, provider, lock, struct; EVP_RAND free
+0x144f8b2f0	agree	Zalloc ctx, lock new, up-refs parent, calls rand newctx fn (+0x38), up-refs rand, error paths; EVP_RAND_CTX_new
+0x144f8b4b0	agree	Loop refcount dec, calls rand freectx (+0x40), frees rand ref, lock, ctx, walks parent chain; EVP_RAND_CTX_free
+0x144f8b5a0	partial	Lock (+0x78), calls rand method +0x48 with 6 args (instantiate-shaped), unlock (+0x80); it takes the lock itself so _Locked suffix is not supported; old name said generate
+0x144f8b650	agree	Lock (+0x78), calls evp_rand_generate_locked, unlock (+0x80); EVP_RAND_generate
+0x144f8b700	agree	Lock, calls method +0x60 (reseed) if present else returns 1, unlock; reseed wrapper, name says seed
+0x144f8b7c0	agree	Calls enable_locking fn at +0x70 if present else raises error; EVP_RAND_enable_locking
+0x144f8b820	agree	Builds OSSL_PARAM int 'state', locks, calls get_ctx_params (+0xa8), unlocks, returns state or 2 on failure; EVP_RAND_get_state
+0x144f8b940	agree	Atomic refcount dec, on zero frees name, provider, lock, struct; EVP_RAND free
+0x144f8b9b0	agree	Zalloc 0xc0 rand struct, lock new, name dup, switch over dispatch function ids 1..0x11 filling fn pointers with count checks; evp_rand_from_algorithm

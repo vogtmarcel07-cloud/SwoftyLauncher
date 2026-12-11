@@ -1,0 +1,39 @@
+0x144f859f0	agree	Zallocs 0xd0 store loader, lock_new, provider uprefs, maps dispatch ids 1-8 into slots, requires open/attach/load/eof/close, else error lib 0x2c
+0x144f85c90	partial	Adds name to namemap then calls loader_from_algorithm to build a store loader; role is the construct callback, name only covers namemap half
+0x144f85d00	partial	Refcount dec, provider free, lock free, heap free = store loader free; used as destruct in construct data, but 'ConstructCallback' qualifier not provable from body
+0x144f85d70	agree	Gets libctx method store/namemap, name2num, cache get/set, ossl_method_construct with op 0x16 and store error lib 0x2c: loader fetch
+0x144f86280	agree	Returns dso->filename (+0x38) after NULL check with DSO error lib 0x25
+0x144f863d0	agree	Checks flags&1 (no name translation), calls dso->merger or meth->dso_merger at +0x30, NULL arg error
+0x144f86450	agree	Creates DSO if NULL, strdups filename, calls meth dso_load (+8), sets error codes on failure and frees
+0x144f86600	agree	Validates dso/symname, calls meth->dso_bind_func (+0x18), errors if missing or returns NULL
+0x144f86800	agree	Zalloc 0x58 (line 0x26 of provider_child file) child provider ctx allocation
+0x144f86830	agree	Frees lock at +0x10 then heap-frees the child ctx
+0x144f869a0	agree	Fills child ctx from core dispatch ids (4,0x69-0x6f), creates lock, registers child callbacks (AddOrActivate, EvpSetDefaultProps)
+0x144f86c70	agree	Child-provider create callback: write lock, lookup provider in store, activate or add to store, unlock
+0x144f86e70	agree	Parses property query string via parse_query and calls evp_set_parsed_default_properties, frees on failure
+0x144f86ea0	agree	Zalloc 0x10 in self-test file; GetCallback reads fields [0],[1] (cb, cbarg) of such libctx data
+0x144f86ed0	partial	Pure heap free of param_1 with no field access; role is a free but type (SelfTestCbData) not provable from body
+0x144f86f00	agree	Gets libctx data, returns cb (+0) and cbarg (+8) via out params, NULL-safe
+0x144f86f60	agree	Zalloc 200 byte self-test object, stores cb and cbarg, empty phase/type/desc strings, builds params
+0x144f86ff0	partial	Pure heap free of param_1, identical to other generic free; OSSL_SELF_TEST type not provable from body
+0x144f87020	agree	If cb set: stores type/desc, phase string, builds params, invokes cb(params,arg) - onbegin
+0x144f87070	agree	Sets phase to corrupt string, calls cb; if cb returns 0 flips bit 0 of byte and returns 1
+0x144f870e0	agree	Phase = one of two strings depending on ret==1 (pass/fail), builds params, calls cb, then clears strings - onend
+0x144f87150	agree	Builds 3 utf8 OSSL_PARAMs (phase,type,desc) plus end param into st->params; setparams
+0x144f875e0	agree	Parses property query string: names, '-', '?', '=', '!=' operators, values via ParseValue, comma sep, builds list from stack
+0x144f87ab0	agree	Merges two sorted property lists (24-byte entries) by name index into new allocation, dedup on equal names
+0x144f87c00	agree	Serializes property list to string with ',' '?' '-' '=' '!' separators, names/values via lookup, int values printf, bounded buffer, returns length
+0x144f87f70	agree	Advances pointer while isspace-class (mask 8) and returns it
+0x144f87fc0	agree	Parses identifier with '.' and '_' up to 99 chars, errors on overflow/invalid, then Property_Name lookup/create into output index
+0x144f88190	agree	Parses decimal digits into int64, requires trailing space/NUL/comma, sets type 1 and value, error otherwise
+0x144f882a0	agree	Parses unquoted token up to 999 chars until space/comma, errors on overflow, Property_Value to string index, type 0
+0x144f88460	agree	Dispatches on quote chars, +/-, 0x hex, octal, decimal, else unquoted; sets value/type
+0x144f888c0	agree	Plain heap free; used as pop_free callback for the property definition stack in parse_query
+0x144f888f0	agree	Mallocs property list, sorts stack, copies entries, errors on duplicate name index, sets count
+0x144f88a50	agree	Looks up name index then bsearch over 0x18-byte entries by name in the list
+0x144f88b20	partial	Frees inner pointer then struct (line 0x74); generic two-level free, 'Property' type not provable from body
+0x144f88b60	partial	Zalloc-like 0x10 byte allocation (line 0x7a) with no further use; type 'Property' not provable
+0x144f88b90	agree	Zalloc 0x30, stores ctx, creates sparse array and two locks, cleans up on failure - method/property store new
+0x144f88c60	agree	Releases sparse array contents via doall, frees sparse array, two locks, then the store struct
+0x144f88cd0	agree	Acquires SRW exclusive lock held at param+0x18 and sets write flag; returns 1, 0 for NULL
+0x144f88d00	agree	Releases SRW lock at param+0x18, exclusive if flag set (clearing it) else shared

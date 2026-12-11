@@ -1,0 +1,20 @@
+0x145042620	agree	Scans 0x52-entry curve table by nid, calls ec_group_new_from_data with libctx/propq; on miss raises error using Nid2Sn name
+0x1450426d0	agree	Same table scan by nid but passes null libctx/propq to ec_group_new_from_data; legacy EC_GROUP_new_by_curve_name
+0x1450427c0	agree	Takes group params (p,a,b,order,generator,cofactor), compares with table entries by length and memcmp, returns matching nid or 0/-1; ec_curve_nid_from_params
+0x145042aa0	agree	Builds EC_GROUP from curve data: Bin2Bn p/a/b/x/y/order, group new, set generator, seed, nid; ec_group_new_from_data
+0x145042ed0	agree	Method dispatch via slot 0x88 else GFp/GF2m simple_set_compressed_coordinates by field type 0x196; group mismatch error
+0x145042fb0	agree	Dispatch via slot 0x90 else GFp/GF2m simple_point2oct; group-compat checks
+0x1450430a0	agree	Dispatch via slot 0x98 else GFp/GF2m simple_oct2point; group-compat checks
+0x145043180	agree	Calls point2oct for length, mallocs, calls point2oct again to fill, stores buffer in out ptr, returns length; EC_POINT_point2buf
+0x145043280	agree	Allocates 0x25040 table, 64x37 windows of doubling/adding G, stores in group precomp; ecp_nistz256_mult_precompute
+0x145043740	agree	Constant-time P-256 scalar mul with precomputed G table (0x1000 stride windows) plus windowed_mul for other points; points_mul
+0x145043f60	agree	Z inverse via ModInverse, then X*Zinv^2 and Y*Zinv^3 set into BN outputs; ecp_nistz256_get_affine
+0x1450441a0	agree	Addition chain for inverse mod P-256 order (scalar reduced if over 256 bits), result set into BN; ecp_nistz256_inv_mod_ord
+0x145044550	agree	Atomic refcount decrement at +0x20, frees table, thread lock, struct; nistz256 pre_comp free; Ctx wording loose but role right
+0x1450445c0	agree	Checks 4-word bignum equals Montgomery one for P-256 {1,0xffffffff00000000,0xffffffffffffffff,0xfffffffe}; used to set Z_is_one
+0x145044650	agree	Fermat inversion mod P-256 prime via square/multiply chain with mont sqr/mul
+0x1450452e0	agree	Checks X,Y 4-word equal P-256 G coordinate constants and Z is one; ecp_nistz256_is_affine_G
+0x145045420	agree	Atomic refcount dec at +0x30, frees null-terminated EC_POINT array at +0x20, lock, struct; ec_pre_comp_free style release
+0x145046990	agree	Allocates three BNs (field +0x40, a +0x60, b +0x68), zeroes flag at +0x70, frees on failure; group field/A/B init
+0x145046a10	agree	Frees BN at +0x40 and +0x60, then inline-frees BN at +0x68 (data buffer/secure clear + struct); group field/A/B free
+0x145046a90	agree	BN_copy of three fields (+0x40,+0x60,+0x68) then copies flag at +0x70; group field/A/B copy

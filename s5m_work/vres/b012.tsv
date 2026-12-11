@@ -1,0 +1,108 @@
+0x144fa50d0	agree	key>>23=11 X509; lookup then load strings
+0x144fa5110	agree	key>>23=34 X509V3; lookup then load strings
+0x144fa5150	disagree	key 0x700006e>>23=14 is ERR_LIB_CONF, not BUF(7); other loaders use lib<<23; no BUF evidence
+0x144fa5190	agree	Key>>23 equals OpenSSL lib number of claimed module; lookup-then-load strings
+0x144fa51d0	agree	Key>>23 equals OpenSSL lib number of claimed module; lookup-then-load strings
+0x144fa5210	agree	Key>>23 equals OpenSSL lib number of claimed module; lookup-then-load strings
+0x144fa5250	agree	Key>>23 equals OpenSSL lib number of claimed module; lookup-then-load strings
+0x144fa5290	agree	Key>>23 equals OpenSSL lib number of claimed module; lookup-then-load strings
+0x144fa52d0	agree	Key>>23 equals OpenSSL lib number of claimed module; lookup-then-load strings
+0x144fa5310	agree	Key>>23 equals OpenSSL lib number of claimed module; lookup-then-load strings
+0x144fa5350	agree	Key>>23 equals OpenSSL lib number of claimed module; lookup-then-load strings
+0x144fa5390	agree	Key>>23 equals OpenSSL lib number of claimed module; lookup-then-load strings
+0x144fa53d0	agree	Key>>23 equals OpenSSL lib number of claimed module; lookup-then-load strings
+0x144fa5410	agree	Key>>23 equals OpenSSL lib number of claimed module; lookup-then-load strings
+0x144fa5450	agree	Key>>23 equals OpenSSL lib number of claimed module; lookup-then-load strings
+0x144fa5490	agree	Key>>23 equals OpenSSL lib number of claimed module; lookup-then-load strings
+0x144fa54d0	agree	Key>>23 equals OpenSSL lib number of claimed module; lookup-then-load strings
+0x144fa5510	agree	Key>>23 equals OpenSSL lib number of claimed module; lookup-then-load strings
+0x144fa5550	agree	Key>>23 equals OpenSSL lib number of claimed module; lookup-then-load strings
+0x144fa5590	agree	Key>>23 equals OpenSSL lib number of claimed module; lookup-then-load strings
+0x144fa55d0	agree	Lock once, lhash lookup by scheme, store-lib error 0x2c on failure
+0x144fa5750	agree	Frees global lhash and thread lock (registry cleanup)
+0x144fa5790	agree	Creates global lock, sets init flag
+0x144fa57c0	agree	String hash over C-string pointed to by param
+0x144fa57e0	agree	strcmp-style compare of strings pointed to by two field ptrs
+0x144fa73d0	agree	Dtor/helper body matches claimed role: sets vtable/calls base dtor, releases object of claimed size if flag&1 (or simple vector helper as named)
+0x144fa7dd0	agree	Dtor/helper body matches claimed role: sets vtable/calls base dtor, releases object of claimed size if flag&1 (or simple vector helper as named)
+0x144faced0	agree	Switch on mode 1-4 calling softclip/expsat/waveshaper/clipgain per row
+0x144fb03e0	agree	Dtor/helper body matches claimed role: sets vtable/calls base dtor, releases object of claimed size if flag&1 (or simple vector helper as named)
+0x144fb0b90	agree	Dtor/helper body matches claimed role: sets vtable/calls base dtor, releases object of claimed size if flag&1 (or simple vector helper as named)
+0x144fb0bd0	agree	Dtor/helper body matches claimed role: sets vtable/calls base dtor, releases object of claimed size if flag&1 (or simple vector helper as named)
+0x144fb1930	agree	Dtor/helper body matches claimed role: sets vtable/calls base dtor, releases object of claimed size if flag&1 (or simple vector helper as named)
+0x144fb1d80	agree	Dtor/helper body matches claimed role: sets vtable/calls base dtor, releases object of claimed size if flag&1 (or simple vector helper as named)
+0x144fb2210	agree	Dtor/helper body matches claimed role: sets vtable/calls base dtor, releases object of claimed size if flag&1 (or simple vector helper as named)
+0x144fb2950	agree	Dtor/helper body matches claimed role: sets vtable/calls base dtor, releases object of claimed size if flag&1 (or simple vector helper as named)
+0x144fb3660	agree	Dtor/helper body matches claimed role: sets vtable/calls base dtor, releases object of claimed size if flag&1 (or simple vector helper as named)
+0x144fbf2d0	agree	pow(10,-3*x/(a*b)) feedback gain plus damping coef clamped 0.999 (comb decay)
+0x144fc1150	agree	Evaluates Wwise RTPC curve and updates cached fields
+0x144fc1590	agree	Take/create entry by id, compare/update fields, set curve points, refresh (RTPC curve entry)
+0x144fc17c0	agree	Linear find ptr by id at +4, remove, return ptr
+0x144fc1e70	agree	Find 0x18 entry by key at +8, memmove remove, helper call
+0x144fc1f50	agree	Removes 0x18-stride entry at index via memmove
+0x144fc51a0	agree	Dtor/helper body matches claimed role: sets vtable/calls base dtor, releases object of claimed size if flag&1 (or simple vector helper as named)
+0x144fc5bf0	agree	Dtor/helper body matches claimed role: sets vtable/calls base dtor, releases object of claimed size if flag&1 (or simple vector helper as named)
+0x144fc6620	agree	Dtor/helper body matches claimed role: sets vtable/calls base dtor, releases object of claimed size if flag&1 (or simple vector helper as named)
+0x144fc6c90	agree	Dtor/helper body matches claimed role: sets vtable/calls base dtor, releases object of claimed size if flag&1 (or simple vector helper as named)
+0x144fcb3e0	agree	Dtor/helper body matches claimed role: sets vtable/calls base dtor, releases object of claimed size if flag&1 (or simple vector helper as named)
+0x144fcb800	agree	Dtor/helper body matches claimed role: sets vtable/calls base dtor, releases object of claimed size if flag&1 (or simple vector helper as named)
+0x144fcb950	agree	Dtor/helper body matches claimed role: sets vtable/calls base dtor, releases object of claimed size if flag&1 (or simple vector helper as named)
+0x144fcffa0	agree	Dtor/helper body matches claimed role: sets vtable/calls base dtor, releases object of claimed size if flag&1 (or simple vector helper as named)
+0x144fd1ea0	agree	Binary search over 0x18-stride array by u32 key
+0x144fd20a0	agree	Finds by key then memmove-removes entry, decrements count
+0x144fd2870	agree	Binary search over 0x18-stride array by u32 key
+0x144fd2a70	agree	Finds by key then memmove-removes entry, decrements count
+0x144fd2ff0	agree	Binary search over 0x18-stride array by byte key
+0x144fd3200	agree	Finds by key then memmove-removes entry, decrements count
+0x144fd3730	agree	Binary search over 0x18-stride array by byte key
+0x144fd3940	agree	Finds by key then memmove-removes entry, decrements count
+0x144fd3b80	agree	Finds byte-key entry, removes u64 key from sub Vec16, drops empty entries
+0x144fd3dc0	agree	Binary search over 0x10-stride array by u64 key
+0x144fd3e60	agree	Finds by key then memmove-removes entry, decrements count
+0x144fd6700	agree	Dtor/helper body matches claimed role: sets vtable/calls base dtor, releases object of claimed size if flag&1 (or simple vector helper as named)
+0x144fd73a0	agree	Dtor/helper body matches claimed role: sets vtable/calls base dtor, releases object of claimed size if flag&1 (or simple vector helper as named)
+0x144fd7440	agree	Dtor/helper body matches claimed role: sets vtable/calls base dtor, releases object of claimed size if flag&1 (or simple vector helper as named)
+0x144fd7500	agree	Dtor/helper body matches claimed role: sets vtable/calls base dtor, releases object of claimed size if flag&1 (or simple vector helper as named)
+0x144fd98b0	agree	Removes 0x10 entries whose first byte index is set in bitmask
+0x144fdaf80	partial	Evaluates node then calls vslot 0x108 on two child ptrs (+0x78,+0x70); tree-evaluate semantics not provable
+0x144fdbd90	agree	Reads byte count n then n bytes+n dwords; then count n bytes+n qwords
+0x144fdc200	agree	Dtor/helper body matches claimed role: sets vtable/calls base dtor, releases object of claimed size if flag&1 (or simple vector helper as named)
+0x144fdcac0	agree	Dtor/helper body matches claimed role: sets vtable/calls base dtor, releases object of claimed size if flag&1 (or simple vector helper as named)
+0x144fdea50	agree	Global 0x28-byte entry table upsert or remove keyed by fields
+0x144fdf120	agree	Grows if needed and memmove-opens a 0x10 slot at index
+0x144fe0f10	agree	Dtor/helper body matches claimed role: sets vtable/calls base dtor, releases object of claimed size if flag&1 (or simple vector helper as named)
+0x144fe3360	agree	Dtor/helper body matches claimed role: sets vtable/calls base dtor, releases object of claimed size if flag&1 (or simple vector helper as named)
+0x144feea70	agree	Dtor/helper body matches claimed role: sets vtable/calls base dtor, releases object of claimed size if flag&1 (or simple vector helper as named)
+0x144fefcf0	agree	Dtor/helper body matches claimed role: sets vtable/calls base dtor, releases object of claimed size if flag&1 (or simple vector helper as named)
+0x144ff0330	agree	Dtor/helper body matches claimed role: sets vtable/calls base dtor, releases object of claimed size if flag&1 (or simple vector helper as named)
+0x144ff06c0	agree	Dtor/helper body matches claimed role: sets vtable/calls base dtor, releases object of claimed size if flag&1 (or simple vector helper as named)
+0x144ffcd20	agree	Releases refs in 0x28-stride entries and frees vector
+0x144ffd3d0	agree	Dtor/helper body matches claimed role: sets vtable/calls base dtor, releases object of claimed size if flag&1 (or simple vector helper as named)
+0x144ffd960	agree	Copies listener array and calls vfunc 0 on each
+0x144ffe3f0	agree	Adds keyed 0x30 entry, fills from lookup, removes on failure
+0x144ffeca0	agree	Grows 0x30-stride array by 1.5x with copy
+0x144fffbb0	agree	Dtor/helper body matches claimed role: sets vtable/calls base dtor, releases object of claimed size if flag&1 (or simple vector helper as named)
+0x144fffef0	agree	Dtor/helper body matches claimed role: sets vtable/calls base dtor, releases object of claimed size if flag&1 (or simple vector helper as named)
+0x144ffff30	agree	Dtor/helper body matches claimed role: sets vtable/calls base dtor, releases object of claimed size if flag&1 (or simple vector helper as named)
+0x1450001f0	agree	Dtor/helper body matches claimed role: sets vtable/calls base dtor, releases object of claimed size if flag&1 (or simple vector helper as named)
+0x1450005e0	agree	Reserve u32 elements with inline storage and heap realloc
+0x145003370	agree	Dtor/helper body matches claimed role: sets vtable/calls base dtor, releases object of claimed size if flag&1 (or simple vector helper as named)
+0x145005bc0	agree	Dtor/helper body matches claimed role: sets vtable/calls base dtor, releases object of claimed size if flag&1 (or simple vector helper as named)
+0x1450061b0	agree	Dtor/helper body matches claimed role: sets vtable/calls base dtor, releases object of claimed size if flag&1 (or simple vector helper as named)
+0x145006230	agree	Dtor/helper body matches claimed role: sets vtable/calls base dtor, releases object of claimed size if flag&1 (or simple vector helper as named)
+0x145006da0	agree	Dtor/helper body matches claimed role: sets vtable/calls base dtor, releases object of claimed size if flag&1 (or simple vector helper as named)
+0x145006f00	agree	Removes all 8-byte entries whose dword key matches
+0x145007100	agree	Dtor/helper body matches claimed role: sets vtable/calls base dtor, releases object of claimed size if flag&1 (or simple vector helper as named)
+0x145007250	agree	Finds dword value and memmove-removes
+0x145007340	agree	Dtor/helper body matches claimed role: sets vtable/calls base dtor, releases object of claimed size if flag&1 (or simple vector helper as named)
+0x145008b50	agree	Dtor/helper body matches claimed role: sets vtable/calls base dtor, releases object of claimed size if flag&1 (or simple vector helper as named)
+0x14500a240	agree	Dtor/helper body matches claimed role: sets vtable/calls base dtor, releases object of claimed size if flag&1 (or simple vector helper as named)
+0x14500ab60	agree	memset buffer to 0 and reset count at +0x1c
+0x145011d20	agree	Wrapper computing pow and calling biquad coeff pair
+0x145011db0	agree	Wrapper computing pow and calling biquad coeff compute
+0x145011e30	agree	tan prewarp, bandpass biquad coefficients b2=-b0
+0x145011fa0	agree	Computes two biquad coefficient sets from tan prewarp with gain, optional normalization
+0x14501d5e0	agree	Destroys 16 string slots then resets
+0x14501d870	agree	Same string table destruct plus release size 0x218
+0x14501dcd0	agree	HKLM RegCreateKey then RegDeleteValue; entry export tm_sdk_installer_end
+0x14501e990	agree	Bitwise CRC16 poly 0x10589 over buffer with 2 zero bytes appended

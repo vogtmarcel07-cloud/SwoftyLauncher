@@ -1,0 +1,21 @@
+0x14503dd30	agree	Prints RSA key text via BIO: bits, modulus/exponent, and for private keys primes/CRT params and multi-prime extras; PSS params when type 0x390 (pub/priv print).
+0x14503e0d0	agree	Builds OSSL_PARAM_BLD, pushes n/e (+primes when private) and PSS params, converts to params and invokes export callback.
+0x14503e280	agree	Creates RSA, sets flags, decodes PSS params, RsaKey_FromParams, assigns to EVP_PKEY (type 6 or 0x390); import_from shape.
+0x14503e4a0	agree	Frees p/q/g/j BNs and seed buffer, then zeroes struct and resets flags/counters (ffc params cleanup).
+0x14503e520	agree	Replaces p/q/g BN fields with non-null new values after freeing old ones (set0_pqg).
+0x14503e5e0	agree	Frees BN at offset 0x18 and replaces with new value (j field); set0_j consistent with p,q,g,j layout.
+0x14503e620	agree	Replaces seed buffer (offset 0x20) via memdup and stores length at 0x28 (set_seed).
+0x14503e730	agree	Same seed memdup logic plus stores counter at 0x30 (set_validate_params(seed,len,counter)).
+0x14503e810	agree	Duplicates p,q,g,j BNs (with consttime flag handling), memdups seed, copies scalar fields: ffc params copy.
+0x14503ea00	agree	Compares p, q(offset 0x10) BNs and optionally g depending on param_3 flag; returns 0/1 (ffc params cmp).
+0x14503ea80	agree	Prints P,Q,G,J (if set), seed hex bytes with 15 per line, and counter via BIO: ffc/DSA-style params text print.
+0x14503eca0	agree	Pushes p,q,g,j BNs, gindex, pcounter, h, seed octets, validate flags, group name, hash/pqg strings into param builder (ffc to-data).
+0x14503ef00	agree	Locates params by key, finds named group, reads BNs, ints, seed, validate flags, digest strings; sets via Set0Pqg/Set0J/SetSeed (ffc from_params).
+0x14503f2f0	agree	Zallocs 0x48 byte struct with zeroed pool/stack fields and err path on failure: BN_CTX_new style constructor.
+0x145040750	agree	Const-time Montgomery modexp: window size by bit count, 1024/512-bit special asm paths, gather table, BnMontCtx new/set/free; clearly BN_mod_exp_mont_consttime (body read to the end visible part).
+0x145041960	agree	Checks 1024-bit operands/moduli, sets up two Mont ctxs, calls dual-exponentiation routine; otherwise falls back to two BN_mod_exp_mont_consttime calls: _x2 variant.
+0x1450420b0	agree	Constant-time gather of table entries by mask-select over 2^w windows into BN words: modexp gather table.
+0x145042370	agree	strcmp against 15-entry NIST name table first (returns nid), then strcasecmp over 0x52-entry short-name table: name2nid NIST-then-SN.
+0x145042470	agree	Loops 15-entry name table with strcmp and returns nid or 0: NIST name to NID.
+0x1450424e0	partial	Creates group via ec_group_new_ex with method from an unnamed callee, then EC_GROUP_set_curve(p,a,b); GFp qualifier cannot be proven from body (twin of 0x145042580 differing only in method callee).
+0x145042580	partial	Identical shape to GFp twin: method from unnamed callee 0x1451d47b0, ec_group_new_ex, set_curve; GF2m qualifier not provable from body.

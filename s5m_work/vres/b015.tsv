@@ -1,0 +1,37 @@
+0x14503abd0	agree	i2d DSA params + priv BN into PKCS8 with NID 0x74; matches dsa_priv_encode
+0x14503ad80	agree	DER-size of sig built via WPACKET and Ecdsa DER-encode helper using key+0x10 (q) as bound; sig size role fits
+0x14503ada0	agree	counts bits of p bignum (key+8), constant-time loop; prime bits
+0x14503adc0	agree	BN bits of p and q mapped to 80/112/128/192/256 security levels
+0x14503ae10	agree	creates DSA if null, copies FFC params from src, bumps version counter
+0x14503ae80	agree	compares p, q (g conditionally) of both DSA params via BN cmp; returns equal
+0x14503aef0	agree	atomic refcount dec, frees engine, exdata, lock, FFC params, priv/pub BNs; DSA free
+0x14503af10	agree	DsaKey_FromPkcs8 then EvpPkey_Assign with NID 0x74 (DSA)
+0x14503af60	agree	ASN1 item i2d with optional alloc of key->params struct; consistent with i2d params (item chosen not provable, different template than sibling)
+0x14503af80	agree	prints p bits, then two BN labels (priv/pub) and params via Dsa_PrintParams
+0x14503b040	agree	prints bits, BN at key+0x68, params; DSA key print
+0x14503b110	agree	DSA key print with constant ptype=2 (private); same body as DsaKey_Print inlined
+0x14503b130	agree	d2i private key item, set error on fail, assign NID 0x74
+0x14503b1b0	partial	generic i2d with alloc of key at param+0x20 using ASN1 item template; which template (DSAPrivateKey) and 'Key20' not provable from body
+0x14503b1d0	agree	prints signature: builds DsaSig, prints r and s BN, fallback to dump
+0x14503b340	agree	pushes p,q,g and optional pub/priv BNs into OSSL_PARAM_BLD, calls callback with selection
+0x14503b4c0	agree	new DSA, upref, import priv/pub, assign NID 0x74
+0x14503b620	agree	DSA key print with ptype param (2/1/0 label selection), BN print and params
+0x14503b770	agree	EC pubkey to X509_PUBKEY: i2o_ECPublicKey, NID 0x198, set0
+0x14503b890	agree	decode X509 pubkey, EC params from algor, o2i_ECPublicKey, assign NID 0x198
+0x14503b9a0	agree	gets groups' points, EC_POINT_cmp, returns 1 equal/0 not/-2 on null; compares public keys
+0x14503ba50	agree	ec_key_from_pkcs8 then EvpPkey_Assign NID 0x198
+0x14503baa0	agree	PKCS8 encode of EC private key: params (curve OID/params), i2d_ECPrivateKey, Pkcs8Info_Encode NID 0x198
+0x14503bd70	partial	computes DER length via WPACKET of ECDSA sig with group order for both ints; this is ECDSA sig size, name says EcKey_DerEncodeLen without sig qualifier
+0x14503bdc0	agree	order bits thresholds to 80/112/128/192/256 security bits
+0x14503be80	agree	dups group from src key, creates EC key if null, sets group; copy params
+0x14503bf10	agree	gets group of both keys, Ecdh_MatchParams==0 returns 1; -2 on null
+0x14503bf80	agree	atomic refcount dec, engine finish, exdata, lock, group, point, priv BN free; EC_KEY free
+0x14503bfa0	agree	d2i ECParameters then assign NID 0x198
+0x14503bfe0	agree	EC_GROUP_get_ecpkparameters then ASN1 i2d; error paths
+0x14503c000	agree	EC key print with constant ptype=2 (private): indent, bits, priv/pub hexdump, ECPKParameters_print
+0x14503c020	agree	same print body with constant ptype=1 (public)
+0x14503c040	agree	same print body with constant ptype=0 (params only)
+0x14503c060	agree	d2i_ECPrivateKey then assign NID 0x198
+0x14503c0a0	agree	builds ECPrivateKey ASN1 struct: version, priv2buf, params, pubkey bitstring, i2d
+0x14503c180	agree	errors if priv key (+0x28) null then calls method check_key via vtable 0x150
+0x14503c1e0	agree	validates group+point non-null then calls method check_key via vtable 0x150

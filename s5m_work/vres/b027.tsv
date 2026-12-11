@@ -1,0 +1,14 @@
+0x1450b39f0	partial	Body is BN_copy/BN_dup-style copy of a static BIGNUM (UNK_1455574c8, 0x18 stride, ascending order); role fits RFC3526 prime getter but the bit size cannot be proven from code (decompile overlaps/garbled)
+0x1450b3a30	partial	Body is BN_copy/BN_dup-style copy of a static BIGNUM (UNK_1455574e0, 0x18 stride, ascending order); role fits RFC3526 prime getter but the bit size cannot be proven from code (decompile overlaps/garbled)
+0x1450b3a70	partial	Body is BN_copy/BN_dup-style copy of a static BIGNUM (UNK_1455574f8, 0x18 stride, ascending order); role fits RFC3526 prime getter but the bit size cannot be proven from code (decompile overlaps/garbled)
+0x1450b3ab0	partial	Body is BN_copy/BN_dup-style copy of a static BIGNUM (UNK_145557528, 0x18 stride, ascending order); role fits RFC3526 prime getter but the bit size cannot be proven from code (decompile overlaps/garbled)
+0x1450b3af0	agree	Calls generic EVP fetch wrapper with operation id 3 and callbacks evp_mac_from_algorithm + MacMeth_Free: EVP_MAC_fetch style.
+0x1450b3b50	agree	Atomic refcount decrement; at zero frees name, provider, lock and struct: EVP_MAC method free.
+0x1450b3c10	agree	Identical refcounted free of the MAC method (name, provider, lock, struct); used as free callback by the fetch wrapper.
+0x1450b3c80	agree	Allocs 0x90 method, lock, name up to colon, fills slots from OSSL_DISPATCH ids 1-12, requires 3 and 2 counts, error on fail: evp_mac_from_algorithm.
+0x1450b4010	partial	Returns 1 if non-null digest struct and Evp_MdNidEquals(md,engine,0,name) nonzero; matches-name role plausible but exact ProvDigest class/semantics not provable (old name Kdf_DigestIsSet).
+0x1450b4050	agree	Zallocs 0x10 ctx, calls method newctx fn pointer, upref method, stores method; error path frees via freectx: EVP_MAC_CTX_new.
+0x1450b4130	agree	Calls method freectx on ctx[1], frees method ref and the 0x10 ctx struct: EVP_MAC_CTX_free.
+0x1450b4180	agree	Mallocs 0x10 ctx, copies fields, upref method, calls method dupctx (+0x38), cleanup on failure: EVP_MAC_CTX_dup.
+0x1450b4300	agree	Builds OSSL_PARAM uint64 request, calls method get_ctx_params and returns the size value; 0 if ctx empty: EVP_MAC_CTX_get_mac_size.
+0x1450b4320	agree	Fetches MAC, builds param (digest/cipher utf8), new ctx, set params, init(key), update(data), final with optional malloc of output, frees: EVP_Q_mac.

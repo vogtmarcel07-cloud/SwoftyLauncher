@@ -1,0 +1,13 @@
+0x1450475e0	agree	Point add: handles a==b via doubling (PointDbl), infinity checks, Jacobian formulas with BN_CTX temps, affine z_is_one cases
+0x145048050	agree	Returns 1 for infinity; computes y^2 vs x^3+ax+b (a/b fields at +0xc/+0xd, field mul/sqr) and compares; -1 on error
+0x145048330	agree	Point compare: infinity handling, affine fast path, cross-multiplies by Z^2/Z^3 and BN_cmp; returns 0 equal, 1 differ, -1 error
+0x145048600	agree	If not already z_is_one: get affine coords then set affine coords; error 0xc0103 if still not z=1
+0x145048730	agree	Batch affine conversion: product of Z values, one inversion (slot 0x110), back-propagate, set X,Y scaled by Z^-2/-3, z_is_one=1
+0x145048cc0	agree	BN_CTX temp; sqr if a==b else mul, then BN_nnmod by modulus -> mod mul with ctx
+0x145048cf0	agree	BN sqr then Div remainder by modulus (param_1+0x40) -> mod sqr
+0x145048e90	agree	Random nonzero lambda, converts to Montgomery (slot 0x118), Z*=lambda, X*=lambda^2, Y*=lambda^3 (blinding), z_is_one=0
+0x145049e10	agree	Sets X,Y,Z of point via nnmod by field, optional encode (0x118), z_is_one from BN_is_one; returns 1 ok
+0x145049fa0	agree	Thin wrapper calling Bnrand with type 0 (plain rand) forwarding bits/top/bottom
+0x14504a020	agree	Wrapper calling bnrand_range with flag 2 (private) and rnd,range,strength -> BN_priv_rand_range_ex
+0x14504a050	agree	DSA nonce: hashes counter, priv key (0x60 bytes), message, random 0x40 bytes via SHA digest fetch, Bin2Bn then mod range
+0x14504a5e0	agree	BN range random: error on range<=0 (0x73), bit-length cases, retry up to 100 times (0x71), subtract range; bnrand_range

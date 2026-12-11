@@ -1,0 +1,25 @@
+0x14501ec30	agree	Thread: CreateEvent, RegNotifyChangeKeyValue on registry key, waits, re-queries tm_sdk_installer_query_timeout and calls a callback when values change; signals exit event.
+0x14501f6b0	agree	Formats u32 as dotted decimal IPv4 string (4 octets, manual digit conversion, NUL terminated).
+0x145020120	agree	Allocates new packet ring clamped to 1..0x400 entries (0x508 each), pops old ring packets (latency/loss rules) and pushes into new, frees old.
+0x1450205c0	agree	Pops packet from ring: checks count, latency/jitter delay, copies data (<=len) and 16B addr, advances head, drop-rate roll.
+0x145020be0	agree	Resolves via lookup then fills sockaddr: AF_INET(2) writes 4-byte addr, AF_INET6(0x17) copies 0x1c bytes; else returns NULL.
+0x145022060	agree	Standard MD5 block transform (64 rounds with MD5 constants, state at +0x4c..0x58); suffix _B twin not provable.
+0x145024a20	agree	Large dispatch on FourCC option tags calling setsockopt/ioctlsocket/WSAIoctl, queue size, push, etc.; sets socket option by tag.
+0x145027470	agree	Null check; if state not 0/3: sends 'disc' tag, 'abrt' to sub-object, saves state, sets state 3 (disconnecting). Matches begin-disconnect-if-active; header shows old name.
+0x1450278b0	agree	Binary search of prime table for n/max_load, sets next-resize threshold; picks bucket count.
+0x145027950	agree	EASTL-style prime rehash policy: if size exceeds threshold computes new prime bucket count via table search, returns {rehash flag, count}.
+0x145027fd0	agree	Returns true if object flag zero else calls Semaphore_AcquireTimed with constant timeout, returns >0.
+0x14502c2b0	agree	TLS PRF P_hash: HMAC(seed) A(i) iteration, output expanded in chunks to param_1 with copied label+seed.
+0x14502c400	agree	Builds 13-byte label+client/server random seed, calls PRF PHash for 0x30 output, zeroes premaster at +0x1d77 when output is master secret slot.
+0x14502c930	agree	TLS1.3 message_hash: hashes transcript, resets it, writes synthetic handshake header type 0xfe + hash len, re-adds hash.
+0x14502cd00	partial	TLS1.3 handshake secret/traffic key derive (HKDF-expand-label, client/server hs secrets, keys, IVs); role right but 'Openssl' qualifier not provable from body.
+0x1450313b0	agree	Parses ServerHello: version, random (HelloRetryRequest magic compare), session id, extensions (0x2b), cipher suite lookup, then triggers handshake key derive.
+0x1450320f0	agree	Builds ServerKeyExchange (type 0x0c): params + signs hash of randoms/params with private key (RSA/PSS), sends handshake msg.
+0x1450329d0	agree	Parses ClientKeyExchange: RSA-decrypts premaster with PEM private key, version check, then derives master secret via PRF inner; header shows old name DeriveMasterSecret.
+0x145032c60	agree	Builds/signs CertificateVerify (msg 0x0f) with private key, TLS1.3 context string vs 1.2 hash, PSS padding, sends.
+0x1450346a0	agree	Reads 5-byte TLS record header via Live_Socket_Recv, validates length (<0x9001), SSLv2 hello detect, reads body, decrypts/processes.
+0x145035110	partial	Adds entry to global linked list after dedupe (compare + memcmp of DER-like blob), allocates and copies 0x128 struct; plausible 'AddUnique' for cert list; 'Trusted' not provable (old name SessionCache); caller supplies parsed certs.
+0x145035300	agree	Parses PEM bundle: loops Ossl_PemCert_CheckBegin, base64 decode, parse cert struct, optional verify, adds each via list add.
+0x145036580	agree	HPACK header field encoder: static table (0x3d entries) and dynamic table lookup, indexed/literal-with-indexing emit, prefix ints, Huffman string encode.
+0x1450370e0	agree	HPACK string literal encode: Huffman code table lookup, bit packing, length prefix with 7-bit int, or raw copy when Huffman flag off.
+0x1450385f0	agree	Frees wide string buffer (count*2 bytes): for >=0x1000 uses aligned header at -8 with sanity check, frees via global allocator vtable.
