@@ -15,3 +15,4 @@ S5K	done	9bc5db87d1a59a1c02d32b76d41398d8dc866162	-	2026-12-11T12:55:06Z	no new 
 S5L	claimed	-	-	2026-12-11T12:55:08Z	cloud: function rows + demote
 S3RC2	failed	-	-	2026-12-11T12:58:27Z	not run: apply.py writes only verify rows (kb.py verify engine-re-blind) and skips the 1175 addrs in applied.json; per Marcel: re-queue as S3RC2-verify with the KB lock held, saying whether applied.json holds
 S5N	claimed	-	-	2026-12-11T13:15:47Z	cloud: rows via apply_cli.py + demote
+S5L	done	99dc597271a9684bae4ee4b76442781bae17a1d8	-	2026-12-11T13:21:05Z	383 rows to L2 (300 raise + 82 rename in functions.tsv, 1 record), 3 disagree rows got DISPUTE(V) note (already L1, old names); kb_lint --structural 0 err/121 warn; binding.py check 0 err; pytest 96 ok 1 skip
