@@ -1,0 +1,4 @@
+0x144e3b960	disagree	Body is the shared RPC response handler (decode GrantTokenResponse, log error, DeliverResponse), not a Send; only ThirdPartyMobile qualifier (RpcReq_Copy/RpcJobWrapper_CopyCtor_GrantThirdPartyMobile) is right; should be HandleRpcResponse
+0x144e3ccf0	disagree	Body is the shared RPC response handler (decode GrantTokenResponse, log error, DeliverResponse_144e3c8e0), not a Send; GrantTokenByOtc qualifier from RpcReq_Copy/Release callees is right; should be HandleRpcResponse
+0x145239220	disagree	Not DCT16: stage 1 rotates input pairs (15,0),(13,2).. with cospi_1/31 (0x3fec/0x324) etc, odd outputs negated, 0x2d41 final stage, 14-bit rounding = VP9/AV1 forward ADST16 (fadst16), all-zero early out
+0x1448183b0	disagree	Body is structurally identical to the dictMatchState greedy variant (reads ms+0xf8 dms->window fields, dictIndexDelta logic), not an ExtDict (ms->window.dictBase) compressor; only the three search callees differ.

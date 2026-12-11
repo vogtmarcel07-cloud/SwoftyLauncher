@@ -1,0 +1,4 @@
+0x1451ac590	SKIP	-	-	-	-	8-lane AVX batched float matrix recurrence over 8 arrays; no strings or named callees, purpose not provable
+0x1443222f0	SKIP	-	-	-	-	Reads many UI property nodes and builds index lists, but node roles and strcmp literals are unnamed; purpose ambiguous
+0x144f5acb0	SKIP	-	-	-	-	Numeric prefix-sum moment regression with min-envelope over a window; domain unclear, no strings or named callees
+0x142fb86f0	ADD	game	Game_Populate_TimeTrialLeaderboardRowViewModel	void f(longlong, longlong*, undefined8, undefined8)	pat:calls Vm_LeaderboardRowViewModel_BindNodes then sets string/bool/UIDB-ref nodes (rank via Ui_Format_UInt64_WithUnitSuffix index+1); xref:0x1592f1470	Binds row view-model nodes, writes formatted rank and name strings, a UIDB ref, a is-local-user bool via Ne_UserId_Equals compare against current user, then calls Game_TimeTrialLeaderboard_UpdateSelectionNodes on the owner. Fills one time-trial leaderboard row from an entry.

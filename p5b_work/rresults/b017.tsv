@@ -1,0 +1,4 @@
+0x1440e60c0	SKIP	-	-	-	-	Ray/segment versus cone- or cylinder-like volume with quadratic solve and rotation matrices; owning type and role not provable from the body
+0x142c3d1e0	SKIP	-	-	-	-	Large stateful method filtering 0x30-byte records by a time window and rebuilding vectors; no strings or identifying callees
+0x144cadf80	SKIP	-	-	-	-	Ring-buffer copy and vtable-dispatch loop (possibly stream or audio buffering) with no strings or named callees to ground a role
+0x144433bf0	SKIP	-	-	-	-	Collects map values, dedups 0xa8-byte records, djb2-hashes strings and picks the most frequent; purpose not provable

@@ -1,0 +1,8 @@
+0x1417d1db0	partial	Dtor: sets vtable to vt_FeTile_TileBase after unlinking 16 intrusive-link slots, then 6 more (22 total, not 26); each slot unlinks node and calls Vm_Release_Node(_DAT_146ca54f8,..). Role right, count in name wrong
+0x14084a6e0	agree	Pooled intrusive list resize (param1 list, new size, limit): shrink/grow, node alloc stride 0x28 via allocator vtable+0x18, InsertBefore_14084aff0 callee, errno 0x16/0xc trace; generic element ok
+0x1421666b0	partial	Same pooled-list Resize template, node stride 0x18 (8-byte payload), callee named InsertBool_GrowOnFull; body shows nothing bool-specific (identical shape to Elem8), so Bool qualifier unprovable
+0x143204440	agree	Pooled list Resize; node stride 0x60 = 16 B links + 80 B payload, callee Elem80_InsertBefore_B; matches Elem80
+0x14320d6e0	agree	Pooled list Resize; node stride 0x18 = 16 B links + 8 B payload, callee Elem8_InsertBefore; matches Elem8
+0x143213f60	agree	Same pooled list Resize/SetCapacity template, stride 0x18, unnamed callees FUN_143214870/af0; Inst name is only an address tag, role (resize to new_size with limit) provable
+0x1438f9b50	agree	Same pooled list resize template, stride 0x18, callee Vm_NodeEntryMap_PooledDList_Insert8_GrowOnFull supports vm subsystem and DList SetCapacity role
+0x143983500	agree	Same pooled list resize template, stride 0x18, unnamed callees FUN_1439840b0/e10; role resize/SetCapacity provable, subsystem core by shared Ne_ helpers

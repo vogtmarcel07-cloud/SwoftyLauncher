@@ -1,0 +1,7 @@
+0x1421f41d0	SKIP	-	-	-	-	Three near-identical option-store lookups binding callbacks into slots; option keys and owner class not provable
+0x14106cf30	ADD	career	Career_RndHeads_Assign_GroupsToEntrants	void f(longlong*)	pat:calls Career_RndHeads_SelectGroupForLocalEntrant and Career_RndHeads_Link_EntryToGroupAndFlag per entrant; xref:0x15929d5a8	Iterates entrants (flag 0x10), looks up hashed group map, selects a group via Career_RndHeads_SelectGroupForLocalEntrant, removes it from a free-group vector, then links entry to group; alternate branch when param_1[0x53]==0 matches one entrant identity and links it.
+0x14418b140	SKIP	-	-	-	-	String-keyed nested list lookup with refcount releases; purpose ambiguous
+0x142e3e790	SKIP	-	-	-	-	Transform offset accumulation plus sincos and hashed map updates; role not provable
+0x14411a570	SKIP	-	-	-	-	Virtual-heavy list swap logic with no identifying strings or callee names
+0x1434aac90	SKIP	-	-	-	-	Arena allocator node-chain init of unknown container; ambiguous
+0x144c73e60	SKIP	-	-	-	-	Descriptor table build with dedup of pointers; class unknown and body truncated

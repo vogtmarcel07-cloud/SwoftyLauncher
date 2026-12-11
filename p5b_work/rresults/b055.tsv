@@ -1,0 +1,4 @@
+0x145072f20	SKIP	-	-	-	-	large array compaction with hashed refcount removal and ray/overlap tests; purpose ambiguous
+0x1451fee20	SKIP	-	-	-	-	SIMD image/pixel processing body with no strings or named callees; ambiguous
+0x145324200	SKIP	-	-	-	-	pixel/block processing with stack buffers; no strings or named callees; ambiguous
+0x1404ed5d0	SKIP	-	-	-	-	braced field-by-field text formatter with unreadable format strings; struct purpose not provable

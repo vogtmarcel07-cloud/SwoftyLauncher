@@ -1,0 +1,4 @@
+0x144922e40	agree	RPC response decode handler: allocs 0x50 obj via Live_PublishAdeptEnvelopesResponse_Construct, logs decode errors, dispatches via Live_EadpAsync_InvokeCompletionHandler_C; template twin of other Eadp handlers
+0x1449f6e70	agree	Same handler template; allocs 0x58 obj via Live_GrpcHealthCheckResponse_Ctor, Live_HealthReq_CopyInit/CopyCtor, dispatches via Live_EadpAsync_InvokeCompletionHandler_B; name matches
+0x144ae3b50	agree	Same handler template; allocs 0x68 obj via Game_Eadp_SearchPlayersResponse_Construct, PlayerSearchRpcJob copy/release, dispatches via Live_PlayerSearchRpc_DispatchResponse; param_2 is a vtable object not void* ctx
+0x145227be0	partial	SSE2 16-point 1D transform over 16 rows of 8 shorts: pmaddwd with const tables, (x+0x2000)>>14, packssdw, add/sub butterflies, 128 shorts out; structure (rotations at input, add/sub at output) looks inverse DCT, direction not stated in name

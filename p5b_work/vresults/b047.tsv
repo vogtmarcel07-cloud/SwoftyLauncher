@@ -1,0 +1,6 @@
+0x144b57350	agree	Template RPC response handler; allocs 0x50 Live_SubscribeToFriendsPresenceResponse_Ctor, decode-error path, delivers via Live_PresenceRpcJob_DeliverResponse_SubscribeToFriendsPresence; FriendsSubReq copy/release
+0x144b58820	agree	Same template; allocs 0x50 Live_UnsubscribeFromPlayerPresenceResponse_Ctor; release helper Live_PresenceService_UnsubscribeFromPlayerPresence_RpcJobRelease; deliver via unnamed 144b331d0 (singular Player per ctor name)
+0x144b599b0	agree	Same template; allocs 0x50 Live_UnsubscribeFromPlayersPresenceResponse_Ctor; PlayersUnsubReq copy ctor; deliver Live_PresenceRpcJob_DeliverResponse_144b33bf0 (plural Players per ctor name)
+0x144b5ab40	agree	Same template; allocs 0x50 Live_UnsubscribeFromFriendsPresenceResponse_Ctor; FriendsUnsubReq copy/release; deliver via unnamed 144b34610
+0x144b5bcd0	agree	Same template; allocs 0x70 Live_GetPresenceSubscriptionsResponse_Ctor; PresenceSubs copy, ClearSubscriptions release; deliver Live_PresenceRpcJob_DeliverResponse_GetPresenceSubscriptions
+0x144b5ce70	agree	Same template; allocs 0x60 Live_GetDirectJoinTokensResponse_Ctor; GetDirectJoinTokens RpcJobRelease; deliver Live_PresenceRpcJob_DeliverResponse_GetDirectJoinTokens

@@ -1,0 +1,2 @@
+0x1452142c0	SKIP	-	-	-	-	SSE2 16-row x 8-col fixed-point butterfly transform (pmaddwd, +0x2000>>14, packssdw); resembles a 16-point inverse DCT but direction/codec not provable and no callers or strings; skipped
+0x145217ee0	SKIP	-	-	-	-	Same SSE2 16x8 14-bit fixed-point butterfly transform as sibling at 0x1452142c0; only data refs, no strings or named callees; skipped

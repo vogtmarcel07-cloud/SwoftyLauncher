@@ -1,0 +1,5 @@
+0x141b7cec0	SKIP	-	-	-	-	Large destructor releasing many intrusive handles; no distinguishing behaviour or class role provable
+0x1434ac280	SKIP	-	-	-	-	Long unrolled allocator-based node construction of an unidentified container set; role ambiguous
+0x1438122e0	SKIP	-	-	-	-	Vtable-only handler dispatching UI notifications and queue events; no strings, semantics ambiguous
+0x144288220	SKIP	-	-	-	-	Vtable-only AABB transform routine with unclear context; ambiguous
+0x143f5ef00	SKIP	-	-	-	-	Vtable-only network/request state routine with mixed logic and no strings; ambiguous

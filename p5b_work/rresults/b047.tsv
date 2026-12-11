@@ -1,0 +1,3 @@
+0x1451acf80	SKIP	-	-	-	-	Huge unrolled AVX 8-lane float matrix/solver routine, only data-referenced; no strings or callees, semantics not provable
+0x143b52c30	SKIP	-	-	-	-	Two-string hashed map lookup (x33 string hash) with insert fallback; container and key meaning not provable, truncated body
+0x14514d170	SKIP	-	-	-	-	Large SIMD-style body with many auVar temporaries and no strings or named callees; role not provable

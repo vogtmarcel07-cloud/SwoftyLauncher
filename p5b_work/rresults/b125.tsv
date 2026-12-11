@@ -1,0 +1,7 @@
+0x14347e7d0	SKIP	-	-	-	-	Randomised vector/position generation from rand with ranges; semantic role (particle spawn?) not provable
+0x143f27d30	SKIP	-	-	-	-	Locked red-black tree node erase by u32 key plus push to vector with errno EINVAL on miss; owner class unknown, generic container glue
+0x1452195a0	SKIP	-	-	-	-	Fixed-point SIMD butterfly transform of 8 vectors; exact transform kind not provable
+0x14101a5a0	SKIP	-	-	-	-	Hash-map upsert keyed by u16 with two copied strings and array; no identifying strings or callees
+0x1425a5360	SKIP	-	-	-	-	Purchase-related callback lambda with many unnamed callees; role ambiguous
+0x144d086c0	SKIP	-	-	-	-	Bitmask-selected sparse basis table multiply switch on format; purpose unclear
+0x144817bf0	ADD	core	Ne_Zstd_CompressBlock_Greedy_DictMatchState	longlong f(longlong ms, longlong* seqStore, int* rep, int* src, longlong srcSize)	pat:single hash-chain search call per position selected by clamp(minMatch 4..6) = greedy depth 0;pat:dms window (dictEnd/dictIndexDelta) at param_1+0xf8 with repcode check via Count2Segments;xref:0x159334c88	Zstd block compressor: rep[0]/rep[1] checked at ip+1 using Ne_Zstd_Count2Segments across prefix and dictionary segments, else one of three mls-specific HC searchers (FUN_144838370/780/ba0) selected by minMatch clamp 4..6, backs up match, copies literals, no second lazy search so greedy; dict-match-state variant.

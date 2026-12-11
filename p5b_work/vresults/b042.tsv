@@ -1,0 +1,6 @@
+0x144a41960	partial	Template EADP RPC op invoker (Live_MutePlayerOp_CopyCtor, Live_MutePlayerResponse_Ctor alloc 0x50, DispatchCompletion_A3cc50); role is MutePlayer but name prefix Ne_/core and "InvokeRpcOp" differ from sibling Game_Eadp_Rpc_Call_* naming
+0x144a42ce0	agree	Same RPC-call template: Live_UnmutePlayerOp_CopyCtor, Live_UnmutePlayerResponse_Ctor (0x50 alloc), DispatchCompletion_A3d370; matches Unmute
+0x144a44060	agree	Same template: Live_BatchVerifyMutedPlayersOp_CopyCtor, ..Response_Ctor (0x68 alloc), MuteBatchVerify_ReleaseMembers, DispatchCompletion_A3da90
+0x144a453a0	agree	Same template: Live_MuteListMutedPlayers_CopyConstruct, Live_ListMutedPlayersResponse_Ctor (0x78 alloc), DispatchCompletion_A3e2b0
+0x144a46760	agree	Same template: Live_MuteListMutedPlayersStreaming_CopyConstruct, ..StreamingResponse_Ctor (0x68 alloc), InvokeResponseCallbacks
+0x144a6f0f0	agree	Same template: Live_GameInviteCallbacks_CopyCtor, Live_GameInviteSub_CopyCtor, Live_SubscribeReceivedInviteNotifResponse_Ctor (0x60 alloc), EadpRpcResponse_InvokeCallback

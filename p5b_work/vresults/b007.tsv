@@ -1,0 +1,4 @@
+0x1427036d0	agree	Introsort on 16-byte shared_ptr-like elements (ptr+ctrl block, atomic dec refcount, vtable dispose); compares int at *ptr+0x98; median-of-3 helper, 3-way partition, heapsort fallback at depth<1, insertion sort tail, threshold 0x210 bytes.
+0x143f5f8a0	agree	Copies base path (self+0x78, 0x104 buf), bounded-appends relPath, queries backend vtable+0x20, allocs 0x2f8 request, enqueues into one of 3 priority lists, Ne_FileSystem_AsyncRequestMap_InsertKey + semaphore post; errno trace on failure.
+0x1427008f0	agree	Same introsort on 16-byte shared_ptr-like elements as sibling sort templates but key is int at *ptr+4; heapsort fallback, median-of-3 helpers FUN_1427015a0/FUN_142701390, insertion sort tail.
+0x142701750	agree	Twin of the offset-4 introsort template: 16-byte shared_ptr elements keyed by int at *ptr+4, heapsort fallback (FUN_1427021f0), median helper FUN_142702400, recursive on smaller half, insertion sort tail.

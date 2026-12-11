@@ -1,0 +1,6 @@
+0x144b07320	partial	Template RPC response handler (decode, build Live_PlayerCardBatchGetFirstPartyIdsResponse_Ctor 0x88, log, Live_EadpRpcResponse_InvokeCallback); method provable, but body is a response handler not a job runner so RunRpcJob qualifier is loose
+0x144b51c10	agree	Same RPC response template; allocs 0x60 Live_ConnectToPresenceSessionResponse_Ctor, delivers via Live_PresenceRpcJob_DeliverResponse; request copy Live_PresenceConnect_CopyConstruct
+0x144b52d70	agree	Same RPC response template; Live_GetPlayerPresenceResponse_Ctor (0x60), request Live_PlayerPresenceRpcRequest_CopyCtor, delivers via DeliverResponse_GetPlayerPresence
+0x144b53ed0	agree	Same RPC response template; Live_GetFriendsPresenceResponse_Ctor (0x60), request Live_FriendsPresenceRpcRequest_CopyCtor, delivers via DeliverResponse_GetFriendsPresence
+0x144b55030	agree	Same RPC response template; Live_SubscribeToPlayerPresenceResponse_Ctor (0x50), request CopyCtor/RpcJobRelease, delivers via DeliverResponse_SubscribeToPlayerPresence
+0x144b561c0	agree	Same RPC response template; Live_SubscribeToPlayersPresenceResponse_Ctor (0x50), request Live_PlayersSubReq_CopyInit, delivers via DeliverResponse_SubscribeToPlayersPresence (plural distinct from singular)

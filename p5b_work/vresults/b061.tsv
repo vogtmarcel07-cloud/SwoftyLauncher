@@ -1,0 +1,7 @@
+0x142992b80	agree	Iterates entrant rb-tree, writes reflected fields, 5x Game_TyreWearLapData_WriteReflected (stride 0x39*8) plus id/int/byte fields chosen by identity match; matches TyreWearLapsPerEntrant
+0x14483b220	agree	Zstd row-hash best-match: hash4 mult 0x9E3779B1, 16-wide tag row SIMD pcmpeqb, dictMatchState second pass via Ne_Zstd_Count2Segments, 4-byte match min (mls4)
+0x1448f1900	agree	HarfBuzz GPOS CursivePosFormat1 apply: coverage lookup, SkippingIter_Prev, entry/exit AnchorFormat1/2/3 GetAnchor, direction switch 4-7 offset adjust, attach_type=2 (cursive) set
+0x144d89b10	agree	HTTP/2 session pump: 24-byte preface constant, frame header parse (len24,type,flags,stream31), HEADERS/RST_STREAM handling, ProcessFrame loop, stream close, PING/timeouts, socket poll
+0x1448b8880	agree	Introsort/quicksort of 2-byte elements with median-of-3, 3-way partition, rotates, insertion-sort tail; comparator Ne_Font_CffCharset_CompareGlyphNamesBySid(ctx)
+0x1418a3b60	agree	Calls Game_PlayerCustomisation_ResolveSystems on 5 sub-slots (+0,0x90,0x120,0x1b0,0x240), each followed by RobinHoodMap lookup of one key stored at +0x48/0xd8/0x168/0x1f8/0x288, errno EINVAL trace if missing
+0x1444007a0	agree	Camera manager add/remove: add pushes cam+0x18 to vector (mgr+0x58), ResizeCameraArray on first, notifies listeners vtbl+8; remove clears slot entries (stride 0x270), erases from lists +0x50/+0x58, vtbl+0x30, notifies vtbl+0x10

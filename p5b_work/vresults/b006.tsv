@@ -1,0 +1,5 @@
+0x14052c300	agree	Writes '{\n', optional header via Game_Build_AnalyticsRecordHeader_A (vcall emit, indent-padded), then float@+0x60, float@+0x64 (printed if nonzero), int@+0x68 (if nonzero), indent copy and closing '}'; matches FloatFloatInt record serializer
+0x144c49c80	agree	CELT-style clt_mdct_forward: windowed fold of input (overlap, window, stride param_7), pre-rotation with twiddles, bit-reverse via short table, FUN_144c499a0 FFT, post-rotation writing strided output; shift selects sub-lookup
+0x14398ad80	agree	Returns 0x16 (EINVAL, sets TLS errno) on null args or strlen>0x40; copies key to 64B buffer, equal_range on RB-tree at +0x50 by key strcmp, scans range for node whose value (node+0x88) strcmp==param_2, RB-erases it, decrements count at +0x58, frees; returns 0
+0x144832f40	agree	zstd ZSTD_BtFindBestMatch ExtDict with 5-byte hash multiplier 0xCF1BBCDCBB000000 (prime5bytes), BT insert/update, Ne_Zstd_Count2Segments for dict segment, offset+3 encoding via repcode-cost compare
+0x1448339f0	agree	Identical twin of Mls5 ExtDict BtFindBestMatch but hash multiplier 0xCF1BBCDCBF9B0000 (prime6bytes), confirming minMatch 6; same Count2Segments dict handling

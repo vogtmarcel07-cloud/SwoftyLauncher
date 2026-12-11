@@ -1,0 +1,4 @@
+0x143eaa3d0	SKIP	-	-	-	-	pool slot release destructor with unknown owner class; no strings, ambiguous
+0x14523cad0	SKIP	-	-	-	-	SIMD pixel filter with bit-depth switch; no strings or callees, role not provable
+0x141b8c740	SKIP	-	-	-	-	destructor releasing repeated intrusive-list nodes; class unknown
+0x142e3ba90	ADD	game	Game_FrontendCar_SpawnOrOverrideFromVehiclePackage	void f(longlong)	pat:calls Game_VehiclePackage_BuildAssetPaths then Game_FrontendSceneCarManager_SetCarOverride or SpawnCarAtPlacement;pat:else inserts copy of car override into std::map keyed by slot id	Builds vehicle package asset paths, then for a free scene-car slot applies a car override from an optional, or spawns a car at placement if fewer than 3 slots exist, otherwise stores the override in a keyed map; records the resulting handle at +0x6ab0.

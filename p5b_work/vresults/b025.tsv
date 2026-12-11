@@ -1,0 +1,6 @@
+0x1448172c0	agree	Zstd lazy-generic depth0: min(minMatch,6) selects 3 hash-chain searchers (FUN_14482c090/330/5e0), rep0/rep1 checks, backward match extend, literal copy into seqStore, 16-bit litLength/matchLength overflow flags, rep save at end
+0x140d31040	agree	MSVC-style introsort on void** (8-byte elems): insertion sort <0x108 bytes, heapsort when depth<1, median-of-3/ninther, equal-range 3-way partition, recursion on smaller half; key = (u16)(x<<14)|(u16)(x>>16) of *elem int32
+0x140975480	agree	Same introsort on 8-byte records (u16 at +0, int32 key at +4; bytes 2-3 not moved); signed int compare of key at offset 4; insertion/heap/ninther/3-way partition, depth*0.75 recursion
+0x1435bc1c0	agree	Per-driver flag shift (0xc stride) then loop over 0x44-byte pending entries: countdown by dt using game clock, on expiry Sess_Rules_QueueInfringementEvent + Hud_PushProIncidentPointsMessage, increments counter, removes entry by swap-with-last
+0x144d72460	agree	printf engine: parses flags - 0 * width .precision, h/l/ll/q/I64 length, handles %% A C e/f/g s/S x/X a(ipv4) c d/i n o p u; digits to stack buffer, emits via helper, bounds by dst_size, NUL terminates, stack cookie
+0x1410d35d0	agree	Byte-for-byte twin of 0x140d31040 logic: introsort on pointer array keyed by (u16)(*p<<14)|(u16)(*p>>16), insertion/heapsort/ninther/3-way partition; twin naming A is fine

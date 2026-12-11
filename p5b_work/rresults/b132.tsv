@@ -1,0 +1,6 @@
+0x1440bc330	SKIP	-	-	-	-	Byte-vector copy-assign with NUL terminator plus two state-field resets in an unknown owner class; role not provable
+0x140635e80	SKIP	-	-	-	-	Scalar deleting destructor of an unidentified class with seven std::string members and a refcounted ptr; class role unknown
+0x142a96a00	ADD	ent	Ent_Apply_EntrantCustomisationDecals	void f(longlong, char)	pat:finds entrant record by id then fetches vehicle/driver customisation and fills decal slots;xref:0x1592e238c	Looks up the entrant (Sess_Match_EntrantIdentity_Thunk), gets vehicle customisation via Ent_Get_VehicleCustomisation_Thunk or driver customisation via Wear_Get_DriverCustomisation_Thunk, fills decal slots with Career_Fill_CustomisationDecalSlots_A/B and applies them to the slot objects; param_2 selects the alternate reset path.
+0x1451af1f0	SKIP	-	-	-	-	AVX batched (8-wide SoA) 3x3 matrix/transform math with SIMD shuffles; exact operation not provable
+0x140dfeda0	SKIP	-	-	-	-	Destructor of a large container-owning class (hash maps, free lists); class role unknown
+0x144ff25c0	SKIP	-	-	-	-	Biquad-like filter coefficient generation with stack-array chunking; purpose and owner ambiguous, body partly opaque

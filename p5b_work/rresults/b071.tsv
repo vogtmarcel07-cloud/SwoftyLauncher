@@ -1,0 +1,7 @@
+0x142de6290	SKIP	-	-	-	-	Sort partition helper over 224-byte records with opaque comparator; element type unknown
+0x143923210	ADD	core	Ne_BitSet16_DivRem_Signed	int f(void* a, void* b, void* quot, void* rem)	imm:0x16;imm:0xc;pat:takes abs of operands; zero divisor -> errno EINVAL; a<b shortcut; calls Ne_BitSet16_DivRem; restores remainder sign	Signed wrapper around the 16-bit-limb big-integer DivRem: absolute values, a<b shortcut (quotient 0, remainder a), zero-divisor EINVAL, ENOMEM on null buffers, calls Ne_BitSet16_DivRem, restores remainder sign, recalculates bit length.
+0x144dc9fe0	SKIP	-	-	-	-	Opaque expansion over 0x118/0x1f8-byte records; purpose not provable
+0x1434ad3b0	SKIP	-	-	-	-	Randomized float parameter generation into many out-pointers; no clear semantic
+0x1447af170	ADD	core	Ne_Zstd_DecompressMultiFrame	size_t f(void* dctx, void* dst, size_t dstCap, const void* src, size_t srcSize, const void* dict, size_t dictSize, const void* ddict)	imm:0x184d2a50;imm:0xec30a437;pat:skippable frame skip, dictionary entropy load, raw/RLE/compressed blocks, XXH64 checksum	Zstandard multi-frame decompress loop: skips skippable frames (0x184D2A5x), loads dictionary entropy via Ne_Zstd_LoadEntropy, iterates blocks (RLE via memset, raw via memcpy, compressed via block decoder), updates XXH64 and verifies frame checksum.
+0x1451c0600	SKIP	-	-	-	-	Struct validator/clamp with version ids 0x1010001/0x1020001 returning 0x8026xxxx codes; owning library not identifiable
+0x144cbc4b0	SKIP	-	-	-	-	Unrolled DSP kernel with circular buffers; purpose ambiguous

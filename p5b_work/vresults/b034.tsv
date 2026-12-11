@@ -1,0 +1,6 @@
+0x14483ba30	agree	Row-hash zstd lazy matchfinder: 32-bit hash *-0x61c8864f (prime4bytes) of 4 bytes, 32-entry tagTable rows with AVX pshufb/pcmpeqb tag match, dms (param_1+0xf8) probe via Ne_Zstd_Count2Segments; mls4 provable
+0x14483d340	agree	Same row-matchfinder dictMatchState body; 64-bit hash mult -0x30e4432345000000 = prime5bytes<<24 on 8 bytes -> mls5; tag rows, dms probe, Count2Segments
+0x14483ecc0	agree	Same row-matchfinder dictMatchState body; mult -0x30e4432340650000 = prime6bytes<<16 -> mls6; tag rows, dms probe, Count2Segments
+0x1404ecbd0	agree	Protobuf ParseFromStream: clears fields (strings/shared_ptr/bools) then tag loop with 21 tags 0x0a..0xa8 (msg, strings, varint u32, bools); end-tag returns 1; unknown-field skip; message-merge clear variant
+0x1438d79e0	agree	Destructor: 20 identical blocks (0x20 stride from 0x88..0x2e8) unlink intrusive list node, Vm_Release_Node, then DeleteCriticalSection(+0x58), PooledList_SetCapacity, vtable free; 20 node-ref slots + critsec
+0x1416b9ee0	agree	Builds CustomDriver setup struct with string literal 'CustomisationIdle', calls Game_FrontendSceneManager_FindOrCreateNewCustomDriver then SetupCustomDriver; refcounted string handling

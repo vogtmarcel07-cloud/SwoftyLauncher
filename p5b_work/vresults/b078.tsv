@@ -1,0 +1,7 @@
+0x142dd2600	agree	Introsort on ptr array, key=u32@+0x48 ^ u32@+0x50; insertion sort below 0x108 bytes, heapsort fallback when depth<1, median-of-3/ninther, 3-way partition, depth*=3/4, recurses on smaller part
+0x1440545d0	agree	FNV-1a (0xcbf29ce484222325, 0x100000001b3) over 4 bytes of u32 key; bucket lookup returns node+0x18 if found; else allocs 0xf8 object via allocator vtable, inits, inserts into list, rehashes on load factor; flag stored at +0x14
+0x144dcb940	agree	Builds 8 OBB corners from double centre + float axes/half-extents (floats at 0x24..0x44), then min/max over all corners into out[0..2]=min, out[3..5]=max, inited +/-DBL_MAX
+0x1417b48a0	agree	Buffered rotate (libstdc++ __rotate_adaptive pattern) on 8-byte elements: len1<=len2 and <=buf -> buffer first half; elif buf<len2 -> triple reverse; else buffer second half; result ptr via *param_1
+0x142de9930	agree	Same buffered rotate template on 8-byte elements: copy to buffer + memmove, or triple-reverse fallback when buffer too small; len1==0 returns last, len2==0 returns first; result via *param_1
+0x1435dcd50	agree	Same buffered rotate template on 8-byte elements: copy to buffer + memmove, or triple-reverse fallback when buffer too small; len1==0 returns last, len2==0 returns first; result via *param_1
+0x1435ed090	agree	Same buffered rotate template on 8-byte elements: copy to buffer + memmove, or triple-reverse fallback when buffer too small; len1==0 returns last, len2==0 returns first; result via *param_1

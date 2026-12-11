@@ -1,0 +1,6 @@
+0x144e273b0	agree	gRPC job completion: checks error/status, on success allocs 0x60 response via FUN_144e1c550, decodes, logs, delivers via Ne_EadpRequest_DispatchCompletion; callees CopyCtor_GetTokenInfo / TokenInfoService_GetTokenInfo_RpcJobArgs_CopyCtor
+0x144e2e470	agree	Same completion template; allocs 0xb0 GrpcGrantTokenResponse, callees Live_TokenService_RpcJob_CopyCtor_AddAuthenticator / AddAuthenticator_RpcJobArgs_CopyCtor, DeliverResponse_144e2dc60
+0x144e2f800	agree	Same completion template; GrpcGrantTokenResponse_Ctor, callees TokenService_..._AnonymousToken (RpcJob CopyCtor, ReleaseMembers, RpcJobArgs_CopyCtor), DeliverResponse_144e2f3f0
+0x144e31e60	agree	Same completion template; GrpcGrantTokenResponse_Ctor, callees TokenService_..._ChangeGameState (CopyCtor, ReleaseMembers, RpcJobArgs_CopyCtor), DeliverResponse_144e31a50
+0x144e33130	agree	Same completion template; GrpcGrantTokenResponse_Ctor, callee Live_TokenService_ClientCredentials_RpcJobArgs_CopyCtor and RpcJob_CopyCtor_ClientCredentials, DeliverResponse_144e32de0
+0x144e344c0	agree	Same completion template; GrpcGrantTokenResponse_Ctor, callees TokenService_..._Exchange (CopyCtor, ReleaseMembers, RpcJobArgs_CopyCtor), DeliverResponse_144e340b0; name style differs from siblings but role correct

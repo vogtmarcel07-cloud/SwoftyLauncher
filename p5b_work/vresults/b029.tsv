@@ -1,0 +1,7 @@
+0x143ae9c40	agree	Pool-of-nodes doubly linked list resize: grows by allocating 0x28 pool header + n*0x18 nodes chained prev/next, shrinks by recycling nodes to free list, recursive copy; sets [7]=size,[8]=limit; errno 0xc/0x16/1 trace on failure
+0x143f55780	agree	Byte-identical template of the 0x143ae9c40 pooled DList resize (node stride 0x18); calls InsertBefore_143f56090 and free helper 143f56330; sets size/limit fields [7]/[8]
+0x143f7a110	agree	Same pooled DList resize template but node stride 0x178 (0x2f qwords); pool alloc via allocator vtable+0x18, recursive rebuild, errno trace 0xc/0x16/1; sets [7],[8]
+0x140179880	agree	One-shot guard (lRam==0): creates object via vtbl+8, registers 57 (0x1c8/8) entries through Ne_ActorManager_RegisterEntry, then 20 U32-key Ne_HashMapU32_FindOrInsert_Elem16 inserts into a map; name fits
+0x14002014d	agree	Standard MD5 compression: four-word state, 16-dword blocks, constants d76aa478/e8c7b756/242070db.. and 4 rounds F/G/H/I with rotations 7/12/17/22,5/9/14/20,4/11/16/23,6/10/15/21; loops nblocks
+0x143028e80	agree	Introsort on 16-byte records keyed by float at +0: insertion sort below 0x210 bytes (shifts while prev<cur = descending), median-of-3/ninther partition with equal-key handling, depth-limit heap sort fallback
+0x1432bd170	agree	Skips if pending handle at +0xe8 exists; builds request strings (printf of id, XOR ids), allocates callback object, calls Game_F1os_ReportAbuse_EnqueueRequest, stores returned handle, returns handle==0; abuse semantics rest on callee name

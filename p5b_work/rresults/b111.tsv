@@ -1,0 +1,5 @@
+0x1451ae210	SKIP	-	-	-	-	Unrolled AVX 8-wide matrix chain arithmetic; purpose not provable
+0x143b15a40	ADD	render	Render_Construct_Gfx2StudioMeshPassContext	void* f(void*)	pat:stores callback Render_Gfx2_RecordParameterStudioMeshPasses in object; TlsAlloc; 5 InitializeCriticalSection; stores this in global singleton pointer;xref:0x159315320	Constructor: sets vtable, zero/-1.0 initialises 16 large per-slot arrays, memsets a block, installs the Gfx2 studio mesh pass record delegate, allocates a TLS slot, inits five critical sections and stores this in a global instance pointer.
+0x1452c0510	SKIP	-	-	-	-	Bit-stream table header parser feeding FUN_1452c1bb0; codec identity not provable
+0x143366140	SKIP	-	-	-	-	Djb2 string hash compare of OS operation state with UI message; strings not visible, ambiguous
+0x144cba730	SKIP	-	-	-	-	Ring-buffer float DSP filter loop (delay lines); exact role unclear

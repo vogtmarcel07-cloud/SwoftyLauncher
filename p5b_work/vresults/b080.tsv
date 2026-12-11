@@ -1,0 +1,4 @@
+0x143957dc0	agree	Checks keyBits in {128,192,256}, stores flag/bits, copies bits/4 hex chars into ctx+0x10, parses hex nibbles (0-9,a-f,A-F) into key bytes, expands key via helper at ctx+0x58 and +0x148, inverse-mixcolumn tables for decrypt; errno 0x16/0x4f on error.
+0x141e667c0	agree	Three shared_ptr pairs; per element scans attribute list for id 9 (+1.0, default 1.0, clamp max0 / blend const), then compare-swap (a,b),(b,c),(a,b) when key(a)<key(b): descending 3-element sort.
+0x1405302e0	agree	Clears members then protobuf parse loop with tags 0x0a,0x10,0x1a,0x22,0x2a; uses ChosenLivery_Ctor, GetOrCreateBakedLiveryData, ChosenDecal_Ctor, PbStream_ParseLengthDelimited, repeated decals into vector; MergeFrom of livery message.
+0x14106cf30	agree	If mode==0 matches local entrant identity, links entry to group (Link_EntryToGroupAndFlag) and removes group from free list; else loops entrants with flag 0x10, hash-lookup, SelectGroupForLocalEntrant, assigns group and links.

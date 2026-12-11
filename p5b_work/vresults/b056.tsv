@@ -1,0 +1,6 @@
+0x144e81900	agree	Auth RPC exec: Live_AuthRequest_XoneClient_Ctor/CopyCtor/ReleaseMembers, EadpGetAuthResponse_Ctor, Game_Eadp_Error_ToString, delivers via RpcResponse_Deliver; variant name from callees
+0x144e82c90	agree	Twin of XoneClient body; uses Live_AuthRequest_MobileXplayIos_Ctor/CopyCtor/ReleaseMembers and own Deliver_144e82880; same auth-request exec flow
+0x144e84020	agree	Twin body; uses Live_AuthRequest_MobileXplayAndroid_Ctor/CopyCtor/ReleaseMembers and Deliver_144e83c10; auth-request exec flow
+0x144e853b0	agree	Twin body; uses Live_AuthRequest_MobileClient_Ctor/CopyCtor/ReleaseMembers and Deliver_144e84fa0; auth-request exec flow
+0x140f37d70	agree	Introsort of void* array: key=(ushort)(b[0]<<14 | u16@+2) of pointee; insertion sort below 0x108 bytes, heapsort when depth<=0, median-of-3/9 pivot, 3-way partition, recursion on smaller half
+0x1410d59b0	agree	Identical template copy of introsort by packed 16-bit key ((b0<<14)|u16@+2); insertion/heap fallback/median pivot/3-way partition; self-recursive

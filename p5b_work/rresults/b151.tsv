@@ -1,0 +1,9 @@
+0x1440abd70	SKIP	-	-	-	-	Hash-map get-or-create by uint32 id (FNV-1a) building a 0xd8 object via FUN_144053c60; element type/purpose not provable
+0x14347f650	SKIP	-	-	-	-	Random value sampler (Ne_Crt_Rand ranges, random unit vectors) writing many out params; consumer unclear, likely effect/emitter data but not provable
+0x144a18990	SKIP	-	-	-	-	String formatter switching on mode 1..5 with unseen format literals; purpose not provable
+0x140cce720	SKIP	-	-	-	-	Huge zero-init constructor of unknown class with 3 vtables; no behaviour evidence
+0x143989560	SKIP	-	-	-	-	RB-tree linear find by value then erase/rebalance; container and role unknown
+0x14112e1c0	SKIP	-	-	-	-	Allocates objects filled with random id blocks and registers them; role not provable
+0x140bcffd0	SKIP	-	-	-	-	Reflected-field write sequence with large opaque body; role not provable
+0x144dcb940	ADD	core	Ne_Compute_AabbFromObb_Double	double* f(double* obb, double* outAabb)	imm:0x7fefffffffffffff;pat:enumerates all 8 corners (center +/- 3 half-axis vectors scaled by float extents) and min/max reduces into 6 doubles; returns out ptr	Builds double-precision axis-aligned bounds {minx,miny,minz,maxx,maxy,maxz} initialised to +/-DBL_MAX from an oriented box (double center at +0, float axes scaled by float extents) by testing all eight corners.
+0x144c4e3a0	SKIP	-	-	-	-	Large numeric routine with many params and no strings or named callees; purpose not provable

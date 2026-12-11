@@ -1,0 +1,6 @@
+0x144e64440	agree	Template RPC response handler: checks error/empty, builds Live_EadpGetAuthResponse, logs via Game_Eadp_Error_ToString, delivers via Ne_Eadp_RpcResponse_Deliver_144e640f0; AuthService_ForMobileAppAndroidClient RpcReq copy/RpcJobArgs callees match name
+0x144e657d0	agree	Same template; AuthService_ForMobileAppIosClient RpcReq_Copy/RpcJobArgs_CopyCtor/RpcReq_Release; EadpGetAuthResponse_Ctor, Deliver_144e653c0; matches iOS client name
+0x144e66b60	agree	Same template; AuthService_ForMobileAppMobileServer RpcReq_Copy/RpcJobArgs_CopyCtor/Release; EadpGetAuthResponse_Ctor, Deliver_144e66750; matches MobileServer name
+0x144e67ef0	agree	Same template; Live_AuthRequest_NxBlazeServer Ctor/CopyCtor/ReleaseMembers; EadpGetAuthResponse_Ctor, Deliver_144e67ae0; role is RPC response handling for NxBlazeServer auth
+0x144e707e0	agree	Same template; Live_AuthRequest_Ps4ClientGuest Ctor/CopyCtor/ReleaseMembers; Deliver_144e703d0; OnRpcResponse role and Ps4ClientGuest variant provable from callees
+0x144e71b70	agree	Same template; Live_AuthRequest_Ps4Client Ctor/CopyCtor/ReleaseMembers; Deliver_144e71760; OnRpcResponse role and Ps4Client variant provable from callees

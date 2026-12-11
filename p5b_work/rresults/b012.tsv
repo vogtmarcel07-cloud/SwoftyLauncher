@@ -1,0 +1,5 @@
+0x141aa5150	SKIP	-	-	-	-	Builds a string-keyed hash map from entries then writes strings into holders; no strings or distinctive named callees, role not provable.
+0x144dc66e0	SKIP	-	-	-	-	Polyline length/curvature accumulation with acos and rotation math; purpose (rope, cable, path) not provable, no strings.
+0x1434ed950	SKIP	-	-	-	-	Refcounted shared_ptr list insert/dedup with errno-trace boilerplate; owning class and meaning unknown, no strings.
+0x141030230	SKIP	-	-	-	-	Series of hashed-id lookups storing component pointers into fields; ids are unnamed globals, no strings, role ambiguous.
+0x14259ae30	SKIP	-	-	-	-	Builds vector of refcounted entries from input list with feature-flag gated defaults; semantics ambiguous, no strings.

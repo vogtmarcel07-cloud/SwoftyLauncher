@@ -1,0 +1,6 @@
+0x143835960	ADD	ui	Ui_TileList_Compute_ViewportRatios	unsigned long long f(long long, float*, float*, unsigned int*)	pat:calls Ui_TileList_CacheAnchorNodePositions then derives two abs-normalised ratios (viewport start/end over total content extent) written to param_2/param_3 and sets param_4=1.0f	On a tile-list object it caches anchor node positions, picks horizontal or vertical axis by flag at +0x119, computes content extent from item count times item size, and outputs two normalised viewport ratios (scrollbar thumb style) plus 1.0f; returns 0 when not ready.
+0x144fac6c0	SKIP	-	-	-	-	Unrolled SIMD float matrix/filter kernel with no strings or named callees except memset; exact algorithm ambiguous.
+0x1412034f0	SKIP	-	-	-	-	Vector push_back/realloc template for 0x28-byte elements with nested vectors; no semantic anchors, generic template instance.
+0x142150ce0	SKIP	-	-	-	-	Insertion/merge sort template over 0xa8-byte elements with opaque comparator; no semantic anchors.
+0x143dcc380	SKIP	-	-	-	-	Large member release/teardown of many pointer fields via vtable calls; no strings or named callees to ground a name.
+0x144e10d40	SKIP	-	-	-	-	Long chain of refcounted smart pointer resets on members; no strings or named callees to ground a name.

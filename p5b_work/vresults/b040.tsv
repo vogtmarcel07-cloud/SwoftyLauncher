@@ -1,0 +1,6 @@
+0x144ef6e90	agree	Silk NLSF delayed-decision quantizer: +-10 level table with 0x66 (0.1*1024) adj, 4 survivor states, rate via ec_rates, mu*rate, sorted-state swap; body takes 10 params (extra ec_ix) so claimed proto misses one param
+0x144fb5c80	agree	libvorbisfile _bisect_forward_serialno: serial list search, GetNextPage, FindLastGranule, 0x178 per-link records, grows links array, bounds 0x10000 chunk bisection
+0x140e17230	agree	Introsort on 4-byte elems: insertion sort below 0x84 bytes, heapsort fallback at depth<=0, median-of-3/ninther pivot, 3-way partition, depth*1.5; key is 16-bit composite (byte0<<14 | u16@+2); body identical to twin B
+0x140e17a80	agree	Introsort on 4-byte elems, byte-identical logic to twin A (same 16-bit composite key byte0<<14|u16@+2, insertion<0x84, heap fallback, 3-way partition); only self-recursion address differs
+0x143dcbb30	agree	Removes Render_Shadow_ReadHardwareSettings callback entry, then releases spot/sky/cascade shadow targets, programs, many COM-like refcounted resources via vtable +8/+0x38 and refcount decrements; shutdown/release-all
+0x14114b310	agree	std::vector push_back for 0x1a8-byte element: copy-constructs 255-char fixed string (memcpy 0xff) plus inner allocator-backed vector of 8-byte items; realloc with 1.5x growth, moves old elems, destroys/frees old

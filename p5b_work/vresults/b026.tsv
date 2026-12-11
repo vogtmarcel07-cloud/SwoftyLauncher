@@ -1,0 +1,6 @@
+0x14129cfb0	agree	Introsort on void** by key ushort((x<<14)|(x>>16)) of *ptr (int): insertion sort <0x108 bytes, heapsort when depth<=0, median-of-3/ninther, 3-way partition, self-recursion with depth*3/4
+0x141e61350	agree	Walks vector at +0x2e0..0x2e8 calling virtual dtor/release on pairs, resets it, then 20 intrusive-list unlink + Vm_Release_Node(_DAT_146ca54f8, handle) slots with vtable reset to UNK_145612e48; destroy/clear role matches
+0x1440f3910	agree	Recursive tree-node walk: AABB overlap early-outs vs query box, per-leaf triangle loop with dedup list (+0x58/+0x70) and full triangle-vs-AABB SAT (face normal, 9 edge cross axes, box axes) appending hits to +0x50/+0x6c
+0x1400a12e0	agree	Poly1305 AVX block routine: 26-bit limbs (mask _UNK_1400a4100), vpmuludq 2-way, r powers precomputed, 5*limb via shift-add reduction (vpsllq 2), state in RDI h[0..4], hibit OR; no params declared
+0x145305360	agree	ref10 fe_mul: 10 limbs int32 alternating 26/25 bits, 19x (0x13) pre-multiplied g terms, 2x f odd limbs, carry rounding 0x2000000>>26 / 0x1000000>>25, 19 wraparound carry from h9
+0x144e164f0	agree	Zeroes consecutive 16-byte pointer/ctrl pairs and does atomic LOCK dec of shared-ptr use count (+8) then dispose vcall and weak count (+0xc) dec then destroy vcall; two range-release helper calls for vectors at +0xe0 and +0x138

@@ -1,0 +1,5 @@
+0x14046adf0	SKIP	-	-	-	-	Struct text serializer with unseen format strings; type not identifiable
+0x1405e8000	SKIP	-	-	-	-	Struct text serializer with unseen format strings; type not identifiable
+0x1405e9c50	SKIP	-	-	-	-	Struct text serializer with unseen format strings; type not identifiable
+0x145325580	ADD	core	Ne_Silk_DecodeCore	void f(void* psDec, void* psDecCtrl, short* xq, short* pulses, int arch)	imm:0xbb38435;imm:0x3619636b;xref:0x1593b3828;pat:SILK LCG rand constants 196314165/907633515 plus LPC synthesis and gain scaling	Opus SILK decode core: excitation built from pulses with LCG dither (0xBB38435 multiplier, 0x3619636B increment), gain inverse and fixed-point LTP/LPC short-term synthesis writing 16-bit output samples with saturation.  Matches silk_decode_core.
+0x1425b75e0	SKIP	-	-	-	-	Inventory/listener bookkeeping with several unclear branches; no unique behaviour provable

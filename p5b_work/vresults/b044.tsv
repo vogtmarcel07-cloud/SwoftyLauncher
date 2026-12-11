@@ -1,0 +1,6 @@
+0x144aa0470	partial	Body is the EADP FriendsListFriends RPC response handler (Live_EadpFriendsListFriendsResponse_Ctor 0xa0, Live_FriendsListFriends_InvokeResponseCallback); role right, but Sess_ subsystem prefix/RpcResult naming unprovable and differs from siblings.
+0x144aa17b0	agree	Allocs Live_EadpFriendsListFriendsStreamingResponse_Ctor (0x68), decode-error log, Live_FriendsListFriendsStreaming_InvokeResponseCallback; RPC response handler template.
+0x144aa28e0	agree	Allocs Live_EadpFriendsListPlatformFriendsStreamingResponse_Ctor (0x68) and calls Live_FriendsListPlatformFriendsStreaming_InvokeResponseCallback; same handler template.
+0x144aa3a10	agree	Allocs Live_EadpFriendsBatchVerifyFriendsResponse_Ctor (0x68), Live_FriendsBatchVerify_InvokeResponseCallback and ReleaseMembers; handler template.
+0x144aa4da0	agree	Allocs Live_EadpFriendsListPlatformFriendsResponse_Ctor (0x78), CloneRefHolder_ListPlatformFriends, shared InvokeResponseCallback_144a9bad0; handler template.
+0x144aa6160	agree	Allocs Live_EadpFriendsDeleteFriendResponse_Ctor (0x50), CloneRefHolder_DeleteFriend, InvokeResponseCallback_144a9c230; handler template.

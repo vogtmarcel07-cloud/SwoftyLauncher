@@ -1,0 +1,4 @@
+0x14274b340	SKIP	-	-	-	-	Four near-identical shared-ptr save-block refresh branches plus listener removal; exact role not provable
+0x141039da0	SKIP	-	-	-	-	Large SIMD transform math over a vehicle list; purpose ambiguous
+0x141b876b0	ADD	core	Ne_Sort_Introsort_SharedPtr16_Pred	void* f(void*, void*, unsigned long long, char(*)(void*,void*))	pat:insertion sort below 0x210 bytes (32 elems of 16 bytes) else median-of-3/ninther partition with depth param_3 and comparator callback param_4;pat:elements moved with refcount release of 16-byte pointer+control-block pairs	std::sort style introsort on a range of 16-byte shared/weak-ref pairs with a predicate callback (insertion sort for small ranges, median-of-three partition for larger, depth limit param_3).
+0x14420c2d0	SKIP	-	-	-	-	VM signal handler dispatching on signal ids from globals; target semantics unclear

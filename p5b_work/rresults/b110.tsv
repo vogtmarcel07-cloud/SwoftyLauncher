@@ -1,0 +1,5 @@
+0x14215f000	ADD	core	Ne_Sort_Introsort_Rec184_ByFirstByte	void f(byte*, byte*, ulonglong)	pat:insertion sort below 0x17b8 bytes (33 x 0xb8) with recursive self-call and heap fallback helpers;imm:0xb8;imm:0x17b8	std::sort-style introsort on 184-byte records keyed by the first byte (byte compare at offset 0), insertion sort under 33 elements, partition recursion with depth param_3, fallback to heap-sort helpers FUN_1421608c0.
+0x14396ba40	SKIP	-	-	-	-	large opaque body, data-only ref, no grounded behaviour
+0x143f99090	SKIP	-	-	-	-	data-only ref, errno trace ring and TLS but role ambiguous
+0x142be2380	SKIP	-	-	-	-	opaque body, data-only ref
+0x1419cf2c0	SKIP	-	-	-	-	opaque body, data-only ref, role unclear

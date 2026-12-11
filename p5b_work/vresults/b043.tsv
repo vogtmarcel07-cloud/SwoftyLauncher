@@ -1,0 +1,6 @@
+0x144a70250	partial	RPC response-completion template (decode result, build SendGameInviteResponse via Live_SendGameInviteResponse_Ctor 0x50, log error, invoke callback); it handles the result, not a call, so Rpc_Call_ is misleading; subsystem game vs Live_ callees unproven
+0x144a715d0	agree	Same template; allocs Live_GetReceivedGameInvitesResponse_Ctor (0x60), copy ctor GameInviteReceived, then InvokeResponseCallback: result handler for GetReceivedGameInvites; session subsystem not proven (callees Live_)
+0x144a72730	agree	Same template; allocs Live_GetGameJoinTokensResponse_Ctor (0x60), GameInviteTokens copy/release, InvokeResponseCallback: result handler for GetGameJoinTokens
+0x144a73ae0	agree	Same template; allocs Live_AcceptGameInviteResponse_Ctor (0x50), GameInviteAccept copy/release, InvokeResponseCallback: result handler for AcceptGameInvite
+0x144a74e60	agree	Same template; allocs Live_RejectGameInviteResponse_Ctor (0x50), GameInviteReject copy/release, InvokeResponseCallback: result handler for RejectGameInvite
+0x144a761e0	agree	Same template; allocs Live_RevokeGameInvitesResponse_Ctor (0x50), GameInviteRevoke copy/release, InvokeResponseCallback: result handler for RevokeGameInvites

@@ -1,0 +1,7 @@
+0x142125550	SKIP	-	-	-	-	Move-style copy of many tile members; no distinguishing behaviour to name uniquely
+0x1402ab1b0	SKIP	-	-	-	-	Parser over MemReadStream with hashed names; purpose unclear
+0x14483cac0	SKIP	-	-	-	-	Zstd match finder variant; variant role ambiguous
+0x14483e440	SKIP	-	-	-	-	Zstd match finder variant; variant role ambiguous
+0x14523a790	SKIP	-	-	-	-	16-int block range check; purpose unclear
+0x142debd20	ADD	session	Sess_Sort_EntrantsByRank	void f(void**, void**, long long, void*)	pat:introsort with insertion sort for small ranges; comparator Sess_Entrant_CompareByRank; pointer elements	Recursive introsort over an array of 8-byte entrant pointers (depth limit param_3, insertion sort below 0x108 bytes) using Sess_Entrant_CompareByRank as comparator with context param_4.
+0x144623df0	ADD	core	Ne_Sort_Records16ByUintKey	void f(unsigned*, unsigned*, unsigned long long)	pat:introsort on 16-byte records keyed by first uint; Ne_Crt_Memcpy for insertion shift	Recursive introsort (depth limit param_3, insertion sort below 0x210 bytes) over 16-byte records compared by their leading uint32 key, with heap-sort fallback.

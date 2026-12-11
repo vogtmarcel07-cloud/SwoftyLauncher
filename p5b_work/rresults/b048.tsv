@@ -1,0 +1,5 @@
+0x14312d3e0	SKIP	-	-	-	-	bitstream field serializer of an unknown struct, no identifying strings or callee names beyond generic WriteBits
+0x1440eb2e0	SKIP	-	-	-	-	transform matrix math on unknown scene node, ambiguous
+0x14506c760	SKIP	-	-	-	-	unnamed callees, unclear geometry routine
+0x144f66850	SKIP	-	-	-	-	large struct-offset state machine with unnamed callees, ambiguous
+0x1452c3cf0	SKIP	-	-	-	-	opaque numeric routine with unnamed callees

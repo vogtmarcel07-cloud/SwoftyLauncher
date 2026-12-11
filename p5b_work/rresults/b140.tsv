@@ -1,0 +1,7 @@
+0x144d04350	SKIP	-	-	-	-	batched 2x2 inverse-like loop but inputs come from large uninitialised stack setup; role ambiguous
+0x1451fd610	ADD	core	Ne_Image_ScaleYuv420Planes_Downscale	void f(longlong, longlong, unsigned char, int)	pat:src/dst dims compared x2 x4 x6 ratios then per-plane (0x38 Y, 0x40 U, 0x48 V; chroma dims halved) calls of scaler kernels FUN_1451fdef0/fdf70/fe010/fe120/fe350/fe960/fee20/ff830 else fallback FUN_1451fd180	Planar YUV420 image downscale dispatcher: picks 2x, 4x, 6x or 1:2 kernel by size ratio of the two image headers, runs it on Y then U and V planes with halved chroma size, optional fixed-fill filter when param_3==3, scratch buffer alloc/free, then finalises dst; fallback general scaler.
+0x14214dd10	SKIP	-	-	-	-	vector realloc-grow of 0x128-byte elements containing intrusive tree members; element type unknown
+0x141185530	SKIP	-	-	-	-	car/engine field updates with obfuscated spline eval; purpose ambiguous
+0x141245b20	SKIP	-	-	-	-	large stack-heavy career schedule loader glue; purpose ambiguous
+0x1452c2be0	SKIP	-	-	-	-	numeric float/int conversion kernel without clear role
+0x140546d70	SKIP	-	-	-	-	destructor of object with many std::string members; class unknown

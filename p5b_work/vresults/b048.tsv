@@ -1,0 +1,6 @@
+0x144bd42b0	agree	Response decode/complete template: error check at +0x18, creates Live_UploadAttachmentResponse_Ctor(0x58), parses, logs error, dispatches via Live_EadpRpcOperation_DispatchResponse; AttachmentsCollector functor copy. HandleResponse role and UploadAttachment op provable.
+0x144c16cc0	partial	Same response-handling template (Ne_EadpSubmitGameSessionResponse_Ctor, SubmitGameSession RpcJobCopy, DispatchResultCallback); op SubmitGameSession provable but body handles/decodes the RPC response, not executes the RPC, so ExecuteRpc is imprecise.
+0x144c18410	partial	Same response-handling template; op SubmitServerSession from RpcJobCopy/Release callee names, response ctor FUN_144c11650 unnamed; role is response decode/dispatch rather than ExecuteRpc.
+0x144c19b60	partial	Same response-handling template; Ne_EadpSubmitCrashReportResponse_Ctor and SubmitCrashReport RpcJob callees prove op, but role is response decode/dispatch, not ExecuteRpc.
+0x144c1b3e0	partial	Same response-handling template; SubmitAssertReport RpcJobCopy/Dtor/FunctorCopy prove op; response ctor FUN_144be7380 unnamed; role is response decode/dispatch, not ExecuteRpc.
+0x144c1cb30	partial	Same response-handling template; op ConnectionFailureReport only via RpcJobCopy name (functor/dtor are Live_Unk_, ctor FUN_144bec4b0 unnamed); role is response decode/dispatch, not ExecuteRpc.

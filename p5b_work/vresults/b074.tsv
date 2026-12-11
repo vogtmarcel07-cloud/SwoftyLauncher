@@ -1,0 +1,8 @@
+0x144835810	agree	Zstd row match finder (16-entry tag rows, SIMD tag compare, nbAttempts from searchLog capped 4), extDict branch via Ne_Zstd_Count2Segments; hash mul 0xCF1BBCDCBB000000 = prime5bytes<<24 so mls5
+0x144836dc0	agree	Identical twin of mls5 row finder with Count2Segments extDict path; hash mul 0xCF1BBCDCBF9B0000 = prime6bytes<<16 so mls6
+0x1451fd610	partial	YUV420 3-plane scaler dispatch on src/dst size ratios (2x down, 4x down, 3/4 down, plus a 2x UPSCALE branch for filter 0) else fallback FUN_1451fd180; not downscale-only, libyuv-like
+0x143f31510	agree	Locks CS, copies path, Game_Ramdisc_Found; on hit clamps size to entry len-offset, allocs via allocator vfunc +0x18, memcpy from ramdisc data +0x140, completes request; errno 2/12/5 on miss/oom/short
+0x142188bd0	agree	Vector grow/emplace-back of 0x108-byte tile objects (1.5x growth, move-construct old elems incl. intrusive-list fixups, FeTile_Construct_Tile + vtable 0x145770b58 + string member); else-branch constructs in place
+0x142189ef0	agree	Same template as 770b58 twin; only the final vtable assigned is 0x145770c08; full body read
+0x14218b8e0	agree	Same template as 770b58 twin; only the final vtable assigned is 0x145770cb8; full body read
+0x142b1c600	agree	Introsort on 0x58-byte elements keyed by first byte: insertion sort below 0xb58 (=31 elems), partition FUN_142b1cd50, depth limit, heapsort fallback

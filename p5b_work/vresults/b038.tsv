@@ -1,0 +1,7 @@
+0x141e399b0	agree	Dtor: sets vtable UNK_14574e698, unlinks and Vm_Release_Node on 19 intrusive node-list members, resets vtable to vt_FeTile_TileBase, then deleting-free via allocator vcalls (+0xe0/+0x38) if flag set.
+0x1420f8770	agree	Same template as 141e399b0 with derived vtable UNK_1457603f0 then vt_FeTile_TileBase; 19 node-list releases via Vm_Release_Node; deleting tail when param_2 != 0.
+0x140e0b9f0	agree	Introsort over pointer array; key = (byte@+0x50<<14 | u16@+0x52) as ushort; insertion sort below 0x108 bytes, heapsort when depth<=0, median-of-3/9 and 3-way partition, recursive on smaller half.
+0x140e0c260	agree	Body identical to 140e0b9f0: introsort of pointer array keyed by packed ushort (byte@+0x50<<14 | u16@+0x52); insertion/heap/median pivot/3-way partition; self-recursive.
+0x1412c9970	agree	Identical template to 140e0c260: introsort of ptr array, key packed ushort from byte@+0x50 and u16@+0x52; self-recursive; only differs by address.
+0x142ddae60	agree	Same introsort template, key = u32@+0x90 XOR u32@+0x98 (uint compare); insertion sort, heap fallback, median pivot, 3-way partition, recursive.
+0x1420ff6b0	agree	Deleting dtor: vtable UNK_145764840, drops refcounted obj at [0x4b] (atomic dec +0xc, vcall +8) and short refcount at [0x49]+4, releases ~15 intrusive node lists via Vm_Release_Node, resets vt_FeTile_TileBase, deleting tail.

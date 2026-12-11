@@ -1,0 +1,6 @@
+0x142de0fb0	agree	MSVC-style introsort on pointer array: depth limit, median-of-3/9 pivot via Sess_EntryLessThan_StateRankTime, heapsort fallback, insertion sort below 32 elems, recursive.
+0x144f952e0	agree	TLS CBC pad check, Ne_OsslSha256_UpdateBlocks, constant-time MAC extraction, inner/outer HMAC via saved ctx, AES-CBC call; matches aesni_cbc_hmac_sha256 cipher.
+0x144cc04d0	agree	8 circular delay lines with one-pole damping, 8x8 Hadamard-sign output mix to 5 channels, Householder (-2/N) feedback; fits an 8-line FDN reverb block.
+0x144d68d90	agree	Format loop skipping whitespace via ctype table, "%" handling, calls Ne_EaStdc_ScanfFormat_Parse, callback ops, jump table on conversion char.
+0x144a89740	agree	Protobuf parse: tags 0x0a/12/1a/22/2a SubMessages (EadpSocialEntityId, PlatformIdV1 x2, PlayerNetworkIdMessage x2) and 0x32 map entries (FriendInviteInviteTagsEntry) into string map at +0xa0.
+0x143ef8ab0	agree	Multiplies/inverts 4x4 matrices from two view objects, writes transposed matrices, viewport size/inverse sizes, rect and NDC transform constants, calls Render_ScenePassBlock_ComputeViewportParams.

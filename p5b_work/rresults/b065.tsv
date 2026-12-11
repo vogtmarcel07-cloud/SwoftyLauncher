@@ -1,0 +1,6 @@
+0x140dc84c0	SKIP	-	-	-	-	Rebuilds per-entrant vector and converts timestamps via localtime/diffclock into day indexes; purpose unclear, too opaque to name.
+0x1429847c0	SKIP	-	-	-	-	Writes reflected result fields per entrant with best lap results; exact record type not provable from body.
+0x143028e80	ADD	core	Ne_Sort_Introsort_Rec16ByFloatDesc	void f(void*, void*, long long)	pat:median-of-3 quicksort partition with depth limit param_3 (3/4 reduction) then heap-sort fallback and insertion sort below 0x210 bytes;pat:16-byte records compared by float at offset 0 with larger first (descending);xref:0x1592f2f94	Std introsort loop over 16-byte elements keyed by leading float, descending order: insertion sort for <32 elements, recursion on smaller partition, heapsort when depth budget exhausted.
+0x14318df00	SKIP	-	-	-	-	Constructs shared-pointer objects and vtable glue; body ambiguous/truncated in view.
+0x14392d910	SKIP	-	-	-	-	Recursive XML-style element parser with name attribute; target node type not provable.
+0x142495e90	SKIP	-	-	-	-	Bitstream deserializer of sub-objects with 3-marker reads; specific message type not provable.
