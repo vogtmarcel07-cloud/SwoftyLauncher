@@ -25303,6 +25303,11 @@ pub mod bindings {
         kind: "site",
         status: Status::Experimental,
     };
+    pub const site_Game_LobbySuperReadyHumanCount: Binding = Binding {
+        id: "site_Game_LobbySuperReadyHumanCount",
+        kind: "site",
+        status: Status::Experimental,
+    };
     pub const site_Game_Mfd_FuelMixMaxRaceGate: Binding = Binding {
         id: "site_Game_Mfd_FuelMixMaxRaceGate",
         kind: "site",
@@ -25395,6 +25400,11 @@ pub mod bindings {
     };
     pub const site_Game_SaveSlot_Selected: Binding = Binding {
         id: "site_Game_SaveSlot_Selected",
+        kind: "site",
+        status: Status::Experimental,
+    };
+    pub const site_Game_SessionEnoughPlayersCount: Binding = Binding {
+        id: "site_Game_SessionEnoughPlayersCount",
         kind: "site",
         status: Status::Experimental,
     };
