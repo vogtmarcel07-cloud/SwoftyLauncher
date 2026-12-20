@@ -579,6 +579,257 @@ fn an_added_track_gets_the_stock_ai_data_and_difficulties_of_a_seasons_own_ai_fo
 }
 
 #[test]
+fn a_seasons_car_drives_an_added_track_at_the_pace_of_the_data_its_addon_ships_at_stock_tracks() {
+    use crate::activation::own_ai::tests::{lap, times_file};
+    use swofty_formats::erp::{Erp, Fragment, HEADER_LEN, MAGIC, Resource, STORED};
+    use swofty_formats::gvdb::Record;
+    if loader_dir().is_some() {
+        return;
+    }
+    let root = std::env::temp_dir().join(format!("swofty-build-ownpace-{}", std::process::id()));
+    std::fs::remove_dir_all(&root).ok();
+    let dir = root.join("game");
+    std::fs::create_dir_all(dir.join("game_package/gamedatabases")).unwrap();
+    std::fs::write(dir.join(crate::GAME_EXE), "exe").unwrap();
+    let slot = dir.join(slot_file(SLOTS[0]));
+    std::fs::create_dir_all(slot.parent().unwrap()).unwrap();
+    std::fs::write(&slot, archive(&["eaid://ui_package/slot.uil"], 0)).unwrap();
+    // An archive of a car's AI data: its car tables hold `table`, its times a lap at `speeds`.
+    let ai_archive = |at: &str, car: &str, speeds: &[f64], table: &[u8]| {
+        let mut header = [0u8; HEADER_LEN];
+        header[..4].copy_from_slice(MAGIC);
+        header[4..8].copy_from_slice(&3u32.to_le_bytes());
+        let stored = |name: String, data: Vec<u8>| Resource {
+            name,
+            kind: swofty_formats::erp::kind("VPTimes").unwrap(),
+            unk: vec![0; 4],
+            fragments: vec![Fragment::new(*b"temp", data.len() as u64, 0x10, STORED, data)],
+            hash: [0; 16],
+        };
+        let mut resources: Vec<Resource> = ["acpd", "brpd", "copd", "crpd", "thpd", "tyre_wear"]
+            .iter()
+            .map(|ext| stored(format!("{at}/{car}.{ext}"), table.to_vec()))
+            .collect();
+        resources.push(stored(
+            format!("{at}/{car}.vp_times"),
+            times_file(table[0].into(), speeds),
+        ));
+        Erp {
+            header,
+            version: 3,
+            resources,
+        }
+        .to_bytes()
+        .unwrap()
+    };
+    let tracks = "eaid://environment_package/tracks";
+    let stock_ai = "f1_2025_vehicle_package";
+    let own = "sw_test_vehicle_package";
+    let melbourne_ai =
+        format!("2025_asset_groups/environment_package/tracks/melbourne/ai/{stock_ai}/mclaren");
+    std::fs::create_dir_all(dir.join(&melbourne_ai)).unwrap();
+    std::fs::write(
+        dir.join(&melbourne_ai).join("mclaren.erp"),
+        ai_archive(
+            &format!("{tracks}/melbourne/ai/{stock_ai}/mclaren"),
+            "mclaren",
+            &lap(20.0, 80.0),
+            b"2025",
+        ),
+    )
+    .unwrap();
+    let packages = "entrants.vehicles.vehicle_packages";
+    let records = vec![
+        Record::new("tracks._Track_instancecount_", 0, "1"),
+        Record::new("tracks.Track_0._metadata_", 2, "melbourne"),
+        Record::new("tracks.Track_0.statId", 0, "5"),
+        Record::new("tracks.Track_0.track_resource", 2, "2019"),
+        Record::new("tracks.track_resource._TrackResource_instancecount_", 0, "1"),
+        Record::new("tracks.track_resource.TrackResource_0._metadata_", 2, "2019"),
+        Record::new(
+            "tracks.track_resource.TrackResource_0.iblAssetGroupsRoot",
+            2,
+            "probes/",
+        ),
+        Record::new(
+            "tracks.track_resource.TrackResource_0.iblKey",
+            2,
+            "key_2019.assetgroup",
+        ),
+        Record::new("track_data.game_setup._TrackDataSet_instancecount_", 0, "1"),
+        Record::new("track_data.game_setup.TrackDataSet_0._metadata_", 2, "f1"),
+        Record::new(
+            "track_data.game_setup.TrackDataSet_0._TrackData_instancecount_",
+            0,
+            "1",
+        ),
+        Record::new(
+            "track_data.game_setup.TrackDataSet_0.TrackData_0._metadata_",
+            2,
+            "melbourne",
+        ),
+        Record::new(
+            "track_data.game_setup.TrackDataSet_0.TrackData_0.track",
+            2,
+            "melbourne",
+        ),
+        Record::new(&format!("{packages}._vehicle_package_instancecount_"), 0, "2"),
+        Record::new(&format!("{packages}.vehicle_package_0._metadata_"), 2, "f1_2025"),
+        Record::new(
+            &format!("{packages}.vehicle_package_0.ai_package_folder"),
+            2,
+            stock_ai,
+        ),
+        Record::new(
+            &format!("{packages}.vehicle_package_1._metadata_"),
+            2,
+            "f1cg_f1_2013",
+        ),
+        Record::new(
+            &format!("{packages}.vehicle_package_1.ai_package_folder"),
+            2,
+            "f1cg_f1_2013_vehicle_package",
+        ),
+    ];
+    std::fs::write(dir.join(GVDB), Gvdb::new(records).to_bytes()).unwrap();
+    let game = Game {
+        identity: Identity::detect(&dir, Some(1)).unwrap(),
+        dir: dir.clone(),
+        user_reg: None,
+    };
+    let store = Store::new(root.join("data"));
+    let install = |id: &str, ops: &str, files: &[(&str, Vec<u8>)]| {
+        let src = root.join("src").join(id);
+        for (name, data) in files {
+            let path = src.join(name);
+            std::fs::create_dir_all(path.parent().unwrap()).unwrap();
+            std::fs::write(path, data).unwrap();
+        }
+        std::fs::write(
+            src.join("swofty.json"),
+            format!(
+                r#"{{ "schema_version": 1, "id": "{id}", "name": "{id}", "version": "1.0.0", "author": "t",
+                     "compat": {{ "game": "f1_25" }}, "operations": {{ "assets": ["ops.json"] }} }}"#
+            ),
+        )
+        .unwrap();
+        std::fs::write(
+            src.join("ops.json"),
+            format!(r#"{{ "schema_version": 1, "ops": [{ops}] }}"#),
+        )
+        .unwrap();
+        store.install_addon(&src).unwrap();
+        store
+            .update_profile("default", |p| p.set_enabled(id, true))
+            .unwrap();
+    };
+    let put = |key: &str, tag: u8, value: &str| {
+        let hex: String = value.bytes().map(|b| format!("{b:02x}")).collect();
+        format!(r#"{{"op":"db.put-record","key":"{key}","type":{tag},"value":"{hex}"}}"#)
+    };
+    // The season's car is half as fast as the 2025 car at Melbourne.
+    let half: Vec<f64> = lap(20.0, 80.0).iter().map(|v| v / 2.0).collect();
+    let ops = [
+        put(&format!("{packages}.vehicle_package_1.ai_package_folder"), 2, own),
+        put(&format!("ai.asset_data.{own}._asset_data_instancecount_"), 0, "1"),
+        put(&format!("ai.asset_data.{own}.asset_data_0._metadata_"), 2, "mclaren"),
+        format!(
+            r#"{{"op":"file.put","source":"own.erp","target":"2025_asset_groups/environment_package/tracks/melbourne/ai/{own}/mclaren/mclaren.erp"}}"#
+        ),
+    ]
+    .join(",");
+    install(
+        "t.season",
+        &ops,
+        &[(
+            "own.erp",
+            ai_archive(
+                &format!("{tracks}/melbourne/ai/{own}/mclaren"),
+                "mclaren",
+                &half,
+                b"own!",
+            ),
+        )],
+    );
+    let ai = format!("{tracks}/testring/ai");
+    let track_times = times_file(u32::from(b'2'), &lap(30.0, 70.0));
+    let mut track = Erp::parse(&archive_of(
+        "WEP",
+        &["eaid://environment_package/tracks/testring/wep/testring_common.wep"],
+        0,
+    ))
+    .unwrap();
+    let mut car = Erp::parse(&ai_archive(
+        &format!("{ai}/{stock_ai}/mclaren"),
+        "mclaren",
+        &lap(30.0, 70.0),
+        b"2025",
+    ))
+    .unwrap();
+    track.resources.append(&mut car.resources);
+    install(
+        "mod.testring",
+        r#"{"op":"track.add","source":"track"}"#,
+        &[
+            (
+                "track/manifest.json",
+                br#"{ "track_code": "testring", "track_name": "Test Ring", "erp": "testring.erp",
+                     "activation": { "copy_from_track": "melbourne", "copy_slot": "melbourne" } }"#
+                    .to_vec(),
+            ),
+            ("track/testring.erp", track.to_bytes().unwrap()),
+        ],
+    );
+
+    let built = build(&store, "default", &game).unwrap();
+    let line = format!(
+        "testring: 1 AI team(s) of {own} drive at the pace of the addon's own data, with its car tables from melbourne"
+    );
+    assert!(built.lines.contains(&line), "{line}\n{:?}", built.lines);
+    let placed: BTreeMap<String, Vec<u8>> = built
+        .plan
+        .data
+        .values()
+        .chain(built.plan.added.values())
+        .filter_map(|p| swofty_formats::erp::ErpFile::open(p).ok())
+        .flat_map(|f| {
+            f.erp
+                .resources
+                .iter()
+                .filter(|r| r.name.starts_with(&format!("{ai}/{own}/")))
+                .map(|r| (r.name.clone(), f.load(r).unwrap().fragments[0].data().unwrap()))
+                .collect::<Vec<_>>()
+        })
+        .collect();
+    let at = format!("{ai}/{own}/mclaren/mclaren");
+    for ext in ["acpd", "brpd", "copd", "crpd", "thpd"] {
+        assert_eq!(
+            placed[&format!("{at}.{ext}")],
+            b"own!",
+            "{ext}: the car's own table"
+        );
+    }
+    assert_eq!(
+        placed[&format!("{at}.tyre_wear")],
+        b"2025",
+        "tyre wear belongs to the track"
+    );
+    let times = &placed[&format!("{at}.vp_times")];
+    assert_eq!(times.len(), track_times.len());
+    assert_ne!(times, &track_times, "the slower car's times");
+    let lap_end = |data: &[u8]| {
+        let at = 4 * (3 + 7 + 2 + 399);
+        f32::from_le_bytes(data[at..at + 4].try_into().unwrap())
+    };
+    let ratio = lap_end(times) / lap_end(&track_times);
+    assert!(
+        (1.8..2.2).contains(&ratio),
+        "half as fast, twice the time: {ratio}"
+    );
+    std::fs::remove_dir_all(&root).ok();
+}
+
+#[test]
 fn keeps_the_track_changes_a_whole_database_mod_carries_back() {
     use swofty_formats::gvdb::Record;
     if loader_dir().is_some() {
