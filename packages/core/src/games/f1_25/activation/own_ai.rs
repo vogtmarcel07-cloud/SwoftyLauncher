@@ -77,17 +77,14 @@ impl Times {
         let (mut vehicles, mut tables) = (Vec::new(), Vec::new());
         let mut at = 0;
         while at < words.len() {
-            let blocks = *words
-                .get(at + 2)
-                .ok_or_else(|| bad("a table is cut short"))?;
+            let blocks = *words.get(at + 2).ok_or_else(|| bad("a table is cut short"))?;
             vehicles.push(at + 1);
             at += HEAD_WORDS;
             let mut spans = Vec::new();
             for _ in 0..blocks {
                 let count = *words
                     .get(at + BLOCK_COUNT - 1)
-                    .ok_or_else(|| bad("a block is cut short"))?
-                    as usize;
+                    .ok_or_else(|| bad("a block is cut short"))? as usize;
                 let start = at + BLOCK_WORDS;
                 let end = count
                     .checked_sub(1)
@@ -238,11 +235,7 @@ pub fn own_data(tracks: &[OwnTrack], stock_times: &[u8]) -> Result<OwnData> {
         }
         let off = (average(&stock_steps) - speed).abs();
         if nearest.as_ref().is_none_or(|(best, ..)| off < *best) {
-            vehicles = own_times
-                .vehicles
-                .iter()
-                .map(|at| own_times.words[*at])
-                .collect();
+            vehicles = own_times.vehicles.iter().map(|at| own_times.words[*at]).collect();
             nearest = Some((off, own, &track.code));
         }
         laps.push((own_steps, stock_steps));
@@ -354,10 +347,7 @@ pub(crate) mod tests {
             .collect();
         let picked = some_of(tracks.clone());
         assert_eq!(picked.len(), MAX_TRACKS);
-        assert_eq!(
-            (picked[0].code.as_str(), picked[7].code.as_str()),
-            ("00", "24")
-        );
+        assert_eq!((picked[0].code.as_str(), picked[7].code.as_str()), ("00", "24"));
         assert_eq!(some_of(tracks[..6].to_vec()).len(), 6);
     }
 }
