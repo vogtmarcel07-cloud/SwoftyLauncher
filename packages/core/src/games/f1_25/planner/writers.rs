@@ -1,7 +1,7 @@
 use std::collections::BTreeMap;
 
 pub use crate::asset::Kind;
-use crate::asset::{AssetOp, FileKind, Op, OpFile, Origin};
+use crate::asset::{AssetOp, FileKind, FileOp, Op, OpFile, Origin, Source};
 use crate::ops::{DbOps, ErpOp};
 use crate::profile::conflicts::Changes;
 
@@ -305,6 +305,18 @@ impl<'a> Planner<'a> {
 }
 
 impl Planner<'_> {
+    /// The files the addons place whole: each target with its source and its addon, in load order.
+    pub fn file_puts(&self) -> impl Iterator<Item = (&str, &Source, &Origin)> {
+        self.planned
+            .runtime
+            .iter()
+            .chain(&self.files)
+            .filter_map(|op| match &op.op {
+                AssetOp::File(FileOp::Put { source, target }) => Some((target.as_str(), source, &op.origin)),
+                _ => None,
+            })
+    }
+
     pub fn pending_lang(&self) -> impl Iterator<Item = &Op> {
         self.planned
             .runtime

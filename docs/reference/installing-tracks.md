@@ -88,6 +88,12 @@ The build also fills gaps in the archive:
   ```text
   hockenheim: AI data for 12 teams of sw_2012_vehicle_package stands in with the track's f1_2025_vehicle_package data of the team of the same name; cater, hrt12, marus with lotus's
   ```
+
+  When the addon ships AI data for such a team at the game's tracks (a `file.put` to `2025_asset_groups/environment_package/tracks/<track>/ai/<package>/<team>/<team>.erp`), the team drives the added track at that car's pace instead of a 2025 car's. Its acceleration, braking, cornering, cruising and throttle tables come from the game's track with the nearest average speed. Its lap times (`vp_times`) are the added track's stock ones, scaled by how much slower or faster the addon's car is than the stock car at each speed, measured at up to 8 of those tracks:
+
+  ```text
+  hockenheim: 12 AI team(s) of f5_1995_vehicle_package drive at the pace of the addon's own data, with its car tables from hungaroring
+  ```
 - It points texture mip paths at `environment_package/tracks/<code>/mipmaps/<file>` and adds the files from the package's `mipmaps/` there.
 - It gives every route of the AI racing line (`<code>_ai_track.aispline`) a change of passing space. F1 25 sorts each gate of a route into space on the left, on the right or on both sides from its white lines and the stock `ai_track_config.space_lines` settings, and crashes when an AI car drives a route without a single change, such as a pit lane drawn at one width. On such a route the build moves one white line at a gate no other route uses.
 - It makes room for the most cars the track can field if that is more than the `f1_26_myteam` world (with the common world) has grid slots, garages or pit boxes. The count is the larger of the built database's `f1_2026` grid list and the highest `max_entrants` among the entrant setup modes of the game setup modes of the track layer rows whose world the track's archive lacks (values below 1 are ignored). The layer holding the last grid slot gets copies of the last slot, garage, in-garage spot and pit box. Each copy goes one row or bay beyond the two before it. Without two slots, garages or boxes to work out the spacing from, the build warns you that a Grand Prix there with that many cars crashes.

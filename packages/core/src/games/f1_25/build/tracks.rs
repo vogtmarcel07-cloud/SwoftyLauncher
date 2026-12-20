@@ -10,9 +10,10 @@ use super::op_files::read_op_file;
 use super::registry::replaced_operations;
 use super::run::Run;
 use super::{Built, GVDB, Pipeline, original, source_dir};
+use crate::activation::own_ai::{OwnTrack, some_of};
 use crate::activation::place::{
-    AiTeam, LayerWorld, PlaceInput, SLOTS, ai_alias_lines, missing_worlds, place, room_for, slot_asset_group,
-    slot_file, track_group,
+    AiTeam, LayerWorld, PlaceInput, SLOTS, ai_alias_lines, missing_worlds, own_pace_lines, place, room_for,
+    slot_asset_group, slot_file, track_group,
 };
 use crate::activation::ui::{Kept, MapUi, build_ui, plan_lists};
 use crate::addons::builtin::loader_dir;
@@ -396,6 +397,38 @@ impl Tracks {
     }
 }
 
+/// `teams`, each of an addon's own AI folder with the data its addon places for it at the game's tracks.
+fn with_own_tracks(run: &Run, planner: &Planner, teams: &[AiTeam], tracks: &Tracks) -> Result<Vec<AiTeam>> {
+    let mut teams = teams.to_vec();
+    if tracks.kept.is_empty() {
+        return Ok(teams);
+    }
+    let puts: BTreeMap<&str, _> = planner
+        .file_puts()
+        .filter(|(target, ..)| target.contains("/ai/") && target.ends_with(".erp"))
+        .map(|(target, source, origin)| (target, (source, origin)))
+        .collect();
+    for team in teams.iter_mut().filter(|t| t.package != t.from_package) {
+        let mut own = Vec::new();
+        for (target, (source, origin)) in &puts {
+            let Some(code) = team.track_of(target) else {
+                continue;
+            };
+            let mut stock = team.stock_files(code).into_iter().map(|rel| run.original(&rel));
+            let Some(stock) = stock.find(|path| path.is_file()) else {
+                continue;
+            };
+            own.push(OwnTrack {
+                code: code.to_owned(),
+                own: source.resolve(&run.source_dir(&origin.addon, source.root))?,
+                stock,
+            });
+        }
+        team.tracks = some_of(own);
+    }
+    Ok(teams)
+}
+
 impl Pipeline<'_, '_> {
     /// Places each kept track's archive, world files and the AI data the added AI teams borrow in the plan,
     /// and registers its asset groups.
@@ -411,6 +444,7 @@ impl Pipeline<'_, '_> {
         let (store, game) = (run.store, run.game);
         let packer = &run.eager_packer();
         let core = loader_dir().is_some();
+        let ai_teams = &with_own_tracks(&run, planner, ai_teams, tracks)?;
         let mut height_tiles = None;
         for ((dir, pkg, origin), slot) in tracks.kept.iter().zip(&tracks.slots) {
             height_tiles = height_tiles.max(track_height_tiles(dir, pkg, core, built)?);
@@ -487,6 +521,9 @@ impl Pipeline<'_, '_> {
                     .push(format!("{}: world {alias} stands in with {to}", pkg.track_code));
             }
             for line in ai_alias_lines(&placement.ai_aliases) {
+                built.lines.push(format!("{}: {line}", pkg.track_code));
+            }
+            for line in own_pace_lines(&placement.ai_own) {
                 built.lines.push(format!("{}: {line}", pkg.track_code));
             }
             if !placement.repaired.is_empty() {

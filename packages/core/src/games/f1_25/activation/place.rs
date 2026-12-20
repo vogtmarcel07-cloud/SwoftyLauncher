@@ -12,6 +12,7 @@ use super::ailine::{self, Spacing};
 use super::grid;
 use super::instances;
 use super::limits;
+use super::own_ai::{self, OwnTrack};
 use crate::content::track_package::TrackPackage;
 use crate::{Error, Result, io_err};
 
@@ -260,11 +261,35 @@ pub struct AiTeam {
     pub from_package: String,
     pub from: String,
     pub or: Option<String>,
+    /// The data the addon ships for the team at stock tracks, which sets the pace of the copied data.
+    pub tracks: Vec<OwnTrack>,
 }
 
 impl AiTeam {
     pub fn group(&self, code: &str) -> String {
         track_group(code, &format!("ai/{0}/{1}/{1}", self.package, self.team))
+    }
+
+    /// The stock track an archive an addon places at `rel` holds this team's data for.
+    pub fn track_of<'a>(&self, rel: &'a str) -> Option<&'a str> {
+        let (code, rest) = rel
+            .strip_prefix(ASSET_ROOT)?
+            .strip_prefix("/environment_package/tracks/")?
+            .split_once('/')?;
+        (rest == format!("ai/{0}/{1}/{1}.erp", self.package, self.team)).then_some(code)
+    }
+
+    /// The game's own archives of the data `code` has for the stock teams this one stands in with.
+    pub fn stock_files(&self, code: &str) -> Vec<String> {
+        std::iter::once(&self.from)
+            .chain(&self.or)
+            .map(|from| {
+                format!(
+                    "{ASSET_ROOT}/environment_package/tracks/{code}/ai/{}/{from}/{from}.erp",
+                    self.from_package
+                )
+            })
+            .collect()
     }
 }
 
@@ -292,6 +317,7 @@ pub fn ai_teams<'a>(
                 team: label(row)?,
                 from: label(from)?,
                 or: None,
+                tracks: Vec::new(),
             })
         })
         .filter(|t| !t.team.is_empty() && t.team != t.from)
@@ -314,6 +340,7 @@ pub fn ai_teams<'a>(
                 team,
                 from_package: STOCK_AI.to_owned(),
                 from,
+                tracks: Vec::new(),
             });
         }
     }
@@ -356,6 +383,24 @@ pub fn ai_alias_lines(aliases: &BTreeMap<String, String>) -> Vec<String> {
                     teams.len()
                 )
             }
+        })
+        .collect()
+}
+
+/// The build log's lines for a placement's `ai_own`: one per AI folder.
+pub fn own_pace_lines(own: &BTreeMap<String, String>) -> Vec<String> {
+    let mut by: BTreeMap<&str, (usize, BTreeSet<&str>)> = BTreeMap::new();
+    for (team, track) in own {
+        let (teams, tracks) = by.entry(team.split('/').next().unwrap_or(team)).or_default();
+        *teams += 1;
+        tracks.insert(track);
+    }
+    by.into_iter()
+        .map(|(package, (teams, tracks))| {
+            let tracks = tracks.into_iter().collect::<Vec<_>>().join(", ");
+            format!(
+                "{teams} AI team(s) of {package} drive at the pace of the addon's own data, with its car tables from {tracks}"
+            )
         })
         .collect()
 }
@@ -456,6 +501,9 @@ pub struct Placement {
     pub added: BTreeMap<String, PathBuf>,
     pub aliases: BTreeMap<String, String>,
     pub ai_aliases: BTreeMap<String, String>,
+    /// The teams of `ai_aliases` that take the pace of their addon's own data, each with the stock track its car
+    /// tables come from.
+    pub ai_own: BTreeMap<String, String>,
     pub mips: usize,
     pub grid: Option<grid::Extension>,
     pub repaired: Vec<String>,
@@ -535,6 +583,38 @@ fn ai_stand_in(
     }
     res.name = format!("{dst}{rest}");
     Ok(res)
+}
+
+/// Gives the copied data of `team` the car tables and the pace of the data its addon ships at stock tracks; the
+/// stock track the tables come from.
+fn give_own_pace(copies: &mut [Resource], code: &str, team: &AiTeam, packer: &Packer) -> Result<String> {
+    let is = |r: &Resource, ext: &str| own_ai::extension(&r.name) == Some(ext);
+    let times = copies
+        .iter()
+        .position(|r| is(r, own_ai::TIMES))
+        .ok_or_else(|| Error::Other("the track has no vp_times to pace".into()))?;
+    let data = copies[times]
+        .fragments
+        .first()
+        .ok_or_else(|| Error::Other("vp_times: the resource is empty".into()))?
+        .data()?;
+    let own = own_ai::own_data(&team.tracks, &data)?;
+    set_fast(packer, &mut copies[times], &own.times)?;
+    let dir = ai_dir(code, &team.package, &team.team);
+    for mut table in own.tables {
+        let ext = own_ai::extension(&table.name).unwrap_or_default().to_owned();
+        let Some(copy) = copies.iter_mut().find(|r| is(r, &ext)) else {
+            continue;
+        };
+        table.name = format!("{dir}{}.{ext}", team.team);
+        *copy = table;
+    }
+    Ok(own.from)
+}
+
+/// Sets a resource's data at a low level: a lap's times barely compress, and a track has about 100 MB of them.
+fn set_fast(packer: &Packer, res: &mut Resource, data: &[u8]) -> Result<()> {
+    crate::erp::pack::set_fragment_at(packer, res, 0, data, 3)
 }
 
 fn renamed_pkg(res: &Resource, from: &str, to: &str) -> Option<Vec<u8>> {
@@ -646,8 +726,26 @@ fn stamp(input: &PlaceInput) -> Result<String> {
                 t.package, t.team, t.from_package, t.from, t.or
             ),
         );
+        for track in &t.tracks {
+            for path in [&track.own, &track.stock] {
+                let (size, changed) = file_mark(path);
+                sha2::Digest::update(
+                    &mut h,
+                    format!("|{}:{}|{size}|{changed}", track.code, path.display()),
+                );
+            }
+        }
     }
     Ok(crate::game_folder::baseline::hex(&sha2::Digest::finalize(h))[..16].to_owned())
+}
+
+/// A file's size and modified time, 0 for one that is gone.
+fn file_mark(path: &Path) -> (u64, u128) {
+    std::fs::metadata(path).map_or((0, 0), |m| {
+        let modified = m.modified().ok();
+        let since = modified.and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok());
+        (m.len(), since.map_or(0, |d| d.as_nanos()))
+    })
 }
 
 pub fn place(input: &PlaceInput, cache: &Path, packer: &Packer) -> Result<Placement> {
@@ -752,9 +850,24 @@ pub fn place(input: &PlaceInput, cache: &Path, packer: &Packer) -> Result<Placem
             ));
             continue;
         };
+        let mut copies = Vec::with_capacity(res.len());
         for r in res {
-            owned.push(ai_stand_in(&file, r, code, team, from, packer)?);
+            copies.push(ai_stand_in(&file, r, code, team, from, packer)?);
         }
+        if !team.tracks.is_empty() {
+            match give_own_pace(&mut copies, code, team, packer) {
+                Ok(track) => {
+                    placement
+                        .ai_own
+                        .insert(format!("{}/{}", team.package, team.team), track);
+                }
+                Err(e) => placement.notes.push(format!(
+                    "{}/{} keeps the pace of the track's {}/{from} ({e})",
+                    team.package, team.team, team.from_package
+                )),
+            }
+        }
+        owned.extend(copies);
         placement.ai_aliases.insert(
             format!("{}/{}", team.package, team.team),
             format!("{}/{from}", team.from_package),
@@ -936,6 +1049,7 @@ pub fn place(input: &PlaceInput, cache: &Path, packer: &Packer) -> Result<Placem
             added: _,
             aliases,
             ai_aliases,
+            ai_own,
             mips,
             grid,
             repaired,
@@ -949,6 +1063,7 @@ pub fn place(input: &PlaceInput, cache: &Path, packer: &Packer) -> Result<Placem
             groups: groups.clone(),
             aliases: aliases.clone(),
             ai_aliases: ai_aliases.clone(),
+            ai_own: ai_own.clone(),
             mips: *mips,
             grid: grid.clone(),
             repaired: repaired.clone(),
@@ -968,7 +1083,7 @@ pub fn place(input: &PlaceInput, cache: &Path, packer: &Packer) -> Result<Placem
 /// The file beside a placed archive that keeps what placing it found, read instead of the track's archive
 /// while that archive's size, modified time and change time are unchanged.
 const KEPT_FILE: &str = "placement.json";
-const KEPT_VERSION: u32 = 4;
+const KEPT_VERSION: u32 = 5;
 
 #[derive(serde::Serialize, serde::Deserialize)]
 struct Kept {
@@ -977,6 +1092,7 @@ struct Kept {
     groups: Vec<String>,
     aliases: BTreeMap<String, String>,
     ai_aliases: BTreeMap<String, String>,
+    ai_own: BTreeMap<String, String>,
     mips: usize,
     grid: Option<grid::Extension>,
     repaired: Vec<String>,
@@ -1046,6 +1162,7 @@ fn kept(
         added: BTreeMap::new(),
         aliases: keep.aliases,
         ai_aliases: keep.ai_aliases,
+        ai_own: keep.ai_own,
         mips: keep.mips,
         grid: keep.grid,
         repaired: keep.repaired,
@@ -1845,6 +1962,34 @@ mod tests {
         (placement, placed)
     }
 
+    fn stored(name: &str, data: &[u8]) -> Resource {
+        Resource {
+            name: name.to_owned(),
+            kind: *b"VPTimes\0\0\0\0\0\0\0\0\0",
+            unk: vec![0; 4],
+            fragments: vec![swofty_formats::erp::Fragment::new(
+                *b"temp",
+                data.len() as u64,
+                0x10,
+                swofty_formats::erp::STORED,
+                data.to_vec(),
+            )],
+            hash: [0; 16],
+        }
+    }
+
+    fn write_stored(path: &Path, resources: Vec<Resource>) {
+        let mut header = [0u8; swofty_formats::erp::HEADER_LEN];
+        header[..4].copy_from_slice(swofty_formats::erp::MAGIC);
+        header[4..8].copy_from_slice(&3u32.to_le_bytes());
+        let mut erp = swofty_formats::erp::Erp {
+            header,
+            version: 3,
+            resources,
+        };
+        std::fs::write(path, erp.to_bytes().unwrap()).unwrap();
+    }
+
     fn lotus_and_cater() -> AiTeam {
         AiTeam {
             package: "f1_2025_vehicle_package".into(),
@@ -1852,6 +1997,7 @@ mod tests {
             from_package: "f1_2025_vehicle_package".into(),
             from: "lotus".into(),
             or: None,
+            tracks: Vec::new(),
         }
     }
 
@@ -1862,6 +2008,7 @@ mod tests {
             from_package: STOCK_AI.into(),
             from: from.into(),
             or: (from != STAND_IN_TEAM).then(|| STAND_IN_TEAM.into()),
+            tracks: Vec::new(),
         }
     }
 
@@ -2015,6 +2162,107 @@ mod tests {
             Some("f1_2025_vehicle_package/lotus")
         );
         std::fs::remove_dir_all(placement.dir.parent().unwrap().parent().unwrap()).ok();
+    }
+
+    #[test]
+    fn a_seasons_car_takes_its_own_tables_and_pace_to_an_added_track() {
+        use crate::activation::own_ai::tests::{lap, times_file};
+        let dir = std::env::temp_dir().join(format!("swofty-own-pace-{}", std::process::id()));
+        std::fs::remove_dir_all(&dir).ok();
+        std::fs::create_dir_all(&dir).unwrap();
+        let archive = |file: &str, at: &str, car: &str, speeds: &[f64], table: &[u8]| {
+            let mut all = Vec::new();
+            for ext in ["acpd", "brpd", "copd", "crpd", "thpd", "tyre_wear"] {
+                all.push(stored(&format!("{at}/{car}.{ext}"), table));
+            }
+            all.push(stored(
+                &format!("{at}/{car}.vp_times"),
+                &times_file(table[0].into(), speeds),
+            ));
+            let path = dir.join(file);
+            write_stored(&path, all);
+            path
+        };
+        let tracks = "eaid://environment_package/tracks";
+        let stock = lap(20.0, 80.0);
+        let half: Vec<f64> = stock.iter().map(|v| v / 2.0).collect();
+        let mut team = own_team("alfa", "mclaren");
+        team.tracks = vec![OwnTrack {
+            code: "monza".into(),
+            own: archive(
+                "own.erp",
+                &format!("{tracks}/monza/ai/{}/alfa", team.package),
+                "alfa",
+                &half,
+                b"own!",
+            ),
+            stock: archive(
+                "stock.erp",
+                &format!("{tracks}/monza/ai/{STOCK_AI}/mclaren"),
+                "mclaren",
+                &stock,
+                b"2025",
+            ),
+        }];
+        let at = ai_dir("testring", STOCK_AI, "mclaren");
+        let mut copies: Vec<Resource> = ["acpd", "brpd", "copd", "crpd", "thpd", "tyre_wear"]
+            .iter()
+            .map(|ext| {
+                stored(
+                    &format!("{}alfa.{ext}", ai_dir("testring", &team.package, "alfa")),
+                    b"2025",
+                )
+            })
+            .collect();
+        assert!(give_own_pace(&mut copies, "testring", &team, &Packer::default()).is_err());
+        copies.push(stored(
+            &format!("{at}alfa.vp_times"),
+            &times_file(1, &lap(30.0, 70.0)),
+        ));
+        let names: Vec<String> = copies.iter().map(|r| r.name.clone()).collect();
+        assert_eq!(
+            give_own_pace(&mut copies, "testring", &team, &Packer::default()).unwrap(),
+            "monza"
+        );
+        assert_eq!(names, copies.iter().map(|r| r.name.clone()).collect::<Vec<_>>());
+        for r in &copies[..5] {
+            assert_eq!(r.fragments[0].data().unwrap(), b"own!", "{}", r.name);
+        }
+        assert_eq!(
+            copies[5].fragments[0].data().unwrap(),
+            b"2025",
+            "tyre wear belongs to the track"
+        );
+        let last = |data: &[u8]| f32::from_le_bytes(data[data.len() - 4..].try_into().unwrap());
+        let before = times_file(1, &lap(30.0, 70.0));
+        let after = copies[6].fragments[0].data().unwrap();
+        assert_eq!(after.len(), before.len());
+        assert_eq!(last(&after), last(&before), "the pit lane keeps its times");
+        assert_ne!(after, before);
+        assert_eq!(
+            after[4..8],
+            u32::from(b'o').to_le_bytes(),
+            "the addon's own vehicle hash"
+        );
+        std::fs::remove_dir_all(&dir).ok();
+    }
+
+    #[test]
+    fn a_team_knows_its_archives_at_the_games_tracks() {
+        let team = own_team("cater", "cater");
+        let rel = |code: &str, package: &str, car: &str| {
+            format!("{ASSET_ROOT}/environment_package/tracks/{code}/ai/{package}/{car}/{car}.erp")
+        };
+        assert_eq!(
+            team.track_of(&rel("monza", &team.package, "cater")),
+            Some("monza")
+        );
+        assert_eq!(team.track_of(&rel("monza", STOCK_AI, "cater")), None);
+        assert_eq!(team.track_of(&rel("monza", &team.package, "lotus")), None);
+        assert_eq!(
+            team.stock_files("monza"),
+            [rel("monza", STOCK_AI, "cater"), rel("monza", STOCK_AI, "lotus")]
+        );
     }
 
     #[test]

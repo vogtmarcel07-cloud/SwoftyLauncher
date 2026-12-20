@@ -7,6 +7,7 @@ pub mod grid;
 pub mod handling;
 pub mod instances;
 pub mod limits;
+pub mod own_ai;
 pub mod place;
 pub mod trackinfo;
 pub mod ui;
