@@ -490,6 +490,8 @@ pub struct PlaceInput<'a> {
     pub cars: u32,
     pub worlds: &'a [LayerWorld],
     pub ai_teams: &'a [AiTeam],
+    /// The track's lap length in metres, from its track row: it sets the speeds of its AI times.
+    pub lap_metres: Option<f64>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq)]
@@ -587,7 +589,13 @@ fn ai_stand_in(
 
 /// Gives the copied data of `team` the car tables and the pace of the data its addon ships at stock tracks; the
 /// stock track the tables come from.
-fn give_own_pace(copies: &mut [Resource], code: &str, team: &AiTeam, packer: &Packer) -> Result<String> {
+fn give_own_pace(
+    copies: &mut [Resource],
+    code: &str,
+    team: &AiTeam,
+    lap_metres: Option<f64>,
+    packer: &Packer,
+) -> Result<String> {
     let is = |r: &Resource, ext: &str| own_ai::extension(&r.name) == Some(ext);
     let times = copies
         .iter()
@@ -598,7 +606,7 @@ fn give_own_pace(copies: &mut [Resource], code: &str, team: &AiTeam, packer: &Pa
         .first()
         .ok_or_else(|| Error::Other("vp_times: the resource is empty".into()))?
         .data()?;
-    let own = own_ai::own_data(&team.tracks, &data)?;
+    let own = own_ai::own_data(&team.tracks, &data, lap_metres)?;
     set_fast(packer, &mut copies[times], &own.times)?;
     let dir = ai_dir(code, &team.package, &team.team);
     for mut table in own.tables {
@@ -717,6 +725,9 @@ fn stamp(input: &PlaceInput) -> Result<String> {
     );
     for w in input.worlds {
         sha2::Digest::update(&mut h, format!("|{}|{}", w.group, w.eri));
+    }
+    if !input.ai_teams.iter().all(|t| t.tracks.is_empty()) {
+        sha2::Digest::update(&mut h, format!("|lap:{:?}", input.lap_metres));
     }
     for t in input.ai_teams {
         sha2::Digest::update(
@@ -855,7 +866,7 @@ pub fn place(input: &PlaceInput, cache: &Path, packer: &Packer) -> Result<Placem
             copies.push(ai_stand_in(&file, r, code, team, from, packer)?);
         }
         if !team.tracks.is_empty() {
-            match give_own_pace(&mut copies, code, team, packer) {
+            match give_own_pace(&mut copies, code, team, input.lap_metres, packer) {
                 Ok(track) => {
                     placement
                         .ai_own
@@ -1374,6 +1385,7 @@ mod tests {
             cars: 22,
             worlds: &[],
             ai_teams: &[],
+            lap_metres: None,
         };
         let edited = line("a longer racing line");
         std::fs::write(dir.join(&pkg.erp), archive(edited.to_bytes())).unwrap();
@@ -1444,6 +1456,7 @@ mod tests {
             cars: 22,
             worlds: &[],
             ai_teams: &[],
+            lap_metres: None,
         };
         let placement = place(&input, &dir.join("cache"), &Packer::default()).unwrap();
         assert_eq!(placement.spaced, ["pit"]);
@@ -1514,6 +1527,7 @@ mod tests {
             cars: 22,
             worlds: &[],
             ai_teams: &[],
+            lap_metres: None,
         };
         let want = "its world places the tree model st_spruce_a_01 4500 times;";
         let placement = place(&input, &dir.join("cache"), &Packer::default()).unwrap();
@@ -1596,6 +1610,7 @@ mod tests {
             cars: 22,
             worlds: &[],
             ai_teams: &[],
+            lap_metres: None,
         };
         let Err(e) = place(&input, &dir.join("cache"), &Packer::default()) else {
             panic!("the track should be refused");
@@ -1637,6 +1652,7 @@ mod tests {
             cars: 22,
             worlds: &[],
             ai_teams: &[],
+            lap_metres: None,
         };
         let placement = place(&input, &dir.join("cache"), &Packer::default()).unwrap();
         assert_eq!(placement.lap_metres, Some(1950.0));
@@ -1670,6 +1686,7 @@ mod tests {
             cars: 22,
             worlds: &[],
             ai_teams: &[],
+            lap_metres: None,
         };
         let placement = place(&input, &dir.join("cache"), &Packer::default()).unwrap();
         assert_eq!(placement.lap_metres, Some(1950.0));
@@ -1710,6 +1727,7 @@ mod tests {
             cars: 22,
             worlds: &[],
             ai_teams: &[],
+            lap_metres: None,
         };
         let before = opened();
         let first = place(&input, &dir.join("cache"), &Packer::default()).unwrap();
@@ -1762,6 +1780,7 @@ mod tests {
             cars: 22,
             worlds: &[],
             ai_teams: &[],
+            lap_metres: None,
         };
         let before = opened();
         let first = place(&input, &dir.join("cache"), &Packer::default()).unwrap();
@@ -1834,6 +1853,7 @@ mod tests {
             cars: 22,
             worlds: &[],
             ai_teams: &[],
+            lap_metres: None,
         };
         let packer = Packer::cached(dir.join("zstd"));
         let spline_of = |placement: &Placement| {
@@ -1956,6 +1976,7 @@ mod tests {
             cars: 0,
             worlds: &worlds,
             ai_teams: &[],
+            lap_metres: None,
         };
         let placement = place(&input, &dir.join("cache"), &Packer::default()).unwrap();
         let placed = ErpFile::open(&placement.dir.join(&placement.archive)).unwrap();
@@ -2083,6 +2104,7 @@ mod tests {
             cars: 0,
             worlds: &[],
             ai_teams,
+            lap_metres: None,
         };
         let placement = place(&input, &dir.join("cache"), &Packer::default()).unwrap();
         let placed = ErpFile::open(&placement.dir.join(&placement.archive)).unwrap();
@@ -2111,6 +2133,7 @@ mod tests {
             cars: 0,
             worlds: &[],
             ai_teams: &teams,
+            lap_metres: None,
         };
         let before = opened();
         let read = place(&input, &dir.join("cache"), &Packer::default()).unwrap();
@@ -2214,14 +2237,14 @@ mod tests {
                 )
             })
             .collect();
-        assert!(give_own_pace(&mut copies, "testring", &team, &Packer::default()).is_err());
+        assert!(give_own_pace(&mut copies, "testring", &team, None, &Packer::default()).is_err());
         copies.push(stored(
             &format!("{at}alfa.vp_times"),
             &times_file(1, &lap(30.0, 70.0)),
         ));
         let names: Vec<String> = copies.iter().map(|r| r.name.clone()).collect();
         assert_eq!(
-            give_own_pace(&mut copies, "testring", &team, &Packer::default()).unwrap(),
+            give_own_pace(&mut copies, "testring", &team, None, &Packer::default()).unwrap(),
             "monza"
         );
         assert_eq!(names, copies.iter().map(|r| r.name.clone()).collect::<Vec<_>>());

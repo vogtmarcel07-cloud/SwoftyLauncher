@@ -471,6 +471,7 @@ impl Pipeline<'_, '_> {
                     cars,
                     worlds: &track_worlds,
                     ai_teams: &track_ai,
+                    lap_metres: lengths.get(&pkg.track_code).map(|m| f64::from(*m)),
                 },
                 &store.root.join("cache/maps").join(&pkg.track_code),
                 packer,

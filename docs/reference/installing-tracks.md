@@ -89,7 +89,7 @@ The build also fills gaps in the archive:
   hockenheim: AI data for 12 teams of sw_2012_vehicle_package stands in with the track's f1_2025_vehicle_package data of the team of the same name; cater, hrt12, marus with lotus's
   ```
 
-  When the addon ships AI data for such a team at the game's tracks (a `file.put` to `2025_asset_groups/environment_package/tracks/<track>/ai/<package>/<team>/<team>.erp`), the team drives the added track at that car's pace instead of a 2025 car's. Its acceleration, braking, cornering, cruising and throttle tables come from the game's track with the nearest average speed. Its lap times (`vp_times`) are the added track's stock ones, scaled by how much slower or faster the addon's car is than the stock car at each speed, measured at up to 8 of those tracks:
+  When the addon ships AI data for such a team at the game's tracks (a `file.put` to `2025_asset_groups/environment_package/tracks/<track>/ai/<package>/<team>/<team>.erp`), the team drives the added track at that car's pace instead of a 2025 car's. Its acceleration, braking, cornering, cruising and throttle tables come from the game's track with the nearest average speed. Its lap times (`vp_times`) are the added track's stock ones, scaled by how much slower or faster the addon's car is than the stock car at each speed, measured at up to 8 of those tracks. The speed at each step comes from the added track's lap length (`length_metres` of its track row): a long track's `vp_times` step further than a stock track's 5 m, so without a length the car's pace is read at the wrong speeds:
 
   ```text
   hockenheim: 12 AI team(s) of f5_1995_vehicle_package drive at the pace of the addon's own data, with its car tables from hungaroring

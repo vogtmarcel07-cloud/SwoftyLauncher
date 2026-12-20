@@ -5,6 +5,9 @@
 //! cruising and throttle tables belong to the car. At an added track a car takes its own tables from a stock track
 //! its addon ships, and the track's stock `vp_times` at the pace the car has against the stock car of the same
 //! speed at those tracks.
+//!
+//! A stock track's `vp_times` step every 5 m; an added track's may step further (a long lap has about as many
+//! steps as a stock one), so its own lap length sets its speeds.
 
 use std::path::PathBuf;
 
@@ -171,15 +174,11 @@ fn pace(laps: &[(Vec<f64>, Vec<f64>)]) -> Result<Pace> {
     }
 }
 
-/// The track's stock `vp_times` at a car's pace. Each step takes the pace of the first lap block's speed there, so
-/// the blocks of every grip, mass and engine setting keep their ratios. The pit lane's times stay: every car drives
-/// it at the limiter. `vehicles` are the vehicle hashes the addon's own file has.
-fn paced(mut times: Times, pace: &Pace, vehicles: &[u32]) -> Result<Vec<u8>> {
-    let factors: Vec<f64> = times
-        .lap_steps()?
-        .iter()
-        .map(|s| pace.at(STEP_METRES / s))
-        .collect();
+/// The track's stock `vp_times` at a car's pace. Each step takes the pace of the first lap block's speed there (a
+/// step is `step` metres), so the blocks of every grip, mass and engine setting keep their ratios. The pit lane's
+/// times stay: every car drives it at the limiter. `vehicles` are the vehicle hashes the addon's own file has.
+fn paced(mut times: Times, pace: &Pace, vehicles: &[u32], step: f64) -> Result<Vec<u8>> {
+    let factors: Vec<f64> = times.lap_steps()?.iter().map(|s| pace.at(step / s)).collect();
     for span in times.tables[0].clone() {
         let steps = times.steps(&span);
         let count = steps.len();
@@ -206,11 +205,22 @@ pub struct OwnData {
     pub tracks: usize,
 }
 
-/// A team's data for a track whose stock `vp_times` are `stock_times`, from the stock tracks `tracks`.
-pub fn own_data(tracks: &[OwnTrack], stock_times: &[u8]) -> Result<OwnData> {
+/// The metres of one step of a lap of `steps` steps: a stock track's 5 m, or the share of the lap's `metres`.
+fn step_metres(steps: usize, metres: Option<f64>) -> f64 {
+    match metres.filter(|m| m.is_finite() && *m > 0.0) {
+        Some(m) if steps > 0 => m / steps as f64,
+        _ => STEP_METRES,
+    }
+}
+
+/// A team's data for a track whose stock `vp_times` are `stock_times` and whose lap is `lap_metres` long, from the
+/// stock tracks `tracks`.
+pub fn own_data(tracks: &[OwnTrack], stock_times: &[u8], lap_metres: Option<f64>) -> Result<OwnData> {
     let target = Times::parse(stock_times)?;
     let average = |steps: &[f64]| steps.len() as f64 * STEP_METRES / steps.iter().sum::<f64>();
-    let speed = average(&target.lap_steps()?);
+    let target_steps = target.lap_steps()?;
+    let step = step_metres(target_steps.len(), lap_metres);
+    let speed = average(&target_steps) * step / STEP_METRES;
     let (mut laps, mut vehicles) = (Vec::new(), Vec::new());
     let mut nearest: Option<(f64, Vec<Resource>, &str)> = None;
     for track in tracks {
@@ -245,7 +255,7 @@ pub fn own_data(tracks: &[OwnTrack], stock_times: &[u8]) -> Result<OwnData> {
     };
     Ok(OwnData {
         tables,
-        times: paced(target, &pace(&laps)?, &vehicles)?,
+        times: paced(target, &pace(&laps)?, &vehicles, step)?,
         from: from.to_owned(),
         tracks: laps.len(),
     })
@@ -306,7 +316,7 @@ pub(crate) mod tests {
         let own: Vec<f64> = stock.iter().map(|v| v / 2.0).collect();
         let pace = pace(&[(steps(&times_file(7, &own)), steps(&times_file(9, &stock)))]).unwrap();
         let track = times_file(9, &lap(15.0, 90.0));
-        let out = paced(Times::parse(&track).unwrap(), &pace, &[7, 7]).unwrap();
+        let out = paced(Times::parse(&track).unwrap(), &pace, &[7, 7], STEP_METRES).unwrap();
         assert_eq!(out.len(), track.len());
         let near = |a: f64, b: f64| assert!((a / b - 1.0).abs() < 1e-3, "{a} {b}");
         near(seconds(&out, 0, 0), 2.0 * seconds(&track, 0, 0));
@@ -322,6 +332,35 @@ pub(crate) mod tests {
         assert_eq!(pace.at(10.0), 1.2);
         assert!((pace.at(40.0) - 1.4).abs() < 1e-9);
         assert_eq!(pace.at(90.0), 1.6);
+    }
+
+    #[test]
+    fn a_long_track_with_longer_steps_takes_the_pace_of_its_true_speeds() {
+        let steps = |data: &[u8]| Times::parse(data).unwrap().lap_steps().unwrap();
+        // The car is as fast as the stock car up to 50 m/s and half as fast above.
+        let stock: Vec<f64> = (0..400).map(|i| [30.0, 80.0][i % 2]).collect();
+        let own: Vec<f64> = stock
+            .iter()
+            .map(|v| if *v > 50.0 { v / 2.0 } else { *v })
+            .collect();
+        let pace = pace(&[(steps(&times_file(7, &own)), steps(&times_file(9, &stock)))]).unwrap();
+        // A lap of 400 steps of 20 m at 80 m/s: with 5 m steps its speeds would read as 20 m/s.
+        let fast = times_file(9, &[20.0; 400]);
+        let lap_of = |out: &[u8]| seconds(out, 0, 0);
+        let at = |metres: Option<f64>| {
+            let step = step_metres(400, metres);
+            lap_of(&paced(Times::parse(&fast).unwrap(), &pace, &[7, 7], step).unwrap())
+        };
+        assert!(
+            (at(None) / lap_of(&fast) - 1.0).abs() < 1e-3,
+            "5 m steps: slow, so no loss"
+        );
+        assert!(
+            (at(Some(8000.0)) / lap_of(&fast) - 2.0).abs() < 1e-3,
+            "20 m steps: fast, twice the time"
+        );
+        assert_eq!(step_metres(400, Some(0.0)), STEP_METRES);
+        assert_eq!(step_metres(0, Some(8000.0)), STEP_METRES);
     }
 
     #[test]

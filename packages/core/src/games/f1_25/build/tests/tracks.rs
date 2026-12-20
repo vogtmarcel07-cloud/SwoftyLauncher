@@ -580,7 +580,7 @@ fn an_added_track_gets_the_stock_ai_data_and_difficulties_of_a_seasons_own_ai_fo
 
 #[test]
 fn a_seasons_car_drives_an_added_track_at_the_pace_of_the_data_its_addon_ships_at_stock_tracks() {
-    use crate::activation::own_ai::tests::{lap, times_file};
+    use crate::activation::own_ai::tests::times_file;
     use swofty_formats::erp::{Erp, Fragment, HEADER_LEN, MAGIC, Resource, STORED};
     use swofty_formats::gvdb::Record;
     if loader_dir().is_some() {
@@ -623,6 +623,12 @@ fn a_seasons_car_drives_an_added_track_at_the_pace_of_the_data_its_addon_ships_a
         .unwrap()
     };
     let tracks = "eaid://environment_package/tracks";
+    // At Melbourne the 2025 car laps at 30 and 80 m/s; the season's car is as fast at 30 and half as fast at 80.
+    let stock_lap: Vec<f64> = (0..400).map(|i| [30.0, 80.0][i % 2]).collect();
+    let own_lap: Vec<f64> = stock_lap
+        .iter()
+        .map(|v| if *v > 50.0 { v / 2.0 } else { *v })
+        .collect();
     let stock_ai = "f1_2025_vehicle_package";
     let own = "sw_test_vehicle_package";
     let melbourne_ai =
@@ -633,7 +639,7 @@ fn a_seasons_car_drives_an_added_track_at_the_pace_of_the_data_its_addon_ships_a
         ai_archive(
             &format!("{tracks}/melbourne/ai/{stock_ai}/mclaren"),
             "mclaren",
-            &lap(20.0, 80.0),
+            &stock_lap,
             b"2025",
         ),
     )
@@ -644,6 +650,7 @@ fn a_seasons_car_drives_an_added_track_at_the_pace_of_the_data_its_addon_ships_a
         Record::new("tracks.Track_0._metadata_", 2, "melbourne"),
         Record::new("tracks.Track_0.statId", 0, "5"),
         Record::new("tracks.Track_0.track_resource", 2, "2019"),
+        Record::new("tracks.Track_0.length_metres", 0, "8000"),
         Record::new("tracks.track_resource._TrackResource_instancecount_", 0, "1"),
         Record::new("tracks.track_resource.TrackResource_0._metadata_", 2, "2019"),
         Record::new(
@@ -727,8 +734,6 @@ fn a_seasons_car_drives_an_added_track_at_the_pace_of_the_data_its_addon_ships_a
         let hex: String = value.bytes().map(|b| format!("{b:02x}")).collect();
         format!(r#"{{"op":"db.put-record","key":"{key}","type":{tag},"value":"{hex}"}}"#)
     };
-    // The season's car is half as fast as the 2025 car at Melbourne.
-    let half: Vec<f64> = lap(20.0, 80.0).iter().map(|v| v / 2.0).collect();
     let ops = [
         put(&format!("{packages}.vehicle_package_1.ai_package_folder"), 2, own),
         put(&format!("ai.asset_data.{own}._asset_data_instancecount_"), 0, "1"),
@@ -746,13 +751,14 @@ fn a_seasons_car_drives_an_added_track_at_the_pace_of_the_data_its_addon_ships_a
             ai_archive(
                 &format!("{tracks}/melbourne/ai/{own}/mclaren"),
                 "mclaren",
-                &half,
+                &own_lap,
                 b"own!",
             ),
         )],
     );
     let ai = format!("{tracks}/testring/ai");
-    let track_times = times_file(u32::from(b'2'), &lap(30.0, 70.0));
+    // The added track's 400 steps over its 8000 m lap are 20 m each: 80 m/s where 5 m steps would read 20 m/s.
+    let track_times = times_file(u32::from(b'2'), &[20.0; 400]);
     let mut track = Erp::parse(&archive_of(
         "WEP",
         &["eaid://environment_package/tracks/testring/wep/testring_common.wep"],
@@ -762,7 +768,7 @@ fn a_seasons_car_drives_an_added_track_at_the_pace_of_the_data_its_addon_ships_a
     let mut car = Erp::parse(&ai_archive(
         &format!("{ai}/{stock_ai}/mclaren"),
         "mclaren",
-        &lap(30.0, 70.0),
+        &[20.0; 400],
         b"2025",
     ))
     .unwrap();
@@ -823,8 +829,8 @@ fn a_seasons_car_drives_an_added_track_at_the_pace_of_the_data_its_addon_ships_a
     };
     let ratio = lap_end(times) / lap_end(&track_times);
     assert!(
-        (1.8..2.2).contains(&ratio),
-        "half as fast, twice the time: {ratio}"
+        (1.95..2.05).contains(&ratio),
+        "at the track's true 80 m/s the car is half as fast: {ratio}"
     );
     std::fs::remove_dir_all(&root).ok();
 }
