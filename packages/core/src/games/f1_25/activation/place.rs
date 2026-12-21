@@ -515,6 +515,19 @@ fn alias_world(
     Ok([world, graph])
 }
 
+/// The lap length along the racing line of the track's main AI spline, before anything is placed: the
+/// season's AI pace needs it to read the track's own speeds.
+fn main_lap_metres(file: &ErpFile, code: &str) -> Option<f32> {
+    let end = format!("/{code}_ai_track.aispline");
+    let r = file
+        .erp
+        .resources
+        .iter()
+        .find(|r| r.kind() == "AISplineData" && r.name.ends_with(&end))?;
+    let data = file.load(r).ok()?.fragments.first()?.data().ok()?;
+    limits::lap_metres(&Document::parse(&data).ok()?)
+}
+
 fn ai_dir(code: &str, package: &str, team: &str) -> String {
     format!("{EAID}environment_package/tracks/{code}/ai/{package}/{team}/")
 }
@@ -764,6 +777,10 @@ pub fn place(input: &PlaceInput, cache: &Path, packer: &Packer) -> Result<Placem
             .aliases
             .insert(format!("{code}_{v}"), format!("{code}_{from}"));
     }
+    let season_lap = match input.season_ai.is_empty() {
+        true => None,
+        false => main_lap_metres(&file, code),
+    };
     for team in input.ai_teams {
         let own = ai_dir(code, &team.package, &team.team);
         if file.erp.resources.iter().any(|r| r.name.starts_with(&own)) {
@@ -794,7 +811,7 @@ pub fn place(input: &PlaceInput, cache: &Path, packer: &Packer) -> Result<Placem
             .season_ai
             .iter()
             .find(|s| s.package == team.package && s.team == team.team)
-            && let Some(track) = season_ai::apply(&mut standins, season, from, packer)?
+            && let Some(track) = season_ai::apply(&mut standins, season, from, season_lap, packer)?
         {
             placement
                 .ai_scaled
